@@ -86,10 +86,10 @@
     <string name="enable_clipboard_history">فعال‌کردن تاریخچهٔ تخته‌گیره</string>
     <string name="select_input_method">"انتخاب روش ورودی"</string>
     <string name="settings_category_clipboard_history">تاریخچهٔ تخته‌گیره</string>
-    <string name="spell_checker_service_name">غلط‌یاب املایی LeanType</string>
-    <string name="android_spell_checker_settings">تنظیمات غلط‌یاب املایی LeanType</string>
+    <string name="spell_checker_service_name">غلط‌یاب املایی TypeMova</string>
+    <string name="android_spell_checker_settings">تنظیمات غلط‌یاب املایی TypeMova</string>
     <string name="show_emoji_key">دکمهٔ شکلک</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_additional_keys">کلیدهای افزوده</string>
     <string name="settings_category_experimental">آزمایشی</string>
     <string name="settings_category_correction">غلط‌گیری‌ها</string>
@@ -465,7 +465,7 @@
     <string name="voice_open_system_settings">مدیریت صفحه‌کلید‌های روی صفحه</string>
     <string name="voice_open_system_settings_summary">فعال‌سازی یا پیکربندی برنامه‌های تایپ با صدای نصب‌شده در تنظیمات اندروید</string>
     <string name="voice_app_not_enabled">برنامه تایپ با صدا نصب شده اما فعال نیست. آن را در تنظیمات اندروید ← صفحه‌کلید روی صفحه فعال کنید.</string>
-    <string name="voice_no_app_found">هیچ برنامه تایپ با صدایی پیدا نشد. یک برنامه مانند FUTO Voice Input نصب کنید یا «ورودی صدای آفلاین» را در تنظیمات LeanType فعال کنید.</string>
+    <string name="voice_no_app_found">هیچ برنامه تایپ با صدایی پیدا نشد. یک برنامه مانند FUTO Voice Input نصب کنید یا «ورودی صدای آفلاین» را در تنظیمات TypeMova فعال کنید.</string>
     <string name="select_word">انتخاب کلمه</string>
     <string name="one_handed">حالت یک‌دستی</string>
     <string name="floating">شناور</string>
@@ -818,7 +818,7 @@
     <string name="updates_auto_check_summary">بررسی دوره‌ای انتشارهای جدید در پس‌زمینه</string>
     <string name="updates_frequency_title">بسامد بررسی</string>
     <string name="updates_support_title">حمایت از توسعه</string>
-    <string name="updates_support_summary">برنامه LeanType کاملاً رایگان، متن‌باز و مستقل است. حمایت شما مستقیماً به ادامه توسعه فعال کمک می‌کند!</string>
+    <string name="updates_support_summary">برنامه TypeMova کاملاً رایگان، متن‌باز و مستقل است. حمایت شما مستقیماً به ادامه توسعه فعال کمک می‌کند!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">حمایت مالی ماهانه یا یکباره از طریق GitHub Sponsors</string>
     <string name="updates_opencollective_title">کمک مالی در Open Collective</string>
@@ -1186,7 +1186,7 @@
     <string name="setup_step7_title_height">ارتفاع صفحه‌کلید</string>
     <string name="setup_step7_instruction_height">تنظیم ارتفاع صفحه‌کلید. توصیه‌شده: ۷۷٪ برای کلیدهای مربعی‌تر، ۱۰۰٪ برای کلیدهای بلندتر.</string>
     <string name="setup_step0_headline">به تجربه تایپ بهتر خوش آمدید</string>
-    <string name="setup_step0_subtitle">LeanType از پایه برای حفظ حریم خصوصی، سرعت و شخصی‌سازی عمیق طراحی شده است.</string>
+    <string name="setup_step0_subtitle">TypeMova از پایه برای حفظ حریم خصوصی، سرعت و شخصی‌سازی عمیق طراحی شده است.</string>
     <string name="setup_step0_feature1_title">۱۰۰٪ خصوصی و امن</string>
     <string name="setup_step0_feature1_desc">بدون سنجش از دور، ردیابی شبکه یا ثبت در ابر. تایپ شما در دستگاهتان باقی می‌ماند.</string>
     <string name="setup_step0_feature2_title">قابلیت شخصی‌سازی عمیق</string>

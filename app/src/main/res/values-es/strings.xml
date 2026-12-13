@@ -87,8 +87,8 @@
     <string name="settings_category_additional_keys">Teclas adicionales</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Cambiar método de entrada con la barra espaciadora</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Al presionar por mucho tiempo la barra espaciadora, aparecerá el menú de selección del método de entrada</string>
-    <string name="spell_checker_service_name">Corrector ortográfico de LeanType</string>
-    <string name="android_spell_checker_settings">Ajustes del corrector ortográfico de LeanType</string>
+    <string name="spell_checker_service_name">Corrector ortográfico de TypeMova</string>
+    <string name="android_spell_checker_settings">Ajustes del corrector ortográfico de TypeMova</string>
     <string name="prefs_keyboard_height_scale">Escala de altura del teclado</string>
     <string name="delete_swipe">Borrar deslizando</string>
     <string name="delete_swipe_summary">Deslice el dedo por la tecla Borrar para seleccionar y eliminar porciones más grandes de texto de una vez</string>
@@ -98,7 +98,7 @@
     <string name="show_emoji_key">Tecla de emoji</string>
     <string name="settings_category_correction">Correcciones</string>
     <string name="settings_category_experimental">Experimental</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_suggestions">Sugerencias</string>
     <string name="number_row">Fila de números</string>
     <string name="show_hints">Mostrar símbolos en las teclas</string>
@@ -528,7 +528,7 @@
     <string name="voice_open_system_settings">Administrar teclados en pantalla</string>
     <string name="voice_open_system_settings_summary">Habilitar o configurar apps de dictado en los ajustes de Android</string>
     <string name="voice_app_not_enabled">La app de dictado está instalada pero no habilitada. Habilítela en Ajustes de Android → Teclado en pantalla.</string>
-    <string name="voice_no_app_found">No se encontró app de dictado. Instale una como FUTO Voice Input o habilite Voz sin conexión en los ajustes de LeanType.</string>
+    <string name="voice_no_app_found">No se encontró app de dictado. Instale una como FUTO Voice Input o habilite Voz sin conexión en los ajustes de TypeMova.</string>
     <string name="api_error_rate_limit">Límite de velocidad alcanzado. Espere un momento e inténtelo de nuevo.</string>
     <string name="api_error_service_unavailable">Servicio temporalmente no disponible. Inténtelo más tarde.</string>
     <string name="voice_model_title">Modelo de voz</string>
@@ -595,7 +595,7 @@
     <string name="updates_auto_check_summary">Comprobar periódicamente en segundo plano si hay nuevas versiones</string>
     <string name="updates_frequency_title">Frecuencia de comprobación</string>
     <string name="updates_support_title">Apoyar el desarrollo</string>
-    <string name="updates_support_summary" formatted="false">LeanType es 100% gratuito, de código abierto e independiente. ¡Su apoyo nos ayuda directamente a continuar el desarrollo activo!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova es 100% gratuito, de código abierto e independiente. ¡Su apoyo nos ayuda directamente a continuar el desarrollo activo!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Patrocine mensual o puntualmente mediante GitHub Sponsors</string>
     <string name="updates_opencollective_title">Donar en Open Collective</string>
@@ -984,7 +984,7 @@
     <string name="setup_step7_title_height">Altura del teclado</string>
     <string name="setup_step7_instruction_height" formatted="false">Ajusta la altura del teclado. Recomendado: 77% para teclas más cuadradas, 100% para teclas más altas.</string>
     <string name="setup_step0_headline">Te damos la bienvenida a una mejor experiencia de escritura</string>
-    <string name="setup_step0_subtitle">LeanType está diseñado desde cero para la privacidad, la velocidad y una personalización profunda.</string>
+    <string name="setup_step0_subtitle">TypeMova está diseñado desde cero para la privacidad, la velocidad y una personalización profunda.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% privado y seguro</string>
     <string name="setup_step0_feature1_desc">Cero telemetría, rastreo de red o registros en la nube. Tu escritura permanece en tu dispositivo.</string>
     <string name="setup_step0_feature2_title">Profundamente personalizable</string>

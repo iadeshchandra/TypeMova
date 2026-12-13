@@ -117,8 +117,8 @@ Nouveau dictionnaire:
     <string name="user_dict_settings_edit_dialog_title">"Modifier le mot"</string>
     <string name="user_dict_settings_all_languages">"Pour toutes les langues"</string>
     <string name="user_dict_word_already_present">Ce mot est déjà présent dans le dictionnaire utilisateur %s. Veuillez en saisir un autre.</string>
-    <string name="spell_checker_service_name">Correcteur orthographique LeanType</string>
-    <string name="android_spell_checker_settings">Paramètres du correcteur orthographique LeanType</string>
+    <string name="spell_checker_service_name">Correcteur orthographique TypeMova</string>
+    <string name="android_spell_checker_settings">Paramètres du correcteur orthographique TypeMova</string>
     <string name="number_row">Ligne de chiffres</string>
     <string name="delete_swipe">Balayage sur la touche Effacer</string>
     <string name="delete_swipe_summary">Glissez sur la touche de suppression pour supprimer des parties de texte en une seule fois</string>
@@ -133,7 +133,7 @@ Nouveau dictionnaire:
     <string name="load_gesture_library_message">Vous aurez besoin de la bibliothèque pour CPU \'%s\'. Les bibliothèques incompatibles peuvent crasher lors de l\'utilisation de la saisie gestuelle.
         \n\nAttention : le chargement de fichier externe peut constituer un risque pour la sécurité. N\'utilisez qu\'une bibliothèque provenant d\'une source en laquelle vous avez confiance.</string>
     <string name="checksum_mismatch_message">Fichier de bibliothèque inconnu. Êtes-vous sûr qu\'il provient d\'une source fiable et que c\'est pour CPU \'%s\' ?</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_correction">Corrections</string>
     <string name="settings_category_suggestions">Suggestions</string>
     <string name="settings_category_experimental">Expérimental</string>
@@ -831,7 +831,7 @@ Nouveau dictionnaire:
     <string name="voice_open_system_settings">Gérer les claviers virtuels</string>
     <string name="voice_open_system_settings_summary">Activer ou configurer les applications vocales dans les paramètres Android</string>
     <string name="voice_app_not_enabled">L\'application de saisie vocale est installée mais non activée. Activez-la dans Paramètres Android → Clavier virtuel.</string>
-    <string name="voice_no_app_found">Aucune application de saisie vocale trouvée. Installez une application comme FUTO Voice Input ou activez la voix hors ligne dans les paramètres LeanType.</string>
+    <string name="voice_no_app_found">Aucune application de saisie vocale trouvée. Installez une application comme FUTO Voice Input ou activez la voix hors ligne dans les paramètres TypeMova.</string>
     <string name="api_error_rate_limit">Limite de débit atteinte. Veuillez patienter un instant et réessayer.</string>
     <string name="api_error_service_unavailable">Service temporairement indisponible. Veuillez réessayer plus tard.</string>
     <string name="voice_model_title">Modèle vocal</string>
@@ -898,7 +898,7 @@ Nouveau dictionnaire:
     <string name="updates_auto_check_summary">Vérifier régulièrement en arrière-plan la disponibilité de nouvelles versions</string>
     <string name="updates_frequency_title">Fréquence de vérification</string>
     <string name="updates_support_title">Soutenir le développement</string>
-    <string name="updates_support_summary" formatted="false">LeanType est 100 % gratuit, open-source et indépendant. Votre soutien nous aide directement à poursuivre le développement actif !</string>
+    <string name="updates_support_summary" formatted="false">TypeMova est 100 % gratuit, open-source et indépendant. Votre soutien nous aide directement à poursuivre le développement actif !</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Soutenez mensuellement ou ponctuellement via GitHub Sponsors</string>
     <string name="updates_opencollective_title">Faire un don sur Open Collective</string>
@@ -1058,7 +1058,7 @@ Nouveau dictionnaire:
     <string name="setup_step7_title_height">Hauteur du clavier</string>
     <string name="setup_step7_instruction_height" formatted="false">Ajustez la hauteur du clavier. Recommandé : 77% pour des touches plus carrées, 100% pour des touches plus hautes.</string>
     <string name="setup_step0_headline">Bienvenue dans une meilleure expérience de frappe</string>
-    <string name="setup_step0_subtitle">LeanType est conçu dès le départ pour la confidentialité, la rapidité et une personnalisation poussée.</string>
+    <string name="setup_step0_subtitle">TypeMova est conçu dès le départ pour la confidentialité, la rapidité et une personnalisation poussée.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% privé et sécurisé</string>
     <string name="setup_step0_feature1_desc">Zéro télémétrie, suivi réseau ou journalisation dans le cloud. Vos frappes restent sur votre appareil.</string>
     <string name="setup_step0_feature2_title">Hautement personnalisable</string>

@@ -83,8 +83,8 @@
     <string name="user_dict_settings_add_shortcut_hint">"Optional shortcut"</string>
     <string name="user_dict_settings_edit_dialog_title">"Edit word"</string>
     <string name="user_dict_settings_all_languages">"For all languages"</string>
-    <string name="spell_checker_service_name">LeanType Spell Checker</string>
-    <string name="android_spell_checker_settings">LeanType Spell Checker Settings</string>
+    <string name="spell_checker_service_name">TypeMova Spell Checker</string>
+    <string name="android_spell_checker_settings">TypeMova Spell Checker Settings</string>
     <string name="number_row_summary">Always show number row</string>
     <string name="delete_swipe">Delete swipe</string>
     <string name="prefs_force_incognito_mode_summary">Disable learning of new words</string>
@@ -94,7 +94,7 @@
     <string name="delete_swipe_summary">Perform a swipe from the delete key to select and remove bigger portions of text at once</string>
     <string name="settings_category_correction">Corrections</string>
     <string name="settings_category_experimental">Experimental</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_suggestions">Suggestions</string>
     <string name="number_row">Number row</string>
     <string name="show_hints">Show key hints</string>

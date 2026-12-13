@@ -87,7 +87,7 @@
     <string name="settings_no_limit">Κανένα όριο</string>
     <string name="enable_clipboard_history">Ενεργοποίηση ιστορικού προχείρου</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Πατώντας παρατεταμένο το πλήκτρο διαστήματος θα εμφανιστεί το μενού επιλογής μεθόδου εισαγωγής</string>
-    <string name="spell_checker_service_name">Ορθογραφικός Έλεγχος LeanType</string>
+    <string name="spell_checker_service_name">Ορθογραφικός Έλεγχος TypeMova</string>
     <string name="delete_swipe">Διαγραφή ολίσθησης</string>
     <string name="delete_swipe_summary">Πραγματοποιήστε μια σάρωση από το πλήκτρο διαγραφής για να επιλέξετε και να αφαιρέσετε μεγαλύτερα τμήματα κειμένου ταυτόχρονα</string>
     <string name="incognito">Αναγκαστική λειτουργία ανώνυμης περιήγησης</string>
@@ -95,7 +95,7 @@
     <string name="settings_category_additional_keys">Πρόσθετα κλειδιά</string>
     <string name="settings_category_correction">Διορθώσεις</string>
     <string name="settings_category_suggestions">Προτάσεις</string>
-    <string name="android_spell_checker_settings">Ρυθμίσεις ορθογραφικού ελέγχου LeanType</string>
+    <string name="android_spell_checker_settings">Ρυθμίσεις ορθογραφικού ελέγχου TypeMova</string>
     <string name="settings_category_clipboard_history">Ιστορικό πρόχειρου</string>
     <string name="abbreviation_unit_minutes">%smin.</string>
     <string name="enable_clipboard_history_summary">Εάν είναι απενεργοποιημένο, το πλήκτρο του προχείρου θα επικολλήσει το περιεχόμενο του προχείρου εάν υπάρχει</string>
@@ -109,7 +109,7 @@
     <string name="subtype_akkhor_bn_BD">%s (Akkhor)</string>
     <string name="day_night_mode_summary">Η εμφάνιση θα ακολουθεί τις ρυθμίσεις του συστήματος</string>
     <string name="autospace_after_punctuation">Αυτόματο κενό μετά τη στίξη</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="more_keys_strip_description">Περισσότερα πλήκτρα</string>
     <string name="prefs_force_incognito_mode_summary">Απενεργοποιήστε την εκμάθηση νέων λέξεων</string>
     <string name="show_hints">Εμφάνιση βασικών υποδείξεων</string>
@@ -864,7 +864,7 @@
     <string name="voice_open_system_settings">Διαχείριση πληκτρολογίων οθόνης</string>
     <string name="voice_open_system_settings_summary">Ενεργοποίηση ή ρύθμιση εφαρμογών φωνητικής πληκτρολόγησης στις ρυθμίσεις Android</string>
     <string name="voice_app_not_enabled">Η εφαρμογή φωνής είναι εγκατεστημένη αλλά όχι ενεργοποιημένη. Ενεργοποιήστε την στις Ρυθμίσεις Android → Πληκτρολόγιο οθόνης.</string>
-    <string name="voice_no_app_found">Δεν βρέθηκε εφαρμογή φωνής. Εγκαταστήστε μια εφαρμογή όπως το FUTO Voice Input ή ενεργοποιήστε τη Φωνή εκτός σύνδεσης στις ρυθμίσεις του LeanType.</string>
+    <string name="voice_no_app_found">Δεν βρέθηκε εφαρμογή φωνής. Εγκαταστήστε μια εφαρμογή όπως το FUTO Voice Input ή ενεργοποιήστε τη Φωνή εκτός σύνδεσης στις ρυθμίσεις του TypeMova.</string>
     <string name="api_error_rate_limit">Υπέρβαση ορίου αιτημάτων. Περιμένετε λίγο και δοκιμάστε ξανά.</string>
     <string name="api_error_service_unavailable">Η υπηρεσία δεν είναι διαθέσιμη προσωρινά. Δοκιμάστε ξανά αργότερα.</string>
     <string name="voice_model_title">Φωνητικό μοντέλο</string>
@@ -931,7 +931,7 @@
     <string name="updates_auto_check_summary">Περιοδικός έλεγχος στο παρασκήνιο για νέες εκδόσεις</string>
     <string name="updates_frequency_title">Συχνότητα ελέγχου</string>
     <string name="updates_support_title">Υποστήριξη ανάπτυξης</string>
-    <string name="updates_support_summary" formatted="false">Το LeanType είναι 100% δωρεάν, ανοιχτού κώδικα και ανεξάρτητο. Η υποστήριξή σας μας βοηθά άμεσα να συνεχίσουμε την ενεργή ανάπτυξη!</string>
+    <string name="updates_support_summary" formatted="false">Το TypeMova είναι 100% δωρεάν, ανοιχτού κώδικα και ανεξάρτητο. Η υποστήριξή σας μας βοηθά άμεσα να συνεχίσουμε την ενεργή ανάπτυξη!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Χορηγία μηνιαίως ή εφάπαξ δωρεά μέσω GitHub Sponsors</string>
     <string name="updates_opencollective_title">Δωρεά στο Open Collective</string>
@@ -1092,7 +1092,7 @@
     <string name="setup_step7_title_height">Ύψος πληκτρολογίου</string>
     <string name="setup_step7_instruction_height" formatted="false">Προσαρμόστε το ύψος του πληκτρολογίου. Συνιστάται: 77% για πιο τετράγωνα πλήκτρα, 100% για ψηλότερα πλήκτρα.</string>
     <string name="setup_step0_headline">Καλώς ορίσατε σε μια καλύτερη εμπειρία πληκτρολόγησης</string>
-    <string name="setup_step0_subtitle">Το LeanType έχει σχεδιαστεί από την αρχή για προστασία της ιδιωτικότητας, ταχύτητα και βαθιά προσαρμογή.</string>
+    <string name="setup_step0_subtitle">Το TypeMova έχει σχεδιαστεί από την αρχή για προστασία της ιδιωτικότητας, ταχύτητα και βαθιά προσαρμογή.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% Ιδιωτικό και ασφαλές</string>
     <string name="setup_step0_feature1_desc">Μηδενική τηλεμετρία, παρακολούθηση δικτύου ή καταγραφή στο cloud. Ό,τι πληκτρολογείτε παραμένει στη συσκευή σας.</string>
     <string name="setup_step0_feature2_title">Βαθιά προσαρμόσιμο</string>

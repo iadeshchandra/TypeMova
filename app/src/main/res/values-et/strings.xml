@@ -98,9 +98,9 @@
     <string name="settings_category_clipboard_history">Lõikelaua ajalugu</string>
     <string name="settings_category_additional_keys">Lisaklahvid</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Vaheta sisestusmeetodit tühikuklahviga</string>
-    <string name="spell_checker_service_name">LeanTypei õigekirjakontroll</string>
-    <string name="ime_settings">LeanType</string>
-    <string name="android_spell_checker_settings">LeanTypei õigekirjakontrolli seadistused</string>
+    <string name="spell_checker_service_name">TypeMovai õigekirjakontroll</string>
+    <string name="ime_settings">TypeMova</string>
+    <string name="android_spell_checker_settings">TypeMovai õigekirjakontrolli seadistused</string>
     <string name="select_color_background">Klahvistiku taust</string>
     <string name="var_toolbar_direction_summary">Vastupidine suund, kui klahvistiku paremalt-vasakule alamtüüp on valitud</string>
     <string name="prefs_keyboard_height_scale">Klahvistiku kõrguse proportsioonid</string>
@@ -631,7 +631,7 @@
     <string name="voice_open_system_settings">Halda ekraaniklaviatuure</string>
     <string name="voice_open_system_settings_summary">Luba või seadista installitud hääletippimise rakendusi Androidi seadetes</string>
     <string name="voice_app_not_enabled">Hääletippimise rakendus on installitud, kuid pole lubatud. Luba see Androidi seadetes → Ekraaniklaviatuur.</string>
-    <string name="voice_no_app_found">Hääletippimise rakendust ei leitud. Installige rakendus nagu FUTO Voice Input või lubage LeanType seadetes offlain hääl.</string>
+    <string name="voice_no_app_found">Hääletippimise rakendust ei leitud. Installige rakendus nagu FUTO Voice Input või lubage TypeMova seadetes offlain hääl.</string>
     <string name="floating">Hõljuv</string>
     <string name="proofread">Korrektuur</string>
     <string name="api_error_rate_limit">Päringute limiit on täis. Palun oodake hetk ja proovige uuesti.</string>
@@ -775,7 +775,7 @@
     <string name="updates_auto_check_summary">Kontrolli perioodiliselt taustal uusi väljalaskeid</string>
     <string name="updates_frequency_title">Kontrollimise sagedus</string>
     <string name="updates_support_title">Toeta arendust</string>
-    <string name="updates_support_summary" formatted="false">LeanType on 100% tasuta, avatud lähtekoodiga ja sõltumatu. Teie toetus aitab meil otseselt jätkata aktiivset arendust!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova on 100% tasuta, avatud lähtekoodiga ja sõltumatu. Teie toetus aitab meil otseselt jätkata aktiivset arendust!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Toeta igakuiselt või ühekordselt GitHub Sponsorsi kaudu</string>
     <string name="updates_opencollective_title">Anneta Open Collective\'is</string>
@@ -1021,7 +1021,7 @@ Taustal ei tööta AI ega kasutata võrku.</string>
     <string name="setup_step7_title_height">Klaviatuuri kõrgus</string>
     <string name="setup_step7_instruction_height" formatted="false">Kohanda klaviatuuri kõrgust. Soovitatav: 77% kandilisemate klahvide jaoks, 100% kõrgemate klahvide jaoks.</string>
     <string name="setup_step0_headline">Tere tulemast parema tippimiskogemuse juurde</string>
-    <string name="setup_step0_subtitle">LeanType on algusest peale loodud privaatsust, kiirust ja sügavat kohandatavust silmas pidades.</string>
+    <string name="setup_step0_subtitle">TypeMova on algusest peale loodud privaatsust, kiirust ja sügavat kohandatavust silmas pidades.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% privaatne ja turvaline</string>
     <string name="setup_step0_feature1_desc">Telemeetria, võrgujälgimise ja pilvelogimise täielik puudumine. Sinu tippimine jääb sinu seadmesse.</string>
     <string name="setup_step0_feature2_title">Sügavalt kohandatav</string>
