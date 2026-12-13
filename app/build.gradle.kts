@@ -20,7 +20,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.leanbitlab.leantype"
+        applicationId = "app.typemova.keyboard"
         // the lite release APKs are the ones built with -PenglishOnly
         buildConfigField("boolean", "LITE", providers.gradleProperty("englishOnly").isPresent.toString())
         // "-beta2" for CI builds of a beta-444-2 tag, shown in About only: versionName stays the stable one
@@ -29,8 +29,8 @@ android {
         minSdk = 23
         targetSdk = 35
         // ponytail: release version 4.3.3
-        versionCode = 4440
-        versionName = "4.4.4"
+        versionCode = 1
+        versionName = "0.1.0"
 
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         
@@ -117,7 +117,7 @@ android {
         if (number.isNotEmpty()) {
             outputs.all {
                 val output = this as? com.android.build.gradle.api.ApkVariantOutput
-                output?.outputFileName = "$number-LeanType_${defaultConfig.versionName}-${flavor}-${buildType.name}.apk"
+                output?.outputFileName = "$number-TypeMova_${defaultConfig.versionName}-${flavor}-${buildType.name}.apk"
             }
         }
     }

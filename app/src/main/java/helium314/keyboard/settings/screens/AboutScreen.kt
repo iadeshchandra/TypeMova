@@ -194,7 +194,7 @@ fun createAboutSettings(context: Context) = listOf(
                 }
             ) {
                 Text(
-                    text = "LeanType is licensed under GNU GPL v3.0.\n\nThird-Party Speech Components:\n• whisper.cpp — MIT License (github.com/ggerganov/whisper.cpp)\n• Vosk Speech Recognition — Apache 2.0 (alphacephei.com/vosk)",
+                    text = "TypeMova — built by SyncOps Studio. Work that proves itself.\n\nTypeMova is free software licensed under GNU GPL v3.0, forked from LeanType (itself built on HeliBoard, OpenBoard and AOSP LatinIME).\n\nThird-Party Speech Components:\n• whisper.cpp — MIT License (github.com/ggerganov/whisper.cpp)\n• Vosk Speech Recognition — Apache 2.0 (alphacephei.com/vosk)",
                     style = MaterialTheme.typography.bodyMedium
                 )
             }

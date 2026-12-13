@@ -10,13 +10,13 @@ object Links {
     const val DICTIONARY_NORMAL_SUFFIX = "dictionaries/"
     const val DICTIONARY_EXPERIMENTAL_SUFFIX = "dictionaries_experimental/"
     const val DICTIONARY_EMOJI_CLDR_SUFFIX = "emoji_cldr_signal_dictionaries/"
-    val USER_AGENT = "HeliboardL/${BuildConfig.VERSION_NAME} (Android)"
+    val USER_AGENT = "TypeMova/${BuildConfig.VERSION_NAME} (Android)"
     // LeanBitBoard fork repo
-    const val GITHUB = "https://github.com/LeanBitLab/LeanType"
+    const val GITHUB = "https://github.com/iadeshchandra/TypeMova"
     const val LICENSE = "$GITHUB/blob/main/LICENSE"
-    const val SPONSOR = "https://github.com/sponsors/LeanBitLab"
-    const val OPEN_COLLECTIVE = "https://opencollective.com/leanbitlab-org"
-    const val GITHUB_RELEASES_API = "https://api.github.com/repos/LeanBitLab/LeanType/releases/latest"
+    const val SPONSOR = "https://github.com/iadeshchandra/TypeMova" // interim: donation channels undecided, point to repo
+    const val OPEN_COLLECTIVE = "https://github.com/iadeshchandra/TypeMova" // interim: donation channels undecided, point to repo
+    const val GITHUB_RELEASES_API = "https://api.github.com/repos/iadeshchandra/TypeMova/releases/latest"
     const val GITHUB_RELEASES_PAGE = "$GITHUB/releases"
     const val FEATURES_URL = "$GITHUB/blob/main/docs/FEATURES.md"
     const val KEYCODES_URL = "$FEATURES_URL#30-comprehensive-keycodes--actions-reference"
@@ -36,12 +36,12 @@ object Links {
     const val GIF_PLUGIN_REPO = "https://github.com/LeanBitLab/LeanType-Gif-Plugin"
     const val GIF_PLUGIN_RELEASES_API = "https://api.github.com/repos/LeanBitLab/LeanType-Gif-Plugin/releases/latest"
     // Social & Official Links
-    const val OFFICIAL_SITE = "https://leanbitlab.github.io/LeanBitLab/"
-    const val TELEGRAM = "https://t.me/LeanBitLab"
-    const val REDDIT = "https://www.reddit.com/r/LeanBitLab_/"
-    const val X_TWITTER = "https://x.com/LeanBitLab"
-    const val YOUTUBE = "https://www.youtube.com/@LeanBitLab"
-    const val DISCORD = "https://discord.gg/StrXS7PZqm"
+    const val OFFICIAL_SITE = "https://github.com/iadeshchandra/TypeMova" // interim until typemova site exists
+    const val TELEGRAM = "https://github.com/iadeshchandra/TypeMova" // interim: no TypeMova channel yet
+    const val REDDIT = "https://github.com/iadeshchandra/TypeMova" // interim: no TypeMova channel yet
+    const val X_TWITTER = "https://github.com/iadeshchandra/TypeMova" // interim: no TypeMova channel yet
+    const val YOUTUBE = "https://github.com/iadeshchandra/TypeMova" // interim: no TypeMova channel yet
+    const val DISCORD = "https://github.com/iadeshchandra/TypeMova" // interim: no TypeMova channel yet
 }
 
 val combiningRange = 0x300..0x35b
