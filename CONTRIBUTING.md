@@ -1,53 +1,38 @@
-# Contributing to LeanType
+# Contributing to TypeMova
 
-Thank you for your interest in contributing to **LeanType**! LeanType is a privacy-first, highly customizable, and responsive Android input method editor (IME) forked from HeliBoard and AOSP LatinIME.
+Thank you for helping build a keyboard that respects its users.
 
-## Getting Started
+## Ground rules
 
-LeanType is built using Gradle and the Android Gradle Plugin. To get started:
-1. Clone the repository: `git clone https://github.com/LeanBitLab/LeanType.git`
-2. Open the project in [Android Studio](https://developer.android.com/studio) (Ladybug or newer recommended) or compile via the command line.
-3. Verify your local environment by assembling the debug build:
-   ```bash
-   ./gradlew :app:assembleStandardDebug
-   ```
+- **Privacy is the product.** No tracking, no analytics, no network calls from
+  the core keyboard. Network features belong in separate, opt-in plugins.
+  The Offline flavour must never gain an internet permission.
+- **Free means free.** No paywalls, premium tiers or ads — in code or in
+  proposals.
+- **Floor first.** Every feature must stay smooth on a 2 GB RAM phone.
+  Typing must never wait on the engine, the network or the AI.
+- **Honest features only.** If something cannot work offline, say so in the
+  UI and docs instead of faking it.
 
-## Architecture & Codebase Overview
+## Ways to contribute
 
-LeanType contains a blend of original AOSP IME logic, HeliBoard foundational code, modern Jetpack Compose settings, and native NDK / C++ components (such as whisper.cpp and llama.cpp).
+- **Language packs** — phonetic rule packs and dictionaries are data, not
+  code. A new language should not need engine changes; if it does, open an
+  issue first so we can generalise the engine.
+- **Testing** — try builds on real devices (especially low-end ones) and
+  report typing feel, latency and crashes with device + Android version.
+- **Code** — pick an open issue or propose one before large changes.
+- **Docs & translations** — README, guides and UI strings.
 
-Key components:
-- **Layout Parsing**: Stored in `app/src/main/assets/layouts/`, interpreted by `KeyboardParser` and `LayoutParser`.
-- **Touch & Gesture Input Handling**: `PointerTracker`, `GestureConsumer`, and swipe engines.
-- **Typing Logic & State Machine**: `InputLogic` and `LatinIME`.
-- **Word Suggestions & Dictionaries**: `DictionaryFacilitatorImpl`, `Suggest`, and `SuggestionStripView`.
-- **Text Connection & Commit**: `RichInputConnection`.
-- **Settings & Preferences**: Jetpack Compose screens under `app/src/main/java/helium314/keyboard/settings/`, backed by `SettingsValues` and `Settings`.
+## Development
 
-## Contribution Guidelines
+- Android / Kotlin. Builds run in CI (GitHub Actions) on every push; debug
+  APKs are attached to workflow runs.
+- Keep changes focused; one concern per pull request.
+- By contributing, you agree your work is licensed under GPL-3.0, the
+  project's licence.
 
-To maintain typing responsiveness and prevent bloat, all contributions are evaluated against the following principles:
+## Reporting issues
 
-### Core Principles
-- **Zero Typing Latency**: The input hot path (touch events, key dispatch, and candidate evaluation) must remain instantaneous. Never introduce blocking IPC calls, heavy synchronous allocations, or sleep delays on the main input loop.
-- **Privacy by Design**: LeanType is strictly privacy-first. Network communication is isolated strictly to user-configured opt-in features (such as user-provided cloud AI endpoints in the Standard flavor). The Offline flavor remains 100% network-permission-free.
-- **Anti-Bloat & Surgical Scope**: Features must serve broad typing utility. Personal, hyper-specific niche workflows or complex UI re-themes that clutter settings should be avoided.
-- **Minimal Changes**: Keep changes focused and surgical. Do not reformat unrelated code, reorder methods, or introduce speculative abstractions.
-- **Granular Commits**: Commit logical units separately with clear, descriptive commit messages.
-
-### Pull Request Requirements
-- **Focused Scope**: Each pull request should address a single bug fix or feature. Do not combine multiple unrelated changes into one PR.
-- **Clear Motivation & Reproduction**: Provide a thorough explanation of what is modified and why. For bug fixes, explain the root cause and how the fix addresses it.
-- **Verification**: Always verify your changes compile cleanly without warnings or errors via `./gradlew :app:assembleStandardDebug`.
-- **Punctuation Standard**: In code comments, descriptions, documentation, and commit messages, avoid using em dashes between words; use standard punctuation (commas, hyphens `-`, colons, or parentheses) instead.
-
-## Translations
-
-LeanType does not use Weblate. Translations are maintained directly within the repository.
-- **Submitting Translations**: You can contribute new translations or fix existing strings directly via pull requests by editing `app/src/main/res/values-<locale>/strings.xml`.
-- **Automated Tooling**: When new English string keys are added to `app/src/main/res/values/strings.xml`, LeanType's internal translation hooks and tools (`tools/check_missing_translations.py`) handle syncing and missing key coverage across target locales.
-
-## Layouts & Dictionaries
-
-- **Layouts**: For details on the simple `.txt` and FlorisBoard `.json` layout formats, see [layouts.md](layouts.md).
-- **Dictionaries**: Binary `.dict` files are maintained separately. Check existing dictionaries or submit dictionary wordlists to the [aosp-dictionaries repository](https://codeberg.org/Helium314/aosp-dictionaries).
+Use the issue templates. For anything security- or privacy-related, please
+open an issue marked `security` with minimal detail and we will follow up.
