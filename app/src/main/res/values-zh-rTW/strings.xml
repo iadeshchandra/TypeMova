@@ -98,7 +98,7 @@
     <string name="dictionary_settings_category">字典</string>
     <string name="theme_name_violette" tools:keep="@string/theme_name_violette">紫羅蘭</string>
     <string name="settings_screen_appearance">外觀</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_suggestions">建議</string>
     <string name="settings_category_experimental">實驗功能</string>
     <string name="button_restore">還原</string>
@@ -144,8 +144,8 @@
     <string name="settings_screen_about">關於</string>
     <string name="settings_screen_toolbar">工具列</string>
     <string name="label_delete_key" tools:keep="@string/label_delete_key">刪除</string>
-    <string name="spell_checker_service_name">LeanType 拼字檢查</string>
-    <string name="android_spell_checker_settings">LeanType 拼字檢查設定</string>
+    <string name="spell_checker_service_name">TypeMova 拼字檢查</string>
+    <string name="android_spell_checker_settings">TypeMova 拼字檢查設定</string>
     <string name="vibrate_in_dnd_mode">勿擾模式下震動</string>
     <string name="suggest_emojis">建議表情符號</string>
     <string name="suggest_emojis_summary">在一般建議中使用表情符號字典</string>
@@ -461,7 +461,7 @@
     <string name="voice_open_system_settings">管理螢幕鍵盤</string>
     <string name="voice_open_system_settings_summary">在 Android 設定中啟用或設定已安裝的語音輸入應用程式</string>
     <string name="voice_app_not_enabled">已安裝語音輸入應用程式，但尚未啟用。請前往 Android 設定 → 螢幕鍵盤進行啟用。</string>
-    <string name="voice_no_app_found">找不到語音輸入應用程式。請安裝 FUTO Voice Input 等應用程式，或在 LeanType 設定中啟用離線語音輸入。</string>
+    <string name="voice_no_app_found">找不到語音輸入應用程式。請安裝 FUTO Voice Input 等應用程式，或在 TypeMova 設定中啟用離線語音輸入。</string>
     <string name="select_word">選取字詞</string>
     <string name="one_handed">單手模式</string>
     <string name="floating">浮動</string>
@@ -780,7 +780,7 @@
     <string name="updates_auto_check_summary">定期在背景檢查是否有新版本</string>
     <string name="updates_frequency_title">檢查頻率</string>
     <string name="updates_support_title">支持開發</string>
-    <string name="updates_support_summary" formatted="false">LeanType 100% 免費、開源且獨立運作。你的支持能直接幫助我們持續開發！</string>
+    <string name="updates_support_summary" formatted="false">TypeMova 100% 免費、開源且獨立運作。你的支持能直接幫助我們持續開發！</string>
     <string name="updates_github_sponsor_desc">透過 GitHub Sponsors 進行每月或單次贊助</string>
     <string name="updates_opencollective_title">在 Open Collective 上贊助</string>
     <string name="updates_opencollective_desc">透過 Open Collective 支持我們的開源開發</string>
@@ -1131,7 +1131,7 @@
     <string name="setup_step7_title_height">鍵盤高度</string>
     <string name="setup_step7_instruction_height" formatted="false">調整鍵盤高度。建議設定：77% 呈現較方正的按鍵，100% 呈現較高的按鍵。</string>
     <string name="setup_step0_headline">歡迎體驗更優質的輸入方式</string>
-    <string name="setup_step0_subtitle">LeanType 從頭專為隱私、速度與深度自訂而設計。</string>
+    <string name="setup_step0_subtitle">TypeMova 從頭專為隱私、速度與深度自訂而設計。</string>
     <string name="setup_step0_feature1_title" formatted="false">100% 私密與安全</string>
     <string name="setup_step0_feature1_desc">無遙測數據、無網路追蹤、無雲端記錄。您的輸入內容一律保留在裝置上。</string>
     <string name="setup_step0_feature2_title">深度自訂</string>

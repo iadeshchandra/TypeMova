@@ -95,9 +95,9 @@
     <string name="label_pause_key">"موقوف"</string>
     <string name="label_wait_key">"انتظار"</string>
 
-    <string name="spell_checker_service_name">LeanType اسپیل چیکر</string>
-    <string name="ime_settings">LeanType</string>
-    <string name="android_spell_checker_settings">LeanType اسپیل چیکر کی ترتیبات</string>
+    <string name="spell_checker_service_name">TypeMova اسپیل چیکر</string>
+    <string name="ime_settings">TypeMova</string>
+    <string name="android_spell_checker_settings">TypeMova اسپیل چیکر کی ترتیبات</string>
     <string name="vibrate_in_dnd_mode">پریشان نہ کریں موڈ میں وائبریٹ کریں</string>
     <string name="suggest_emojis">ایموجیز تجویز کریں</string>
     <string name="suggest_emojis_summary">عام تجاویز میں ایموجی لغت استعمال کریں</string>
@@ -863,7 +863,7 @@
     <string name="voice_open_system_settings">آن اسکرین کی بورڈز کا انتظام کریں</string>
     <string name="voice_open_system_settings_summary">Android ترتیبات میں صوتی ٹائپنگ ایپس کو فعال یا ترتیب دیں</string>
     <string name="voice_app_not_enabled">صوتی ایپ انسٹال ہے لیکن فعال نہیں ہے۔ اسے Android ترتیبات ← آن اسکرین کی بورڈ میں فعال کریں۔</string>
-    <string name="voice_no_app_found">کوئی صوتی ایپ نہیں ملی۔ FUTO Voice Input جیسی ایپ انسٹال کریں یا LeanType کی ترتیبات میں آف لائن آواز کو فعال کریں۔</string>
+    <string name="voice_no_app_found">کوئی صوتی ایپ نہیں ملی۔ FUTO Voice Input جیسی ایپ انسٹال کریں یا TypeMova کی ترتیبات میں آف لائن آواز کو فعال کریں۔</string>
     <string name="api_error_rate_limit">درخواست کی حد ختم ہو گئی۔ براہ کرم تھوڑی دیر انتظار کریں اور دوبارہ کوشش کریں۔</string>
     <string name="api_error_service_unavailable">سروس عارضی طور پر دستیاب نہیں ہے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔</string>
     <string name="voice_model_title">وائس ماڈل</string>
@@ -930,7 +930,7 @@
     <string name="updates_auto_check_summary">پس منظر میں نئے ورژنز کے لیے وقتاً فوقتاً چیک کریں</string>
     <string name="updates_frequency_title">چیک کرنے کی فریکوئنسی</string>
     <string name="updates_support_title">ترقی کی حمایت کریں</string>
-    <string name="updates_support_summary" formatted="false">LeanType 100% مفت، اوپن سورس اور خود مختار ہے۔ آپ کا تعاون فعال ترقی کو جاری رکھنے میں براہ راست مدد کرتا ہے!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova 100% مفت، اوپن سورس اور خود مختار ہے۔ آپ کا تعاون فعال ترقی کو جاری رکھنے میں براہ راست مدد کرتا ہے!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">GitHub Sponsors کے ذریعے ماہانہ یا یک وقتی عطیہ دیں</string>
     <string name="updates_opencollective_title">Open Collective پر عطیہ دیں</string>
@@ -1091,7 +1091,7 @@
     <string name="setup_step7_title_height">کی بورڈ کی اونچائی</string>
     <string name="setup_step7_instruction_height" formatted="false">کی بورڈ کی اونچائی ایڈجسٹ کریں۔ تجویز کردہ: زیادہ چوکور کیز کے لیے 77%، لمبی کیز کے لیے 100%۔</string>
     <string name="setup_step0_headline">ٹائپنگ کے ایک بہتر تجربے میں خوش آمدید</string>
-    <string name="setup_step0_subtitle">LeanType کو رازداری، رفتار اور گہری تخصیص کے لیے شروع سے ڈیزائن کیا گیا ہے۔</string>
+    <string name="setup_step0_subtitle">TypeMova کو رازداری، رفتار اور گہری تخصیص کے لیے شروع سے ڈیزائن کیا گیا ہے۔</string>
     <string name="setup_step0_feature1_title" formatted="false">100% نجی اور محفوظ</string>
     <string name="setup_step0_feature1_desc">صفر ٹیلی میٹری، نیٹ ورک ٹریکنگ، یا کلاؤڈ لاگنگ۔ آپ کی ٹائپنگ آپ کی ڈیوائس پر ہی رہتی ہے۔</string>
     <string name="setup_step0_feature2_title">انتہائی حسب ضرورت</string>

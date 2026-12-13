@@ -102,7 +102,7 @@
     <string name="spell_checker_service_name">Kiểm tra lỗi chính tả</string>
     <string name="prefs_always_show_suggestions">Luôn hiển thị gợi ý</string>
     <string name="dictionary_link_text">ở đây</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="android_spell_checker_settings">Cài đặt trình kiểm tra lỗi chính tả</string>
     <string name="select_word" tools:keep="@string/select_word">Chọn từ</string>
     <string name="one_handed" tools:keep="@string/one_handed">Chế độ một tay</string>
@@ -529,7 +529,7 @@
     <string name="voice_open_system_settings">Quản lý bàn phím trên màn hình</string>
     <string name="voice_open_system_settings_summary">Bật hoặc cấu hình ứng dụng gõ bằng giọng nói đã cài đặt trong Cài đặt Android</string>
     <string name="voice_app_not_enabled">Ứng dụng gõ bằng giọng nói đã được cài đặt nhưng chưa bật. Hãy bật trong Cài đặt Android → Bàn phím trên màn hình.</string>
-    <string name="voice_no_app_found">Không tìm thấy ứng dụng gõ bằng giọng nói. Hãy cài đặt ứng dụng như FUTO Voice Input hoặc bật Nhập giọng nói ngoại tuyến trong Cài đặt LeanType.</string>
+    <string name="voice_no_app_found">Không tìm thấy ứng dụng gõ bằng giọng nói. Hãy cài đặt ứng dụng như FUTO Voice Input hoặc bật Nhập giọng nói ngoại tuyến trong Cài đặt TypeMova.</string>
     <string name="floating">Nổi</string>
     <string name="split">Tách bàn phím</string>
     <string name="full_left">Toàn bộ bên trái</string>
@@ -830,7 +830,7 @@ Từ điển mới:
     <string name="updates_auto_check_summary">Định kỳ kiểm tra các bản phát hành mới trong nền</string>
     <string name="updates_frequency_title">Tần suất kiểm tra</string>
     <string name="updates_support_title">Hỗ trợ phát triển</string>
-    <string name="updates_support_summary">LeanType hoàn toàn miễn phí, mã nguồn mở và độc lập. Sự hỗ trợ của bạn trực tiếp giúp chúng tôi tiếp tục phát triển tích cực!</string>
+    <string name="updates_support_summary">TypeMova hoàn toàn miễn phí, mã nguồn mở và độc lập. Sự hỗ trợ của bạn trực tiếp giúp chúng tôi tiếp tục phát triển tích cực!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Tài trợ hàng tháng hoặc một lần qua GitHub Sponsors</string>
     <string name="updates_opencollective_title">Ủng hộ trên Open Collective</string>
@@ -1181,7 +1181,7 @@ Từ điển mới:
     <string name="setup_step7_title_height">Chiều cao bàn phím</string>
     <string name="setup_step7_instruction_height" formatted="false">Điều chỉnh chiều cao bàn phím. Khuyên dùng: 77% để phím vuông hơn, 100% để phím cao hơn.</string>
     <string name="setup_step0_headline">Chào mừng bạn đến với trải nghiệm gõ tốt hơn</string>
-    <string name="setup_step0_subtitle">LeanType được thiết kế từ đầu vì quyền riêng tư, tốc độ và khả năng tùy biến sâu.</string>
+    <string name="setup_step0_subtitle">TypeMova được thiết kế từ đầu vì quyền riêng tư, tốc độ và khả năng tùy biến sâu.</string>
     <string name="setup_step0_feature1_title" formatted="false">Riêng tư &amp; An toàn 100%</string>
     <string name="setup_step0_feature1_desc">Không đo lường từ xa, theo dõi mạng hoặc ghi nhật ký đám mây. Dữ liệu gõ phím nằm hoàn toàn trên thiết bị của bạn.</string>
     <string name="setup_step0_feature2_title">Tùy biến sâu</string>

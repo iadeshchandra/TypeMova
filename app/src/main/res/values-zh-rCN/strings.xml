@@ -108,7 +108,7 @@
     <string name="key_borders">按键边框</string>
     <string name="day_night_mode">自动日间/夜间模式</string>
     <string name="day_night_mode_summary">外观将遵循系统设置</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_additional_keys">额外键</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">长按空格键将提示输入法选择菜单</string>
     <string name="prefs_long_press_keyboard_to_change_lang">使用空格键更改输入法</string>
@@ -599,7 +599,7 @@
     <string name="voice_open_system_settings">管理屏幕键盘</string>
     <string name="voice_open_system_settings_summary">在 Android 设置中启用或配置已安装的语音输入应用</string>
     <string name="voice_app_not_enabled">语音输入应用已安装但未启用。请在 Android 设置 → 屏幕键盘中启用它。</string>
-    <string name="voice_no_app_found">未找到语音输入应用。请安装类似 FUTO Voice Input 的应用，或在 LeanType 设置中启用离线语音。</string>
+    <string name="voice_no_app_found">未找到语音输入应用。请安装类似 FUTO Voice Input 的应用，或在 TypeMova 设置中启用离线语音。</string>
     <string name="floating">悬浮</string>
     <string name="proofread">校对</string>
     <string name="api_error_rate_limit">已达到速率限制。请稍等片刻再试。</string>
@@ -743,7 +743,7 @@
     <string name="updates_auto_check_summary">定期在后台检查新版本</string>
     <string name="updates_frequency_title">检查频率</string>
     <string name="updates_support_title">支持开发</string>
-    <string name="updates_support_summary" formatted="false">LeanType 100% 免费、开源且独立。您的支持直接帮助我们继续积极开发！</string>
+    <string name="updates_support_summary" formatted="false">TypeMova 100% 免费、开源且独立。您的支持直接帮助我们继续积极开发！</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">通过 GitHub Sponsors 按月或一次性赞助</string>
     <string name="updates_opencollective_title">在 Open Collective 上捐赠</string>
@@ -990,7 +990,7 @@
     <string name="setup_step7_title_height">键盘高度</string>
     <string name="setup_step7_instruction_height" formatted="false">调整键盘高度。建议：77% 适合更方正的按键，100% 适合更高的按键。</string>
     <string name="setup_step0_headline">欢迎体验更出色的打字方式</string>
-    <string name="setup_step0_subtitle">LeanType 从底层专为隐私、速度和深度定制而设计。</string>
+    <string name="setup_step0_subtitle">TypeMova 从底层专为隐私、速度和深度定制而设计。</string>
     <string name="setup_step0_feature1_title" formatted="false">100% 私密且安全</string>
     <string name="setup_step0_feature1_desc">无遥测、无网络追踪、无云端日志。您的输入始终留在设备本地。</string>
     <string name="setup_step0_feature2_title">深度可定制</string>
