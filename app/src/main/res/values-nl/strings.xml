@@ -94,8 +94,8 @@
     <string name="more_keys_strip_description">Meer toetsen</string>
     <string name="number_row_summary">Cijferregel altijd weergeven</string>
     <string name="delete_swipe_summary">Veeg vanaf de delete-toets om grotere stukken tekst in één keer te selecteren en verwijderen</string>
-    <string name="spell_checker_service_name">LeanType-spellingcontrole</string>
-    <string name="android_spell_checker_settings">LeanType-spellingcontrole-instellingen</string>
+    <string name="spell_checker_service_name">TypeMova-spellingcontrole</string>
+    <string name="android_spell_checker_settings">TypeMova-spellingcontrole-instellingen</string>
     <string name="number_row">Cijferregel</string>
     <string name="incognito">Incognito-modus afdwingen</string>
     <string name="show_emoji_key">Emojitoets</string>
@@ -113,7 +113,7 @@
     <string name="prefs_long_press_keyboard_to_change_lang">Invoermethode schakelen met spatietoets</string>
     <string name="key_borders">Toetsranden</string>
     <string name="autospace_after_punctuation_summary">Automatisch spatie invoegen na interpunctie en het typen van een nieuw woord</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_additional_keys">Extra toetsen</string>
     <string name="undo">"Ongedaan maken"</string>
     <string name="redo">"Opnieuw"</string>
@@ -744,7 +744,7 @@
     <string name="updates_auto_check_summary">Periodiek op de achtergrond controleren op nieuwe releases</string>
     <string name="updates_frequency_title">Controlefrequentie</string>
     <string name="updates_support_title">Ontwikkeling ondersteunen</string>
-    <string name="updates_support_summary" formatted="false">LeanType is 100% gratis, open-source en onafhankelijk. Uw steun helpt ons direct om de actieve ontwikkeling voort te zetten!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova is 100% gratis, open-source en onafhankelijk. Uw steun helpt ons direct om de actieve ontwikkeling voort te zetten!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Maandelijks of eenmalig sponsoren via GitHub Sponsors</string>
     <string name="updates_opencollective_title">Doneren op Open Collective</string>
@@ -938,7 +938,7 @@
     <string name="voice_open_system_settings">Toetsenborden op scherm beheren</string>
     <string name="voice_open_system_settings_summary">Schakel geïnstalleerde apps voor spraaktypen in of configureer ze in Android-instellingen</string>
     <string name="voice_app_not_enabled">App voor spraaktypen is geïnstalleerd maar niet ingeschakeld. Schakel deze in via Android-instellingen → Toetsenbord op scherm.</string>
-    <string name="voice_no_app_found">Geen app voor spraaktypen gevonden. Installeer een app zoals FUTO Voice Input of schakel Offline Spraak in via LeanType-instellingen.</string>
+    <string name="voice_no_app_found">Geen app voor spraaktypen gevonden. Installeer een app zoals FUTO Voice Input of schakel Offline Spraak in via TypeMova-instellingen.</string>
     <string name="settings_screen_suggestions">Suggesties</string>
     <string name="settings_category_prediction">Voorspelling &amp; leren</string>
     <string name="settings_category_smart_suggestions">Slimme suggesties &amp; tools</string>
@@ -1034,7 +1034,7 @@ Geen AI op de achtergrond of netwerkgebruik.</string>
     <string name="setup_step7_title_height">Toetsenbordhoogte</string>
     <string name="setup_step7_instruction_height" formatted="false">Pas de hoogte van het toetsenbord aan. Aanbevolen: 77% voor meer vierkante toetsen, 100% voor hogere toetsen.</string>
     <string name="setup_step0_headline">Welkom bij een betere typervaring</string>
-    <string name="setup_step0_subtitle">LeanType is van de grond af ontworpen voor privacy, snelheid en diepe aanpasbaarheid.</string>
+    <string name="setup_step0_subtitle">TypeMova is van de grond af ontworpen voor privacy, snelheid en diepe aanpasbaarheid.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% Privé en veilig</string>
     <string name="setup_step0_feature1_desc">Geen telemetrie, netwerktracking of cloudregistratie. Je getypte tekst blijft op je apparaat.</string>
     <string name="setup_step0_feature2_title">Diep aanpasbaar</string>

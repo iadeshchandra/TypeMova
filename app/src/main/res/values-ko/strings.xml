@@ -85,9 +85,9 @@
     <string name="autospace_after_punctuation">마침표 후 자동 띄어쓰기</string>
     <string name="autospace_after_punctuation_summary">새로운 단어를 입력할 때 마침표가 앞에 있다면 자동으로 띄어쓰기 하기</string>
     <string name="select_input_method">"입력 방법 선택"</string>
-    <string name="spell_checker_service_name">LeanType 맞춤법 검사기</string>
-    <string name="android_spell_checker_settings">LeanType 맞춤법 검사기 설정</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="spell_checker_service_name">TypeMova 맞춤법 검사기</string>
+    <string name="android_spell_checker_settings">TypeMova 맞춤법 검사기 설정</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="prefs_force_incognito_mode_summary">새로운 단어를 배우는 것이 불가능</string>
     <string name="auto_correction_confidence">자동 교정 정확도</string>
     <string name="settings_category_suggestions">추천</string>
@@ -462,7 +462,7 @@
     <string name="voice_open_system_settings">화상 키보드 관리</string>
     <string name="voice_open_system_settings_summary">Android 설정에서 설치된 음성 입력 앱을 사용 설정하거나 구성합니다</string>
     <string name="voice_app_not_enabled">음성 입력 앱이 설치되어 있지만 사용 설정되지 않았습니다. Android 설정 → 화상 키보드에서 사용 설정하세요.</string>
-    <string name="voice_no_app_found">음성 입력 앱을 찾을 수 없습니다. FUTO Voice Input과 같은 앱을 설치하거나 LeanType 설정에서 오프라인 음성 입력을 사용 설정하세요.</string>
+    <string name="voice_no_app_found">음성 입력 앱을 찾을 수 없습니다. FUTO Voice Input과 같은 앱을 설치하거나 TypeMova 설정에서 오프라인 음성 입력을 사용 설정하세요.</string>
     <string name="select_word">단어 선택</string>
     <string name="one_handed">한 손 모드</string>
     <string name="floating">플로팅</string>
@@ -815,7 +815,7 @@
     <string name="updates_auto_check_summary">백그라운드에서 주기적으로 새 릴리스를 확인합니다</string>
     <string name="updates_frequency_title">확인 주기</string>
     <string name="updates_support_title">개발 후원</string>
-    <string name="updates_support_summary" formatted="false">LeanType은 100% 무료이며 오픈소스이고 독립적으로 운영됩니다. 여러분의 후원이 활발한 개발을 이어가는 데 직접적인 도움이 됩니다!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova은 100% 무료이며 오픈소스이고 독립적으로 운영됩니다. 여러분의 후원이 활발한 개발을 이어가는 데 직접적인 도움이 됩니다!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">GitHub Sponsors를 통해 매월 또는 일회성으로 후원하세요</string>
     <string name="updates_opencollective_title">Open Collective에서 후원</string>
@@ -1182,7 +1182,7 @@
     <string name="setup_step7_title_height">키보드 높이</string>
     <string name="setup_step7_instruction_height" formatted="false">키보드 높이를 조절합니다. 권장: 정사각형에 가까운 키는 77%, 더 높은 키는 100%입니다.</string>
     <string name="setup_step0_headline">더 나은 입력 환경을 만나보세요</string>
-    <string name="setup_step0_subtitle">LeanType은 개인정보 보호, 속도, 세밀한 맞춤 설정을 위해 처음부터 새로 설계되었습니다.</string>
+    <string name="setup_step0_subtitle">TypeMova은 개인정보 보호, 속도, 세밀한 맞춤 설정을 위해 처음부터 새로 설계되었습니다.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% 비공개 및 보안</string>
     <string name="setup_step0_feature1_desc">텔레메트리, 네트워크 추적, 클라우드 로깅이 전혀 없습니다. 입력한 내용은 기기에만 저장됩니다.</string>
     <string name="setup_step0_feature2_title">세밀한 맞춤 설정</string>

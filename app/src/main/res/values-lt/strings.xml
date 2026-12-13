@@ -96,9 +96,9 @@
     <string name="label_search_key">"Paieška"</string>
     <string name="label_pause_key">Pristabdyti</string>
     <string name="label_wait_key">"Lauk."</string>
-    <string name="spell_checker_service_name">LeanType rašybos tikrinimas</string>
-    <string name="ime_settings">LeanType</string>
-    <string name="android_spell_checker_settings">LeanType rašybos tikrinimo nustatymai</string>
+    <string name="spell_checker_service_name">TypeMova rašybos tikrinimas</string>
+    <string name="ime_settings">TypeMova</string>
+    <string name="android_spell_checker_settings">TypeMova rašybos tikrinimo nustatymai</string>
     <string name="vibrate_in_dnd_mode">Vibruoti netrukdymo režime</string>
     <string name="suggest_emojis">Siūlyti jaustukus</string>
     <string name="suggest_emojis_summary">Naudoti jaustukų žodyną įprastuose pasiūlymuose</string>
@@ -590,7 +590,7 @@
     <string name="voice_open_system_settings">Valdyti ekranines klaviatūras</string>
     <string name="voice_open_system_settings_summary">Įjungti arba konfigūruoti įdiegtas balso rašymo programėles „Android“ nustatymuose</string>
     <string name="voice_app_not_enabled">Balso rašymo programėlė įdiegta, bet neįjungta. Įjunkite ją „Android“ nustatymuose → Ekraninė klaviatūra.</string>
-    <string name="voice_no_app_found">Balso rašymo programėlė nerasta. Įdiekite tokią programėlę kaip FUTO Voice Input arba įjunkite balso įvestį neprisijungus LeanType nustatymuose.</string>
+    <string name="voice_no_app_found">Balso rašymo programėlė nerasta. Įdiekite tokią programėlę kaip FUTO Voice Input arba įjunkite balso įvestį neprisijungus TypeMova nustatymuose.</string>
     <string name="floating">Plaukiojanti</string>
     <string name="proofread">Korektūra</string>
     <string name="api_error_rate_limit">Pasiektas užklausų limitas. Palaukite šiek tiek ir bandykite dar kartą.</string>
@@ -734,7 +734,7 @@
     <string name="updates_auto_check_summary">Periodiškai fone tikrinti, ar yra naujų leidimų</string>
     <string name="updates_frequency_title">Tikrinimo dažnumas</string>
     <string name="updates_support_title">Paremti kūrimą</string>
-    <string name="updates_support_summary" formatted="false">LeanType yra 100% nemokama, atvirojo kodo ir nepriklausoma. Jūsų parama tiesiogiai padeda mums tęsti aktyvų kūrimą!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova yra 100% nemokama, atvirojo kodo ir nepriklausoma. Jūsų parama tiesiogiai padeda mums tęsti aktyvų kūrimą!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Remkite kas mėnesį arba vieną kartą per GitHub Sponsors</string>
     <string name="updates_opencollective_title">Paaukoti per Open Collective</string>
@@ -1022,7 +1022,7 @@ Jokio foninio AI ar tinklo pėdsako.</string>
     <string name="setup_step7_title_height">Klaviatūros aukštis</string>
     <string name="setup_step7_instruction_height" formatted="false">Koreguokite klaviatūros aukštį. Rekomenduojama: 77% labiau kvadratiniams klavišams, 100% aukštesniems klavišams.</string>
     <string name="setup_step0_headline">Sveiki atvykę į geresnę rašymo patirtį</string>
-    <string name="setup_step0_subtitle">LeanType sukurta nuo pagrindų privatumui, greičiui ir giliam pritaikymui.</string>
+    <string name="setup_step0_subtitle">TypeMova sukurta nuo pagrindų privatumui, greičiui ir giliam pritaikymui.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% privati ir saugi</string>
     <string name="setup_step0_feature1_desc">Jokios telemetrijos, tinklo sekimo ar registravimo debesyje. Jūsų rašymas lieka jūsų įrenginyje.</string>
     <string name="setup_step0_feature2_title">Giliai pritaikoma</string>

@@ -95,9 +95,9 @@
     <string name="label_search_key">"Carian"</string>
     <string name="label_pause_key">"Jeda"</string>
     <string name="label_wait_key">"Tggu"</string>
-    <string name="spell_checker_service_name">Pemeriksa Ejaan LeanType</string>
-    <string name="ime_settings">LeanType</string>
-    <string name="android_spell_checker_settings">Tetapan Pemeriksa Ejaan LeanType</string>
+    <string name="spell_checker_service_name">Pemeriksa Ejaan TypeMova</string>
+    <string name="ime_settings">TypeMova</string>
+    <string name="android_spell_checker_settings">Tetapan Pemeriksa Ejaan TypeMova</string>
     <string name="vibrate_in_dnd_mode">Getar dalam mod Jangan Kacau</string>
     <string name="suggest_emojis">Cadangkan emoji</string>
     <string name="suggest_emojis_summary">Gunakan kamus emoji dalam cadangan normal</string>
@@ -457,7 +457,7 @@
     <string name="voice_open_system_settings">Urus Papan Kekunci Skrin</string>
     <string name="voice_open_system_settings_summary">Dayakan atau konfigurasikan aplikasi menaip suara yang dipasang dalam Tetapan Android</string>
     <string name="voice_app_not_enabled">Aplikasi menaip suara dipasang tetapi tidak didayakan. Dayakannya dalam Tetapan Android → Papan kekunci skrin.</string>
-    <string name="voice_no_app_found">Tiada aplikasi menaip suara ditemui. Pasang aplikasi seperti FUTO Voice Input atau dayakan Suara Luar Talian dalam Tetapan LeanType.</string>
+    <string name="voice_no_app_found">Tiada aplikasi menaip suara ditemui. Pasang aplikasi seperti FUTO Voice Input atau dayakan Suara Luar Talian dalam Tetapan TypeMova.</string>
     <string name="floating">Terapung</string>
     <string name="full_left">Penuh kiri</string>
     <string name="full_right">Penuh kanan</string>
@@ -816,7 +816,7 @@ Kamus baharu:
     <string name="updates_auto_check_summary">Semak keluaran baharu di latar belakang secara berkala</string>
     <string name="updates_frequency_title">Kekerapan semakan</string>
     <string name="updates_support_title">Sokong pembangunan</string>
-    <string name="updates_support_summary" formatted="false">LeanType adalah 100% percuma, sumber terbuka dan bebas. Sokongan anda membantu kami meneruskan pembangunan aktif secara langsung!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova adalah 100% percuma, sumber terbuka dan bebas. Sokongan anda membantu kami meneruskan pembangunan aktif secara langsung!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Taja setiap bulan atau sekali melalui GitHub Sponsors</string>
     <string name="updates_opencollective_title">Derma di Open Collective</string>
@@ -1183,7 +1183,7 @@ Kamus baharu:
     <string name="setup_step7_title_height">Ketinggian Papan Kekunci</string>
     <string name="setup_step7_instruction_height" formatted="false">Laraskan ketinggian papan kekunci. Disyorkan: 77% untuk kekunci lebih bersegi, 100% untuk kekunci lebih tinggi.</string>
     <string name="setup_step0_headline">Selamat datang ke pengalaman menaip yang lebih baik</string>
-    <string name="setup_step0_subtitle">LeanType direka bentuk sepenuhnya untuk privasi, kepantasan, dan penyesuaian mendalam.</string>
+    <string name="setup_step0_subtitle">TypeMova direka bentuk sepenuhnya untuk privasi, kepantasan, dan penyesuaian mendalam.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% Peribadi &amp; Selamat</string>
     <string name="setup_step0_feature1_desc">Sifar telemetri, penjejakan rangkaian, atau pengelogan awan. Penaipan anda kekal pada peranti anda.</string>
     <string name="setup_step0_feature2_title">Sangat Boleh Disesuaikan</string>
