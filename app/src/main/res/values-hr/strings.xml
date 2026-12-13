@@ -82,8 +82,8 @@
     <string name="user_dict_settings_add_shortcut_hint">"Neobavezni prečac"</string>
     <string name="user_dict_settings_edit_dialog_title">"Uređivanje riječi"</string>
     <string name="user_dict_settings_all_languages">"Za sve jezike"</string>
-    <string name="spell_checker_service_name">LeanType provjera pravopisa</string>
-    <string name="android_spell_checker_settings">Postavke LeanType provjere pravopisa</string>
+    <string name="spell_checker_service_name">TypeMova provjera pravopisa</string>
+    <string name="android_spell_checker_settings">Postavke TypeMova provjere pravopisa</string>
     <string name="subtype_akkhor_bn_BD">%s (Akkhor)</string>
     <string name="settings_category_suggestions">Prijedlozi</string>
     <string name="settings_category_clipboard_history">Povijest međuspremnika</string>
@@ -92,7 +92,7 @@
     <string name="show_emoji_key">Tipka za emojije</string>
     <string name="abbreviation_unit_minutes">%s min</string>
     <string name="settings_no_limit">Bez ograničenja</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_additional_keys">Dodatne tipke</string>
     <string name="enable_clipboard_history">Omogući povijest međuspremnika</string>
     <string name="enable_clipboard_history_summary">Ako je onemogućeno, tipka međuspremnika će umetnuti sadržaj međuspremnika, ako ga ima</string>
@@ -594,7 +594,7 @@
     <string name="voice_open_system_settings">Upravljajte tipkovnicama na zaslonu</string>
     <string name="voice_open_system_settings_summary">Omogućite ili konfigurirajte instalirane aplikacije za glasovno tipkanje u Postavkama Androida</string>
     <string name="voice_app_not_enabled">Aplikacija za glasovno tipkanje je instalirana, ali nije omogućena. Omogućite je u Postavkama Androida → Tipkovnica na zaslonu.</string>
-    <string name="voice_no_app_found">Nije pronađena aplikacija za glasovno tipkanje. Instalirajte aplikaciju poput FUTO Voice Input ili omogućite Offline glas u postavkama LeanTypea.</string>
+    <string name="voice_no_app_found">Nije pronađena aplikacija za glasovno tipkanje. Instalirajte aplikaciju poput FUTO Voice Input ili omogućite Offline glas u postavkama TypeMovaa.</string>
     <string name="floating">Plutajuće</string>
     <string name="proofread">Lektoriranje</string>
     <string name="api_error_rate_limit">Dosegnuto je ograničenje stope. Molimo pričekajte trenutak i pokušajte ponovo.</string>
@@ -738,7 +738,7 @@
     <string name="updates_auto_check_summary">Periodično provjeravajte nova izdanja u pozadini</string>
     <string name="updates_frequency_title">Učestalost provjere</string>
     <string name="updates_support_title">Podržite razvoj</string>
-    <string name="updates_support_summary" formatted="false">LeanType je 100% besplatan, otvorenog koda i neovisan. Vaša podrška izravno nam pomaže da nastavimo aktivni razvoj!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova je 100% besplatan, otvorenog koda i neovisan. Vaša podrška izravno nam pomaže da nastavimo aktivni razvoj!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Sponzorirajte mjesečno ili jednokratno putem GitHub Sponsorsa</string>
     <string name="updates_opencollective_title">Donirajte na Open Collective</string>
@@ -984,7 +984,7 @@ Bez AI u pozadini ili korištenja mreže.</string>
     <string name="setup_step7_title_height">Visina tipkovnice</string>
     <string name="setup_step7_instruction_height" formatted="false">Prilagodite visinu tipkovnice. Preporučeno: 77% za kvadratnije tipke, 100% za više tipke.</string>
     <string name="setup_step0_headline">Dobrodošli u bolje iskustvo tipkanja</string>
-    <string name="setup_step0_subtitle">LeanType je dizajniran od nule za privatnost, brzinu i duboko prilagođavanje.</string>
+    <string name="setup_step0_subtitle">TypeMova je dizajniran od nule za privatnost, brzinu i duboko prilagođavanje.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% Privatno i sigurno</string>
     <string name="setup_step0_feature1_desc">Nula telemetrije, mrežnog praćenja ili bilježenja u oblaku. Vaše tipkanje ostaje na vašem uređaju.</string>
     <string name="setup_step0_feature2_title">Duboko prilagodljivo</string>

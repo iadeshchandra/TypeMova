@@ -94,13 +94,13 @@
     <string name="label_search_key">"検索"</string>
     <string name="label_pause_key">"停止"</string>
     <string name="label_wait_key">"待機"</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_no_limit">遅延無し</string>
-    <string name="spell_checker_service_name">LeanTypeスペルチェッカ</string>
+    <string name="spell_checker_service_name">TypeMovaスペルチェッカ</string>
     <string name="abbreviation_unit_minutes">%s 分</string>
     <string name="backup_restore_title">退避とレストア</string>
     <string name="enable_split_keyboard_landscape">スプリットキーボードをイネーブルする（横向き）</string>
-    <string name="android_spell_checker_settings">LeanTypeスペルチェッカの設定</string>
+    <string name="android_spell_checker_settings">TypeMovaスペルチェッカの設定</string>
     <string name="settings_category_suggestions">提案</string>
     <string name="settings_category_experimental">実験的</string>
     <string name="center_suggestion_text_to_enter">いつも中間の入力候補を使う</string>
@@ -455,7 +455,7 @@
     <string name="voice_open_system_settings">画面上のキーボードを管理</string>
     <string name="voice_open_system_settings_summary">インストール済みの音声入力アプリをAndroidの設定で有効化または設定します</string>
     <string name="voice_app_not_enabled">音声入力アプリはインストールされていますが、有効になっていません。Androidの設定 → 画面上のキーボードで有効にしてください。</string>
-    <string name="voice_no_app_found">音声入力アプリが見つかりません。FUTO Voice Inputなどのアプリをインストールするか、LeanTypeの設定でオフライン音声入力を有効にしてください。</string>
+    <string name="voice_no_app_found">音声入力アプリが見つかりません。FUTO Voice Inputなどのアプリをインストールするか、TypeMovaの設定でオフライン音声入力を有効にしてください。</string>
     <string name="select_word">単語を選択</string>
     <string name="one_handed">片手モード</string>
     <string name="floating">フロート</string>
@@ -817,7 +817,7 @@
     <string name="updates_auto_check_summary">バックグラウンドで定期的に新しいリリースを確認します</string>
     <string name="updates_frequency_title">確認の頻度</string>
     <string name="updates_support_title">開発を支援</string>
-    <string name="updates_support_summary" formatted="false">LeanTypeは100%無料でオープンソースの独立したプロジェクトです。皆さまのご支援が開発の継続に直接役立ちます。</string>
+    <string name="updates_support_summary" formatted="false">TypeMovaは100%無料でオープンソースの独立したプロジェクトです。皆さまのご支援が開発の継続に直接役立ちます。</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">GitHub Sponsorsで毎月または1回のみ支援できます</string>
     <string name="updates_opencollective_title">Open Collectiveで寄付</string>
@@ -1184,7 +1184,7 @@
     <string name="setup_step7_title_height">キーボードの高さ</string>
     <string name="setup_step7_instruction_height" formatted="false">キーボードの高さを調整します。おすすめ: キーを正方形に近づけるなら77%、キーを縦長にするなら100%。</string>
     <string name="setup_step0_headline">より快適な入力体験へようこそ</string>
-    <string name="setup_step0_subtitle">LeanTypeは、プライバシー、速度、そして高いカスタマイズ性を重視してゼロから設計されています。</string>
+    <string name="setup_step0_subtitle">TypeMovaは、プライバシー、速度、そして高いカスタマイズ性を重視してゼロから設計されています。</string>
     <string name="setup_step0_feature1_title" formatted="false">100%プライベートで安全</string>
     <string name="setup_step0_feature1_desc">テレメトリ、ネットワーク追跡、クラウドへのログ記録は一切ありません。入力内容は端末内にとどまります。</string>
     <string name="setup_step0_feature2_title">高いカスタマイズ性</string>

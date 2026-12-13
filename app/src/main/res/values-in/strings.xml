@@ -91,13 +91,13 @@
     <string name="show_hints">Tampilkan petunjuk tombol</string>
     <string name="number_row_summary">Selalu tampilkan baris angka</string>
     <string name="abbreviation_unit_minutes">%s mnt</string>
-    <string name="spell_checker_service_name">Pemeriksa Ejaan LeanType</string>
-    <string name="android_spell_checker_settings">Pengaturan Pemeriksa Ejaan LeanType</string>
+    <string name="spell_checker_service_name">Pemeriksa Ejaan TypeMova</string>
+    <string name="android_spell_checker_settings">Pengaturan Pemeriksa Ejaan TypeMova</string>
     <string name="number_row">Baris angka</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Ubah metode masukan dengan tombol spasi</string>
     <string name="incognito">Paksa mode privat</string>
     <string name="show_emoji_key">Tombol emoji</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_additional_keys">Tombol tambahan</string>
     <string name="settings_category_suggestions">Saran</string>
     <string name="settings_category_experimental">Percobaan</string>
@@ -593,7 +593,7 @@
     <string name="voice_open_system_settings">Kelola Keyboard Di Layar</string>
     <string name="voice_open_system_settings_summary">Aktifkan atau konfigurasikan aplikasi ketik suara yang terinstal di Pengaturan Android</string>
     <string name="voice_app_not_enabled">Aplikasi ketik suara terinstal tetapi tidak diaktifkan. Aktifkan di Pengaturan Android → Keyboard di layar.</string>
-    <string name="voice_no_app_found">Tidak ada aplikasi ketik suara yang ditemukan. Instal aplikasi seperti FUTO Voice Input atau aktifkan Suara Offline di Pengaturan LeanType.</string>
+    <string name="voice_no_app_found">Tidak ada aplikasi ketik suara yang ditemukan. Instal aplikasi seperti FUTO Voice Input atau aktifkan Suara Offline di Pengaturan TypeMova.</string>
     <string name="floating">Mengambang</string>
     <string name="proofread">Koreksi baca</string>
     <string name="api_error_rate_limit">Batas kecepatan tercapai. Harap tunggu sebentar dan coba lagi.</string>
@@ -744,7 +744,7 @@
     <string name="updates_auto_check_summary">Periksa rilis baru secara berkala di latar belakang</string>
     <string name="updates_frequency_title">Frekuensi pemeriksaan</string>
     <string name="updates_support_title">Dukung pengembangan</string>
-    <string name="updates_support_summary" formatted="false">LeanType 100% gratis, sumber terbuka, dan independen. Dukungan Anda secara langsung membantu kami melanjutkan pengembangan aktif!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova 100% gratis, sumber terbuka, dan independen. Dukungan Anda secara langsung membantu kami melanjutkan pengembangan aktif!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Sponsori bulanan atau satu kali melalui GitHub Sponsors</string>
     <string name="updates_opencollective_title">Donasi di Open Collective</string>
@@ -992,7 +992,7 @@
     <string name="setup_step7_title_height">Tinggi Papan Ketik</string>
     <string name="setup_step7_instruction_height" formatted="false">Sesuaikan tinggi papan ketik. Disarankan: 77% untuk tombol yang lebih persegi, 100% untuk tombol yang lebih tinggi.</string>
     <string name="setup_step0_headline">Selamat datang di pengalaman mengetik yang lebih baik</string>
-    <string name="setup_step0_subtitle">LeanType dirancang dari awal untuk privasi, kecepatan, dan kustomisasi mendalam.</string>
+    <string name="setup_step0_subtitle">TypeMova dirancang dari awal untuk privasi, kecepatan, dan kustomisasi mendalam.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% Pribadi &amp; Aman</string>
     <string name="setup_step0_feature1_desc">Nol telemetri, pelacakan jaringan, atau pencatatan cloud. Pengetikan Anda tetap berada di perangkat Anda.</string>
     <string name="setup_step0_feature2_title">Sangat Dapat Disesuaikan</string>

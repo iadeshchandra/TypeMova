@@ -94,16 +94,16 @@
     <string name="prefs_keyboard_height_scale">קנה-מידה גובה המקלדת</string>
     <string name="key_borders">גבולות מקלדת</string>
     <string name="day_night_mode">מצב יום/לילה אוטומטי</string>
-    <string name="android_spell_checker_settings">הגדרות בודק האיות של LeanType</string>
+    <string name="android_spell_checker_settings">הגדרות בודק האיות של TypeMova</string>
     <string name="prefs_long_press_keyboard_to_change_lang">שינוי שיטת ההזנה על-ידי מקש רווח</string>
     <string name="show_emoji_key">מקש אמוג\'י</string>
     <string name="subtype_akkhor_bn_BD">%s (תווים)</string>
-    <string name="spell_checker_service_name">בודק האיות של LeanType</string>
+    <string name="spell_checker_service_name">בודק האיות של TypeMova</string>
     <string name="settings_category_clipboard_history">היסטוריית הלוח</string>
     <string name="autospace_after_punctuation">הוספת רווח אוטומטית אחרי סימני פיסוק</string>
     <string name="day_night_mode_summary">המראה יעקוב אחר הגדרות המערכת</string>
     <string name="autospace_after_punctuation_summary">הוספת רווח אוטומטית לאחר סימני פיסוק בעת הקלדת מילה חדשה</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_experimental">נסיוני</string>
     <string name="settings_category_additional_keys">מפתחות נוספים</string>
     <string name="settings_category_correction">תיקונים</string>
@@ -602,7 +602,7 @@
     <string name="voice_open_system_settings">נהל מקלדות על המסך</string>
     <string name="voice_open_system_settings_summary">אפשר או הגדר אפליקציות הקלדה קולית מותקנות בהגדרות Android</string>
     <string name="voice_app_not_enabled">אפליקציית ההקלדה הקולית מותקנת אך אינה מופעלת. הפעל אותה בהגדרות Android ← מקלדת על המסך.</string>
-    <string name="voice_no_app_found">לא נמצאה אפליקציית הקלדה קולית. התקן אפליקציה כמו FUTO Voice Input או אפשר קלט קולי לא מקוון בהגדרות LeanType.</string>
+    <string name="voice_no_app_found">לא נמצאה אפליקציית הקלדה קולית. התקן אפליקציה כמו FUTO Voice Input או אפשר קלט קולי לא מקוון בהגדרות TypeMova.</string>
     <string name="floating">צף</string>
     <string name="proofread">הגהה</string>
     <string name="api_error_rate_limit">הגעת למגבלת הקצב. אנא המתן רגע ונסה שוב.</string>
@@ -746,7 +746,7 @@
     <string name="updates_auto_check_summary">בדוק מעת לעת גרסאות חדשות ברקע</string>
     <string name="updates_frequency_title">תדירות בדיקה</string>
     <string name="updates_support_title">תמוך בפיתוח</string>
-    <string name="updates_support_summary" formatted="false">LeanType היא 100% חינמית, קוד פתוח ועצמאית. התמיכה שלך עוזרת לנו ישירות להמשיך בפיתוח פעיל!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova היא 100% חינמית, קוד פתוח ועצמאית. התמיכה שלך עוזרת לנו ישירות להמשיך בפיתוח פעיל!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">תמוך חודשית או חד-פעמית דרך GitHub Sponsors</string>
     <string name="updates_opencollective_title">תרום ב-Open Collective</string>
@@ -992,7 +992,7 @@
     <string name="setup_step7_title_height">גובה המקלדת</string>
     <string name="setup_step7_instruction_height" formatted="false">התאם את גובה המקלדת. מומלץ: 77% למקשים מרובעים יותר, 100% למקשים גבוהים יותר.</string>
     <string name="setup_step0_headline">ברוכים הבאים לחוויית הקלדה טובה יותר</string>
-    <string name="setup_step0_subtitle">LeanType עוצבה מהיסוד לפרטיות, מהירות והתאמה אישית עמוקה.</string>
+    <string name="setup_step0_subtitle">TypeMova עוצבה מהיסוד לפרטיות, מהירות והתאמה אישית עמוקה.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% פרטית ומאובטחת</string>
     <string name="setup_step0_feature1_desc">ללא טלמטריה, מעקב רשת או רישום בענן. ההקלדה שלך נשארת במכשיר שלך.</string>
     <string name="setup_step0_feature2_title">התאמה אישית עמוקה</string>

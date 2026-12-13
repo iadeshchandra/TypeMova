@@ -91,8 +91,8 @@
     <string name="settings_no_limit">Nessun limite</string>
     <string name="enable_clipboard_history">Attiva la cronologia appunti</string>
     <string name="enable_clipboard_history_summary">Se disattivata, il tasto \'Appunti\' incolla direttamente l\'ultimo contenuto</string>
-    <string name="spell_checker_service_name">Controllo ortografico LeanType</string>
-    <string name="android_spell_checker_settings">Impostazioni del controllo ortografico LeanType</string>
+    <string name="spell_checker_service_name">Controllo ortografico TypeMova</string>
+    <string name="android_spell_checker_settings">Impostazioni del controllo ortografico TypeMova</string>
     <string name="number_row">Riga dei numeri</string>
     <string name="delete_swipe">Scorri per cancellare</string>
     <string name="delete_swipe_summary">Scorri indietro partendo da \'Backspace\' per rimuovere più caratteri o parole in una sola volta</string>
@@ -109,7 +109,7 @@
     <string name="settings_category_correction">Correzioni</string>
     <string name="settings_category_suggestions">Suggerimenti</string>
     <string name="settings_category_experimental">Opzioni sperimentali</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="prefs_force_incognito_mode_summary">Disattiva l\'apprendimento di nuove parole</string>
     <string name="key_borders">Bordi dei tasti</string>
     <string name="day_night_mode">Tema chiaro/scuro automatico</string>
@@ -833,7 +833,7 @@
     <string name="voice_open_system_settings">Gestisci tastiere su schermo</string>
     <string name="voice_open_system_settings_summary">Abilita o configura app di digitazione vocale nelle impostazioni Android</string>
     <string name="voice_app_not_enabled">L\'app di digitazione vocale è installata ma non abilitata. Abilitala in Impostazioni Android → Tastiera sullo schermo.</string>
-    <string name="voice_no_app_found">Nessuna app di digitazione vocale trovata. Installa un\'app come FUTO Voice Input o abilita Voce offline nelle impostazioni di LeanType.</string>
+    <string name="voice_no_app_found">Nessuna app di digitazione vocale trovata. Installa un\'app come FUTO Voice Input o abilita Voce offline nelle impostazioni di TypeMova.</string>
     <string name="api_error_rate_limit">Limite di richieste raggiunto. Attendere un momento e riprovare.</string>
     <string name="api_error_service_unavailable">Servizio temporaneamente non disponibile. Riprovare più tardi.</string>
     <string name="voice_model_title">Modello vocale</string>
@@ -900,7 +900,7 @@
     <string name="updates_auto_check_summary">Verifica periodicamente in background la presenza di nuove versioni</string>
     <string name="updates_frequency_title">Frequenza di controllo</string>
     <string name="updates_support_title">Supporta lo sviluppo</string>
-    <string name="updates_support_summary" formatted="false">LeanType è al 100% gratuito, open source e indipendente. Il tuo supporto aiuta direttamente a proseguire lo sviluppo attivo!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova è al 100% gratuito, open source e indipendente. Il tuo supporto aiuta direttamente a proseguire lo sviluppo attivo!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Supporta mensilmente o una tantum tramite GitHub Sponsors</string>
     <string name="updates_opencollective_title">Dona su Open Collective</string>
@@ -1061,7 +1061,7 @@ Zero AI in background o utilizzo di rete.</string>
     <string name="setup_step7_title_height">Altezza tastiera</string>
     <string name="setup_step7_instruction_height" formatted="false">Regola l\'altezza della tastiera. Consigliato: 77% per tasti più quadrati, 100% per tasti più alti.</string>
     <string name="setup_step0_headline">Benvenuto in una migliore esperienza di digitazione</string>
-    <string name="setup_step0_subtitle">LeanType è progettato da zero per la privacy, la velocità e la profonda personalizzazione.</string>
+    <string name="setup_step0_subtitle">TypeMova è progettato da zero per la privacy, la velocità e la profonda personalizzazione.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% Privato e sicuro</string>
     <string name="setup_step0_feature1_desc">Zero telemetria, tracciamento di rete o registrazione cloud. La tua digitazione rimane sul tuo dispositivo.</string>
     <string name="setup_step0_feature2_title">Profondamente personalizzabile</string>

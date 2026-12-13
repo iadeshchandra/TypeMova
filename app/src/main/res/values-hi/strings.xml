@@ -206,7 +206,7 @@
     <string name="voice_open_system_settings">ऑन-स्क्रीन कीबोर्ड प्रबंधित करें</string>
     <string name="voice_open_system_settings_summary">Android सेटिंग्स में वॉइस टाइपिंग ऐप्स सक्षम या कॉन्फ़िगर करें</string>
     <string name="voice_app_not_enabled">वॉइस ऐप इंस्टॉल है लेकिन सक्षम नहीं है। इसे Android सेटिंग्स → ऑन-स्क्रीन कीबोर्ड में सक्षम करें।</string>
-    <string name="voice_no_app_found">कोई वॉइस ऐप नहीं मिला। FUTO Voice Input जैसा ऐप इंस्टॉल करें या LeanType सेटिंग्स में ऑफ़लाइन वॉइस सक्षम करें।</string>
+    <string name="voice_no_app_found">कोई वॉइस ऐप नहीं मिला। FUTO Voice Input जैसा ऐप इंस्टॉल करें या TypeMova सेटिंग्स में ऑफ़लाइन वॉइस सक्षम करें।</string>
     <string name="api_error_rate_limit">अनुरोध सीमा पार हो गई। कृपया कुछ देर प्रतीक्षा करें और पुनः प्रयास करें।</string>
     <string name="api_error_service_unavailable">सेवा अस्थायी रूप से अनुपलब्ध है। कृपया बाद में पुनः प्रयास करें।</string>
     <string name="voice_model_title">वॉइस मॉडल</string>
@@ -273,7 +273,7 @@
     <string name="updates_auto_check_summary">नए संस्करणों के लिए पृष्ठभूमि में समय-समय पर जांचें</string>
     <string name="updates_frequency_title">जांच आवृत्ति</string>
     <string name="updates_support_title">विकास का समर्थन करें</string>
-    <string name="updates_support_summary" formatted="false">LeanType 100% मुफ़्त, ओपन सोर्स और स्वतंत्र है। आपका समर्थन सक्रिय विकास जारी रखने में सीधे मदद करता है!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova 100% मुफ़्त, ओपन सोर्स और स्वतंत्र है। आपका समर्थन सक्रिय विकास जारी रखने में सीधे मदद करता है!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">GitHub Sponsors के माध्यम से मासिक या एकमुश्त दान करें</string>
     <string name="updates_opencollective_title">Open Collective पर दान करें</string>
@@ -435,7 +435,7 @@
     <string name="setup_step7_title_height">कीबोर्ड की ऊंचाई</string>
     <string name="setup_step7_instruction_height" formatted="false">कीबोर्ड की ऊंचाई समायोजित करें। अनुशंसित: अधिक चौकोर कुंजियों के लिए 77%, लंबी कुंजियों के लिए 100%।</string>
     <string name="setup_step0_headline">बेहतर टाइपिंग अनुभव में आपका स्वागत है</string>
-    <string name="setup_step0_subtitle">LeanType को गोपनीयता, गति और गहन अनुकूलन के लिए शुरुआत से डिज़ाइन किया गया है।</string>
+    <string name="setup_step0_subtitle">TypeMova को गोपनीयता, गति और गहन अनुकूलन के लिए शुरुआत से डिज़ाइन किया गया है।</string>
     <string name="setup_step0_feature1_title" formatted="false">100% निजी और सुरक्षित</string>
     <string name="setup_step0_feature1_desc">शून्य टेलीमेट्री, नेटवर्क ट्रैकिंग या क्लाउड लॉगिंग। आपकी टाइपिंग आपके डिवाइस पर ही रहती है।</string>
     <string name="setup_step0_feature2_title">गहन रूप से अनुकूलन योग्य</string>
@@ -756,7 +756,7 @@
         <item>गहरा (128 टोकन)</item>
     </string-array>
     <string name="spell_checker_service_name">लीनटाइप वर्तनी परीक्षक</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="android_spell_checker_settings">लीनटाइप वर्तनी परीक्षक सेटिंग्स</string>
     <string name="vibrate_in_dnd_mode">परेशान न करें मोड में कंपन करें</string>
     <string name="suggest_emojis">इमोजी सुझाएं</string>
