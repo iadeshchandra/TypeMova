@@ -94,9 +94,9 @@
     <string name="label_search_key">"தேடு"</string>
     <string name="label_pause_key">"இடைநிறுத்து"</string>
     <string name="label_wait_key">"காத்திரு"</string>
-    <string name="spell_checker_service_name">LeanType எழுத்துப்பிழை சரிபார்ப்பு</string>
-    <string name="ime_settings">LeanType</string>
-    <string name="android_spell_checker_settings">LeanType எழுத்துப்பிழை சரிபார்ப்பு அமைப்புகள்</string>
+    <string name="spell_checker_service_name">TypeMova எழுத்துப்பிழை சரிபார்ப்பு</string>
+    <string name="ime_settings">TypeMova</string>
+    <string name="android_spell_checker_settings">TypeMova எழுத்துப்பிழை சரிபார்ப்பு அமைப்புகள்</string>
     <string name="vibrate_in_dnd_mode">தொந்தரவு செய்யாதே பயன்முறையில் அதிர்வு</string>
     <string name="suggest_emojis">ஈமோசிகளைப் பரிந்துரைக்கவும்</string>
     <string name="suggest_emojis_summary">சாதாரண பரிந்துரைகளில் ஈமோசி அகராதியைப் பயன்படுத்தவும்</string>
@@ -662,7 +662,7 @@
     <string name="voice_open_system_settings">திரை விசைப்பலகைகளை நிர்வகி</string>
     <string name="voice_open_system_settings_summary">Android அமைப்புகளில் நிறுவப்பட்ட குரல் தட்டச்சு பயன்பாடுகளை இயக்கு அல்லது கட்டமைக்கவும்</string>
     <string name="voice_app_not_enabled">குரல் தட்டச்சு பயன்பாடு நிறுவப்பட்டுள்ளது ஆனால் இயக்கப்படவில்லை. Android அமைப்புகள் → திரை விசைப்பலகையில் இயக்கவும்.</string>
-    <string name="voice_no_app_found">குரல் தட்டச்சு பயன்பாடு எதுவும் கிடைக்கவில்லை. FUTO Voice Input போன்ற பயன்பாட்டை நிறுவவும் அல்லது LeanType அமைப்புகளில் ஆஃப்லைன் குரலை இயக்கவும்.</string>
+    <string name="voice_no_app_found">குரல் தட்டச்சு பயன்பாடு எதுவும் கிடைக்கவில்லை. FUTO Voice Input போன்ற பயன்பாட்டை நிறுவவும் அல்லது TypeMova அமைப்புகளில் ஆஃப்லைன் குரலை இயக்கவும்.</string>
     <string name="floating">மிதவை</string>
     <string name="proofread">சரிபார்</string>
     <string name="api_error_rate_limit">கோரிக்கை வரம்பை எட்டியது. சிறிது நேரம் காத்திருந்து மீண்டும் முயற்சிக்கவும்.</string>
@@ -856,7 +856,7 @@
     <string name="updates_auto_check_summary">பின்னணியில் புதிய வெளியீடுகளை அவ்வப்போது சரிபார்</string>
     <string name="updates_frequency_title">சரிபார்ப்பு அதிர்வெண்</string>
     <string name="updates_support_title">மேம்பாட்டிற்கு ஆதரவு</string>
-    <string name="updates_support_summary" formatted="false">LeanType 100% இலவசம், திறந்த மூலம் மற்றும் சுயாதீனமானது. உங்கள் ஆதரவு தொடர்ந்து செயலில் உள்ள மேம்பாட்டிற்கு நேரடியாக உதவுகிறது!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova 100% இலவசம், திறந்த மூலம் மற்றும் சுயாதீனமானது. உங்கள் ஆதரவு தொடர்ந்து செயலில் உள்ள மேம்பாட்டிற்கு நேரடியாக உதவுகிறது!</string>
     <string name="updates_github_sponsor_title">GitHub ஸ்பான்சர்கள்</string>
     <string name="updates_github_sponsor_desc">GitHub ஸ்பான்சர்கள் மூலம் மாதந்தோறும் அல்லது ஒருமுறை நிதியளி</string>
     <string name="updates_opencollective_title">Open Collective மூலம் நன்கொடை அளி</string>
@@ -1141,7 +1141,7 @@
     <string name="setup_step7_title_height">விசைப்பலகை உயரம்</string>
     <string name="setup_step7_instruction_height" formatted="false">விசைப்பலகையின் உயரத்தை சரிசெய்யவும். பரிந்துரைக்கப்படுவது: அதிக சதுர விசைகளுக்கு 77%, உயரமான விசைகளுக்கு 100%.</string>
     <string name="setup_step0_headline">சிறந்த தட்டச்சு அனுபவத்திற்கு வரவேற்கிறோம்</string>
-    <string name="setup_step0_subtitle">LeanType ஆனது தனியுரிமை, வேகம் மற்றும் ஆழமான தனிப்பயனாக்கத்திற்காக ஆரம்பத்திலிருந்தே வடிவமைக்கப்பட்டுள்ளது.</string>
+    <string name="setup_step0_subtitle">TypeMova ஆனது தனியுரிமை, வேகம் மற்றும் ஆழமான தனிப்பயனாக்கத்திற்காக ஆரம்பத்திலிருந்தே வடிவமைக்கப்பட்டுள்ளது.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% தனிப்பட்டது மற்றும் பாதுகாப்பானது</string>
     <string name="setup_step0_feature1_desc">டெலிமெட்ரி, நெட்வொர்க் கண்காணிப்பு அல்லது கிளவுட் பதிவுகள் எதுவும் இல்லை. உங்கள் தட்டச்சு உங்கள் சாதனத்திலேயே இருக்கும்.</string>
     <string name="setup_step0_feature2_title">ஆழமாக தனிப்பயனாக்கக்கூடியது</string>

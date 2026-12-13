@@ -82,8 +82,8 @@
     <string name="user_dict_settings_add_shortcut_hint">"Atalho opcional"</string>
     <string name="user_dict_settings_edit_dialog_title">"Editar palavra"</string>
     <string name="user_dict_settings_all_languages">"Para todos os idiomas"</string>
-    <string name="spell_checker_service_name">Verificação ortográfica LeanType</string>
-    <string name="android_spell_checker_settings">Definições de verificação ortográfica LeanType</string>
+    <string name="spell_checker_service_name">Verificação ortográfica TypeMova</string>
+    <string name="android_spell_checker_settings">Definições de verificação ortográfica TypeMova</string>
     <string name="number_row">Número de linha</string>
     <string name="number_row_summary">Mostrar sempre n.º de linha</string>
     <string name="prefs_force_incognito_mode_summary">Desativar aprendizagem de palavras</string>
@@ -91,7 +91,7 @@
     <string name="show_emoji_key">Tecla de emoji</string>
     <string name="settings_category_correction">Correções</string>
     <string name="settings_category_experimental">Experimental</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_suggestions">Sugestões</string>
     <string name="delete_swipe">Deslize para eliminar</string>
     <string name="more_keys_strip_description">Mais teclas</string>
@@ -825,7 +825,7 @@
     <string name="voice_open_system_settings">Gerenciar teclados na tela</string>
     <string name="voice_open_system_settings_summary">Ativar ou configurar apps de digitação por voz nas configurações do Android</string>
     <string name="voice_app_not_enabled">O app de voz está instalado mas não ativado. Ative-o em Configurações do Android → Teclado na tela.</string>
-    <string name="voice_no_app_found">Nenhum app de voz encontrado. Instale um app como FUTO Voice Input ou ative Voz offline nas configurações do LeanType.</string>
+    <string name="voice_no_app_found">Nenhum app de voz encontrado. Instale um app como FUTO Voice Input ou ative Voz offline nas configurações do TypeMova.</string>
     <string name="api_error_rate_limit">Limite de taxa atingido. Aguarde um momento e tente novamente.</string>
     <string name="api_error_service_unavailable">Serviço temporariamente indisponível. Tente novamente mais tarde.</string>
     <string name="voice_model_title">Modelo de voz</string>
@@ -892,7 +892,7 @@
     <string name="updates_auto_check_summary">Verificar periodicamente em segundo plano por novas versões</string>
     <string name="updates_frequency_title">Frequência de verificação</string>
     <string name="updates_support_title">Apoiar o desenvolvimento</string>
-    <string name="updates_support_summary" formatted="false">O LeanType é 100% gratuito, de código aberto e independente. Seu apoio nos ajuda diretamente a continuar o desenvolvimento ativo!</string>
+    <string name="updates_support_summary" formatted="false">O TypeMova é 100% gratuito, de código aberto e independente. Seu apoio nos ajuda diretamente a continuar o desenvolvimento ativo!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Patrocine mensalmente ou com doação única via GitHub Sponsors</string>
     <string name="updates_opencollective_title">Doar no Open Collective</string>
@@ -1052,7 +1052,7 @@
     <string name="setup_step7_title_height">Altura do teclado</string>
     <string name="setup_step7_instruction_height" formatted="false">Ajuste a altura do teclado. Recomendado: 77% para teclas mais quadradas, 100% para teclas mais altas.</string>
     <string name="setup_step0_headline">Bem-vindo a uma melhor experiência de escrita</string>
-    <string name="setup_step0_subtitle">O LeanType foi concebido de raiz a pensar na privacidade, velocidade e personalização profunda.</string>
+    <string name="setup_step0_subtitle">O TypeMova foi concebido de raiz a pensar na privacidade, velocidade e personalização profunda.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% Privado e Seguro</string>
     <string name="setup_step0_feature1_desc">Sem telemetria, rastreio de rede ou registo na nuvem. A sua escrita permanece no seu dispositivo.</string>
     <string name="setup_step0_feature2_title">Profundamente personalizável</string>

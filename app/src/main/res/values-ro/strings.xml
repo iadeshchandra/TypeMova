@@ -95,7 +95,7 @@
     <string name="label_search_key">Caută</string>
     <string name="label_pause_key">"Pauză"</string>
     <string name="label_wait_key">Așteaptă</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_additional_keys">Chei suplimentare</string>
     <string name="settings_category_correction">Corectări</string>
     <string name="settings_category_suggestions">Sugestii</string>
@@ -108,8 +108,8 @@
     <string name="prefs_always_show_suggestions">Afișează sugestii întotdeauna</string>
     <string name="more_autocorrect">Mai multă auto-corecție</string>
     <string name="auto_correction_confidence">Încrederea în corecție automată</string>
-    <string name="spell_checker_service_name">Verificator ortografic LeanType</string>
-    <string name="android_spell_checker_settings">Setări pentru verificarea ortografică LeanType</string>
+    <string name="spell_checker_service_name">Verificator ortografic TypeMova</string>
+    <string name="android_spell_checker_settings">Setări pentru verificarea ortografică TypeMova</string>
     <string name="settings_category_clipboard_history">Istoric clipboard</string>
     <string name="enable_clipboard_history">Activează istoricul clipboardului</string>
     <string name="prefs_always_show_suggestions_summary">Ignoră solicitarea altor aplicații de a dezactiva sugestiile (poate cauza probleme)</string>
@@ -586,7 +586,7 @@
     <string name="voice_open_system_settings">Gestionează tastaturile pe ecran</string>
     <string name="voice_open_system_settings_summary">Activează sau configurează aplicațiile de tastare vocală instalate în Setările Android</string>
     <string name="voice_app_not_enabled">Aplicația de tastare vocală este instalată, dar nu este activată. Activeaz-o în Setări Android → Tastatură pe ecran.</string>
-    <string name="voice_no_app_found">Nu a fost găsită nicio aplicație de tastare vocală. Instalează o aplicație precum FUTO Voice Input sau activează Voce Offline în Setările LeanType.</string>
+    <string name="voice_no_app_found">Nu a fost găsită nicio aplicație de tastare vocală. Instalează o aplicație precum FUTO Voice Input sau activează Voce Offline în Setările TypeMova.</string>
     <string name="floating">Plutitor</string>
     <string name="proofread">Corectură</string>
     <string name="api_error_rate_limit">Limita de rată a fost atinsă. Te rugăm să aștepți un moment și să încerci din nou.</string>
@@ -739,7 +739,7 @@
     <string name="updates_auto_check_summary">Verifică periodic noile lansări în fundal</string>
     <string name="updates_frequency_title">Frecvența verificării</string>
     <string name="updates_support_title">Susține dezvoltarea</string>
-    <string name="updates_support_summary" formatted="false">LeanType este 100% gratuit, open-source și independent. Sprijinul tău ne ajută direct să continuăm dezvoltarea activă!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova este 100% gratuit, open-source și independent. Sprijinul tău ne ajută direct să continuăm dezvoltarea activă!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Sponsorizează lunar sau o singură dată prin GitHub Sponsors</string>
     <string name="updates_opencollective_title">Donează pe Open Collective</string>
@@ -1021,7 +1021,7 @@ Fără AI în fundal sau utilizare de rețea.</string>
     <string name="setup_step7_title_height">Înălțime tastatură</string>
     <string name="setup_step7_instruction_height" formatted="false">Ajustați înălțimea tastaturii. Recomandat: 77% pentru taste mai pătrate, 100% pentru taste mai înalte.</string>
     <string name="setup_step0_headline">Bun venit la o experiență de tastare mai bună</string>
-    <string name="setup_step0_subtitle">LeanType este conceput de la zero pentru confidențialitate, viteză și personalizare profundă.</string>
+    <string name="setup_step0_subtitle">TypeMova este conceput de la zero pentru confidențialitate, viteză și personalizare profundă.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% Privat și securizat</string>
     <string name="setup_step0_feature1_desc">Zero telemetrie, urmărire de rețea sau jurnalizare în cloud. Tastarea dvs. rămâne pe dispozitiv.</string>
     <string name="setup_step0_feature2_title">Profund personalizabil</string>
