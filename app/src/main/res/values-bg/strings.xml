@@ -99,7 +99,7 @@
     <string name="settings_category_suggestions">Предложения</string>
     <string name="settings_category_experimental">Експериментални</string>
     <string name="spell_checker_service_name">Проверка на правописа</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="android_spell_checker_settings">Настройки за проверка на правописа</string>
     <string name="switch_language">Превключване на езика</string>
     <string name="settings_category_additional_keys">Допълнителни бутони</string>
@@ -631,7 +631,7 @@
     <string name="voice_open_system_settings">Управление на екранните клавиатури</string>
     <string name="voice_open_system_settings_summary">Активиране или конфигуриране на инсталирани приложения за гласово въвеждане в настройките на Android</string>
     <string name="voice_app_not_enabled">Приложението за гласово въвеждане е инсталирано, но не е активирано. Активирайте го в Настройки на Android → Екранна клавиатура.</string>
-    <string name="voice_no_app_found">Няма намерено приложение за гласово въвеждане. Инсталирайте приложение като FUTO Voice Input или активирайте Офлайн глас в настройките на LeanType.</string>
+    <string name="voice_no_app_found">Няма намерено приложение за гласово въвеждане. Инсталирайте приложение като FUTO Voice Input или активирайте Офлайн глас в настройките на TypeMova.</string>
     <string name="floating">Плаващ</string>
     <string name="proofread">Коректура</string>
     <string name="api_error_rate_limit">Достигнат е лимитът на заявките. Моля, изчакайте малко и опитайте отново.</string>
@@ -775,7 +775,7 @@
     <string name="updates_auto_check_summary">Периодична проверка за нови издания във фонов режим</string>
     <string name="updates_frequency_title">Честота на проверка</string>
     <string name="updates_support_title">Подкрепа за разработката</string>
-    <string name="updates_support_summary" formatted="false">LeanType е 100% безплатен, с отворен код и независим. Вашата подкрепа директно ни помага да продължим активната разработка!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova е 100% безплатен, с отворен код и независим. Вашата подкрепа директно ни помага да продължим активната разработка!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Спонсорирайте месечно или еднократно чрез GitHub Sponsors</string>
     <string name="updates_opencollective_title">Дарете в Open Collective</string>
@@ -1021,7 +1021,7 @@
     <string name="setup_step7_title_height">Височина на клавиатурата</string>
     <string name="setup_step7_instruction_height" formatted="false">Регулирайте височината на клавиатурата. Препоръчително: 77% за по-квадратни клавиши, 100% за по-високи клавиши.</string>
     <string name="setup_step0_headline">Добре дошли в по-добро изживяване при писане</string>
-    <string name="setup_step0_subtitle">LeanType е създаден от основата с фокус върху поверителността, скоростта и дълбоката персонализация.</string>
+    <string name="setup_step0_subtitle">TypeMova е създаден от основата с фокус върху поверителността, скоростта и дълбоката персонализация.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% Поверителна и сигурна</string>
     <string name="setup_step0_feature1_desc">Без телеметрия, мрежово проследяване или облачни логове. Вашето писане остава само на устройството ви.</string>
     <string name="setup_step0_feature2_title">Дълбоко персонализирана</string>

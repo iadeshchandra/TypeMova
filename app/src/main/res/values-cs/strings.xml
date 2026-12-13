@@ -90,8 +90,8 @@
     <string name="abbreviation_unit_minutes">%s min.</string>
     <string name="settings_no_limit">Bez limitu</string>
     <string name="enable_clipboard_history">Povolit historii schránky</string>
-    <string name="spell_checker_service_name">Kontrola pravopisu LeanType</string>
-    <string name="android_spell_checker_settings">Nastavení kontroly pravopisu LeanType</string>
+    <string name="spell_checker_service_name">Kontrola pravopisu TypeMova</string>
+    <string name="android_spell_checker_settings">Nastavení kontroly pravopisu TypeMova</string>
     <string name="autospace_after_punctuation_summary">Automaticky vloží mezeru po ukončení slova znaménkem</string>
     <string name="incognito">Vynutit režim inkognito</string>
     <string name="prefs_force_incognito_mode_summary">Vypnout učení nových slov</string>
@@ -105,7 +105,7 @@
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Dlouhý stisk mezerníku zobrazí výzvu změny vstupní metody</string>
     <string name="prefs_keyboard_height_scale">Měřítko výšky klávesnice</string>
     <string name="day_night_mode_summary">Vzhled podle systémového nastavení</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_suggestions">Návrhy</string>
     <string name="show_emoji_key">Klávesa pro emodži</string>
     <string name="enable_clipboard_history_summary">Pokud vypnuto, tlačítko schránky vloží obsah schránky, pokud nějaký existuje</string>
@@ -596,7 +596,7 @@
     <string name="voice_open_system_settings">Spravovat klávesnice na obrazovce</string>
     <string name="voice_open_system_settings_summary">Povolit nebo nakonfigurovat nainstalované aplikace hlasového psaní v nastavení Android</string>
     <string name="voice_app_not_enabled">Aplikace hlasového psaní je nainstalována, ale není povolena. Povolte ji v nastavení Android → Klávesnice na obrazovce.</string>
-    <string name="voice_no_app_found">Nebyla nalezena žádná aplikace hlasového psaní. Nainstalujte aplikaci jako FUTO Voice Input nebo povolte Offline hlas v nastavení LeanType.</string>
+    <string name="voice_no_app_found">Nebyla nalezena žádná aplikace hlasového psaní. Nainstalujte aplikaci jako FUTO Voice Input nebo povolte Offline hlas v nastavení TypeMova.</string>
     <string name="floating">Plovoucí</string>
     <string name="proofread">Korektura</string>
     <string name="api_error_rate_limit">Dosažen limit požadavků. Počkejte chvíli a zkuste to znovu.</string>
@@ -740,7 +740,7 @@
     <string name="updates_auto_check_summary">Pravidelně kontrolovat nová vydání na pozadí</string>
     <string name="updates_frequency_title">Frekvence kontroly</string>
     <string name="updates_support_title">Podpořit vývoj</string>
-    <string name="updates_support_summary" formatted="false">LeanType je 100% zdarma, open-source a nezávislý. Vaše podpora nám přímo pomáhá pokračovat v aktivním vývoji!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova je 100% zdarma, open-source a nezávislý. Vaše podpora nám přímo pomáhá pokračovat v aktivním vývoji!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Sponzorujte měsíčně nebo jednorázově přes GitHub Sponsors</string>
     <string name="updates_opencollective_title">Přispět na Open Collective</string>
@@ -986,7 +986,7 @@
     <string name="setup_step7_title_height">Výška klávesnice</string>
     <string name="setup_step7_instruction_height" formatted="false">Upravte výšku klávesnice. Doporučeno: 77% pro čtvercovější klávesy, 100% pro vyšší klávesy.</string>
     <string name="setup_step0_headline">Vítejte v lepším zážitku z psaní</string>
-    <string name="setup_step0_subtitle">LeanType je od základů navržen pro soukromí, rychlost a hluboké přizpůsobení.</string>
+    <string name="setup_step0_subtitle">TypeMova je od základů navržen pro soukromí, rychlost a hluboké přizpůsobení.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% Soukromá a bezpečná</string>
     <string name="setup_step0_feature1_desc">Žádná telemetrie, sledování sítě ani ukládání do cloudu. Vaše psaní zůstává ve vašem zařízení.</string>
     <string name="setup_step0_feature2_title">Hluboce přizpůsobitelná</string>

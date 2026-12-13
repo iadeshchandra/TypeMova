@@ -84,7 +84,7 @@
     <string name="user_dict_settings_all_languages">"لجميع اللغات"</string>
     <string name="show_emoji_key">مفتاح الرموز التعبيرية</string>
     <string name="settings_no_limit">بلا حدود</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="prefs_force_incognito_mode_summary">تعطيل تعلم الكلمات الجديدة</string>
     <string name="more_keys_strip_description">المزيد من المفاتيح</string>
     <string name="prefs_keyboard_height_scale">مقياس ارتفاع لوحة المفاتيح</string>
@@ -92,8 +92,8 @@
     <string name="settings_category_correction">التصحيحات</string>
     <string name="settings_category_suggestions">الاقتراحات</string>
     <string name="settings_category_experimental">تجريبي</string>
-    <string name="spell_checker_service_name">المدقق الإملائي لـ LeanType</string>
-    <string name="android_spell_checker_settings">إعدادات المدقق الإملائي لـ LeanType</string>
+    <string name="spell_checker_service_name">المدقق الإملائي لـ TypeMova</string>
+    <string name="android_spell_checker_settings">إعدادات المدقق الإملائي لـ TypeMova</string>
     <string name="number_row">صف الأرقام</string>
     <string name="number_row_summary">أظهِر صف الأرقام دائما</string>
     <string name="day_night_mode_summary">سيتبع المظهر إعدادات النظام</string>
@@ -833,7 +833,7 @@
     <string name="voice_open_system_settings">إدارة لوحات المفاتيح على الشاشة</string>
     <string name="voice_open_system_settings_summary">تمكين أو تكوين تطبيقات الكتابة بالصوت في إعدادات Android</string>
     <string name="voice_app_not_enabled">تطبيق الصوت مثبت ولكنه غير مفعّل. قم بتمكينه في إعدادات Android ← لوحة المفاتيح على الشاشة.</string>
-    <string name="voice_no_app_found">لم يتم العثور على أي تطبيق صوتي. قم بتثبيت تطبيق مثل FUTO Voice Input أو فعّل الصوت بلا إنترنت في إعدادات LeanType.</string>
+    <string name="voice_no_app_found">لم يتم العثور على أي تطبيق صوتي. قم بتثبيت تطبيق مثل FUTO Voice Input أو فعّل الصوت بلا إنترنت في إعدادات TypeMova.</string>
     <string name="api_error_rate_limit">تم تجاوز حد الطلبات. يرجى الانتظار لحظة والمحاولة مرة أخرى.</string>
     <string name="api_error_service_unavailable">الخدمة غير متوفرة مؤقتا. يرجى المحاولة لاحقا.</string>
     <string name="voice_model_title">نموذج الصوت</string>
@@ -900,7 +900,7 @@
     <string name="updates_auto_check_summary">التحقق دوريا في الخلفية من وجود إصدارات جديدة</string>
     <string name="updates_frequency_title">تكرار التحقق</string>
     <string name="updates_support_title">دعم التطوير</string>
-    <string name="updates_support_summary" formatted="false">LeanType مجاني بنسبة 100% ومفتوح المصدر ومستقل. دعمكم يساعدنا مباشرة على مواصلة التطوير النشط!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova مجاني بنسبة 100% ومفتوح المصدر ومستقل. دعمكم يساعدنا مباشرة على مواصلة التطوير النشط!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">رعاية شهرية أو تبرع لمرة واحدة عبر GitHub Sponsors</string>
     <string name="updates_opencollective_title">التبرع عبر Open Collective</string>
@@ -1060,7 +1060,7 @@
     <string name="setup_step7_title_height">ارتفاع لوحة المفاتيح</string>
     <string name="setup_step7_instruction_height" formatted="false">اضبط ارتفاع لوحة المفاتيح. المستحسن: 77% لمفاتيح أكثر تربيعًا، 100% لمفاتيح أطول.</string>
     <string name="setup_step0_headline">مرحبًا بك في تجربة كتابة أفضل</string>
-    <string name="setup_step0_subtitle">تم تصميم LeanType من الألف إلى الياء لتوفير الخصوصية، والسرعة، والتخصيص العميق.</string>
+    <string name="setup_step0_subtitle">تم تصميم TypeMova من الألف إلى الياء لتوفير الخصوصية، والسرعة، والتخصيص العميق.</string>
     <string name="setup_step0_feature1_title" formatted="false">خاص وآمن بنسبة 100%</string>
     <string name="setup_step0_feature1_desc">بدون قياس عن بعد، أو تتبع شبكة، أو تسجيل سحابي. تظل كتابتك على جهازك.</string>
     <string name="setup_step0_feature2_title">قابل للتخصيص بعمق</string>

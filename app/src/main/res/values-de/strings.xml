@@ -86,12 +86,12 @@
     <string name="settings_category_clipboard_history">Zwischenablage-Verlauf</string>
     <string name="settings_category_correction">Korrekturen</string>
     <string name="settings_category_suggestions">Vorschläge</string>
-    <string name="android_spell_checker_settings">LeanType-Rechtschreibprüfungs-Einstellungen</string>
-    <string name="ime_settings">LeanType</string>
+    <string name="android_spell_checker_settings">TypeMova-Rechtschreibprüfungs-Einstellungen</string>
+    <string name="ime_settings">TypeMova</string>
     <string name="settings_category_experimental">Experimentell</string>
     <string name="settings_no_limit">Keine Begrenzung</string>
     <string name="abbreviation_unit_minutes">%s Min.</string>
-    <string name="spell_checker_service_name">LeanType-Rechtschreibprüfung</string>
+    <string name="spell_checker_service_name">TypeMova-Rechtschreibprüfung</string>
     <string name="show_emoji_key">Emoji-Taste</string>
     <string name="settings_category_additional_keys">Zusätzliche Tasten</string>
     <string name="enable_clipboard_history">Zwischenablage-Verlauf aktivieren</string>
@@ -853,7 +853,7 @@
     <string name="voice_open_system_settings">Bildschirmtastaturen verwalten</string>
     <string name="voice_open_system_settings_summary">Installierte Spracheingabe-Apps in den Android-Einstellungen aktivieren oder anpassen</string>
     <string name="voice_app_not_enabled">Spracheingabe-App ist installiert, aber nicht aktiviert. Aktivieren Sie sie in Android-Einstellungen → Bildschirmtastatur.</string>
-    <string name="voice_no_app_found">Keine Spracheingabe-App gefunden. Installieren Sie eine App wie FUTO Voice Input oder aktivieren Sie Offline-Sprache in den LeanType-Einstellungen.</string>
+    <string name="voice_no_app_found">Keine Spracheingabe-App gefunden. Installieren Sie eine App wie FUTO Voice Input oder aktivieren Sie Offline-Sprache in den TypeMova-Einstellungen.</string>
     <string name="api_error_rate_limit">Ratenbegrenzung erreicht. Bitte warten Sie einen Moment und versuchen Sie es erneut.</string>
     <string name="api_error_service_unavailable">Dienst vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.</string>
     <string name="voice_model_title">Sprachmodell</string>
@@ -920,7 +920,7 @@
     <string name="updates_auto_check_summary">Regelmäßig im Hintergrund nach neuen Versionen suchen</string>
     <string name="updates_frequency_title">Prüfhäufigkeit</string>
     <string name="updates_support_title">Entwicklung unterstützen</string>
-    <string name="updates_support_summary" formatted="false">LeanType ist 100 % kostenlos, quelloffen und unabhängig. Ihre Unterstützung hilft uns direkt, die aktive Entwicklung fortzusetzen!</string>
+    <string name="updates_support_summary" formatted="false">TypeMova ist 100 % kostenlos, quelloffen und unabhängig. Ihre Unterstützung hilft uns direkt, die aktive Entwicklung fortzusetzen!</string>
     <string name="updates_github_sponsor_title">GitHub Sponsors</string>
     <string name="updates_github_sponsor_desc">Monatlich oder einmalig über GitHub Sponsors unterstützen</string>
     <string name="updates_opencollective_title">Auf Open Collective spenden</string>
@@ -1080,7 +1080,7 @@
     <string name="setup_step7_title_height">Tastaturhöhe</string>
     <string name="setup_step7_instruction_height" formatted="false">Höhe der Tastatur anpassen. Empfohlen: 77% für eher quadratische Tasten, 100% für höhere Tasten.</string>
     <string name="setup_step0_headline">Willkommen zu einem besseren Tipp-Erlebnis</string>
-    <string name="setup_step0_subtitle">LeanType wurde von Grund auf für Privatsphäre, Geschwindigkeit und tiefe Anpassbarkeit entwickelt.</string>
+    <string name="setup_step0_subtitle">TypeMova wurde von Grund auf für Privatsphäre, Geschwindigkeit und tiefe Anpassbarkeit entwickelt.</string>
     <string name="setup_step0_feature1_title" formatted="false">100% privat &amp; sicher</string>
     <string name="setup_step0_feature1_desc">Keine Telemetrie, kein Netzwerk-Tracking oder Cloud-Logging. Deine Eingaben bleiben auf deinem Gerät.</string>
     <string name="setup_step0_feature2_title">Tiefgehend anpassbar</string>
