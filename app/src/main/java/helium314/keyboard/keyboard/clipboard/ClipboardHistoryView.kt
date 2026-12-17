@@ -6,6 +6,9 @@ import helium314.keyboard.latin.utils.keyboardSearchBarBackground
 import helium314.keyboard.latin.utils.keyboardCornerRadiusPx
 import android.annotation.SuppressLint
 import android.content.ClipData
+import android.content.Intent
+import android.net.Uri
+import android.provider.CalendarContract
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.SharedPreferences
@@ -61,6 +64,11 @@ import helium314.keyboard.latin.utils.dpToPx
 import helium314.keyboard.latin.utils.isDarkColor
 import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.latin.utils.setToolbarButtonsActivatedStateOnPrefChange
+import helium314.keyboard.latin.utils.TextExpanderUtils
+import app.typemova.keyboard.clipboard.ActionKind
+import app.typemova.keyboard.clipboard.ClipAction
+import app.typemova.keyboard.clipboard.ClipFilter
+import app.typemova.keyboard.clipboard.EntityActions
 
 @SuppressLint("CustomViewStyleable")
 class ClipboardHistoryView @JvmOverloads constructor(
@@ -130,6 +138,8 @@ class ClipboardHistoryView @JvmOverloads constructor(
     private var actionEditButton: ImageButton? = null
     private var actionDeleteButton: ImageButton? = null
     private var actionSelectButton: ImageButton? = null
+    private var actionEntityButton: TextView? = null
+    private val filterChipViews = mutableListOf<Pair<ClipFilter, TextView>>()
     private var activeAnchorView: View? = null
 
     private var confirmationBar: View? = null
@@ -155,6 +165,17 @@ class ClipboardHistoryView @JvmOverloads constructor(
             itemBackgroundId = keyBackgroundId
             pinnedIconResId = pinIconId
             onClipLongClickListener = { entry, anchor -> showClipActionPill(entry, anchor) }
+            // TypeMova Phase 3: snippet tap expands through the existing text/image input paths
+            onSnippetClickListener = { item, imageUri ->
+                if (imageUri != null) {
+                    keyboardActionListener.onImageSelected(imageUri)
+                } else {
+                    keyboardActionListener.onTextInput(TextExpanderUtils.expand(item.body, context))
+                }
+                keyboardActionListener.onReleaseKey(KeyCode.NOT_SPECIFIED, false)
+                if (Settings.getValues().mAlphaAfterClipHistoryEntry)
+                    keyboardActionListener.onCodeInput(KeyCode.ALPHA, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false)
+            }
             onSelectionChangedListener = { selectedCount, totalCount ->
                 updateSelectionDisplay(selectedCount, totalCount)
             }
@@ -203,7 +224,9 @@ class ClipboardHistoryView @JvmOverloads constructor(
         actionEditButton = findViewById(R.id.clip_action_edit)
         actionDeleteButton = findViewById(R.id.clip_action_delete)
         actionSelectButton = findViewById(R.id.clip_action_select)
+        actionEntityButton = findViewById(R.id.clip_action_entity)
         actionPillOverlay?.setOnClickListener { dismissActionPill() }
+        buildFilterChips()
 
         val clipboardStrip = KeyboardSwitcher.getInstance().clipboardStrip ?: return
         val clipboardStripScrollView = KeyboardSwitcher.getInstance().clipboardStripScrollView
@@ -860,6 +883,92 @@ class ClipboardHistoryView @JvmOverloads constructor(
         }
     }
 
+    // TypeMova Phase 3: type filter chips above the clip list.
+    // TODO(i18n): chip labels are hardcoded until string resources land.
+    private fun buildFilterChips() {
+        val container = findViewById<LinearLayout>(R.id.clipboard_filter_chips) ?: return
+        if (filterChipViews.isNotEmpty()) return
+        val chips = listOf(
+            ClipFilter.ALL to "All",
+            ClipFilter.TEXT to "Text",
+            ClipFilter.LINK to "Link",
+            ClipFilter.IMAGE to "Image",
+            ClipFilter.OTP to "OTP",
+            ClipFilter.ADDRESS to "Address",
+            ClipFilter.PHONE to "Phone"
+        )
+        val density = resources.displayMetrics.density
+        for ((filter, label) in chips) {
+            val chip = TextView(context).apply {
+                text = label
+                contentDescription = label
+                textSize = 13f
+                setPadding((12 * density).toInt(), (5 * density).toInt(), (12 * density).toInt(), (5 * density).toInt())
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    val margin = (3 * density).toInt()
+                    setMargins(margin, margin, margin, margin)
+                }
+                setOnClickListener {
+                    clipboardAdapter.setTypeFilter(filter)
+                    updateFilterChipStyles()
+                    updateEmptyView(filter != ClipFilter.ALL || clipboardAdapter.isFiltering)
+                }
+            }
+            filterChipViews.add(filter to chip)
+            container.addView(chip)
+        }
+        updateFilterChipStyles()
+    }
+
+    private fun updateFilterChipStyles() {
+        val colors = Settings.getValues().mColors
+        for ((filter, chip) in filterChipViews) {
+            val selected = this::clipboardAdapter.isInitialized && clipboardAdapter.typeFilter == filter
+            chip.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = keyboardCornerRadiusPx(resources)
+                setColor(colors.get(if (selected) ColorType.ACTION_KEY_BACKGROUND else ColorType.POPUP_KEYS_BACKGROUND))
+            }
+            chip.setTextColor(colors.get(ColorType.KEY_TEXT))
+            chip.alpha = if (selected) 1f else 0.65f
+        }
+    }
+
+    // TypeMova Phase 3: turn a pure ClipAction descriptor into an Android intent.
+    // The view context is the IME service, so every launch needs FLAG_ACTIVITY_NEW_TASK.
+    private fun launchEntityAction(entry: ClipboardHistoryEntry, action: ClipAction) {
+        try {
+            when (action.kind) {
+                ActionKind.PASTE_OTP -> {
+                    keyboardActionListener.onTextInput(action.extra["code"] ?: entry.text)
+                    keyboardActionListener.onReleaseKey(KeyCode.NOT_SPECIFIED, false)
+                    if (Settings.getValues().mAlphaAfterClipHistoryEntry)
+                        keyboardActionListener.onCodeInput(KeyCode.ALPHA, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false)
+                }
+                ActionKind.ADD_CALENDAR -> {
+                    val intent = Intent(Intent.ACTION_INSERT)
+                        .setData(CalendarContract.Events.CONTENT_URI)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    action.extra["beginMillis"]?.toLongOrNull()?.let {
+                        intent.putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, it)
+                    }
+                    action.extra["title"]?.let { intent.putExtra(CalendarContract.Events.TITLE, it) }
+                    context.startActivity(intent)
+                }
+                else -> {
+                    val uri = action.uri ?: return
+                    context.startActivity(
+                        Intent(Intent.ACTION_VIEW, Uri.parse(uri)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                }
+            }
+        } catch (_: Exception) {
+            // no app can handle the action; the pill is already dismissed
+        }
+    }
+
     fun dismissActionPill(): Boolean {
         val overlay = actionPillOverlay ?: return false
         val pill = actionPill
@@ -978,6 +1087,22 @@ class ClipboardHistoryView @JvmOverloads constructor(
         selectBtn.setOnClickListener {
             dismissActionPill()
             startSelectionMode(initialSelectedId = entry.id)
+        }
+
+        // TypeMova Phase 3: first entity action (call / open link / maps / calendar / paste code)
+        val entityBtn = actionEntityButton
+        val entityAction = if (entry.imageUri == null) EntityActions.actionsFor(entry.text).firstOrNull() else null
+        if (entityBtn != null && entityAction != null) {
+            entityBtn.visibility = View.VISIBLE
+            entityBtn.text = entityAction.label
+            entityBtn.contentDescription = entityAction.label
+            entityBtn.setTextColor(colors.get(ColorType.KEY_TEXT))
+            entityBtn.setOnClickListener {
+                dismissActionPill()
+                launchEntityAction(entry, entityAction)
+            }
+        } else {
+            entityBtn?.visibility = View.GONE
         }
 
         overlay.visibility = View.VISIBLE
@@ -1621,6 +1746,10 @@ class ClipboardHistoryView @JvmOverloads constructor(
         historyManager.sortHistoryEntries()
         historyManager.setHistoryChangeListener(this)
         clipboardAdapter.clipboardHistoryManager = historyManager
+        // TypeMova Phase 3: fresh snippets + All filter on every panel open
+        clipboardAdapter.loadSnippets(context)
+        clipboardAdapter.setTypeFilter(ClipFilter.ALL)
+        updateFilterChipStyles()
         
         // Stop edit mode or selection mode if left active
         if (inEditMode) {

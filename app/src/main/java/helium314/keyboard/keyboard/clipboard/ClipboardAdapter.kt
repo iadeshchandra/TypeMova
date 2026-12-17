@@ -5,6 +5,7 @@ package helium314.keyboard.keyboard.clipboard
 import helium314.keyboard.latin.utils.keyboardCornerRadiusPx
 import helium314.keyboard.latin.utils.withKeyboardCorners
 import android.annotation.SuppressLint
+import android.content.Context
 import android.graphics.Typeface
 import android.util.TypedValue
 import android.view.LayoutInflater
@@ -28,6 +29,13 @@ import helium314.keyboard.latin.common.ColorType
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.BitmapUtils
 import helium314.keyboard.latin.utils.isDarkColor
+import helium314.keyboard.latin.utils.TextExpanderUtils
+import app.typemova.keyboard.clipboard.ClipClassifier
+import app.typemova.keyboard.clipboard.ClipFilter
+import app.typemova.keyboard.clipboard.SmartClipPolicy
+import app.typemova.keyboard.clipboard.SnippetItem
+import app.typemova.keyboard.clipboard.SnippetKind
+import app.typemova.keyboard.clipboard.SnippetSearch
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -39,6 +47,9 @@ import kotlinx.coroutines.withContext
 sealed class ClipboardDisplayItem {
     data class Header(val count: Int, val isFolded: Boolean) : ClipboardDisplayItem()
     data class Clip(val entry: ClipboardHistoryEntry) : ClipboardDisplayItem()
+    // TypeMova Phase 3: a text-expander snippet / canned reply shown in the same panel;
+    // imageUri is not part of SnippetItem, so it rides alongside
+    data class Snippet(val item: SnippetItem, val imageUri: String?) : ClipboardDisplayItem()
 }
 
 class ClipboardAdapter(
@@ -66,6 +77,39 @@ class ClipboardAdapter(
 
     var onSelectionChangedListener: ((selectedCount: Int, totalCount: Int) -> Unit)? = null
     var onClipLongClickListener: ((ClipboardHistoryEntry, View) -> Boolean)? = null
+    var onSnippetClickListener: ((SnippetItem, String?) -> Unit)? = null
+
+    // TypeMova Phase 3: type filter chips + unified snippets
+    var typeFilter: ClipFilter = ClipFilter.ALL
+        private set
+    private var snippetItems: List<ClipboardDisplayItem.Snippet> = emptyList()
+
+    fun setTypeFilter(filter: ClipFilter) {
+        if (typeFilter == filter) return
+        typeFilter = filter
+        refresh()
+    }
+
+    /**
+     * Load text-expander entries as panel snippets. A trigger starting with
+     * "reply:" (or an entry whose prefix is "reply:") is a canned reply;
+     * SnippetSearch.effectiveKind/displayTitle apply that convention.
+     * Regex shortcuts are skipped: their templates need a typed match.
+     */
+    fun loadSnippets(context: Context) {
+        snippetItems = TextExpanderUtils.getShortcuts(context)
+            .filterKeys { !it.startsWith(TextExpanderUtils.REGEX_PREFIX) }
+            .map { (trigger, entry) ->
+                val title = if (entry.prefix.equals(SnippetSearch.REPLY_PREFIX, ignoreCase = true)
+                    && !trigger.startsWith(SnippetSearch.REPLY_PREFIX, ignoreCase = true)
+                ) SnippetSearch.REPLY_PREFIX + trigger else trigger
+                ClipboardDisplayItem.Snippet(
+                    SnippetItem(id = trigger, title = title, body = entry.template, kind = SnippetKind.EXPANDER),
+                    entry.imageUri?.takeIf { it.isNotBlank() }
+                )
+            }
+            .sortedBy { SnippetSearch.displayTitle(it.item).lowercase() }
+    }
 
     private var adapterScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
 
@@ -149,10 +193,24 @@ class ClipboardAdapter(
 
     fun rebuildDisplayList() {
         displayList.clear()
-        val allClips = filteredList ?: clipboardHistoryManager?.getClips() ?: emptyList()
-        
-        if (isFiltering) {
+        // TypeMova Phase 3: type filter applies on top of the search filter;
+        // snippets belong to the All view and to search results, not to a type chip
+        val searchedClips = filteredList ?: clipboardHistoryManager?.getClips() ?: emptyList()
+        val allClips = if (typeFilter == ClipFilter.ALL) searchedClips else searchedClips.filter {
+            SmartClipPolicy.matchesFilter(ClipClassifier.classify(it.text, it.imageUri), typeFilter)
+        }
+        val snippets = if (typeFilter != ClipFilter.ALL) {
+            emptyList()
+        } else if (searchQuery.isEmpty()) {
+            snippetItems
+        } else {
+            val byId = snippetItems.associateBy { it.item.id }
+            SnippetSearch.search(snippetItems.map { it.item }, searchQuery).mapNotNull { byId[it.id] }
+        }
+
+        if (isFiltering || typeFilter != ClipFilter.ALL) {
             allClips.forEach { displayList.add(ClipboardDisplayItem.Clip(it)) }
+            displayList.addAll(snippets)
             return
         }
 
@@ -173,6 +231,7 @@ class ClipboardAdapter(
         } else {
             allClips.forEach { displayList.add(ClipboardDisplayItem.Clip(it)) }
         }
+        displayList.addAll(snippets)
     }
 
     fun refresh() {
@@ -183,12 +242,14 @@ class ClipboardAdapter(
     companion object {
         private const val VIEW_TYPE_HEADER = 0
         private const val VIEW_TYPE_CLIP = 1
+        private const val VIEW_TYPE_SNIPPET = 2
     }
 
     override fun getItemViewType(position: Int): Int {
         return when (displayList[position]) {
             is ClipboardDisplayItem.Header -> VIEW_TYPE_HEADER
             is ClipboardDisplayItem.Clip -> VIEW_TYPE_CLIP
+            is ClipboardDisplayItem.Snippet -> VIEW_TYPE_SNIPPET
         }
     }
 
@@ -206,6 +267,10 @@ class ClipboardAdapter(
             }
             clipboardLayoutParams.setItemProperties(textView)
             HeaderViewHolder(textView)
+        } else if (viewType == VIEW_TYPE_SNIPPET) {
+            val view = LayoutInflater.from(parent.context)
+                    .inflate(R.layout.clipboard_entry_key, parent, false)
+            SnippetViewHolder(view)
         } else {
             val view = LayoutInflater.from(parent.context)
                     .inflate(R.layout.clipboard_entry_key, parent, false)
@@ -217,6 +282,7 @@ class ClipboardAdapter(
         when (val item = displayList[position]) {
             is ClipboardDisplayItem.Header -> (holder as HeaderViewHolder).bind(item)
             is ClipboardDisplayItem.Clip -> (holder as ClipViewHolder).setContent(item.entry)
+            is ClipboardDisplayItem.Snippet -> (holder as SnippetViewHolder).setContent(item)
         }
     }
 
@@ -445,6 +511,52 @@ class ClipboardAdapter(
             val entry = getItemById(id) ?: return false
             view.isPressed = false
             return onClipLongClickListener?.invoke(entry, view) ?: false
+        }
+    }
+
+    // TypeMova Phase 3: snippet card, same layout as a clip card but no pin/select/swipe
+    inner class SnippetViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        private val contentView: TextView = view.findViewById<TextView>(R.id.clipboard_entry_content).apply {
+            typeface = itemTypeFace
+            setTextColor(itemTextColor)
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, itemTextSize)
+            maxLines = 4
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        }
+        private var current: ClipboardDisplayItem.Snippet? = null
+
+        init {
+            view.findViewById<View>(R.id.clipboard_entry_select_icon).visibility = View.GONE
+            view.findViewById<View>(R.id.clipboard_entry_selected_overlay)?.visibility = View.GONE
+            view.findViewById<View>(R.id.clipboard_entry_pinned_icon).visibility = View.GONE
+            view.findViewById<View>(R.id.clipboard_entry_image_container).visibility = View.GONE
+            view.apply {
+                background = createCardBackground(this)
+                isHapticFeedbackEnabled = false
+                clipToOutline = true
+                setOnClickListener {
+                    if (isSelectionMode) return@setOnClickListener
+                    val snippet = current ?: return@setOnClickListener
+                    onSnippetClickListener?.invoke(snippet.item, snippet.imageUri)
+                }
+            }
+            clipboardLayoutParams.setItemProperties(view)
+        }
+
+        fun setContent(snippet: ClipboardDisplayItem.Snippet) {
+            current = snippet
+            val isReply = SnippetSearch.effectiveKind(snippet.item) == SnippetKind.REPLY
+            val title = SnippetSearch.displayTitle(snippet.item)
+            contentView.text = buildString {
+                append(if (isReply) "↩ " else "✂ ")
+                append(title)
+                if (snippet.imageUri != null) append("  [image]")
+                if (snippet.item.body.isNotBlank()) {
+                    append("\n")
+                    append(snippet.item.body.take(200))
+                }
+            }
+            itemView.contentDescription = title
         }
     }
 }

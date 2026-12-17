@@ -19,6 +19,21 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- TypeMova Phase 3: type filter chips, populated in ClipboardHistoryView.buildFilterChips -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/clipboard_filter_chips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="4dp" />
+        </HorizontalScrollView>
+
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -171,6 +186,17 @@
                         android:src="@drawable/ic_bin_rounded"
                         android:background="?android:attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/delete" />
+
+                    <!-- TypeMova Phase 3: first entity action, labelled in code (gone when none) -->
+                    <TextView
+                        android:id="@+id/clip_action_entity"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="10dp"
+                        android:textSize="13sp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:visibility="gone" />
 
                     <ImageButton
                         android:id="@+id/clip_action_select"
