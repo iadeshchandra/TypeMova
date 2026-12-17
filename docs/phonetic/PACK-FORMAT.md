@@ -1,9 +1,10 @@
 # TypeMova phonetic pack format
 
-One engine, languages as data. A pack is a JSON file in `packs/`; the app
-ships generated Kotlin objects (`engine/KothonPack.kt`, `engine/HindiPack.kt`,
-produced by `tools/generate_packs.py`) so built-in packs need no runtime
-parser. The same JSON schema is the future downloadable-pack format.
+One engine, languages as data. A pack is a JSON file in `docs/phonetic/packs/`; the app
+ships generated Kotlin objects (`app/src/main/java/app/typemova/keyboard/phonetic/KothonPack.kt`,
+`HindiPack.kt`, produced by `docs/phonetic/tools/generate_packs.py`) so
+built-in packs need no runtime parser. Large maps are generated as chunked
+private functions merged with `buildMap` (JVM method-size safety). The same JSON schema is the future downloadable-pack format.
 
 ## Sources and honesty
 
@@ -43,8 +44,11 @@ common words, and alternates surface as candidates — never hidden rewrites.
    without halant (কেমন, बहुत) per Indic orthography.
 3. Vowel after consonant = matra; vowel alone/after vowel = independent form.
    Matra visual reordering (ি, ि) is done by the platform text shaper.
-4. Lookup order: alias → dictionary → English guard → rules (+ o-variant
-   candidate where the pack enables it) → raw roman as last candidate.
+4. Lookup order: alias resolves first; if the canonical form is an English
+   guard word it stays English, else dictionary, else English guard, else
+   rules (+ o-variant candidate where the pack enables it) → raw roman as
+   last candidate. Dictionary therefore wins over rules, and a guard word
+   must never also be a dictionary key in the same pack.
 5. **WYSIWYG:** preview is candidate #1; commit returns exactly the preview.
 6. Incremental `Session` recomputes preview per keystroke from the roman
    buffer, so backspace and mid-word edits stay consistent.
@@ -52,6 +56,9 @@ common words, and alternates surface as candidates — never hidden rewrites.
 ## Adding a language
 
 Copy a pack JSON, fill the tables, add dictionary/aliases from authored
-common words, add test words, regenerate. No engine change. Wave-2 Indic
+common words, add test words, regenerate with
+`python3 docs/phonetic/tools/generate_packs.py`. No engine change.
+Dictionary coverage, sourcing and ambiguous-spelling decisions are recorded
+in `DICTIONARY.md`. Wave-2 Indic
 languages (Assamese, Marathi, Nepali, Odia…) are expected to be mostly
 table work; RTL (Urdu) and non-Indic scripts need engine review first.

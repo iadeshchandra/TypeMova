@@ -3,7 +3,13 @@
 Acceptance: 100% pass in automated tests on every push (Kotlin JUnit in CI;
 Python mirror locally). Blueprint examples first — they must never regress.
 
-## Kothon (Bangla)
+Slice 3 dictionary growth: Kothon 80 → 1201 dictionary entries,
+Hindi 34 → 646, English guard 462 words.
+New cases below are a deterministic sample across the grown dictionaries,
+aliases and guard; every dictionary/alias/guard entry is additionally
+preview-checked in the slice-3 validation run.
+
+## Kothon (Bangla) — original list
 
 | Type | Get |
 |---|---|
@@ -33,7 +39,7 @@ Python mirror locally). Blueprint examples first — they must never regress.
 | onek | অনেক |
 | iskul | ইস্কুল |
 | khela | খেলা |
-| jay | জায় |
+| jay | যায় |
 | khay | খায় |
 | valo | ভালো |
 | rong | রং |
@@ -54,7 +60,7 @@ Python mirror locally). Blueprint examples first — they must never regress.
 | coffee | coffee |
 | plz | please |
 
-## Hindi
+## Hindi — original list
 
 | Type | Get |
 |---|---|
@@ -81,6 +87,172 @@ Python mirror locally). Blueprint examples first — they must never regress.
 | zindagi | ज़िंदगी |
 | please | please |
 
+## Slice 3 sample — Kothon dictionary
+
+| Type | Get |
+|---|---|
+| aain | আইন |
+| alu | আলু |
+| asbo | আসবো |
+| baccha | বাচ্চা |
+| beche | বেঁচে |
+| bhabun | ভাবুন |
+| bhulbo | ভুলবো |
+| bisshobidyaloy | বিশ্ববিদ্যালয় |
+| bolchi | বলছি |
+| bolun | বলুন |
+| bosechi | বসেছি |
+| bujhcho | বুঝছো |
+| byasto | ব্যস্ত |
+| chailo | চাইলো |
+| cheyeche | চেয়েছে |
+| chhuti | ছুটি |
+| cholchen | চলছেন |
+| cholun | চলুন |
+| darai | দাঁড়াই |
+| dekhechen | দেখেছেন |
+| dey | দেয় |
+| dhoro | ধরো |
+| dilo | দিলো |
+| dosh | দশ |
+| ekhoni | এখনই |
+| esechi | এসেছি |
+| gelam | গেলাম |
+| ghumalam | ঘুমালাম |
+| giyecho | গিয়েছো |
+| har | হাড় |
+| hasun | হাসুন |
+| holam | হলাম |
+| hoyni | হয়নি |
+| jama | জামা |
+| janle | জানলে |
+| jhor | ঝড় |
+| kache | কাছে |
+| kede | কেঁদে |
+| khaccho | খাচ্ছো |
+| khelechi | খেলেছি |
+| khola | খোলা |
+| khunji | খুঁজি |
+| kini | কিনি |
+| komola | কমলা |
+| korecho | করেছো |
+| koto | কত |
+| lago | লাগো |
+| likhche | লিখছে |
+| ma | মা |
+| mithya | মিথ্যা |
+| nak | নাক |
+| nibo | নেবো |
+| niye | নিয়ে |
+| ontoto | অন্তত |
+| paccho | পাচ্ছো |
+| pare | পারে |
+| pathai | পাঠাই |
+| pere | পেরে |
+| porbe | পড়বে |
+| porishkar | পরিষ্কার |
+| puja | পূজা |
+| rakhi | রাখি |
+| rekhechi | রেখেছি |
+| shafollo | সাফল্য |
+| shob | সব |
+| shordi | সর্দি |
+| shunchi | শুনছি |
+| shustho | সুস্থ |
+| table | টেবিল |
+| thakche | থাকছে |
+| theke | থেকে |
+| tokhon | তখন |
+| aage | আগে |
+| bolsi | বলছি |
+| des | দেশ |
+| hocchhi | হচ্ছি |
+| jonne | জন্য |
+| kinso | কিনছো |
+| nimu | নেবো |
+| shunen | শোনেন |
+| about | about |
+| chair | chair |
+| everything | everything |
+| holiday | holiday |
+| message | message |
+| possible | possible |
+| social | social |
+| tonight | tonight |
+
+## Slice 3 sample — Hindi dictionary
+
+| Type | Get |
+|---|---|
+| aa | आ |
+| aao | आओ |
+| aath | आठ |
+| ameer | अमीर |
+| baat | बात |
+| baithne | बैठने |
+| bas | बस |
+| bhi | भी |
+| bolo | बोलो |
+| chaabi | चाबी |
+| chalo | चलो |
+| chhatra | छात्र |
+| dard | दर्द |
+| dekhoge | देखोगे |
+| dheere | धीरे |
+| dukaan | दुकान |
+| gaon | गाँव |
+| haath | हाथ |
+| hogi | होगी |
+| intezaar | इंतज़ार |
+| jangal | जंगल |
+| ka | का |
+| kam | कम |
+| karti | करती |
+| kharch | ख़र्च |
+| khelkar | खेलकर |
+| khushi | ख़ुशी |
+| kyun | क्यों |
+| lekar | लेकर |
+| likhne | लिखने |
+| lunga | लूँगा |
+| matlab | मतलब |
+| milo | मिलो |
+| mushkil | मुश्किल |
+| naukri | नौकरी |
+| padegi | पड़ेगी |
+| padhunga | पढ़ूँगा |
+| parivaar | परिवार |
+| pita | पिता |
+| rahi | रही |
+| rehti | रहती |
+| sadak | सड़क |
+| samajhta | समझता |
+| sarkar | सरकार |
+| shahar | शहर |
+| somvaar | सोमवार |
+| suna | सुना |
+| suraj | सूरज |
+| thanda | ठंडा |
+| tumhari | तुम्हारी |
+| uski | उसकी |
+| uthti | उठती |
+| achha | अच्छा |
+| beemar | बीमार |
+| dhanyavad | धन्यवाद |
+| han | हाँ |
+| kese | कैसे |
+| kyon | क्यों |
+| namaskar | नमस्ते |
+| pyar | प्यार |
+| about | about |
+| chair | chair |
+| everyone | everyone |
+| holiday | holiday |
+| mine | mine |
+| price | price |
+| sometimes | sometimes |
+| try | try |
+
 ## Sentences / digits
 
 | Pack | Type | Get |
@@ -91,6 +263,9 @@ Python mirror locally). Blueprint examples first — they must never regress.
 | hindi | kaise ho | कैसे हो |
 | hindi | mera naam | मेरा नाम |
 | hindi | 2026 | २०२६ |
+| kothon | ami online achi | আমি online আছি |
+| kothon | tumi kothay jachho | তুমি কোথায় যাচ্ছো |
+| hindi | main ghar ja raha hun | मैं घर जा रहा हूँ |
 
 Plus: WYSIWYG commit==preview for every word above, candidate-alternate
 check, and incremental per-keystroke session checks.

@@ -1,7 +1,7 @@
 """Mirror of PhoneticInputManager logic over the slice-1 engine mirror.
 No JDK in VM: Kotlin manager is uncompiled; this executes identical logic."""
 import sys, os
-sys.path.insert(0, os.path.expanduser('~/workspace/typemova-build/phase2/tests'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine_mirror import load_pack, transliterate
 
 class Manager:

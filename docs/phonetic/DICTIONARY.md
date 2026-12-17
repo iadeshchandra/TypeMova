@@ -1,0 +1,71 @@
+# Phonetic dictionary coverage (Phase 2 slice 3)
+
+## Counts
+
+| Pack | Dictionary | Aliases | English guard |
+|---|---|---|---|
+| Kothon (Bangla) | 80 → **1,201** | 10 → **232** | 41 → **462** |
+| Hindi | 34 → **646** | 4 → **61** | 27 → **472** |
+
+## Sourcing — honest statement
+
+All entries were authored from the builders' own Bangla/Hindi language
+knowledge and standard frequency judgement, plus regular verb morphology
+(paradigms generated from authored stems, irregulars written explicitly).
+**No wordlist was copied or consulted from Banglu, Ridmik, Gboard or any
+other keyboard, and no external frequency corpus was used.** Coverage is
+therefore "authored-common", not corpus-proven: ordering/coverage choices
+are judgement, and real chat testing will find gaps and wrong priorities
+that only usage can reveal.
+
+## Coverage
+
+- **Kothon:** verb forms are the largest block (~685: 8 core verbs in full
+  ami/tumi/se/apni paradigms, 13 secondary verbs reduced, explicit
+  irregulars khawa/jawa/asa/dewa/newa/howa/chawa/pawa, negatives,
+  imperatives); function words ~133; numbers/time ~55; people, body/health,
+  food, home/clothing, nature/animals, places/travel, work/tech/society,
+  adjectives/feelings/colors. Aliases cover chat variants (-si/-so/-se and
+  -chhi/-chho/-chhe continuous spellings, dialectal -tesi/-mu, valo/vlo,
+  kemne, taile…).
+- **Hindi:** verbs ~244 (hai/hain/ho/hun, tha/thi/the, karta/karti/karte,
+  perfects, futures, imperatives, -kar/-ne forms for ~20 common verbs,
+  irregulars gaya/aaya/diya/liya/hua); pronouns/postpositions, questions,
+  numbers, time, family, body, food, home, travel, work/money,
+  adjectives/feelings/colors.
+- **English guard (shared, per-pack filtered):** tech/social, work/money,
+  school, travel, home, food, feelings, time, health, common verbs and
+  adjectives — words Bangladesh/India users mix into chat that should stay
+  Latin. A guard word is never also a dictionary key in the same pack
+  (guard lookup would win); loanwords users expect in native script
+  (bus/train/bank/hotel/ticket…) are dictionary entries instead.
+
+## Ambiguous roman — decisions (dictionary wins over rules)
+
+- Bangla: `bon` = বোন (sister, everyday chat) over বন; `ki` = কি, `kii` = কী;
+  `jay` = যায় (dictionary spelling; slice-1 test expected rule output জায়);
+  `asi/aso/ase` alias to আছি/আছো/আছে (আসি/আসো/আসে unreachable directly,
+  `asen` = আসেন kept); `shona` = শোনা vs `sona` = সোনা; `pore` = পরে;
+  `keno` = কেন; `ghora` = ঘোড়া; `pora` = পড়া; `at` = আট, `tin` = তিন,
+  `char` = চার (Bangla readings win over English at/tin/char in Kothon).
+- Hindi: `the` = थे and `use` = उसे are dictionary keys, so English the/use
+  convert in Hindi mode and are excluded from guard; `hi` stays English
+  greeting (ही = `hii`); `main` = मैं, `me` = में (`mein` aliases to it);
+  `door` = दूर, `char` = चार, `roti` = रोटी, `school` = स्कूल (dictionary
+  wins; in Kothon `school` stays English via guard).
+- 787/1,201 Kothon and 393/646 Hindi dictionary entries differ from pure
+  rule rendering — that is the dictionary doing its job on ambiguous
+  spelling (o/ô, শ/স/ষ, vowel length, conjuncts), verified entry-by-entry:
+  every dictionary, alias and guard entry preview-checks to its intended
+  output in the slice-3 validation run (1,895 + 1,179 checks).
+
+## Known limits / next candidates
+
+- Bangla months, numbers 11/13/14/17/18/19, secondary-verb apni/perfect
+  sets, causatives beyond ghumano/pathano.
+- Hindi feminine futures (karungi), aap-imperatives (kijiye/dijiye),
+  feminine/plural perfects (gayi/aayi/boli…).
+- Single-token keys only (plus a few hyphenated phrases); no multiword
+  phrases, no learned-word feedback yet.
+- Guard list is judgement-curated, not frequency-measured; device testing
+  with real chat sentences is the next proof.
