@@ -353,6 +353,17 @@
         android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty|FUNCTIONAL:functional_keys_khipro,CombiningRules=bn_khipro,EmojiCapable"
         android:isAsciiCapable="true"
     />
+    <!-- TypeMova Kothon: Bangla phonetic (chat spelling) on QWERTY. Distinct layout
+         name qwerty_kothon avoids the bn_BD+qwerty identity collision with Khipro. -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_kothon_bn_BD"
+        android:subtypeId="0xa2144c0f"
+        android:imeSubtypeLocale="bn_BD"
+        android:languageTag="bn-BD"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty_kothon,PhoneticPack=kothon,EmojiCapable"
+        android:isAsciiCapable="true"
+    />
     <subtype android:icon="@drawable/ic_ime_switcher"
         android:label="@string/subtype_generic"
         android:subtypeId="0x62730001"
@@ -678,6 +689,16 @@
         android:languageTag="hi-Latn"
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="AsciiCapable,EmojiCapable"
+        android:isAsciiCapable="true"
+    />
+    <!-- TypeMova Hindi phonetic on QWERTY (same engine as Kothon, Devanagari pack). -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_phonetic_hi_IN"
+        android:subtypeId="0xe49c89a3"
+        android:imeSubtypeLocale="hi"
+        android:languageTag="hi-IN"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty,PhoneticPack=hindi,EmojiCapable"
         android:isAsciiCapable="true"
     />
     <subtype android:icon="@drawable/ic_ime_switcher"
