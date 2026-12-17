@@ -34,7 +34,7 @@ class PhoneticInputManagerTest {
         assertEquals("কেমন", kothon.preview("kmon"))
         assertEquals("করছি", kothon.preview("korsi"))
         assertEquals("গল্প", kothon.preview("golp"))
-        assertEquals("নমস্তে", hindi.preview("namaste"))
+        assertEquals("नमस्ते", hindi.preview("namaste"))
     }
 
     @Test
