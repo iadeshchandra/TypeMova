@@ -1,0 +1,57 @@
+# TypeMova phonetic pack format
+
+One engine, languages as data. A pack is a JSON file in `packs/`; the app
+ships generated Kotlin objects (`engine/KothonPack.kt`, `engine/HindiPack.kt`,
+produced by `tools/generate_packs.py`) so built-in packs need no runtime
+parser. The same JSON schema is the future downloadable-pack format.
+
+## Sources and honesty
+
+Pack data is authored from standard Indic transliteration knowledge
+(ISO 15919-style romanization adapted to how people actually chat-type:
+no diacritics, no required Shift) plus an authored common-word list.
+**No data was copied from Banglu, Ridmik, Gboard or any other keyboard.**
+Where roman spelling is genuinely ambiguous (Bangla o/ô, শ/স/ষ, Hindi
+short/long vowels), rules give the regular reading, the dictionary decides
+common words, and alternates surface as candidates — never hidden rewrites.
+
+## Schema
+
+| Field | Meaning |
+|---|---|
+| `id`, `name`, `locale`, `script` | Pack identity (`kothon`, `bn_BD`, `Bengali`). |
+| `virama` | Halant joining consonant clusters into conjuncts (্ / ्). |
+| `flags.aMedialInherent` | Hindi: medial `a` = inherent vowel, final `a` = ा. |
+| `flags.riAsVowel` | Bangla: `ri` = ঋ/ৃ. Hindi: `ri` = r + i (क्रि). |
+| `flags.oVariantInherent` | Bangla: `o` may be inherent ô; engine emits a variant candidate. |
+| `flags.ngAsAnusvara` | `ng` final / before consonant = ং/ं (বাংলা, रंग). |
+| `flags.digitsNative` | Map 0-9 to native digit glyphs. |
+| `consonants` | Roman token → letter. Longest token wins (`chh` > `ch` > `c`). Uppercase tokens are optional Shift forms (T=ট, D=ড, Sh=ষ); plain lowercase always works. |
+| `vowels` | Roman token → `[independent, matra]`. |
+| `signs` | Roman token → sign glyph (anusvara). |
+| `digits` | Native glyphs for 0-9 in order. |
+| `punctuation` | Punctuation map (`.` → । danda; applied by UI policy in slice 2, e.g. double-space). |
+| `dictionary` | Authored common words: roman → native. Decides ambiguous spellings. |
+| `aliases` | Chat spellings → canonical roman (`kmon` → `kemon`, `valo` → `bhalo`). |
+| `englishGuard` | English words that stay English in mixed typing. **Heuristic** — a guard list, not language detection; the transliteration is still offered as a candidate. |
+
+## Engine semantics (shared Indic logic, not per-language code)
+
+1. Tokenize longest-match; `ng` becomes anusvara when final or pre-consonant.
+2. Group consonant clusters with their vowel; clusters join with virama
+   (golp → গল্প, namaste → नमस्ते स्त). Word-final bare consonant renders
+   without halant (কেমন, बहुत) per Indic orthography.
+3. Vowel after consonant = matra; vowel alone/after vowel = independent form.
+   Matra visual reordering (ি, ि) is done by the platform text shaper.
+4. Lookup order: alias → dictionary → English guard → rules (+ o-variant
+   candidate where the pack enables it) → raw roman as last candidate.
+5. **WYSIWYG:** preview is candidate #1; commit returns exactly the preview.
+6. Incremental `Session` recomputes preview per keystroke from the roman
+   buffer, so backspace and mid-word edits stay consistent.
+
+## Adding a language
+
+Copy a pack JSON, fill the tables, add dictionary/aliases from authored
+common words, add test words, regenerate. No engine change. Wave-2 Indic
+languages (Assamese, Marathi, Nepali, Odia…) are expected to be mostly
+table work; RTL (Urdu) and non-Indic scripts need engine review first.

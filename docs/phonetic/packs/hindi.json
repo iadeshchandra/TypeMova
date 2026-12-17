@@ -1,0 +1,188 @@
+{
+ "id": "hindi",
+ "name": "Hindi",
+ "locale": "hi_IN",
+ "script": "Devanagari",
+ "virama": "्",
+ "flags": {
+  "aMedialInherent": true,
+  "riAsVowel": false,
+  "oVariantInherent": false,
+  "ngAsAnusvara": true,
+  "digitsNative": true
+ },
+ "consonants": {
+  "kh": "ख",
+  "gh": "घ",
+  "chh": "छ",
+  "ch": "च",
+  "jh": "झ",
+  "th": "थ",
+  "dh": "ध",
+  "ph": "फ",
+  "bh": "भ",
+  "sh": "श",
+  "Sh": "ष",
+  "ng": "ङ",
+  "k": "क",
+  "g": "ग",
+  "j": "ज",
+  "z": "ज़",
+  "t": "त",
+  "T": "ट",
+  "d": "द",
+  "D": "ड",
+  "n": "न",
+  "N": "ण",
+  "p": "प",
+  "f": "फ़",
+  "b": "ब",
+  "v": "व",
+  "m": "म",
+  "y": "य",
+  "r": "र",
+  "R": "ड़",
+  "l": "ल",
+  "s": "स",
+  "h": "ह",
+  "q": "क़",
+  "w": "व",
+  "c": "क"
+ },
+ "vowels": {
+  "aa": [
+   "आ",
+   "ा"
+  ],
+  "a": [
+   "अ",
+   "ा"
+  ],
+  "ee": [
+   "ई",
+   "ी"
+  ],
+  "ii": [
+   "ई",
+   "ी"
+  ],
+  "i": [
+   "इ",
+   "ि"
+  ],
+  "oo": [
+   "ऊ",
+   "ू"
+  ],
+  "uu": [
+   "ऊ",
+   "ू"
+  ],
+  "u": [
+   "उ",
+   "ु"
+  ],
+  "ai": [
+   "ऐ",
+   "ै"
+  ],
+  "au": [
+   "औ",
+   "ौ"
+  ],
+  "ou": [
+   "औ",
+   "ौ"
+  ],
+  "e": [
+   "ए",
+   "े"
+  ],
+  "o": [
+   "ओ",
+   "ो"
+  ],
+  "ri": [
+   "ऋ",
+   "ृ"
+  ]
+ },
+ "signs": {
+  "ng": "ं"
+ },
+ "digits": "०१२३४५६७८९",
+ "punctuation": {
+  ".": "।"
+ },
+ "dictionary": {
+  "zindagi": "ज़िंदगी",
+  "mohabbat": "मोहब्बत",
+  "sheher": "शहर",
+  "subah": "सुबह",
+  "accha": "अच्छा",
+  "bachcha": "बच्चा",
+  "samajh": "समझ",
+  "mujhe": "मुझे",
+  "tumhe": "तुम्हें",
+  "aap": "आप",
+  "kyun": "क्यों",
+  "kahan": "कहाँ",
+  "kab": "कब",
+  "kaun": "कौन",
+  "bhi": "भी",
+  "nahi": "नहीं",
+  "haan": "हाँ",
+  "bahut": "बहुत",
+  "thoda": "थोड़ा",
+  "zyada": "ज़्यादा",
+  "duniya": "दुनिया",
+  "insaan": "इंसान",
+  "aurat": "औरत",
+  "aadmi": "आदमी",
+  "ladka": "लड़का",
+  "ladki": "लड़की",
+  "bachpan": "बचपन",
+  "mohalla": "मोहल्ला",
+  "bazaar": "बाज़ार",
+  "dukaan": "दुकान",
+  "school": "स्कूल",
+  "khana": "खाना",
+  "pyaar": "प्यार",
+  "paani": "पानी"
+ },
+ "aliases": {
+  "namaskar": "namaste",
+  "dhanyavad": "dhanyavaad",
+  "shukria": "shukriya",
+  "kese": "kaise"
+ },
+ "englishGuard": [
+  "the",
+  "and",
+  "please",
+  "thanks",
+  "thank",
+  "you",
+  "coffee",
+  "office",
+  "mobile",
+  "phone",
+  "computer",
+  "internet",
+  "ok",
+  "okay",
+  "yes",
+  "no",
+  "hello",
+  "hi",
+  "bye",
+  "sorry",
+  "welcome",
+  "good",
+  "morning",
+  "night",
+  "love",
+  "happy",
+  "birthday"
+ ]
+}

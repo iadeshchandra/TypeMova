@@ -1,0 +1,249 @@
+{
+ "id": "kothon",
+ "name": "Kothon",
+ "locale": "bn_BD",
+ "script": "Bengali",
+ "virama": "্",
+ "flags": {
+  "aMedialInherent": false,
+  "riAsVowel": true,
+  "oVariantInherent": true,
+  "ngAsAnusvara": true,
+  "digitsNative": true
+ },
+ "consonants": {
+  "kh": "খ",
+  "gh": "ঘ",
+  "chh": "ছ",
+  "ch": "ছ",
+  "jh": "ঝ",
+  "th": "থ",
+  "dh": "ধ",
+  "ph": "ফ",
+  "bh": "ভ",
+  "sh": "শ",
+  "Sh": "ষ",
+  "ng": "ঙ",
+  "k": "ক",
+  "g": "গ",
+  "j": "জ",
+  "z": "জ",
+  "t": "ত",
+  "T": "ট",
+  "d": "দ",
+  "D": "ড",
+  "n": "ন",
+  "N": "ণ",
+  "p": "প",
+  "f": "ফ",
+  "b": "ব",
+  "v": "ভ",
+  "m": "ম",
+  "y": "য়",
+  "r": "র",
+  "R": "ড়",
+  "l": "ল",
+  "s": "স",
+  "h": "হ",
+  "x": "ক্ষ",
+  "q": "ক",
+  "c": "ক",
+  "w": "ওয়"
+ },
+ "vowels": {
+  "aa": [
+   "আ",
+   "া"
+  ],
+  "a": [
+   "আ",
+   "া"
+  ],
+  "ee": [
+   "ঈ",
+   "ী"
+  ],
+  "ii": [
+   "ঈ",
+   "ী"
+  ],
+  "i": [
+   "ই",
+   "ি"
+  ],
+  "oo": [
+   "ঊ",
+   "ূ"
+  ],
+  "uu": [
+   "ঊ",
+   "ূ"
+  ],
+  "u": [
+   "উ",
+   "ু"
+  ],
+  "ai": [
+   "ঐ",
+   "ৈ"
+  ],
+  "oi": [
+   "ঐ",
+   "ৈ"
+  ],
+  "au": [
+   "ঔ",
+   "ৌ"
+  ],
+  "ou": [
+   "ঔ",
+   "ৌ"
+  ],
+  "e": [
+   "এ",
+   "ে"
+  ],
+  "o": [
+   "অ",
+   "ো"
+  ],
+  "ri": [
+   "ঋ",
+   "ৃ"
+  ]
+ },
+ "signs": {
+  "ng": "ং"
+ },
+ "digits": "০১২৩৪৫৬৭৮৯",
+ "punctuation": {
+  ".": "।"
+ },
+ "dictionary": {
+  "kemon": "কেমন",
+  "kotha": "কথা",
+  "golp": "গল্প",
+  "golpo": "গল্প",
+  "shobd": "শব্দ",
+  "shobdo": "শব্দ",
+  "korsi": "করছি",
+  "korchi": "করছি",
+  "dhaka": "ঢাকা",
+  "kolkata": "কলকাতা",
+  "bhasha": "ভাষা",
+  "krishi": "কৃষি",
+  "boi": "বই",
+  "bou": "বউ",
+  "ekhon": "এখন",
+  "ora": "ওরা",
+  "ha": "হ্যাঁ",
+  "hya": "হ্যাঁ",
+  "dhonnobad": "ধন্যবাদ",
+  "shubho": "শুভ",
+  "sokal": "সকাল",
+  "bikel": "বিকেল",
+  "mangsho": "মাংস",
+  "cha": "চা",
+  "chhele": "ছেলে",
+  "meye": "মেয়ে",
+  "manush": "মানুষ",
+  "bondhu": "বন্ধু",
+  "porikkha": "পরীক্ষা",
+  "chand": "চাঁদ",
+  "hat": "হাত",
+  "bari": "বাড়ি",
+  "gari": "গাড়ি",
+  "shohor": "শহর",
+  "gram": "গ্রাম",
+  "nodi": "নদী",
+  "akash": "আকাশ",
+  "brishti": "বৃষ্টি",
+  "rod": "রোদ",
+  "thanda": "ঠান্ডা",
+  "gorom": "গরম",
+  "notun": "নতুন",
+  "purono": "পুরনো",
+  "boro": "বড়",
+  "chhoto": "ছোট",
+  "sundor": "সুন্দর",
+  "kharap": "খারাপ",
+  "bhalobasha": "ভালোবাসা",
+  "jibon": "জীবন",
+  "mrityu": "মৃত্যু",
+  "shanti": "শান্তি",
+  "juddho": "যুদ্ধ",
+  "desh": "দেশ",
+  "bangladesh": "বাংলাদেশ",
+  "kolom": "কলম",
+  "boi-pustok": "বইপুস্তক",
+  "shikkha": "শিক্ষা",
+  "shikkhok": "শিক্ষক",
+  "chhatro": "ছাত্র",
+  "bidyaloy": "বিদ্যালয়",
+  "bisshobidyaloy": "বিশ্ববিদ্যালয়",
+  "khela": "খেলা",
+  "gaan": "গান",
+  "kobita": "কবিতা",
+  "golpokar": "গল্পকার",
+  "somoy": "সময়",
+  "bochor": "বছর",
+  "mash": "মাস",
+  "soptaho": "সপ্তাহ",
+  "ghonta": "ঘণ্টা",
+  "minit": "মিনিট",
+  "hoy": "হয়",
+  "koy": "কয়",
+  "noy": "নয়",
+  "mon": "মন",
+  "jon": "জন",
+  "bon": "বন",
+  "rong": "রং",
+  "bangla": "বাংলা",
+  "kemon-acho": "কেমন আছো"
+ },
+ "aliases": {
+  "kmon": "kemon",
+  "kmn": "kemon",
+  "vlo": "bhalo",
+  "valo": "bhalo",
+  "krs": "korsi",
+  "korci": "korsi",
+  "dhonnobd": "dhonnobad",
+  "thnx": "thanks",
+  "plz": "please",
+  "ami2": "ami"
+ },
+ "englishGuard": [
+  "the",
+  "and",
+  "please",
+  "thanks",
+  "thank",
+  "you",
+  "coffee",
+  "school",
+  "office",
+  "mobile",
+  "phone",
+  "computer",
+  "internet",
+  "facebook",
+  "youtube",
+  "google",
+  "ok",
+  "okay",
+  "yes",
+  "no",
+  "hello",
+  "hi",
+  "bye",
+  "sorry",
+  "welcome",
+  "good",
+  "morning",
+  "night",
+  "love",
+  "happy",
+  "birthday"
+ ]
+}
