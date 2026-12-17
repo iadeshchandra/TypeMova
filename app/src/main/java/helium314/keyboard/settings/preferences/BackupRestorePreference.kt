@@ -372,6 +372,9 @@ private fun restoreLauncher(
                             ClipboardDao.closeInstance()
                             Database.closeInstance()
                             ctx.deleteDatabase(Database.NAME)
+                            // TypeMova Phase 3: clip images are replaced with the history, like expander images
+                            File(filesDir, "clipboard_images").deleteRecursively()
+                            File(deviceProtectedFilesDir, "clipboard_images").deleteRecursively()
                         }
 
                         LayoutUtilsCustom.onLayoutFileChanged()
@@ -615,6 +618,8 @@ private const val API_KEYS_FILE_NAME = "api_keys.json"
 
 private val blacklistsRegex = "blacklists${File.separator}.*\\.txt".toRegex()
 private val textExpanderImagesRegex = "text_expander_images${File.separator}img_.*".toRegex()
+// TypeMova Phase 3: cached clip/screenshot images (img_<hash>.jpg in filesDir/clipboard_images)
+private val clipboardImagesRegex = "clipboard_images${File.separator}img_.*".toRegex()
 private val layoutsRegex = "layouts${File.separator}.*${LayoutUtilsCustom.CUSTOM_LAYOUT_PREFIX}+\\..{0,4}".toRegex()
 // the next-word dictionary is a directory of .dict.header and .dict.body files
 private val dictsRegex = "dicts${File.separator}.*${File.separator}.*\\.dict(\\.header|\\.body)?".toRegex()
@@ -627,6 +632,7 @@ private val emojiFontRegex = "custom_emoji_font".toRegex()
 internal val backupFilePatterns by lazy { listOf(
     blacklistsRegex,
     textExpanderImagesRegex,
+    clipboardImagesRegex,
     layoutsRegex, // can't expect a period at the end, as this would break restoring older backups
     dictsRegex,
     historyDictRegex,
@@ -682,7 +688,7 @@ internal fun getCategoryForPrefKey(key: String): BackupCategory {
     val clipboardKeys = setOf(
         "enable_clipboard_history", "suggest_screenshots", "compress_screenshots",
         "clipboard_history_retention_time", "clipboard_history_max_entries", "clipboard_history_pinned_first",
-        "clipboard_fold_pinned", "clear_clipboard_icon", "clipboard_skip_sensitive", "clipboard_font_scale"
+        "clipboard_fold_pinned", "clear_clipboard_icon", "clipboard_skip_sensitive", "clipboard_font_scale", "snippets_double_comma"
     )
     if (clipboardKeys.contains(key)) return BackupCategory.CLIPBOARD
     
@@ -733,7 +739,9 @@ internal fun getCategoryForFilePath(path: String): BackupCategory? {
     if (path.startsWith("UserHistoryDictionary")) {
         return BackupCategory.TYPING_HISTORY
     }
-    if (path == Database.NAME) {
+    if (path == Database.NAME
+        || path.startsWith("clipboard_images${File.separator}") || path.startsWith("clipboard_images/")
+    ) {
         return BackupCategory.CLIPBOARD
     }
     if (path == API_KEYS_FILE_NAME) {

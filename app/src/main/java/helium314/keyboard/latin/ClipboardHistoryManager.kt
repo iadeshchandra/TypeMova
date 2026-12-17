@@ -37,6 +37,8 @@ import android.widget.Toast
 import kotlin.concurrent.thread
 import helium314.keyboard.latin.utils.ExecutorUtils
 import helium314.keyboard.latin.utils.prefs
+import app.typemova.keyboard.clipboard.ClipClassifier
+import app.typemova.keyboard.clipboard.SmartClipPolicy
 
 class ClipboardHistoryManager(
         private val latinIME: LatinIME
@@ -219,7 +221,8 @@ class ClipboardHistoryManager(
                                 }
                                 cachedScreenshotInfo = ScreenshotInfo(contentUri, fileName, fullPath, dateAdded)
                                 
-                                if (latinIME.mSettings.current.mClipboardHistoryEnabled) {
+                                // TypeMova Phase 3: incognito never stores clips, screenshots included
+                                if (latinIME.mSettings.current.mClipboardHistoryEnabled && !latinIME.mSettings.current.mIncognitoModeEnabled) {
                                     val cachedPath = cacheImage(contentUri)
                                     if (cachedPath != null && !deletedSet.contains(cachedPath) && !deletedSet.contains(contentUri.toString())) {
                                         clipboardDao?.addClip(System.currentTimeMillis(), false, "[Screenshot]", cachedPath)
@@ -320,6 +323,7 @@ class ClipboardHistoryManager(
         } else {
             unregisterScreenshotObserver()
         }
+        sweepExpiredSmartClips()
     }
 
     fun onFinishInputView() {
@@ -411,6 +415,8 @@ class ClipboardHistoryManager(
     }
 
     private fun fetchPrimaryClip() {
+        // TypeMova Phase 3: incognito never stores clips (the paste suggestion still reads the primary clip)
+        if (latinIME.mSettings.current.mIncognitoModeEnabled) return
         val clipData = try {
             clipboardManager.primaryClip
         } catch (e: Exception) {
@@ -607,7 +613,33 @@ class ClipboardHistoryManager(
 
     // We do not want to update history while user is visualizing it, so we check retention only
     // when history is about to be shown
-    fun prepareClipboardHistory() = clipboardDao?.clearOldClips(true)
+    fun prepareClipboardHistory() {
+        sweepExpiredSmartClips()
+        clipboardDao?.clearOldClips(true)
+    }
+
+    /**
+     * TypeMova Phase 3: delete clips the smart-clip policy says are expired
+     * (one-time codes after SmartClipPolicy.OTP_EXPIRY_MILLIS, pinned or not).
+     * No sensitive flag is persisted, so isSensitiveFlag is false here; the
+     * clip type alone drives expiry. Deletes go through the DAO directly so
+     * the system primary clip is never cleared as a side effect.
+     */
+    fun sweepExpiredSmartClips() {
+        try {
+            val dao = clipboardDao ?: return
+            val now = System.currentTimeMillis()
+            dao.getClips()
+                .filter {
+                    SmartClipPolicy.isExpired(
+                        ClipClassifier.classify(it.text, it.imageUri), false, it.timeStamp, it.isPinned, now
+                    )
+                }
+                .forEach { dao.deleteClipById(it.id) }
+        } catch (e: Exception) {
+            helium314.keyboard.latin.utils.Log.w("ClipboardHistoryManager", "smart clip sweep failed: ${e.message}")
+        }
+    }
 
     fun getHistorySize() = clipboardDao?.count() ?: 0
 
@@ -716,11 +748,23 @@ class ClipboardHistoryManager(
         val binding = ClipboardSuggestionBinding.inflate(LayoutInflater.from(latinIME), parent, false)
         val textView = binding.clipboardSuggestionText
         latinIME.mSettings.getCustomTypeface()?.let { textView.typeface = it }
-        textView.text = (if (isClipSensitive(inputType)) "*".repeat(content.length) else content)
-            .take(200) // truncate displayed text for performance reasons
+        // TypeMova Phase 3: a one-time code is masked in the chip (all but the last two digits)
+        val otpCode = ClipClassifier.extractOtp(content.toString())
+        textView.text = (when {
+            isClipSensitive(inputType) -> "*".repeat(content.length)
+            otpCode != null -> "••••" + otpCode.takeLast(2)
+            else -> content
+        }).take(200) // truncate displayed text for performance reasons
         textView.setOnClickListener {
             dontShowCurrentSuggestion = true
             latinIME.onTextInput(content.toString())
+            if (otpCode != null) {
+                // pasted codes leave no history behind; DAO delete (not deleteEntryById)
+                // so the system primary clip, which other apps may still need, is untouched
+                clipboardDao?.getClips()
+                    ?.filter { it.text == content.toString() }
+                    ?.forEach { clipboardDao?.deleteClipById(it.id) }
+            }
             AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(KeyCode.NOT_SPECIFIED, it, HapticEvent.KEY_PRESS)
             // not only hide the view: this also removes the external suggestion from the strip and brings the toolbar back
             removeClipboardSuggestion()
@@ -782,7 +826,8 @@ class ClipboardHistoryManager(
         val isAlreadySuggested = contentUri.toString() == lastSuggestedScreenshotUri
 
         if (!isAlreadySuggested) {
-            if (latinIME.mSettings.current.mClipboardHistoryEnabled) {
+            // TypeMova Phase 3: incognito never stores clips, screenshots included
+            if (latinIME.mSettings.current.mClipboardHistoryEnabled && !latinIME.mSettings.current.mIncognitoModeEnabled) {
                 ExecutorUtils.getBackgroundExecutor(ExecutorUtils.KEYBOARD).execute {
                     val cachedPath = cacheImage(contentUri)
                     if (cachedPath != null) {

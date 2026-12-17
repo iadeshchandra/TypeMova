@@ -1544,6 +1544,38 @@ class InputLogic(
         StatsUtils.onWordCommitUserTyped(completedWordSegment, mWordComposer.isBatchMode())
     }
 
+    /**
+     * TypeMova Phase 3: second comma of ",," typed at the start of a field or
+     * right after whitespace deletes the first comma and opens the clipboard /
+     * snippets panel through the same KeyboardSwitcher entry point as the
+     * clipboard key (KeyboardState KeyCode.CLIPBOARD -> setClipboardKeyboard).
+     * Never fires while composing, with a selection, in password/number or
+     * non-text fields, on phonetic subtypes, or while the device is locked
+     * (the panel would refuse to open after the comma was already deleted).
+     */
+    private fun tryOpenClipboardPanelForDoubleComma(
+        event: Event,
+        inputTransaction: InputTransaction
+    ): Boolean {
+        if (event.codePoint != ','.code) return false
+        val settingsValues = inputTransaction.settingsValues
+        if (!settingsValues.mSnippetsDoubleComma || !settingsValues.mClipboardHistoryEnabled) return false
+        if (mPhoneticManager != null || mWordComposer.isComposingWord() || mConnection.hasSelection()) return false
+        if (settingsValues.mInputAttributes.mIsPasswordField) return false
+        if ((settingsValues.mInputAttributes.mInputType and InputType.TYPE_MASK_CLASS) != InputType.TYPE_CLASS_TEXT) return false
+        if (InputTypeUtils.isNumberInputType(settingsValues.mInputAttributes.mInputType)) return false
+        if (isDeviceLocked(mLatinIME)) return false
+        val before = mConnection.getTextBeforeCursor(2, 0)?.toString() ?: return false
+        if (!before.endsWith(",")) return false
+        // a single returned char means start of field; otherwise the char before the comma must be whitespace
+        if (before.length > 1 && !before[before.length - 2].isWhitespace()) return false
+        mConnection.deleteTextBeforeCursor(1)
+        mSpaceState = SpaceState.NONE
+        KeyboardSwitcher.getInstance().setClipboardKeyboard()
+        inputTransaction.requireShiftUpdate(InputTransaction.SHIFT_UPDATE_NOW)
+        return true
+    }
+
     private fun handleSeparatorEvent(
         event: Event,
         inputTransaction: InputTransaction,
@@ -1559,6 +1591,10 @@ class InputLogic(
             && wasComposingWord
             && !needsSegmentation
 
+        // TypeMova Phase 3: ",," at the start of a field or after whitespace opens the panel
+        if (tryOpenClipboardPanelForDoubleComma(event, inputTransaction)) {
+            return
+        }
         if (!wasComposingWord && mConnection.hasSelection()) {
             val pairedCodepoint = settingsValues.mSpacingAndPunctuations.getSecondInSymbolPair(codePoint)
             if (pairedCodepoint != Constants.NOT_A_CODE && !settingsValues.isDirectCommitApp) {
