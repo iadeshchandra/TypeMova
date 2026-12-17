@@ -837,7 +837,7 @@ class LatinIME : InputMethodService(),
         subtypeState.onSubtypeChanged(oldSubtype, subtype)
         StatsUtils.onSubtypeChanged(oldSubtype, subtype)
         richImm.onSubtypeChanged(subtype)
-        inputLogic.onSubtypeChanged(SubtypeLocaleUtils.getCombiningRulesExtraValue(subtype), settings.current)
+        inputLogic.onSubtypeChanged(SubtypeLocaleUtils.getCombiningRulesExtraValue(subtype), SubtypeLocaleUtils.getPhoneticPackExtraValue(subtype), settings.current)
         loadKeyboard()
         
         suggestionStripView?.setRtl(richImm.currentSubtype.isRtlSubtype)
@@ -956,7 +956,7 @@ class LatinIME : InputMethodService(),
         
         val needToCallLoadKeyboardLater: Boolean
         if (!isImeSuppressedByHardwareKeyboard() || currentSettingsValues.mHasHardwareKeyboard) {
-            inputLogic.startInput(richImm.combiningRulesExtraValueOfCurrentSubtype, currentSettingsValues)
+            inputLogic.startInput(richImm.combiningRulesExtraValueOfCurrentSubtype, richImm.phoneticPackExtraValueOfCurrentSubtype, currentSettingsValues)
             resetDictionaryFacilitatorIfNecessary()
             inputLogic.connection.onEditorReportedSelection(editorInfo.initialSelStart)
 
@@ -1911,8 +1911,11 @@ class LatinIME : InputMethodService(),
     }
 
     // a supplied library, or the plugin engine, which takes over from it
-    private fun canSwipeHere(): Boolean = SwipeDecoder.libraryDecides()
-        || keyboardSwitcher.keyboard?.let { SwipeDecoder.supports(this, it.mId.locale) } == true
+    private fun canSwipeHere(): Boolean =
+        // gesture typing is off on phonetic subtypes in v1 (owner decision)
+        richImm.phoneticPackExtraValueOfCurrentSubtype == null
+            && (SwipeDecoder.libraryDecides()
+                || keyboardSwitcher.keyboard?.let { SwipeDecoder.supports(this, it.mId.locale) } == true)
 
     fun onStartBatchInput() {
         dismissPhysicalKeyChoices()

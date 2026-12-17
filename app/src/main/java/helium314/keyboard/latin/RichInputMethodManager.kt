@@ -58,6 +58,9 @@ class RichInputMethodManager private constructor() {
     val combiningRulesExtraValueOfCurrentSubtype get() =
         SubtypeLocaleUtils.getCombiningRulesExtraValue(currentSubtype.rawSubtype)
 
+    val phoneticPackExtraValueOfCurrentSubtype get() =
+        SubtypeLocaleUtils.getPhoneticPackExtraValue(currentSubtype.rawSubtype)
+
     val inputMethodInfoOfThisIme: InputMethodInfo? get() = inputMethodInfoCache.inputMethodOfThisIme
 
     val inputMethodManager: InputMethodManager get() {

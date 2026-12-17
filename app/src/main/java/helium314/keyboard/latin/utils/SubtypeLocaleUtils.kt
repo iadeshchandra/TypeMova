@@ -194,6 +194,8 @@ object SubtypeLocaleUtils {
 
     fun getCombiningRulesExtraValue(subtype: InputMethodSubtype): String? = subtype.getExtraValueOf(ExtraValue.COMBINING_RULES)
 
+    fun getPhoneticPackExtraValue(subtype: InputMethodSubtype): String? = subtype.getExtraValueOf(ExtraValue.PHONETIC_PACK)
+
     // Special language code to represent "no language".
     const val NO_LANGUAGE = "zz"
     const val QWERTY = "qwerty"

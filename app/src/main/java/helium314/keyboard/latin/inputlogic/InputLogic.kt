@@ -18,6 +18,7 @@ import android.view.KeyEvent
 import android.view.inputmethod.CorrectionInfo
 import android.view.inputmethod.EditorInfo
 import androidx.annotation.VisibleForTesting
+import app.typemova.keyboard.phonetic.PhoneticInputManager
 import helium314.keyboard.compat.AppQuirksManager
 import helium314.keyboard.compat.isDeviceLocked
 import helium314.keyboard.event.Event
@@ -90,6 +91,9 @@ class InputLogic(
 
     private var mLastComposedWord: LastComposedWord = LastComposedWord.NOT_A_COMPOSED_WORD
     private val mWordComposer = WordComposer()
+    // TypeMova phonetic (Kothon/Hindi): non-null only on PhoneticPack subtypes.
+    // The roman buffer stays in mWordComposer; display/commit text is the engine preview.
+    private var mPhoneticManager: PhoneticInputManager? = null
     private val mConnection = RichInputConnection(mLatinIME)
     private val mRecapitalizeStatus = RecapitalizeStatus()
     // the composing word at the time the shift key was pressed down, null if there was none
@@ -144,7 +148,8 @@ class InputLogic(
     val suggestedWords: SuggestedWords
         get() = mSuggestedWords
 
-    fun startInput(combiningSpec: String?, settingsValues: SettingsValues) {
+    fun startInput(combiningSpec: String?, phoneticPack: String?, settingsValues: SettingsValues) {
+        mPhoneticManager = PhoneticInputManager.forPackId(phoneticPack)
         mCapsLockFromRecapitalize = false
         mEnteredText = null
         mWordBeingCorrectedByCursor = null
@@ -169,9 +174,9 @@ class InputLogic(
         setInlineEmojiSearchAction(false)
     }
 
-    fun onSubtypeChanged(combiningSpec: String?, settingsValues: SettingsValues) {
+    fun onSubtypeChanged(combiningSpec: String?, phoneticPack: String?, settingsValues: SettingsValues) {
         finishInput()
-        startInput(combiningSpec, settingsValues)
+        startInput(combiningSpec, phoneticPack, settingsValues)
     }
 
     fun onOrientationChange(settingsValues: SettingsValues) {
@@ -572,6 +577,11 @@ class InputLogic(
         keyboardSwitcher: KeyboardSwitcher,
         handler: LatinIME.UIHandler
     ) {
+        // gesture typing is off on phonetic subtypes in v1 (owner decision)
+        if (mPhoneticManager != null) {
+            onCancelBatchInput(handler)
+            return
+        }
         mWordBeingCorrectedByCursor = null
         mInputLogicHandler.onStartBatchInput()
         handler.showGesturePreviewAndSetSuggestions(SuggestedWords.getEmptyBatchInstance(), false)
@@ -1272,7 +1282,8 @@ class InputLogic(
 
         if (!isComposingWord
             && settingsValues.isWordCodePoint(codePoint)
-            && settingsValues.needsToLookupSuggestions()
+            && (settingsValues.needsToLookupSuggestions()
+                || (mPhoneticManager != null && !settingsValues.mInputAttributes.mIsPasswordField))
             && !settingsValues.isDirectCommitApp
             && (!settingsValues.mSpacingAndPunctuations.mCurrentLanguageHasSpaces
                 || !mConnection.isCursorTouchingWord(settingsValues.mSpacingAndPunctuations, !mConnection.hasSlowInputConnection())
@@ -1293,7 +1304,8 @@ class InputLogic(
             var didSetComposingText = false
             var didExpand = false
             var shouldDeferSegmentation = false
-            if (TextExpanderUtils.isEnabled(mLatinIME)
+            if (mPhoneticManager == null
+                && TextExpanderUtils.isEnabled(mLatinIME)
                 && TextExpanderUtils.isImmediateEnabled(mLatinIME)
                 && !TextExpanderUtils.isSuggestionsOnly(mLatinIME)
             ) {
@@ -1336,7 +1348,7 @@ class InputLogic(
             if (!didExpand && !shouldDeferSegmentation) {
                 val didCommitCompletedWordSegments = maybeCommitCompletedWordSegments(settingsValues)
                 if (!didSetComposingText || didCommitCompletedWordSegments) {
-                    setComposingTextInternal(getTextWithUnderline(mWordComposer.getTypedWord()), 1)
+                    setComposingTextInternal(getTextWithUnderline(composingDisplayText()), 1)
                 }
             }
         } else {
@@ -1349,7 +1361,12 @@ class InputLogic(
             ) {
                 sendDownUpKeyEvent(codePoint - '0'.code + KeyEvent.KEYCODE_0)
             } else {
-                mConnection.commitCodePoint(codePoint)
+                val nativeDigit = mPhoneticManager?.nativeDigit(codePoint)
+                if (nativeDigit != null) {
+                    mConnection.commitText(nativeDigit, 1)
+                } else {
+                    mConnection.commitCodePoint(codePoint)
+                }
                 if (settingsValues.needsToLookupSuggestions() && settingsValues.isWordCodePoint(codePoint)) {
                     inputTransaction.setRequiresUpdateSuggestions()
                 } else if (codePoint in '0'.code..'9'.code) {
@@ -1393,8 +1410,8 @@ class InputLogic(
     // A digit can't start a word, but may be a number row slip for the first letter ("5he" for "the"):
     // once a letter follows a single digit, take the digit into the word so it can be auto-corrected
     private fun adoptLeadingDigit(settingsValues: SettingsValues, codePoint: Int, shiftState: Int) {
-        if (!settingsValues.mAutoCorrectEnabled || !settingsValues.mAutoCorrectWordsWithNumbers
-            || !Character.isLetter(codePoint)
+        if (mPhoneticManager != null || !settingsValues.mAutoCorrectEnabled
+            || !settingsValues.mAutoCorrectWordsWithNumbers || !Character.isLetter(codePoint)
         ) return
         val before = mConnection.getTextBeforeCursor(2, 0) ?: return
         val digit = before.lastOrNull() ?: return
@@ -1409,8 +1426,8 @@ class InputLogic(
     // A tap on the lower edge of a number row key, in the middle of a letter-only word, is
     // taken for the letter key below if that completes a dictionary word ("th3" -> "the", but "mp3" stays)
     private fun numberRowSlipToLetter(settingsValues: SettingsValues, event: Event): Event {
-        if (event.codePoint !in '0'.code..'9'.code || event.isKeyRepeat || event.x == Constants.NOT_A_COORDINATE
-            || !settingsValues.mAutoCorrectEnabled
+        if (mPhoneticManager != null || event.codePoint !in '0'.code..'9'.code || event.isKeyRepeat
+            || event.x == Constants.NOT_A_COORDINATE || !settingsValues.mAutoCorrectEnabled
         ) return event
         val typed = mWordComposer.getTypedWord()
         if (typed.isEmpty() || !typed.all { it.isLetter() }) return event
@@ -1555,7 +1572,7 @@ class InputLogic(
             resetEntireInputState(mConnection.expectedSelectionStart, mConnection.expectedSelectionEnd, true)
         }
         if (mWordComposer.isComposingWord()) {
-            var shouldTriggerAutoCorrect = settingsValues.mAutoCorrectEnabled
+            var shouldTriggerAutoCorrect = settingsValues.mAutoCorrectEnabled && mPhoneticManager == null
             if (shouldTriggerAutoCorrect) {
                 if ("space" == settingsValues.mAutoCorrectTrigger) {
                     shouldTriggerAutoCorrect = Character.isWhitespace(codePoint)
@@ -1901,7 +1918,7 @@ class InputLogic(
         }
         if (mWordComposer.isComposingWord()) {
             val wasBatchMode = mWordComposer.isBatchMode()
-            val initialLength = mWordComposer.getTypedWord().length
+            val initialLength = composingDisplayText().length
             var deletedCodePoints = 0
             var deletedSwipe: DeletedSwipe? = null
             if (mWordComposer.isBatchMode()) {
@@ -1934,8 +1951,8 @@ class InputLogic(
             }
             if (mWordComposer.isComposingWord()) {
                 val typedWord = mWordComposer.getTypedWord()
-                setComposingTextInternal(getTextWithUnderline(typedWord), 1)
-                if (TextExpanderUtils.isEnabled(mLatinIME)
+                setComposingTextInternal(getTextWithUnderline(composingDisplayText()), 1)
+                if (mPhoneticManager == null && TextExpanderUtils.isEnabled(mLatinIME)
                     && TextExpanderUtils.isImmediateEnabled(mLatinIME)
                 ) {
                     val textBefore = mConnection.getTextBeforeCursor(50, 0)
@@ -2354,7 +2371,7 @@ class InputLogic(
         val typedWordOnShiftPress = mTypedWordOnShiftPress
         mTypedWordOnShiftPress = null
         // in a password the change is not visible, and shift is needed for the next letter
-        if (!settingsValues.mShiftRecapitalizesWord || settingsValues.mInputAttributes.mIsPasswordField) return false
+        if (mPhoneticManager != null || !settingsValues.mShiftRecapitalizesWord || settingsValues.mInputAttributes.mIsPasswordField) return false
         if (mConnection.hasSelection()) return false
 
         val isComposing = mWordComposer.isComposingWord()
@@ -2542,6 +2559,16 @@ class InputLogic(
         if (CjkInputManager.getInstance(mLatinIME).isCjkSubtypeActive(mLatinIME.richImm.currentSubtype)) {
             return
         }
+        if (mPhoneticManager != null) {
+            if (mWordComposer.isComposingWord()) {
+                val words = phoneticSuggestedWords(inputStyle, SuggestedWords.NOT_A_SEQUENCE_NUMBER)
+                mSuggestedWords = words
+                mSuggestionStripViewAccessor.setSuggestions(words)
+            } else {
+                mSuggestionStripViewAccessor.setNeutralSuggestionStrip()
+            }
+            return
+        }
         var startTimeMillis = 0L
         if (DebugFlags.DEBUG_ENABLED) {
             startTimeMillis = System.currentTimeMillis()
@@ -2611,6 +2638,7 @@ class InputLogic(
     }
 
     fun restartSuggestionsOnWordTouchedByCursor(settingsValues: SettingsValues) {
+        if (mPhoneticManager != null) return // native text must not load into the roman buffer
         if (CjkInputManager.getInstance(mLatinIME).isCjkSubtypeActive(mLatinIME.richImm.currentSubtype)) {
             return
         }
@@ -3045,12 +3073,44 @@ class InputLogic(
         }
     }
 
+    /** Composing text to display: engine preview on phonetic subtypes, raw typed word otherwise. */
+    private fun composingDisplayText(): String {
+        val typedWord = mWordComposer.getTypedWord()
+        return mPhoneticManager?.preview(typedWord) ?: typedWord
+    }
+
+    /** Phonetic candidates as strip suggestions: preview at index 0 (omitted while typing), alternates after. */
+    private fun phoneticSuggestedWords(inputStyle: Int, sequenceNumber: Int): SuggestedWords {
+        val manager = mPhoneticManager ?: return SuggestedWords.getEmptyInstance()
+        val roman = mWordComposer.getTypedWord()
+        if (roman.isEmpty()) return SuggestedWords.getEmptyInstance()
+        val candidates = manager.candidates(roman)
+        if (candidates.isEmpty()) return SuggestedWords.getEmptyInstance()
+        val typedInfo = SuggestedWordInfo(
+            candidates.first().text, "", SuggestedWordInfo.MAX_SCORE, SuggestedWordInfo.KIND_TYPED,
+            Dictionary.DICTIONARY_USER_TYPED, SuggestedWordInfo.NOT_AN_INDEX,
+            SuggestedWordInfo.NOT_A_CONFIDENCE
+        )
+        val infos = ArrayList<SuggestedWordInfo>()
+        infos += typedInfo
+        for (candidate in candidates.drop(1)) {
+            infos += SuggestedWordInfo(
+                candidate.text, "", (candidate.score * 1000).toInt(),
+                SuggestedWordInfo.KIND_COMPLETION, Dictionary.DICTIONARY_USER_TYPED,
+                SuggestedWordInfo.NOT_AN_INDEX, SuggestedWordInfo.NOT_A_CONFIDENCE
+            )
+        }
+        return SuggestedWords(infos, null, typedInfo, true, false, false, inputStyle, sequenceNumber)
+    }
+
     fun commitTyped(settingsValues: SettingsValues, separatorString: String): Boolean {
         if (!mWordComposer.isComposingWord()) return false
         val typedWord = mWordComposer.getTypedWord()
         if (typedWord.isNotEmpty()) {
             val isBatchMode = mWordComposer.isBatchMode()
-            val cursorMovedBack = commitChosenWord(settingsValues, typedWord, LastComposedWord.COMMIT_TYPE_USER_TYPED_WORD, separatorString)
+            // phonetic subtypes commit exactly the preview the user saw (WYSIWYG)
+            val commitWord = mPhoneticManager?.commitText(typedWord) ?: typedWord
+            val cursorMovedBack = commitChosenWord(settingsValues, commitWord, LastComposedWord.COMMIT_TYPE_USER_TYPED_WORD, separatorString)
             StatsUtils.onWordCommitUserTyped(typedWord, isBatchMode)
             return cursorMovedBack
         }
@@ -3221,6 +3281,10 @@ class InputLogic(
         val keyboard = KeyboardSwitcher.getInstance().keyboard
         if (keyboard == null) {
             callback.onGetSuggestedWords(SuggestedWords.getEmptyInstance())
+            return
+        }
+        if (mPhoneticManager != null) {
+            callback.onGetSuggestedWords(phoneticSuggestedWords(inputStyle, sequenceNumber))
             return
         }
         if (inputStyle != SuggestedWords.INPUT_STYLE_UPDATE_BATCH
@@ -3789,6 +3853,9 @@ class InputLogic(
                 || codePoint == Constants.CODE_PLUS
                 || codePoint == Constants.CODE_PERCENT
                 || Character.getType(codePoint) == Character.OTHER_SYMBOL.toInt()
+                // Indic words often end in a matra (combining mark): বাংলা, আমি
+                || Character.getType(codePoint) == Character.COMBINING_SPACING_MARK.toInt()
+                || Character.getType(codePoint) == Character.NON_SPACING_MARK.toInt()
         }
 
         fun retrieveOlderSuggestions(
