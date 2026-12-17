@@ -244,6 +244,16 @@
   "night",
   "love",
   "happy",
-  "birthday"
+  "birthday",
+  "online",
+  "offline",
+  "message",
+  "call",
+  "video",
+  "photo",
+  "link",
+  "share",
+  "send",
+  "check"
  ]
 }

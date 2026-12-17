@@ -173,5 +173,5 @@ val KothonPack: PhoneticPack = PhoneticPack(
             "plz" to "please",
             "ami2" to "ami",
         ),
-    englishGuard = setOf("the", "and", "please", "thanks", "thank", "you", "coffee", "school", "office", "mobile", "phone", "computer", "internet", "facebook", "youtube", "google", "ok", "okay", "yes", "no", "hello", "hi", "bye", "sorry", "welcome", "good", "morning", "night", "love", "happy", "birthday"),
+    englishGuard = setOf("the", "and", "please", "thanks", "thank", "you", "coffee", "school", "office", "mobile", "phone", "computer", "internet", "facebook", "youtube", "google", "ok", "okay", "yes", "no", "hello", "hi", "bye", "sorry", "welcome", "good", "morning", "night", "love", "happy", "birthday", "online", "offline", "message", "call", "video", "photo", "link", "share", "send", "check"),
 )
