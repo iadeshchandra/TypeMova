@@ -60,3 +60,25 @@ Pins, expander entries, and canned replies share one search
 An expander trigger starting with `reply:` (e.g. `reply:thanks`) is a canned
 reply; `effectiveKind()`/`displayTitle()` apply the convention so storage
 needs no schema change, and search matches the stripped trigger too.
+
+## Phase 3.5 — folders, settings, i18n labels, second entity action
+
+- **Folders (DB v3):** `CLIPBOARD_FOLDERS` table + nullable `CLIPBOARD.FOLDER_ID`
+  + index, additive-only migration planned by pure `FolderMigration`
+  (unit-tested statements; `SQLiteOpenHelper` transaction; no clip row
+  rewritten, existing clips read as unfiled). Downgrade keeps the v3 schema —
+  older builds query explicit columns and ignore the extra table/column, so
+  no crash and no data loss; re-upgrade statements are idempotent. Folder
+  chips: All / Pinned / Unfiled / user folders / New; long-press a folder
+  chip to rename/delete (delete unfiles clips, never deletes them); long-press
+  a clip → Folder to file/unfile/create. Folder-name typing reuses the panel
+  edit strip (an EditText dialog cannot receive keys from our own IME).
+  Backup restore recreates folders and remaps ids; old backups restore as before.
+- **Settings:** sensitive-skip toggle already existed (Phase 3); added
+  `,,` snippets toggle and one-time-code expiry choice (1/5/15 min, default 5,
+  sanitized in `SmartClipPolicy`). OTP expiry still applies even when pinned;
+  sensitive-flag expiry stays fixed at 5 minutes. Ordinary pins never expire.
+- **i18n:** filter/folder chip labels and entity-action pill labels now come
+  from string resources (English source; translations TODO).
+- **Second entity action:** pill shows up to two actions (Call + WhatsApp).
+- Snippets show in the All folder view only. Folder + type + search filters combine.
