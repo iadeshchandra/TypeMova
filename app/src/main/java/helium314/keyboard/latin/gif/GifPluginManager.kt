@@ -44,13 +44,15 @@ class GifPluginManager private constructor(private val appContext: Context) {
 
     companion object {
         private const val TAG = "GifPluginManager"
-        const val PLUGIN_PACKAGE = "com.leanbitlab.leantype.gif"
-        const val PLUGIN_ACTION = "com.leanbitlab.leantype.gif.ENGINE"
+        const val PLUGIN_PACKAGE = "app.typemova.keyboard.gif"
+        const val PLUGIN_ACTION = "app.typemova.keyboard.gif.ENGINE"
         private const val MIN_CONTRACT = 1
         private const val MAX_CONTRACT = 2
         private const val MAX_ATTEMPTS = 5
 
-        // Signing-cert SHA-256 digests (lowercase hex)
+        // Signing-cert SHA-256 digests (lowercase hex).
+        // TODO(owner): replace with SyncOps release-key digest before release;
+        // debug builds already trust the keyboard's own signing cert.
         private val PINNED_PLUGIN_CERTS = setOf(
             "ac7360ae311a36f2cc1caf1dad4848e18e191c55aaf128838fc34c92c6838016", // release
             "ca2d7663d16db859ee3ec70b349f0ab232d2e16eefdd4f4eff8b451ba694509e", // debug

@@ -1378,6 +1378,6 @@ class GifPickerView @JvmOverloads constructor(
         private const val KIND_RECENT = -1
         private const val PAGE_SIZE = 24
         private const val MAX_QUERY_CODE_POINTS = 80
-        private const val THUMB_AUTHORITY = "com.leanbitlab.leantype.gif.thumbs"
+        private const val THUMB_AUTHORITY = "app.typemova.keyboard.gif.thumbs"
     }
 }
