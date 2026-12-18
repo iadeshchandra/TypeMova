@@ -60,7 +60,9 @@ import helium314.keyboard.latin.utils.RepeatableKeyTouchListener
 import helium314.keyboard.latin.utils.getCodeForToolbarKey
 import helium314.keyboard.latin.utils.getCodeForToolbarKeyLongClick
 import helium314.keyboard.latin.utils.getEnabledClipboardToolbarKeys
+import helium314.keyboard.latin.utils.applyKeyboardStyle
 import helium314.keyboard.latin.utils.dpToPx
+import helium314.keyboard.latin.utils.getPlatformDialogThemeContext
 import helium314.keyboard.latin.utils.isDarkColor
 import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.latin.utils.setToolbarButtonsActivatedStateOnPrefChange
@@ -68,7 +70,9 @@ import helium314.keyboard.latin.utils.TextExpanderUtils
 import app.typemova.keyboard.clipboard.ActionKind
 import app.typemova.keyboard.clipboard.ClipAction
 import app.typemova.keyboard.clipboard.ClipFilter
+import app.typemova.keyboard.clipboard.ClipFolder
 import app.typemova.keyboard.clipboard.EntityActions
+import app.typemova.keyboard.clipboard.FolderPolicy
 
 @SuppressLint("CustomViewStyleable")
 class ClipboardHistoryView @JvmOverloads constructor(
@@ -139,7 +143,10 @@ class ClipboardHistoryView @JvmOverloads constructor(
     private var actionDeleteButton: ImageButton? = null
     private var actionSelectButton: ImageButton? = null
     private var actionEntityButton: TextView? = null
+    private var actionEntityButton2: TextView? = null
+    private var actionFolderButton: TextView? = null
     private val filterChipViews = mutableListOf<Pair<ClipFilter, TextView>>()
+    private val folderChipViews = mutableListOf<Pair<Long, TextView>>()
     private var activeAnchorView: View? = null
 
     private var confirmationBar: View? = null
@@ -225,6 +232,8 @@ class ClipboardHistoryView @JvmOverloads constructor(
         actionDeleteButton = findViewById(R.id.clip_action_delete)
         actionSelectButton = findViewById(R.id.clip_action_select)
         actionEntityButton = findViewById(R.id.clip_action_entity)
+        actionEntityButton2 = findViewById(R.id.clip_action_entity_2)
+        actionFolderButton = findViewById(R.id.clip_action_folder)
         actionPillOverlay?.setOnClickListener { dismissActionPill() }
         buildFilterChips()
 
@@ -509,8 +518,11 @@ class ClipboardHistoryView @JvmOverloads constructor(
         postDelayed(cursorBlinkRunnable, 500)
     }
 
+    // TypeMova Phase 3.5: non-null while typing a folder name in the edit strip
+    private var folderNameCallback: ((String) -> Unit)? = null
+
     val inEditMode: Boolean
-        get() = editEntry != null
+        get() = editEntry != null || folderNameCallback != null
 
     @SuppressLint("ClickableViewAccessibility") // touch listeners handle caret placement, not clicks
     fun startEditMode(entry: ClipboardHistoryEntry) {
@@ -597,11 +609,24 @@ class ClipboardHistoryView @JvmOverloads constructor(
         updateClipboardGestureSuppression()
     }
 
+    /** TypeMova Phase 3.5: type a folder name with the panel's own edit strip + alphabet row. */
+    fun startFolderNameMode(initial: String, onName: (String) -> Unit) {
+        // a throwaway entry only to drive the existing edit-strip machinery;
+        // folderNameCallback intercepts the save, nothing is written as a clip
+        startEditMode(ClipboardHistoryEntry(-1L, 0L, false, initial))
+        editEntry = null
+        folderNameCallback = onName
+    }
+
     private fun stopEditMode(save: Boolean) {
         removeCallbacks(cursorBlinkRunnable)
-        val entry = editEntry ?: return
+        val entry = editEntry
+        val folderCallback = folderNameCallback
+        if (entry == null && folderCallback == null) return
 
-        if (save) {
+        if (save && folderCallback != null) {
+            folderCallback(editText.toString())
+        } else if (save && entry != null) {
             val newText = editText.toString().trim()
             if (newText.isNotEmpty() && newText != entry.text) {
                 clipboardHistoryManager.updateClipText(entry.id, newText)
@@ -609,6 +634,7 @@ class ClipboardHistoryView @JvmOverloads constructor(
         }
 
         editEntry = null
+        folderNameCallback = null
         deleteSwipeStartPos = -1
         currentDeleteSwipePos = -1
         editSelectionStart = -1
@@ -883,20 +909,19 @@ class ClipboardHistoryView @JvmOverloads constructor(
         }
     }
 
-    // TypeMova Phase 3: type filter chips above the clip list.
-    // TODO(i18n): chip labels are hardcoded until string resources land.
+    // TypeMova Phase 3/3.5: type filter chips above the clip list (labels from string resources).
     private fun buildFilterChips() {
         val container = findViewById<LinearLayout>(R.id.clipboard_filter_chips) ?: return
         if (filterChipViews.isNotEmpty()) return
         val chips = listOf(
-            ClipFilter.ALL to "All",
-            ClipFilter.TEXT to "Text",
-            ClipFilter.LINK to "Link",
-            ClipFilter.IMAGE to "Image",
-            ClipFilter.OTP to "OTP",
-            ClipFilter.ADDRESS to "Address",
-            ClipFilter.PHONE to "Phone"
-        )
+            ClipFilter.ALL to R.string.clipboard_filter_all,
+            ClipFilter.TEXT to R.string.clipboard_filter_text,
+            ClipFilter.LINK to R.string.clipboard_filter_link,
+            ClipFilter.IMAGE to R.string.clipboard_filter_image,
+            ClipFilter.OTP to R.string.clipboard_filter_otp,
+            ClipFilter.ADDRESS to R.string.clipboard_filter_address,
+            ClipFilter.PHONE to R.string.clipboard_filter_phone
+        ).map { (filter, resId) -> filter to context.getString(resId) }
         val density = resources.displayMetrics.density
         for ((filter, label) in chips) {
             val chip = TextView(context).apply {
@@ -935,6 +960,187 @@ class ClipboardHistoryView @JvmOverloads constructor(
             chip.alpha = if (selected) 1f else 0.65f
         }
     }
+
+    // TypeMova Phase 3.5: folder chips (All / Pinned / Unfiled / user folders / New).
+    // Rebuilt on every panel open because folders change; long-press a user
+    // folder chip to rename or delete it (clips are kept, they become unfiled).
+    private fun buildFolderChips() {
+        val container = findViewById<LinearLayout>(R.id.clipboard_folder_chips) ?: return
+        container.removeAllViews()
+        folderChipViews.clear()
+        val density = resources.displayMetrics.density
+        fun addChip(selection: Long, label: String, folder: ClipFolder? = null, onClick: (() -> Unit)? = null) {
+            val chip = TextView(context).apply {
+                text = label
+                contentDescription = label
+                textSize = 13f
+                setPadding((12 * density).toInt(), (5 * density).toInt(), (12 * density).toInt(), (5 * density).toInt())
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    val margin = (3 * density).toInt()
+                    setMargins(margin, margin, margin, margin)
+                }
+                setOnClickListener {
+                    if (onClick != null) onClick() else {
+                        clipboardAdapter.setFolderSelection(selection)
+                        updateFolderChipStyles()
+                        updateEmptyView(
+                            selection != FolderPolicy.SELECTION_ALL ||
+                                clipboardAdapter.typeFilter != ClipFilter.ALL || clipboardAdapter.isFiltering
+                        )
+                    }
+                }
+                if (folder != null) setOnLongClickListener {
+                    showFolderOptionsDialog(folder)
+                    true
+                }
+            }
+            if (onClick == null) folderChipViews.add(selection to chip)
+            container.addView(chip)
+        }
+        addChip(FolderPolicy.SELECTION_ALL, context.getString(R.string.clipboard_filter_all))
+        addChip(FolderPolicy.SELECTION_PINNED, context.getString(R.string.clipboard_pinned))
+        addChip(FolderPolicy.SELECTION_UNFILED, context.getString(R.string.clipboard_folder_unfiled))
+        if (this::clipboardHistoryManager.isInitialized) {
+            clipboardHistoryManager.getFolders().forEach { folder ->
+                addChip(folder.id, folder.name, folder)
+            }
+        }
+        addChip(FolderPolicy.SELECTION_ALL, context.getString(R.string.clipboard_folder_new)) {
+            showFolderNameDialog(context.getString(R.string.clipboard_folder_new), "") { name ->
+                val folder = clipboardHistoryManager.createFolder(name)
+                if (folder == null) showFolderNameError() else {
+                    buildFolderChips()
+                    clipboardAdapter.setFolderSelection(folder.id)
+                    updateFolderChipStyles()
+                }
+            }
+        }
+        updateFolderChipStyles()
+    }
+
+    private fun updateFolderChipStyles() {
+        val colors = Settings.getValues().mColors
+        for ((selection, chip) in folderChipViews) {
+            val selected = this::clipboardAdapter.isInitialized && clipboardAdapter.folderSelection == selection
+            chip.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = keyboardCornerRadiusPx(resources)
+                setColor(colors.get(if (selected) ColorType.ACTION_KEY_BACKGROUND else ColorType.POPUP_KEYS_BACKGROUND))
+            }
+            chip.setTextColor(colors.get(ColorType.KEY_TEXT))
+            chip.alpha = if (selected) 1f else 0.65f
+        }
+    }
+
+    /** IME-attached dialog, same window treatment as other keyboard dialogs. */
+    private fun showImeDialog(builder: android.app.AlertDialog.Builder) {
+        val dialog = builder.create()
+        dialog.window?.let { window ->
+            val lp = window.attributes
+            lp.token = windowToken
+            lp.type = android.view.WindowManager.LayoutParams.TYPE_APPLICATION_ATTACHED_DIALOG
+            window.attributes = lp
+            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM)
+        }
+        dialog.show()
+        dialog.applyKeyboardStyle()
+    }
+
+    private fun showFolderNameError() {
+        android.widget.Toast.makeText(
+            context, R.string.clipboard_folder_invalid_name, android.widget.Toast.LENGTH_SHORT
+        ).show()
+    }
+
+    private fun showFolderNameDialog(title: String, initial: String, onName: (String) -> Unit) {
+        // No EditText dialog: keys from our own IME can't reach it. The edit
+        // strip is the panel's proven text-entry path (save = check button).
+        android.widget.Toast.makeText(context, title, android.widget.Toast.LENGTH_SHORT).show()
+        startFolderNameMode(initial, onName)
+    }
+
+    private fun showFolderOptionsDialog(folder: ClipFolder) {
+        val options = arrayOf(
+            context.getString(R.string.clipboard_folder_rename),
+            context.getString(R.string.clipboard_folder_delete)
+        )
+        showImeDialog(
+            android.app.AlertDialog.Builder(getPlatformDialogThemeContext(context))
+                .setTitle(folder.name)
+                .setItems(options) { _, which ->
+                    if (which == 0) {
+                        showFolderNameDialog(
+                            context.getString(R.string.clipboard_folder_rename), folder.name
+                        ) { name ->
+                            if (!clipboardHistoryManager.renameFolder(folder.id, name)) showFolderNameError()
+                            buildFolderChips()
+                        }
+                    } else {
+                        showImeDialog(
+                            android.app.AlertDialog.Builder(getPlatformDialogThemeContext(context))
+                                .setTitle(context.getString(R.string.clipboard_folder_delete))
+                                .setMessage(context.getString(R.string.clipboard_folder_delete_summary))
+                                .setPositiveButton(android.R.string.ok) { _, _ ->
+                                    clipboardHistoryManager.deleteFolder(folder.id)
+                                    clipboardAdapter.setFolderSelection(
+                                        FolderPolicy.afterFolderDeleted(
+                                            clipboardAdapter.folderSelection, folder.id
+                                        )
+                                    )
+                                    buildFolderChips()
+                                    clipboardAdapter.refresh()
+                                }
+                                .setNegativeButton(android.R.string.cancel, null)
+                        )
+                    }
+                }
+        )
+    }
+
+    /** Long-press pill "Folder": file this clip, unfile it, or create a folder for it. */
+    private fun showMoveToFolderDialog(entry: ClipboardHistoryEntry) {
+        val folders = clipboardHistoryManager.getFolders()
+        val labels = mutableListOf(context.getString(R.string.clipboard_folder_unfiled))
+        folders.forEach { labels.add(it.name) }
+        labels.add(context.getString(R.string.clipboard_folder_new))
+        showImeDialog(
+            android.app.AlertDialog.Builder(getPlatformDialogThemeContext(context))
+                .setTitle(context.getString(R.string.clipboard_folder_move_title))
+                .setItems(labels.toTypedArray()) { _, which ->
+                    when {
+                        which == 0 -> clipboardHistoryManager.setClipFolder(entry.id, null)
+                        which <= folders.size ->
+                            clipboardHistoryManager.setClipFolder(entry.id, folders[which - 1].id)
+                        else -> showFolderNameDialog(
+                            context.getString(R.string.clipboard_folder_new), ""
+                        ) { name ->
+                            val folder = clipboardHistoryManager.createFolder(name)
+                            if (folder == null) showFolderNameError() else {
+                                clipboardHistoryManager.setClipFolder(entry.id, folder.id)
+                                buildFolderChips()
+                            }
+                            clipboardAdapter.refresh()
+                        }
+                    }
+                    clipboardAdapter.refresh()
+                }
+        )
+    }
+
+    /** Entity action label from string resources (pure core labels stay English fallback). */
+    private fun entityActionLabel(action: ClipAction): String = context.getString(
+        when (action.kind) {
+            ActionKind.CALL -> R.string.clipboard_entity_call
+            ActionKind.WHATSAPP -> R.string.clipboard_entity_whatsapp
+            ActionKind.OPEN_LINK -> R.string.clipboard_entity_open_link
+            ActionKind.WRITE_EMAIL -> R.string.clipboard_entity_write_email
+            ActionKind.OPEN_MAPS -> R.string.clipboard_entity_open_maps
+            ActionKind.ADD_CALENDAR -> R.string.clipboard_entity_add_calendar
+            ActionKind.PASTE_OTP -> R.string.clipboard_entity_paste_code
+        }
+    )
 
     // TypeMova Phase 3: turn a pure ClipAction descriptor into an Android intent.
     // The view context is the IME service, so every launch needs FLAG_ACTIVITY_NEW_TASK.
@@ -1089,20 +1295,32 @@ class ClipboardHistoryView @JvmOverloads constructor(
             startSelectionMode(initialSelectedId = entry.id)
         }
 
-        // TypeMova Phase 3: first entity action (call / open link / maps / calendar / paste code)
-        val entityBtn = actionEntityButton
-        val entityAction = if (entry.imageUri == null) EntityActions.actionsFor(entry.text).firstOrNull() else null
-        if (entityBtn != null && entityAction != null) {
-            entityBtn.visibility = View.VISIBLE
-            entityBtn.text = entityAction.label
-            entityBtn.contentDescription = entityAction.label
-            entityBtn.setTextColor(colors.get(ColorType.KEY_TEXT))
-            entityBtn.setOnClickListener {
+        // TypeMova Phase 3.5: move-to-folder button
+        actionFolderButton?.let { folderBtn ->
+            folderBtn.setTextColor(colors.get(ColorType.KEY_TEXT))
+            folderBtn.setOnClickListener {
                 dismissActionPill()
-                launchEntityAction(entry, entityAction)
+                showMoveToFolderDialog(entry)
             }
-        } else {
-            entityBtn?.visibility = View.GONE
+        }
+
+        // TypeMova Phase 3/3.5: up to two entity actions (e.g. Call + WhatsApp),
+        // labels from string resources
+        val entityActions = if (entry.imageUri == null) EntityActions.actionsFor(entry.text) else emptyList()
+        listOf(actionEntityButton, actionEntityButton2).forEachIndexed { index, entityBtn ->
+            val entityAction = entityActions.getOrNull(index)
+            if (entityBtn != null && entityAction != null) {
+                entityBtn.visibility = View.VISIBLE
+                entityBtn.text = entityActionLabel(entityAction)
+                entityBtn.contentDescription = entityActionLabel(entityAction)
+                entityBtn.setTextColor(colors.get(ColorType.KEY_TEXT))
+                entityBtn.setOnClickListener {
+                    dismissActionPill()
+                    launchEntityAction(entry, entityAction)
+                }
+            } else {
+                entityBtn?.visibility = View.GONE
+            }
         }
 
         overlay.visibility = View.VISIBLE
@@ -1749,7 +1967,9 @@ class ClipboardHistoryView @JvmOverloads constructor(
         // TypeMova Phase 3: fresh snippets + All filter on every panel open
         clipboardAdapter.loadSnippets(context)
         clipboardAdapter.setTypeFilter(ClipFilter.ALL)
+        clipboardAdapter.setFolderSelection(FolderPolicy.SELECTION_ALL)
         updateFilterChipStyles()
+        buildFolderChips()
         
         // Stop edit mode or selection mode if left active
         if (inEditMode) {

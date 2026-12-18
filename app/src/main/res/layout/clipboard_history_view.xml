@@ -34,6 +34,21 @@
                 android:paddingVertical="4dp" />
         </HorizontalScrollView>
 
+        <!-- TypeMova Phase 3.5: folder chips, populated in ClipboardHistoryView.buildFolderChips -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/clipboard_folder_chips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp" />
+        </HorizontalScrollView>
+
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -187,9 +202,32 @@
                         android:background="?android:attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/delete" />
 
+                    <!-- TypeMova Phase 3.5: move clip to a folder -->
+                    <TextView
+                        android:id="@+id/clip_action_folder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="10dp"
+                        android:text="@string/clipboard_action_folder"
+                        android:textSize="13sp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/clipboard_action_folder" />
+
                     <!-- TypeMova Phase 3: first entity action, labelled in code (gone when none) -->
                     <TextView
                         android:id="@+id/clip_action_entity"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="10dp"
+                        android:textSize="13sp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:visibility="gone" />
+
+                    <!-- TypeMova Phase 3.5: second entity action (e.g. WhatsApp beside Call) -->
+                    <TextView
+                        android:id="@+id/clip_action_entity_2"
                         android:layout_width="wrap_content"
                         android:layout_height="42dp"
                         android:gravity="center"

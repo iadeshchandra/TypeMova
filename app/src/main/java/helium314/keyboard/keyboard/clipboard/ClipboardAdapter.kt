@@ -32,6 +32,7 @@ import helium314.keyboard.latin.utils.isDarkColor
 import helium314.keyboard.latin.utils.TextExpanderUtils
 import app.typemova.keyboard.clipboard.ClipClassifier
 import app.typemova.keyboard.clipboard.ClipFilter
+import app.typemova.keyboard.clipboard.FolderPolicy
 import app.typemova.keyboard.clipboard.SmartClipPolicy
 import app.typemova.keyboard.clipboard.SnippetItem
 import app.typemova.keyboard.clipboard.SnippetKind
@@ -87,6 +88,17 @@ class ClipboardAdapter(
     fun setTypeFilter(filter: ClipFilter) {
         if (typeFilter == filter) return
         typeFilter = filter
+        refresh()
+    }
+
+    // TypeMova Phase 3.5: folder selection (FolderPolicy.SELECTION_* or a folder id),
+    // combined with the type filter and search; snippets live in All only
+    var folderSelection: Long = FolderPolicy.SELECTION_ALL
+        private set
+
+    fun setFolderSelection(selection: Long) {
+        if (folderSelection == selection) return
+        folderSelection = selection
         refresh()
     }
 
@@ -196,10 +208,14 @@ class ClipboardAdapter(
         // TypeMova Phase 3: type filter applies on top of the search filter;
         // snippets belong to the All view and to search results, not to a type chip
         val searchedClips = filteredList ?: clipboardHistoryManager?.getClips() ?: emptyList()
-        val allClips = if (typeFilter == ClipFilter.ALL) searchedClips else searchedClips.filter {
+        val folderClips = if (folderSelection == FolderPolicy.SELECTION_ALL) searchedClips
+            else searchedClips.filter {
+                FolderPolicy.matchesSelection(folderSelection, it.folderId, it.isPinned)
+            }
+        val allClips = if (typeFilter == ClipFilter.ALL) folderClips else folderClips.filter {
             SmartClipPolicy.matchesFilter(ClipClassifier.classify(it.text, it.imageUri), typeFilter)
         }
-        val snippets = if (typeFilter != ClipFilter.ALL) {
+        val snippets = if (typeFilter != ClipFilter.ALL || folderSelection != FolderPolicy.SELECTION_ALL) {
             emptyList()
         } else if (searchQuery.isEmpty()) {
             snippetItems
@@ -208,7 +224,7 @@ class ClipboardAdapter(
             SnippetSearch.search(snippetItems.map { it.item }, searchQuery).mapNotNull { byId[it.id] }
         }
 
-        if (isFiltering || typeFilter != ClipFilter.ALL) {
+        if (isFiltering || typeFilter != ClipFilter.ALL || folderSelection != FolderPolicy.SELECTION_ALL) {
             allClips.forEach { displayList.add(ClipboardDisplayItem.Clip(it)) }
             displayList.addAll(snippets)
             return
