@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The plugin holds internet; the core keyboard (Offline) never does. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+        android:label="TypeMova GIF Plugin"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false">
+        <service
+            android:name="app.typemova.keyboard.gif.GifEngineService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="app.typemova.keyboard.gif.ENGINE" />
+            </intent-filter>
+        </service>
+        <provider
+            android:name="app.typemova.keyboard.gif.ThumbProvider"
+            android:authorities="app.typemova.keyboard.gif.thumbs"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+        <activity
+            android:name="app.typemova.keyboard.gif.KeySettingsActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
