@@ -1,0 +1,25 @@
+name: Build GIF plugin APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugin/**"
+      - ".github/workflows/build-gif-plugin.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Test and build plugin debug APK
+        run: ./gradlew -p plugin testDebugUnitTest assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TypeMova-Gif-Plugin-debug
+          path: plugin/app/build/outputs/apk/debug/*.apk
