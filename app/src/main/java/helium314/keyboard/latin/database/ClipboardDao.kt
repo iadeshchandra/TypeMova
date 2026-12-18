@@ -5,6 +5,8 @@ import android.content.ContentValues
 import android.content.Context
 import android.os.SystemClock
 import helium314.keyboard.latin.ClipboardHistoryEntry
+import app.typemova.keyboard.clipboard.ClipFolder
+import app.typemova.keyboard.clipboard.FolderPolicy
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.Log
 
@@ -42,7 +44,7 @@ class ClipboardDao private constructor(private val db: Database) {
     private val cache = mutableListOf<ClipboardHistoryEntry>().apply {
         db.readableDatabase.query(
             TABLE,
-            arrayOf(COLUMN_ID, COLUMN_TIMESTAMP, COLUMN_PINNED, COLUMN_TEXT, COLUMN_IMAGE_URI),
+            arrayOf(COLUMN_ID, COLUMN_TIMESTAMP, COLUMN_PINNED, COLUMN_TEXT, COLUMN_IMAGE_URI, COLUMN_FOLDER_ID),
             null,
             null,
             null,
@@ -52,10 +54,78 @@ class ClipboardDao private constructor(private val db: Database) {
             while (it.moveToNext()) {
                 val text = it.getString(3) ?: ""
                 val imageUri = if (it.isNull(4)) null else it.getString(4)
-                add(ClipboardHistoryEntry(it.getLong(0), it.getLong(1), it.getInt(2) != 0, text, imageUri))
+                val folderId = if (it.isNull(5)) null else it.getLong(5)
+                add(ClipboardHistoryEntry(it.getLong(0), it.getLong(1), it.getInt(2) != 0, text, imageUri, folderId))
             }
         }
         sort()
+    }
+
+    // TypeMova Phase 3.5: user folders, cached like clips. Folder rows are
+    // labels only; deleting one unfiles its clips, never deletes them.
+    private val folderCache = mutableListOf<ClipFolder>().apply {
+        db.readableDatabase.query(
+            FOLDERS_TABLE, arrayOf(COLUMN_ID, FOLDER_COLUMN_NAME), null, null, null, null,
+            "$FOLDER_COLUMN_NAME COLLATE NOCASE ASC"
+        ).use {
+            while (it.moveToNext()) add(ClipFolder(it.getLong(0), it.getString(1) ?: ""))
+        }
+    }
+
+    @Synchronized
+    fun getFolders(): List<ClipFolder> = folderCache.toList()
+
+    /** Creates a folder, or returns the existing one with the same name. Null if the name is invalid. */
+    @Synchronized
+    fun createFolder(rawName: String): ClipFolder? {
+        val name = FolderPolicy.normalizeName(rawName) ?: return null
+        folderCache.firstOrNull { it.name.equals(name, ignoreCase = true) }?.let { return it }
+        val cv = ContentValues(2)
+        cv.put(FOLDER_COLUMN_NAME, name)
+        cv.put(FOLDER_COLUMN_CREATED, System.currentTimeMillis())
+        val rowId = db.writableDatabase.insert(FOLDERS_TABLE, null, cv)
+        if (rowId < 0) return folderCache.firstOrNull { it.name.equals(name, ignoreCase = true) }
+        val folder = ClipFolder(rowId, name)
+        folderCache.add(folder)
+        folderCache.sortBy { it.name.lowercase() }
+        return folder
+    }
+
+    @Synchronized
+    fun renameFolder(id: Long, rawName: String): Boolean {
+        val name = FolderPolicy.normalizeName(rawName) ?: return false
+        if (FolderPolicy.isDuplicate(name, folderCache, excludeId = id)) return false
+        val index = folderCache.indexOfFirst { it.id == id }
+        if (index < 0) return false
+        val cv = ContentValues(1)
+        cv.put(FOLDER_COLUMN_NAME, name)
+        db.writableDatabase.update(FOLDERS_TABLE, cv, "$COLUMN_ID = $id", null)
+        folderCache[index] = ClipFolder(id, name)
+        folderCache.sortBy { it.name.lowercase() }
+        return true
+    }
+
+    /** Deletes the folder label only; its clips fall back to unfiled and are kept. */
+    @Synchronized
+    fun deleteFolder(id: Long) {
+        cache.forEach { if (it.folderId == id) it.folderId = null }
+        val cv = ContentValues(1)
+        cv.putNull(COLUMN_FOLDER_ID)
+        db.writableDatabase.update(TABLE, cv, "$COLUMN_FOLDER_ID = $id", null)
+        db.writableDatabase.delete(FOLDERS_TABLE, "$COLUMN_ID = $id", null)
+        folderCache.removeAll { it.id == id }
+    }
+
+    @Synchronized
+    fun setClipFolder(clipId: Long, folderId: Long?) {
+        val entry = cache.firstOrNull { it.id == clipId } ?: return
+        if (folderId != null && folderCache.none { it.id == folderId }) return
+        entry.folderId = folderId
+        val cv = ContentValues(1)
+        if (folderId == null) cv.putNull(COLUMN_FOLDER_ID) else cv.put(COLUMN_FOLDER_ID, folderId)
+        db.writableDatabase.update(TABLE, cv, "$COLUMN_ID = ${entry.id}", null)
+        val pos = cache.indexOf(entry)
+        if (pos != -1) listener?.onClipChanged(pos)
     }
 
     @Synchronized
@@ -183,6 +253,8 @@ class ClipboardDao private constructor(private val db: Database) {
         cv.put(COLUMN_PINNED, entry.isPinned)
         cv.put(COLUMN_TEXT, entry.text)
         if (entry.imageUri != null) cv.put(COLUMN_IMAGE_URI, entry.imageUri)
+        if (entry.folderId != null && folderCache.any { it.id == entry.folderId })
+            cv.put(COLUMN_FOLDER_ID, entry.folderId)
         db.writableDatabase.insertWithOnConflict(TABLE, null, cv, android.database.sqlite.SQLiteDatabase.CONFLICT_REPLACE)
         cache.add(entry)
         cache.sort()
@@ -258,15 +330,27 @@ class ClipboardDao private constructor(private val db: Database) {
         private const val COLUMN_PINNED = "PINNED"
         private const val COLUMN_TEXT = "TEXT" // we could enforce unique text, but that's only necessary if we can drop the cache (later)
         private const val COLUMN_IMAGE_URI = "IMAGE_URI"
+        private const val COLUMN_FOLDER_ID = "FOLDER_ID"
+        const val FOLDERS_TABLE = "CLIPBOARD_FOLDERS"
+        private const val FOLDER_COLUMN_NAME = "NAME"
+        private const val FOLDER_COLUMN_CREATED = "CREATED"
         const val CREATE_TABLE = """
             CREATE TABLE $TABLE (
                 $COLUMN_ID INTEGER PRIMARY KEY,
                 $COLUMN_TIMESTAMP INTEGER NOT NULL,
                 $COLUMN_PINNED TINYINT NOT NULL,
                 $COLUMN_TEXT TEXT,
-                $COLUMN_IMAGE_URI TEXT
+                $COLUMN_IMAGE_URI TEXT,
+                $COLUMN_FOLDER_ID INTEGER
             )
         """
+        const val CREATE_FOLDERS_TABLE =
+            "CREATE TABLE IF NOT EXISTS $FOLDERS_TABLE (" +
+                "$COLUMN_ID INTEGER PRIMARY KEY, " +
+                "$FOLDER_COLUMN_NAME TEXT NOT NULL COLLATE NOCASE UNIQUE, " +
+                "$FOLDER_COLUMN_CREATED INTEGER NOT NULL DEFAULT 0)"
+        const val CREATE_FOLDER_INDEX =
+            "CREATE INDEX IF NOT EXISTS IDX_CLIPBOARD_FOLDER ON $TABLE($COLUMN_FOLDER_ID)"
 
         private var instance: ClipboardDao? = null
 

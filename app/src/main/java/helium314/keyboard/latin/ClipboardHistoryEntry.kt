@@ -9,7 +9,9 @@ class ClipboardHistoryEntry(
     var timeStamp: Long,
     var isPinned: Boolean,
     var text: String,
-    val imageUri: String? = null
+    val imageUri: String? = null,
+    // TypeMova Phase 3.5: user folder this clip is filed in, null = unfiled
+    var folderId: Long? = null
 ) : Comparable<ClipboardHistoryEntry> {
     override fun compareTo(other: ClipboardHistoryEntry): Int {
         val showPinnedFirst = Settings.getInstance()?.readClipboardHistoryPinnedFirst()

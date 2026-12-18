@@ -629,10 +629,15 @@ class ClipboardHistoryManager(
         try {
             val dao = clipboardDao ?: return
             val now = System.currentTimeMillis()
+            val otpExpiryMillis = SmartClipPolicy.otpExpiryMillis(
+                helium314.keyboard.latin.settings.Settings.getValues()?.mClipboardOtpExpiryMinutes
+                    ?: SmartClipPolicy.DEFAULT_OTP_EXPIRY_MINUTES
+            )
             dao.getClips()
                 .filter {
                     SmartClipPolicy.isExpired(
-                        ClipClassifier.classify(it.text, it.imageUri), false, it.timeStamp, it.isPinned, now
+                        ClipClassifier.classify(it.text, it.imageUri), false, it.timeStamp, it.isPinned, now,
+                        otpExpiryMillis
                     )
                 }
                 .forEach { dao.deleteClipById(it.id) }
@@ -640,6 +645,17 @@ class ClipboardHistoryManager(
             helium314.keyboard.latin.utils.Log.w("ClipboardHistoryManager", "smart clip sweep failed: ${e.message}")
         }
     }
+
+    // TypeMova Phase 3.5: folder access for the panel (labels only, clips never deleted with a folder)
+    fun getFolders() = clipboardDao?.getFolders() ?: emptyList()
+
+    fun createFolder(name: String) = clipboardDao?.createFolder(name)
+
+    fun renameFolder(id: Long, name: String) = clipboardDao?.renameFolder(id, name) ?: false
+
+    fun deleteFolder(id: Long) = clipboardDao?.deleteFolder(id)
+
+    fun setClipFolder(clipId: Long, folderId: Long?) = clipboardDao?.setClipFolder(clipId, folderId)
 
     fun getHistorySize() = clipboardDao?.count() ?: 0
 
