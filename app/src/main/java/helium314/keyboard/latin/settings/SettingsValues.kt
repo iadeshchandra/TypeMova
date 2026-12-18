@@ -114,6 +114,7 @@ open class SettingsValues(
     val mShiftRecapitalizesWord: Boolean
     val mClipboardSkipSensitive: Boolean
     val mSnippetsDoubleComma: Boolean
+    val mClipboardOtpExpiryMinutes: Int
     val mDeleteSwipeEnabled: Boolean
     val mDeleteSwipeWordByWord: Boolean
     val mAutoPairSymbols: Boolean
@@ -464,6 +465,9 @@ open class SettingsValues(
         mShiftRecapitalizesWord = prefs.getBoolean(Settings.PREF_SHIFT_RECAPITALIZES_WORD, Defaults.PREF_SHIFT_RECAPITALIZES_WORD)
         mClipboardSkipSensitive = prefs.getBoolean(Settings.PREF_CLIPBOARD_SKIP_SENSITIVE, Defaults.PREF_CLIPBOARD_SKIP_SENSITIVE)
         mSnippetsDoubleComma = prefs.getBoolean(Settings.PREF_SNIPPETS_DOUBLE_COMMA, Defaults.PREF_SNIPPETS_DOUBLE_COMMA)
+        mClipboardOtpExpiryMinutes = app.typemova.keyboard.clipboard.SmartClipPolicy.sanitizeOtpExpiryMinutes(
+            prefs.getInt(Settings.PREF_CLIPBOARD_OTP_EXPIRY_MINUTES, Defaults.PREF_CLIPBOARD_OTP_EXPIRY_MINUTES)
+        )
         mDeleteSwipeEnabled = prefs.getBoolean(Settings.PREF_DELETE_SWIPE, Defaults.PREF_DELETE_SWIPE)
         mDeleteSwipeWordByWord = prefs.getBoolean(Settings.PREF_DELETE_SWIPE_WORD_BY_WORD, Defaults.PREF_DELETE_SWIPE_WORD_BY_WORD)
         mAutoPairSymbols = prefs.getBoolean(Settings.PREF_AUTO_PAIR_SYMBOLS, Defaults.PREF_AUTO_PAIR_SYMBOLS)

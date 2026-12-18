@@ -337,6 +337,35 @@
     <string name="clear_clipboard_icon_clipboard_slash">Outline clipboard with slash</string>
     <string name="clear_clipboard_icon_legacy">Classic clipboard</string>
     <string name="clipboard_pinned">Pinned</string>
+    <!-- TypeMova Phase 3.5: clipboard folders, filter chips, entity actions (English source, TODO i18n) -->
+    <string name="clipboard_filter_all">All</string>
+    <string name="clipboard_filter_text">Text</string>
+    <string name="clipboard_filter_link">Link</string>
+    <string name="clipboard_filter_image">Image</string>
+    <string name="clipboard_filter_otp">OTP</string>
+    <string name="clipboard_filter_address">Address</string>
+    <string name="clipboard_filter_phone">Phone</string>
+    <string name="clipboard_folder_unfiled">Unfiled</string>
+    <string name="clipboard_folder_new">New folder</string>
+    <string name="clipboard_folder_name_hint">Folder name</string>
+    <string name="clipboard_folder_move_title">Move to folder</string>
+    <string name="clipboard_folder_rename">Rename folder</string>
+    <string name="clipboard_folder_delete">Delete folder</string>
+    <string name="clipboard_folder_delete_summary">Clips in this folder are kept and become unfiled</string>
+    <string name="clipboard_folder_invalid_name">That folder name can\'t be used. Try a different name</string>
+    <string name="clipboard_action_folder">Folder</string>
+    <string name="clipboard_entity_call">Call</string>
+    <string name="clipboard_entity_whatsapp">WhatsApp</string>
+    <string name="clipboard_entity_open_link">Open link</string>
+    <string name="clipboard_entity_write_email">Write email</string>
+    <string name="clipboard_entity_open_maps">Open in Maps</string>
+    <string name="clipboard_entity_add_calendar">Add to calendar</string>
+    <string name="clipboard_entity_paste_code">Paste code</string>
+    <string name="clipboard_otp_expiry">One-time code expiry</string>
+    <string name="clipboard_otp_expiry_summary">If one-time codes are kept in history, they delete themselves after this time, even when pinned</string>
+    <string name="clipboard_otp_expiry_minutes">%1$d minutes</string>
+    <string name="snippets_double_comma">Open snippets with ,,</string>
+    <string name="snippets_double_comma_summary">Typing two commas at the start of a field or after a space opens the clipboard and snippets panel</string>
     <!-- Hint for clipboard search bar -->
     <string name="clipboard_search_hint">Search clips...</string>
     <!-- Text for empty clipboard state -->

@@ -503,6 +503,7 @@ class Settings private constructor() : SharedPreferences.OnSharedPreferenceChang
         const val PREF_SHIFT_RECAPITALIZES_WORD = "shift_recapitalizes_word"
         const val PREF_CLIPBOARD_SKIP_SENSITIVE = "clipboard_skip_sensitive"
         const val PREF_SNIPPETS_DOUBLE_COMMA = "snippets_double_comma"
+        const val PREF_CLIPBOARD_OTP_EXPIRY_MINUTES = "clipboard_otp_expiry_minutes"
         const val PREF_SETUP_WIZARD_DISMISSED = "setup_wizard_dismissed"
         const val PREF_OFFLINE_TEMP = "offline_temp"
         const val PREF_OFFLINE_TOP_P = "offline_top_p"

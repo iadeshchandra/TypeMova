@@ -230,6 +230,8 @@ object Defaults {
     const val PREF_CLIPBOARD_SKIP_SENSITIVE = true
     // TypeMova Phase 3: typing ",," at the start of a field or after whitespace opens the clipboard/snippets panel
     const val PREF_SNIPPETS_DOUBLE_COMMA = true
+    // TypeMova Phase 3.5: minutes a kept one-time code stays in history (1/5/15)
+    const val PREF_CLIPBOARD_OTP_EXPIRY_MINUTES = 5
     const val PREF_OFFLINE_TEMP = 0.1f  // Lower for faster, more deterministic proofreading
     const val PREF_OFFLINE_TOP_P = 0.5f  // Lower for faster token sampling
     const val PREF_OFFLINE_TOP_K = 40

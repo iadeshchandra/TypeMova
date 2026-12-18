@@ -130,6 +130,8 @@ fun PreferencesScreen(
             Settings.PREF_ENABLE_CLIPBOARD_HISTORY,
             if (clipboardHistoryEnabled) Settings.PREF_CLIPBOARD_HISTORY_RETENTION_TIME else null,
             if (clipboardHistoryEnabled) Settings.PREF_CLIPBOARD_SKIP_SENSITIVE else null,
+            if (clipboardHistoryEnabled) Settings.PREF_CLIPBOARD_OTP_EXPIRY_MINUTES else null,
+            if (clipboardHistoryEnabled) Settings.PREF_SNIPPETS_DOUBLE_COMMA else null,
             if (clipboardHistoryEnabled)
                 Settings.PREF_CLIPBOARD_HISTORY_PINNED_FIRST else null,
             if (clipboardHistoryEnabled)
@@ -314,6 +316,23 @@ fun createPreferencesSettings(context: Context) = listOf(
     Setting(context, Settings.PREF_CLIPBOARD_SKIP_SENSITIVE,
         R.string.clipboard_skip_sensitive, R.string.clipboard_skip_sensitive_summary) {
         SwitchPreference(it, Defaults.PREF_CLIPBOARD_SKIP_SENSITIVE)
+    },
+    // TypeMova Phase 3.5: how long a kept one-time code stays before it deletes itself
+    Setting(context, Settings.PREF_CLIPBOARD_OTP_EXPIRY_MINUTES,
+        R.string.clipboard_otp_expiry, R.string.clipboard_otp_expiry_summary) { setting ->
+        val ctx = LocalContext.current
+        ListPreference(
+            setting = setting,
+            items = listOf(1, 5, 15).map { minutes ->
+                ctx.getString(R.string.clipboard_otp_expiry_minutes, minutes) to minutes
+            },
+            default = Defaults.PREF_CLIPBOARD_OTP_EXPIRY_MINUTES
+        )
+    },
+    // TypeMova Phase 3.5: ",," opens the clipboard/snippets panel
+    Setting(context, Settings.PREF_SNIPPETS_DOUBLE_COMMA,
+        R.string.snippets_double_comma, R.string.snippets_double_comma_summary) {
+        SwitchPreference(it, Defaults.PREF_SNIPPETS_DOUBLE_COMMA)
     },
     Setting(context, Settings.PREF_CLIPBOARD_HISTORY_RETENTION_TIME, R.string.clipboard_history_retention) { setting ->
         val ctx = LocalContext.current
