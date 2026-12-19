@@ -19,6 +19,12 @@ import android.view.inputmethod.CorrectionInfo
 import android.view.inputmethod.EditorInfo
 import androidx.annotation.VisibleForTesting
 import app.typemova.keyboard.phonetic.PhoneticInputManager
+import app.typemova.keyboard.writing.RuleBasedFixer
+import app.typemova.keyboard.writing.WritingAction
+import app.typemova.keyboard.writing.WritingParseResult
+import app.typemova.keyboard.writing.WritingPrivacyGuard
+import app.typemova.keyboard.writing.WritingPrompts
+import app.typemova.keyboard.writing.WritingResponseParser
 import helium314.keyboard.compat.AppQuirksManager
 import helium314.keyboard.compat.isDeviceLocked
 import helium314.keyboard.event.Event
@@ -31,6 +37,7 @@ import helium314.keyboard.keyboard.KeyboardId
 import helium314.keyboard.keyboard.KeyboardLayoutSet
 import helium314.keyboard.keyboard.KeyboardSwitcher
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyCode
+import helium314.keyboard.latin.BuildConfig
 import helium314.keyboard.latin.DictionaryFacilitator
 import helium314.keyboard.latin.LastComposedWord
 import helium314.keyboard.latin.LatinIME
@@ -63,6 +70,7 @@ import helium314.keyboard.latin.utils.InputTypeUtils
 import helium314.keyboard.latin.utils.IntentUtils
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.ProofreadHelper
+import helium314.keyboard.latin.utils.ProofreadService
 import helium314.keyboard.latin.utils.RecapitalizeMode
 import helium314.keyboard.latin.utils.RecapitalizeStatus
 import helium314.keyboard.latin.utils.RevertedCorrectionHistory
@@ -725,6 +733,234 @@ class InputLogic(
         return (textBefore?.toString() ?: "") + (textAfter?.toString() ?: "")
     }
 
+    // --- TypeMova Phase 5: writing layer (privacy guard + preview-before-apply) ---
+
+    /** Classifies the current field for [WritingPrivacyGuard]; OTP-like text wins over number fields. */
+    private fun writingFieldKind(text: String): WritingPrivacyGuard.FieldKind {
+        val inputType = getCurrentInputEditorInfo()?.inputType ?: 0
+        return when {
+            InputTypeUtils.isAnyPasswordInputType(inputType) -> WritingPrivacyGuard.FieldKind.PASSWORD
+            WritingPrivacyGuard.isOtpLike(text) -> WritingPrivacyGuard.FieldKind.OTP
+            (inputType and InputType.TYPE_MASK_CLASS) == InputType.TYPE_CLASS_NUMBER ||
+                (inputType and InputType.TYPE_MASK_CLASS) == InputType.TYPE_CLASS_PHONE ->
+                WritingPrivacyGuard.FieldKind.NUMBER
+            else -> WritingPrivacyGuard.FieldKind.NORMAL
+        }
+    }
+
+    /**
+     * Privacy gate checked before any AI dispatch (proofread/translate/custom/style
+     * actions): password fields, OTP-like text and incognito mode never reach a
+     * provider, cloud or on-device. Returns false after toasting the reason.
+     */
+    private fun writingPrivacyAllows(text: String): Boolean {
+        val decision = WritingPrivacyGuard.decide(
+            writingFieldKind(text), Settings.getValues().mIncognitoModeEnabled
+        )
+        val blockedRes = when (decision) {
+            WritingPrivacyGuard.Decision.ALLOW -> return true
+            WritingPrivacyGuard.Decision.BLOCK_PASSWORD -> R.string.writing_blocked_password
+            WritingPrivacyGuard.Decision.BLOCK_OTP -> R.string.writing_blocked_otp
+            WritingPrivacyGuard.Decision.BLOCK_INCOGNITO -> R.string.writing_blocked_incognito
+        }
+        KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(blockedRes), false)
+        return false
+    }
+
+    /**
+     * Where the text went, shown on the preview strip. The offline flavor's stub
+     * ProofreadService.getProvider() always returns GROQ, so the flavor decides
+     * on-device vs cloud; only the standard flavor asks the service.
+     */
+    private fun writingDisclosure(): String {
+        if (BuildConfig.FLAVOR == "offline") {
+            return WritingPrompts.disclosure("on-device model", true)
+        }
+        val providerLabel = when (ProofreadService(mLatinIME).getProvider()) {
+            ProofreadService.AIProvider.GEMINI -> "Gemini"
+            ProofreadService.AIProvider.GROQ -> "Groq"
+            ProofreadService.AIProvider.OPENAI -> "OpenAI-compatible"
+        }
+        return WritingPrompts.disclosure(providerLabel, false)
+    }
+
+    private fun writingActionTitle(action: WritingAction): String = mLatinIME.getString(
+        when (action) {
+            WritingAction.FIX -> R.string.proofread
+            WritingAction.FORMAL -> R.string.writing_action_formal
+            WritingAction.FRIENDLY -> R.string.writing_action_friendly
+            WritingAction.SHORT -> R.string.writing_action_short
+            WritingAction.CONFIDENT -> R.string.writing_action_confident
+            WritingAction.TONE_CHECK -> R.string.writing_action_tone
+            WritingAction.TRANSLATE -> R.string.translate
+            // ELABORATE/SYNONYMS have no chip or string yet
+            else -> R.string.custom_ai_keys_title
+        }
+    )
+
+    /**
+     * Shows a writing result on the preview strip instead of inserting it.
+     * Apply re-verifies the field still holds [original] (append results are
+     * exempt: appending cannot overwrite what the user typed meanwhile), then
+     * inserts through the existing [insertCustomAiResult] path. A null/blank
+     * [applyText] disables Apply (tone check without a softer rewording,
+     * synonyms). [diffOriginal] overrides the diff baseline for previews whose
+     * text is not a replacement of [original] (tone/synonyms/append).
+     */
+    private fun showWritingResultPreview(
+        title: String,
+        original: String,
+        previewText: String,
+        applyText: String?,
+        disclosure: String,
+        showActions: Boolean,
+        hasSelection: Boolean,
+        shouldAppend: Boolean = false,
+        diffOriginal: String = if (shouldAppend) previewText else original
+    ) {
+        KeyboardSwitcher.getInstance().showWritingPreview(
+            title = title,
+            original = diffOriginal,
+            result = previewText,
+            disclosure = disclosure,
+            showActions = showActions,
+            applyEnabled = !applyText.isNullOrBlank(),
+            onApply = {
+                val textToInsert = applyText
+                KeyboardSwitcher.getInstance().hideWritingPreview()
+                if (!textToInsert.isNullOrBlank()) {
+                    if (!shouldAppend && readAiInput(hasSelection) != original) {
+                        Log.w(TAG, "Text changed while writing preview was shown, not applying")
+                        KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.ai_cancelled), true)
+                    } else {
+                        insertCustomAiResult(textToInsert, shouldAppend, hasSelection)
+                    }
+                }
+            },
+            onDiscard = {
+                KeyboardSwitcher.getInstance().hideWritingPreview()
+                KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.ai_cancelled), true)
+            },
+            onAction = { action -> runWritingAction(action, original, hasSelection) }
+        )
+    }
+
+    /**
+     * On-device rule-based fix, offered as the fallback preview when an AI
+     * proofread result is invalid, empty or cut off. No text leaves the device.
+     */
+    private fun handleWritingRuleFix(original: String, hasSelection: Boolean) {
+        val fixed = RuleBasedFixer.fix(original)
+        if (fixed.text.isBlank() || fixed.text == original) {
+            KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.writing_no_change), false)
+            return
+        }
+        showWritingResultPreview(
+            title = mLatinIME.getString(R.string.writing_rule_based_label),
+            original = original,
+            previewText = fixed.text,
+            applyText = fixed.text,
+            disclosure = mLatinIME.getString(R.string.writing_disclosure_ondevice),
+            showActions = true,
+            hasSelection = hasSelection
+        )
+    }
+
+    /** Runs a style-chip [WritingAction] on [original] and previews the parsed result. */
+    private fun runWritingAction(action: WritingAction, original: String, hasSelection: Boolean) {
+        // a second tap while the AI is working cancels it
+        if (ProofreadHelper.isOperationInProgress) {
+            ProofreadHelper.cancelCurrentOperation()
+            KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.ai_cancelled), true)
+            return
+        }
+        if (!writingPrivacyAllows(original)) return
+        KeyboardSwitcher.getInstance().hideWritingPreview()
+        val targetEditorInfo = getCurrentInputEditorInfo()
+        val targetPackage = targetEditorInfo?.packageName
+        val targetFieldId = targetEditorInfo?.fieldId
+        ProofreadHelper.customAsync(
+            mLatinIME,
+            original,
+            WritingPrompts.build(action, original, null).asOverridePrompt(),
+            hasSelection,
+            false,
+            toolbarKey = ToolbarKey.PROOFREAD,
+            onSuccess = { raw ->
+                if (!mLatinIME.isInputViewShown || !mConnection.isConnected()) {
+                    Log.w(TAG, "Input view hidden or disconnected during writing action, ignoring result")
+                    return@customAsync
+                }
+                val currentEditor = getCurrentInputEditorInfo()
+                if (currentEditor?.packageName != targetPackage || currentEditor?.fieldId != targetFieldId) {
+                    Log.w(TAG, "Target editor changed during writing action, ignoring result")
+                    return@customAsync
+                }
+                if (readAiInput(hasSelection) != original) {
+                    Log.w(TAG, "Text changed during writing action, ignoring result")
+                    KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.ai_cancelled), true)
+                    return@customAsync
+                }
+                when (val parsed = WritingResponseParser.parse(action, raw, original)) {
+                    is WritingParseResult.Text -> {
+                        if (parsed.text == original) {
+                            KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.writing_no_change), false)
+                        } else {
+                            showWritingResultPreview(
+                                title = writingActionTitle(action),
+                                original = original,
+                                previewText = parsed.text,
+                                applyText = parsed.text,
+                                disclosure = writingDisclosure(),
+                                showActions = true,
+                                hasSelection = hasSelection
+                            )
+                        }
+                    }
+                    is WritingParseResult.Tone -> {
+                        val softer = parsed.softer?.takeIf { it.isNotBlank() }
+                        val toneLine = mLatinIME.getString(R.string.writing_tone_label, parsed.tone, parsed.reads)
+                        val previewText = if (softer == null) toneLine else toneLine + "\n\n" + softer
+                        showWritingResultPreview(
+                            title = writingActionTitle(action),
+                            original = original,
+                            previewText = previewText,
+                            // Apply inserts the softer rewording; without one it stays disabled
+                            applyText = softer,
+                            disclosure = writingDisclosure(),
+                            showActions = true,
+                            hasSelection = hasSelection,
+                            diffOriginal = previewText
+                        )
+                    }
+                    is WritingParseResult.Synonyms -> {
+                        val previewText = parsed.words.joinToString(", ")
+                        showWritingResultPreview(
+                            title = writingActionTitle(action),
+                            original = original,
+                            previewText = previewText,
+                            applyText = null,
+                            disclosure = writingDisclosure(),
+                            showActions = true,
+                            hasSelection = hasSelection,
+                            diffOriginal = previewText
+                        )
+                    }
+                    is WritingParseResult.Invalid -> {
+                        Log.w(TAG, "Writing action $action returned an invalid result: ${parsed.reason}")
+                        KeyboardSwitcher.getInstance().showToast(
+                            mLatinIME.getString(R.string.ai_error_format, parsed.reason), true
+                        )
+                    }
+                }
+            },
+            onError = { errorMessage ->
+                Log.e(TAG, "Writing action error: $errorMessage")
+                KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.ai_error_format, errorMessage), true)
+            }
+        )
+    }
+
     private fun handleProofread() {
         Log.i(TAG, "handleProofread() called")
         if (ProofreadHelper.isOperationInProgress) {
@@ -734,6 +970,7 @@ class InputLogic(
         }
         val hasSelection = mConnection.hasSelection()
         val textToProofread = readAiInput(hasSelection)
+        if (!writingPrivacyAllows(textToProofread)) return
 
         mTextBeforeProofread = textToProofread
         val targetEditorInfo = getCurrentInputEditorInfo()
@@ -754,20 +991,47 @@ class InputLogic(
                     Log.w(TAG, "Target editor changed during proofread, ignoring result")
                     return@proofreadAsync
                 }
-                val textBefore = mTextBeforeProofread
-                if (proofreadText.isNotEmpty() && proofreadText != textBefore) {
-                    // the user may have typed or moved while the AI was working: don't overwrite that
-                    if (readAiInput(hasSelection) != textBefore) {
-                        Log.w(TAG, "Text changed during proofread, ignoring result")
-                        KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.ai_cancelled), true)
-                        return@proofreadAsync
+                val textBefore = mTextBeforeProofread ?: return@proofreadAsync
+                // the user may have typed or moved while the AI was working: don't overwrite that
+                if (readAiInput(hasSelection) != textBefore) {
+                    Log.w(TAG, "Text changed during proofread, ignoring result")
+                    KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.ai_cancelled), true)
+                    return@proofreadAsync
+                }
+                if (proofreadText.isBlank()) {
+                    Log.w(TAG, "Proofread returned no text, offering the on-device rule-based fix")
+                    handleWritingRuleFix(textBefore, hasSelection)
+                    return@proofreadAsync
+                }
+                if (AiResultChecks.isCutOff(proofreadText, textBefore, AiResultChecks.MIN_PROOFREAD_SHARE)) {
+                    Log.w(TAG, "Proofread result suspiciously short (${proofreadText.length} vs ${textBefore.length}), aborting replacement to prevent truncation data loss")
+                    KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.proofread_output_truncated), false)
+                    handleWritingRuleFix(textBefore, hasSelection)
+                    return@proofreadAsync
+                }
+                // preview before apply: the result replaces the text only on Apply
+                when (val parsed = WritingResponseParser.parse(WritingAction.FIX, proofreadText, textBefore)) {
+                    is WritingParseResult.Text -> {
+                        if (parsed.text == textBefore) {
+                            KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.writing_no_change), false)
+                        } else {
+                            showWritingResultPreview(
+                                title = mLatinIME.getString(R.string.proofread),
+                                original = textBefore,
+                                previewText = parsed.text,
+                                applyText = parsed.text,
+                                disclosure = writingDisclosure(),
+                                showActions = true,
+                                hasSelection = hasSelection
+                            )
+                        }
                     }
-                    if (textBefore != null && AiResultChecks.isCutOff(proofreadText, textBefore, AiResultChecks.MIN_PROOFREAD_SHARE)) {
-                        Log.w(TAG, "Proofread result suspiciously short (${proofreadText.length} vs ${textBefore.length}), aborting replacement to prevent truncation data loss")
-                        KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.proofread_output_truncated), false)
-                        return@proofreadAsync
+                    is WritingParseResult.Invalid -> {
+                        Log.w(TAG, "Proofread result invalid (${parsed.reason}), offering the on-device rule-based fix")
+                        handleWritingRuleFix(textBefore, hasSelection)
                     }
-                    insertCustomAiResult(proofreadText, false, hasSelection)
+                    // Tone/Synonyms are not valid proofread results
+                    else -> handleWritingRuleFix(textBefore, hasSelection)
                 }
             },
             onError = { errorMessage ->
@@ -785,6 +1049,7 @@ class InputLogic(
         }
         val hasSelection = mConnection.hasSelection()
         val textToTranslate = readAiInput(hasSelection)
+        if (!writingPrivacyAllows(textToTranslate)) return
 
         if (textToTranslate.isBlank()) {
             KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.translate_no_text), false)
@@ -810,22 +1075,41 @@ class InputLogic(
                     Log.w(TAG, "Target editor changed during translation, ignoring result")
                     return@translateAsync
                 }
-                val textBefore = mTextBeforeTranslate
-                if (translatedText.isNotEmpty() && translatedText != textBefore) {
-                    // the user may have typed or moved while the AI was working: don't overwrite that
-                    if (readAiInput(hasSelection) != textBefore) {
-                        Log.w(TAG, "Text changed during translation, ignoring result")
-                        KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.ai_cancelled), true)
-                        return@translateAsync
-                    }
-                    if (textBefore != null && AiResultChecks.isCutOff(translatedText, textBefore, AiResultChecks.MIN_TRANSLATION_SHARE)) {
-                        Log.w(TAG, "Translation result suspiciously short (${translatedText.length} vs ${textBefore.length}), aborting replacement to prevent truncation data loss")
-                        KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.translation_output_truncated), false)
-                        return@translateAsync
-                    }
-                    insertCustomAiResult(translatedText, false, hasSelection)
-                } else if (translatedText == textBefore) {
+                val textBefore = mTextBeforeTranslate ?: return@translateAsync
+                // the user may have typed or moved while the AI was working: don't overwrite that
+                if (readAiInput(hasSelection) != textBefore) {
+                    Log.w(TAG, "Text changed during translation, ignoring result")
+                    KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.ai_cancelled), true)
+                    return@translateAsync
+                }
+                if (translatedText == textBefore) {
                     KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.translation_unchanged), false)
+                    return@translateAsync
+                }
+                if (AiResultChecks.isCutOff(translatedText, textBefore, AiResultChecks.MIN_TRANSLATION_SHARE)) {
+                    Log.w(TAG, "Translation result suspiciously short (${translatedText.length} vs ${textBefore.length}), aborting replacement to prevent truncation data loss")
+                    KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.translation_output_truncated), false)
+                    return@translateAsync
+                }
+                // preview before apply; no style chips, they would act on the source text
+                when (val parsed = WritingResponseParser.parse(WritingAction.TRANSLATE, translatedText, textBefore)) {
+                    is WritingParseResult.Text -> showWritingResultPreview(
+                        title = mLatinIME.getString(R.string.translate),
+                        original = textBefore,
+                        previewText = parsed.text,
+                        applyText = parsed.text,
+                        disclosure = writingDisclosure(),
+                        showActions = false,
+                        hasSelection = hasSelection
+                    )
+                    is WritingParseResult.Invalid -> {
+                        Log.w(TAG, "Translation result invalid (${parsed.reason}), not applying")
+                        KeyboardSwitcher.getInstance().showToast(
+                            mLatinIME.getString(R.string.ai_error_format, parsed.reason), true
+                        )
+                    }
+                    // Tone/Synonyms are not valid translation results
+                    else -> KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.writing_empty_result), false)
                 }
             },
             onError = { errorMessage ->
@@ -3556,37 +3840,9 @@ class InputLogic(
 
         prompt = CustomAIKeyText.withInstructions(prompt, systemInstruction)
 
-        var textToProcess: String
         val hasSelection = mConnection.hasSelection()
-
-        if (hasSelection) {
-            val selectedText = mConnection.getSelectedText(0)
-            textToProcess = selectedText?.toString() ?: ""
-        } else {
-            val maxChars = 60000
-            var textBefore: CharSequence? = null
-            var textAfter: CharSequence? = null
-            try {
-                textBefore = mConnection.getTextBeforeCursor(maxChars, 0)
-            } catch (e: Exception) {
-                Log.e(TAG, "Failed to get text before cursor: $e")
-            }
-
-            try {
-                textAfter = mConnection.getTextAfterCursor(maxChars, 0)
-            } catch (e: Exception) {
-                Log.e(TAG, "Failed to get text after cursor: $e")
-                try {
-                    textAfter = mConnection.getTextAfterCursor(2048, 0)
-                } catch (e2: Exception) {
-                    Log.e(TAG, "Failed to get text after cursor (retry): $e2")
-                }
-            }
-
-            val before = textBefore?.toString() ?: ""
-            val after = textAfter?.toString() ?: ""
-            textToProcess = before + after
-        }
+        val textToProcess = readAiInput(hasSelection)
+        if (!writingPrivacyAllows(textToProcess)) return
         // the selection and the cursor are changed only when the result is inserted: some apps (e.g.
         // Nine Mail) hide the keyboard when the selection changes, which would cancel the request
 
@@ -3608,7 +3864,29 @@ class InputLogic(
                     Log.w(TAG, "Target editor changed during custom AI operation, ignoring result")
                     return@customAsync
                 }
-                insertCustomAiResult(resultText, shouldAppend, hasSelection)
+                // Custom keys preview the raw result with no parser rejection:
+                // the user's prompt defines the output, so the user judges it.
+                // Trimmed, so Apply inserts exactly what the preview showed.
+                val previewText = resultText.trim()
+                if (previewText.isEmpty()) {
+                    KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.writing_empty_result), false)
+                    return@customAsync
+                }
+                if (!shouldAppend && readAiInput(hasSelection) != textToProcess) {
+                    Log.w(TAG, "Text changed during custom AI operation, ignoring result")
+                    KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.ai_cancelled), true)
+                    return@customAsync
+                }
+                showWritingResultPreview(
+                    title = mLatinIME.getString(R.string.custom_ai_keys_title),
+                    original = textToProcess,
+                    previewText = previewText,
+                    applyText = previewText,
+                    disclosure = writingDisclosure(),
+                    showActions = false,
+                    hasSelection = hasSelection,
+                    shouldAppend = shouldAppend
+                )
             },
             onError = { errorMessage ->
                 Log.e(TAG, "Custom AI Error: $errorMessage")
