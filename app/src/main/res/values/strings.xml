@@ -1000,6 +1000,7 @@
     <string name="subtype_khipro_bn">%s (Khipro)</string>
     <string name="subtype_kothon_bn_BD">%s (Kothon phonetic)</string>
     <string name="subtype_phonetic_hi_IN">%s (Phonetic)</string>
+    <string name="subtype_assamese_as_IN">%s (Assamese phonetic)</string>
     <!-- Description for "LANGUAGE_NAME" (Compact) keyboard subtype with explicit keyboard layout -->
     <string name="subtype_generic_compact">%s (Compact)</string>
     <!-- Description for "LANGUAGE_NAME" (Phonetic) keyboard subtype with explicit keyboard layout -->

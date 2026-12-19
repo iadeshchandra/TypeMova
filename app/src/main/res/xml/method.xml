@@ -15,6 +15,7 @@
     am_ET: Amharic (Ethiopia)/amharic
     ar: Arabic/arabic
     ar: Arabic/arabic_pc
+    as_IN: Assamese (India) (Phonetic)/qwerty_assamese
     az_AZ: Azerbaijani (Azerbaijan)/qwerty
     be_BY: Belarusian (Belarus)/belarusian
     bem: Bemba/bemba # This is a preliminary keyboard layout.
@@ -244,6 +245,17 @@
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:arabic_hijai|SYMBOLS:symbols_arabic,NoShiftKey,SupportTouchPositionCorrection,EmojiCapable"
         android:isAsciiCapable="false"
+    />
+    <!-- TypeMova Assamese phonetic (chat spelling) on QWERTY. No prior as subtype;
+         distinct layout name qwerty_assamese keeps locale+layout identity unique. -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_assamese_as_IN"
+        android:subtypeId="0xa2144c10"
+        android:imeSubtypeLocale="as_IN"
+        android:languageTag="as-IN"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty_assamese,PhoneticPack=assamese,EmojiCapable"
+        android:isAsciiCapable="true"
     />
     <subtype android:icon="@drawable/ic_ime_switcher"
         android:label="@string/subtype_generic"
