@@ -60,6 +60,7 @@ class PhoneticInputManager(private val engine: PhoneticEngine) {
         fun forPackId(packId: String?): PhoneticInputManager? = when (packId) {
             KothonPack.id -> PhoneticInputManager(PhoneticEngine(KothonPack))
             HindiPack.id -> PhoneticInputManager(PhoneticEngine(HindiPack))
+            AssamesePack.id -> PhoneticInputManager(PhoneticEngine(AssamesePack))
             else -> null
         }
     }
