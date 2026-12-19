@@ -136,3 +136,8 @@ options for a developer based in **Bangladesh** and recommends an order.
   written BD-payout confirmation.
 - Donation framing: personal support vs project fund (affects platform
   choice and tax treatment — accountant's word if amounts grow).
+
+
+## Decision (2026-12-19)
+
+Owner delegated the choice. Decided order: (1) check GitHub Sponsors eligibility for Bangladesh; if eligible, Sponsors is primary (0% fee). (2) Finish Wise/Payoneer details (owner-hand, already open). (3) Open Collective as fallback/alongside. Until a channel is live and verified, no donation links, no FUNDING.yml, no personal payment details anywhere. Account creation itself is owner-hand.

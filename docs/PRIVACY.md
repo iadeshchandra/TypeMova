@@ -112,8 +112,7 @@ collects no data from anyone, children included.
 If this policy changes, the new version will be published in this file
 in the public repository, with the date updated above.
 
-Questions: <!-- TODO(owner): public contact email -->
-`TODO: add public contact email before store submission`
+Questions: iadeshchandra@gmail.com
 or open an issue at https://github.com/iadeshchandra/TypeMova/issues
 
 ---

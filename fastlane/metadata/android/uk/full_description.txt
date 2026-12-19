@@ -1,52 +1,41 @@
-LeanType - це швидка, приватна та гнучка клавіатура з відкритим вихідним кодом для Android, створена на основі AOSP та HeliBoard. Створена для плавного набору тексту, чудової ергономіки та модульної продуктивності, LeanType надає повний контроль без збору персональних даних.
+TypeMova is a free, open-source keyboard for Android. Type how you speak, in your own language — and send it how you meant it. No account, no ads, no telemetry, no paywall: every feature is free, forever.
 
-<b>🛡️ Приватність та автономна робота:</b>
+This is an early release (version 0.1.0). It is built in the open and improving quickly; please expect rough edges and tell us what breaks.
+
+<b>Type how you speak</b>
 <ul>
-  <li><b>100% Відкритий код:</b> Жодної телеметрії, реклами чи фонового стеження.</li>
-  <li><b>Захист даних:</b> Ваші натискання клавіш та інформація зберігаються лише на вашому пристрої.</li>
-  <li><b>Жодних небезпечних дозволів:</b> Працює без доступу до контактів, геопозиції чи інших вразливих дозволів.</li>
+  <li><b>Kothon (Bangla phonetic):</b> type Bangla the way you chat — <i>kemon acho</i> becomes কেমন আছো. A 1,201-word starter dictionary understands everyday chat spelling, conjuncts and mixed Bangla–English sentences.</li>
+  <li><b>Hindi phonetic:</b> type Hindi in Roman letters and get Devanagari.</li>
+  <li>More languages are planned as packs; the phonetic engine is language-generic by design.</li>
 </ul>
 
-<b>⌨️ Ергономіка та зручний набір:</b>
+<b>Send how you meant it</b>
 <ul>
-  <li><b>Неперервне введення (свайп):</b> Плавний набір жестами з налаштуванням чутливості та сліду.</li>
-  <li><b>Багатомовна підтримка:</b> Автовиправлення, підказки слів та імпорт словників з Gboard.</li>
-  <li><b>Керування курсором та редагування:</b> Проведіть по пробілу для руху курсору або використовуйте панель зі стрілками DPAD для точного виділення тексту.</li>
-  <li><b>Плаваюча клавіатура:</b> Зручне вікно з можливістю переміщення та зміни розміру без системних дозволів.</li>
-  <li><b>Режими для однієї руки та розділення:</b> Адаптовані розкладки для смартфонів, планшетів і складаних екранів.</li>
-  <li><b>Апаратні клавіатури:</b> Підтримка підказок та автокорекції для зовнішніх Bluetooth та USB клавіатур.</li>
+  <li><b>Writing layer:</b> grammar, tone and rewrite help that always shows a preview before anything is applied — your text is never changed behind your back.</li>
+  <li><b>Your choice of engine:</b> bring your own API key (Gemini, Groq, or any OpenAI-compatible provider), or run a model fully on-device (GGUF). The keyboard is complete with AI switched off.</li>
+  <li><b>Rule-based fixes</b> work locally with no AI and no network at all.</li>
 </ul>
 
-<b>🎨 Персоналізація та звуки клавіш:</b>
+<b>A clipboard that respects you</b>
 <ul>
-  <li><b>Material You та теми:</b> Динамічні системні кольори, світлі/темні теми та фонові шпалери з розмиттям.</li>
-  <li><b>Ергономіка клавіш:</b> Окреме налаштування заокруглення кутів клавіш і відстані між ними.</li>
-  <li><b>Приємний звук клацання:</b> Аудіомодуль із низькою затримкою: Cherry MX, друкарська машинка, ретро CRT та власні пакети звуків.</li>
+  <li><b>OTP care:</b> one-time codes appear as a masked chip and are auto-deleted.</li>
+  <li><b>Sensitive clips are skipped by default</b> — passwords and codes are not saved to history unless you choose otherwise.</li>
+  <li><b>Folders and entity actions:</b> organise clips, and act on what you copied (call a number, open a link, and similar).</li>
+  <li><b>Snippets:</b> one unified system for saved replies and text expansion — type <i>,,</i> to bring them up.</li>
 </ul>
 
-<b>⚡ Буфер обміну та інструменти:</b>
+<b>GIFs without giving the keyboard the internet</b>
 <ul>
-  <li><b>Розумний буфер обміну:</b> Пошук, редагування безпосередньо на панелі, закріплення та скасування видалення за 5 секунд.</li>
-  <li><b>Вбудований калькулятор:</b> Вводьте математичні вирази (наприклад, 25*4= або 150-20%=), щоб побачити відповідь у рядку підказок.</li>
-  <li><b>Розширення тексту:</b> Зручні скорочення зі змінними дати, часу та буфера обміну.</li>
-  <li><b>Підказки скриншотів:</b> Витягуйте текст або діліться свіжими знімками екрана в один дотик.</li>
-  <li><b>Модульне резервне копіювання:</b> Вибірковий експорт та імпорт розкладок, тем, словників та історії.</li>
+  <li>GIF search lives in a <b>separate plugin app</b> using your own KLIPY or GIPHY key, so the core keyboard itself does not need network access for GIFs.</li>
 </ul>
 
-<b>🧩 Модульні плагіни введення:</b>
+<b>Two flavours, your choice</b>
 <ul>
-  <li><b>Голосовий ввід:</b> Точне локальне розпізнавання мови за допомогою моделей Whisper без інтернету.</li>
-  <li><b>Рукописне введення:</b> Малювання літер та символів прямо на панелі клавіатури.</li>
-  <li><b>OCR сканування тексту:</b> Розпізнавання тексту з паперових документів або знімків екрана.</li>
-  <li><b>Переклад у клавіатурі:</b> Миттєвий переклад через автономні моделі або хмарні сервіси.</li>
+  <li><b>Standard</b> has internet permission for optional features you switch on yourself: update checks, dictionary downloads, and cloud AI with your own key. Text is sent only when you explicitly trigger an AI or GIF action, to the provider you chose. Password fields, OTPs and incognito typing are never sent.</li>
+  <li><b>Offline</b> has no internet permission at all — Android itself guarantees it cannot go online.</li>
 </ul>
 
-<b>🤖 Інструменти штучного інтелекту (За бажанням):</b>
-<ul>
-  <li><b>Перевірка тексту за запитом:</b> Виправляйте граматику, змінюйте тон або перефразовуйте речення коли потрібно.</li>
-  <li><b>Широкий вибір провайдерів:</b> Підключення до Google Gemini, Groq, OpenAI або локальних моделей (Ollama, LM Studio).</li>
-  <li><b>Власні клавіші AI:</b> Призначайте індивідуальні запити на клавіші панелі інструментів.</li>
-  <li><b>Повна прозорість:</b> Мережа використовується тільки за наявності вашого ключа API і лише за вашою прямою дією.</li>
-</ul>
+<b>Free and open source</b>
+TypeMova is licensed under the GNU GPL v3.0. It is a fork of LeanType, built on HeliBoard, OpenBoard and the AOSP LatinIME keyboard — thank you to those projects and their contributors. Development is supported by voluntary donations only; there is no premium tier and nothing is locked.
 
-Створено з ❤️ командою LeanBitLab.
+Type in your language. Your words stay yours.

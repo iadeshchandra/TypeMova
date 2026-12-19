@@ -1,52 +1,41 @@
-LeanType, AOSP ve HeliBoard temelleri üzerine inşa edilmiş; hızlı, gizlilik odaklı ve son derece özelleştirilebilir açık kaynaklı bir Android klavyesidir. Akıcı yazım, ergonomik tasarım ve modüler üretkenlik için geliştirilen LeanType, veri toplamaksızın tam denetim sunar.
+TypeMova is a free, open-source keyboard for Android. Type how you speak, in your own language — and send it how you meant it. No account, no ads, no telemetry, no paywall: every feature is free, forever.
 
-<b>🛡️ Gizlilik ve Çevrimdışı Önceliği:</b>
+This is an early release (version 0.1.0). It is built in the open and improving quickly; please expect rough edges and tell us what breaks.
+
+<b>Type how you speak</b>
 <ul>
-  <li><b>%100 Açık Kaynak:</b> Telemetri, reklam veya arka plan takibi kesinlikle yoktur.</li>
-  <li><b>Tam Veri Gizliliği:</b> Tuş vuruşlarınız ve verileriniz sadece cihazınızda kalır.</li>
-  <li><b>Sıfır İstilacı İzin:</b> Kişiler veya konum gibi hassas izinlere ihtiyaç duymaz.</li>
+  <li><b>Kothon (Bangla phonetic):</b> type Bangla the way you chat — <i>kemon acho</i> becomes কেমন আছো. A 1,201-word starter dictionary understands everyday chat spelling, conjuncts and mixed Bangla–English sentences.</li>
+  <li><b>Hindi phonetic:</b> type Hindi in Roman letters and get Devanagari.</li>
+  <li>More languages are planned as packs; the phonetic engine is language-generic by design.</li>
 </ul>
 
-<b>⌨️ Ergonomi ve Akıcı Yazım:</b>
+<b>Send how you meant it</b>
 <ul>
-  <li><b>Kaydırarak Yazma:</b> Ayarlanabilir hassasiyet ile akıcı jestle yazma desteği.</li>
-  <li><b>Çok Dilli Yazım:</b> Otomatik düzeltme, tahminler ve Gboard sözlüklerini içe aktarma.</li>
-  <li><b>İmleç Kontrolü ve Düzenleme:</b> Boşluk tuşu üzerinden imleci kaydırın veya DPAD paneliyle hassas metin seçimi yapın.</li>
-  <li><b>Kayan Klavye:</b> Ekran kaplama izni gerektirmeyen, taşınabilir ve boyutlandırılabilir yüzen klavye.</li>
-  <li><b>Tek El ve Ayrık Mod:</b> Telefonlar, katlanabilir cihazlar ve tabletler için optimize edilmiş düzenler.</li>
-  <li><b>Fiziksel Klavye Desteği:</b> Harici Bluetooth ve USB klavyelerde kelime tahminleri ve otomatik tamamlama.</li>
+  <li><b>Writing layer:</b> grammar, tone and rewrite help that always shows a preview before anything is applied — your text is never changed behind your back.</li>
+  <li><b>Your choice of engine:</b> bring your own API key (Gemini, Groq, or any OpenAI-compatible provider), or run a model fully on-device (GGUF). The keyboard is complete with AI switched off.</li>
+  <li><b>Rule-based fixes</b> work locally with no AI and no network at all.</li>
 </ul>
 
-<b>🎨 Derin Özelleştirme ve Tuş Sesleri:</b>
+<b>A clipboard that respects you</b>
 <ul>
-  <li><b>Material You ve Temalar:</b> Dinamik sistem renkleri, açık/koyu mod ve bulanık duvar kağıdı arka planı.</li>
-  <li><b>Tuş Ergonomisi:</b> Tuş köşesi yuvarlaklıkları ve boşlukları için bağımsız ayarlar.</li>
-  <li><b>Dokunsal Tuş Sesleri:</b> Cherry MX, daktilo, retro CRT gibi düşük gecikmeli ses paketleri.</li>
+  <li><b>OTP care:</b> one-time codes appear as a masked chip and are auto-deleted.</li>
+  <li><b>Sensitive clips are skipped by default</b> — passwords and codes are not saved to history unless you choose otherwise.</li>
+  <li><b>Folders and entity actions:</b> organise clips, and act on what you copied (call a number, open a link, and similar).</li>
+  <li><b>Snippets:</b> one unified system for saved replies and text expansion — type <i>,,</i> to bring them up.</li>
 </ul>
 
-<b>⚡ Pano ve Üretkenlik:</b>
+<b>GIFs without giving the keyboard the internet</b>
 <ul>
-  <li><b>Gelişmiş Pano Yöneticisi:</b> Canlı arama, araç çubuğunda düzenleme, sabitleme ve 5 saniyelik silme geri alma.</li>
-  <li><b>Satır İçi Matematik Hesabı:</b> Denklemleri doğrudan yazın (örn. 25*4= veya 150-20%=) ve sonucu öneri şeridinde görün.</li>
-  <li><b>Metin Genişletici:</b> Tarih, saat ve pano içeriğini ekleyen pratik kısayollar.</li>
-  <li><b>Ekran Görüntüsü Önerileri:</b> Çekilen ekran görüntülerinden tek dokunuşla metin ayıklayın veya paylaşın.</li>
-  <li><b>Modüler Yedekleme:</b> Düzenleri, temaları ve sözlükleri seçerek yedekleyin veya geri yükleyin.</li>
+  <li>GIF search lives in a <b>separate plugin app</b> using your own KLIPY or GIPHY key, so the core keyboard itself does not need network access for GIFs.</li>
 </ul>
 
-<b>🧩 Modüler Giriş ve Eklentiler:</b>
+<b>Two flavours, your choice</b>
 <ul>
-  <li><b>Sesle Yazma:</b> Whisper modelleriyle desteklenen, internet gerektirmeyen hassas ses tanıma.</li>
-  <li><b>El Yazısı Tanıma:</b> Karakterleri ve sembolleri doğrudan klavye alanına çizin.</li>
-  <li><b>Kamera ve Ekran OCR:</b> Dahili vizör ile basılı belgelerden doğrudan metin tarayın.</li>
-  <li><b>Dahili Çeviri:</b> Çevrimdışı modellerle veya bulut üzerinden anında çeviri yapın.</li>
+  <li><b>Standard</b> has internet permission for optional features you switch on yourself: update checks, dictionary downloads, and cloud AI with your own key. Text is sent only when you explicitly trigger an AI or GIF action, to the provider you chose. Password fields, OTPs and incognito typing are never sent.</li>
+  <li><b>Offline</b> has no internet permission at all — Android itself guarantees it cannot go online.</li>
 </ul>
 
-<b>🤖 Akıllı Yapay Zeka Araçları (Tamamen İsteğe Bağlı):</b>
-<ul>
-  <li><b>İsteğe Bağlı Düzeltme:</b> İhtiyaç duyduğunuzda dilbilgisini düzeltin veya metni yeniden ifade edin.</li>
-  <li><b>Esnek Sağlayıcılar:</b> Google Gemini, Groq, OpenAI veya yerel LLM modellerine (Ollama, LM Studio) bağlanın.</li>
-  <li><b>Özel AI Tuşları:</b> Araç çubuğuna özel komutlar içeren tuşlar tanımlayın.</li>
-  <li><b>Kesin Kullanıcı Kontrolü:</b> Ağ bağlantısı yalnızca bir API anahtarı girildiğinde ve bir işlem başlatıldığında kullanılır.</li>
-</ul>
+<b>Free and open source</b>
+TypeMova is licensed under the GNU GPL v3.0. It is a fork of LeanType, built on HeliBoard, OpenBoard and the AOSP LatinIME keyboard — thank you to those projects and their contributors. Development is supported by voluntary donations only; there is no premium tier and nothing is locked.
 
-LeanBitLab tarafından ❤️ ile geliştirildi.
+Type in your language. Your words stay yours.

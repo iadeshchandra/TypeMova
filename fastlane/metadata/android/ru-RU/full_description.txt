@@ -1,52 +1,41 @@
-LeanType - это быстрая, конфиденциальная и гибко настраиваемая клавиатура с открытым исходным кодом для Android, созданная на надежной основе AOSP и HeliBoard. Обеспечивает плавный ввод, продуманную эргономику и модульную продуктивность без сбора каких-либо данных.
+TypeMova is a free, open-source keyboard for Android. Type how you speak, in your own language — and send it how you meant it. No account, no ads, no telemetry, no paywall: every feature is free, forever.
 
-<b>🛡️ Приватность и работа оффлайн:</b>
+This is an early release (version 0.1.0). It is built in the open and improving quickly; please expect rough edges and tell us what breaks.
+
+<b>Type how you speak</b>
 <ul>
-  <li><b>100% открытый код:</b> Без телеметрии, рекламы и фонового отслеживания.</li>
-  <li><b>Полная защита данных:</b> Ваши нажатия клавиш и личные данные не покидают ваше устройство.</li>
-  <li><b>Без опасных разрешений:</b> Не требует доступа к контактам, геолокации или системным наложениям.</li>
+  <li><b>Kothon (Bangla phonetic):</b> type Bangla the way you chat — <i>kemon acho</i> becomes কেমন আছো. A 1,201-word starter dictionary understands everyday chat spelling, conjuncts and mixed Bangla–English sentences.</li>
+  <li><b>Hindi phonetic:</b> type Hindi in Roman letters and get Devanagari.</li>
+  <li>More languages are planned as packs; the phonetic engine is language-generic by design.</li>
 </ul>
 
-<b>⌨️ Эргономика и плавный ввод:</b>
+<b>Send how you meant it</b>
 <ul>
-  <li><b>Непрерывный ввод (свайп):</b> Плавный ввод жестами с настройкой чувствительности и шлейфа.</li>
-  <li><b>Многоязычный ввод:</b> Автоисправление, предиктивный ввод и импорт словарей из Gboard.</li>
-  <li><b>Трекпад и редактирование:</b> Свайп по пробелу для перемещения курсора и выделенная панель со стрелками DPAD для точной правки текста.</li>
-  <li><b>Плавающая клавиатура:</b> Перемещаемое окно с изменяемым размером для удобной многозадачности.</li>
-  <li><b>Режимы для одной руки и разделения:</b> Удобные раскладки для телефонов, планшетов и складных экранов.</li>
-  <li><b>Физические клавиатуры:</b> Поддержка автоисправления и выбора кандидатов для Bluetooth и USB клавиатур.</li>
+  <li><b>Writing layer:</b> grammar, tone and rewrite help that always shows a preview before anything is applied — your text is never changed behind your back.</li>
+  <li><b>Your choice of engine:</b> bring your own API key (Gemini, Groq, or any OpenAI-compatible provider), or run a model fully on-device (GGUF). The keyboard is complete with AI switched off.</li>
+  <li><b>Rule-based fixes</b> work locally with no AI and no network at all.</li>
 </ul>
 
-<b>🎨 Оформление и звуки клавиш:</b>
+<b>A clipboard that respects you</b>
 <ul>
-  <li><b>Material You и темы:</b> Динамические системные цвета, светлая и темная темы, фоновые обои с размытием.</li>
-  <li><b>Форма клавиш:</b> Раздельная настройка скругления углов обычных, функциональных и служебных клавиш.</li>
-  <li><b>Тактильные звуки:</b> Звуковой движок с низким откликом: Cherry MX, печатная машинка, ретро-терминал и импорт zip-паков.</li>
+  <li><b>OTP care:</b> one-time codes appear as a masked chip and are auto-deleted.</li>
+  <li><b>Sensitive clips are skipped by default</b> — passwords and codes are not saved to history unless you choose otherwise.</li>
+  <li><b>Folders and entity actions:</b> organise clips, and act on what you copied (call a number, open a link, and similar).</li>
+  <li><b>Snippets:</b> one unified system for saved replies and text expansion — type <i>,,</i> to bring them up.</li>
 </ul>
 
-<b>⚡ Буфер обмена и продуктивность:</b>
+<b>GIFs without giving the keyboard the internet</b>
 <ul>
-  <li><b>Умный буфер обмена:</b> Поиск, редактирование текста прямо на панели, закрепление и отмена удаления за 5 секунд.</li>
-  <li><b>Калькулятор в строке:</b> Вводите расчеты (например, 25*4= или 150-20%=) для мгновенного ответа в подсказках.</li>
-  <li><b>Текстовые шаблоны:</b> Быстрые сокращения с переменными даты, времени и буфера.</li>
-  <li><b>Подсказки скриншотов:</b> Извлечение текста и отправка недавних снимков экрана в один тап.</li>
-  <li><b>Модульное резервное копирование:</b> Раздельный экспорт и импорт раскладок, тем, словарей и буфера.</li>
+  <li>GIF search lives in a <b>separate plugin app</b> using your own KLIPY or GIPHY key, so the core keyboard itself does not need network access for GIFs.</li>
 </ul>
 
-<b>🧩 Модульные плагины ввода:</b>
+<b>Two flavours, your choice</b>
 <ul>
-  <li><b>Голосовой ввод:</b> Высокоточное локальное распознавание речи на базе Whisper.</li>
-  <li><b>Рукописный ввод:</b> Рисование символов и слов на сенсорной панели.</li>
-  <li><b>OCR сканер текста:</b> Распознавание печатного текста с камеры или скриншотов.</li>
-  <li><b>Перевод текста:</b> Мгновенный перевод через оффлайн-модели или облако.</li>
+  <li><b>Standard</b> has internet permission for optional features you switch on yourself: update checks, dictionary downloads, and cloud AI with your own key. Text is sent only when you explicitly trigger an AI or GIF action, to the provider you chose. Password fields, OTPs and incognito typing are never sent.</li>
+  <li><b>Offline</b> has no internet permission at all — Android itself guarantees it cannot go online.</li>
 </ul>
 
-<b>🤖 Инструменты ИИ (Полностью по выбору):</b>
-<ul>
-  <li><b>Проверка текста по запросу:</b> Исправление грамматики, смена стиля и перефразирование при необходимости.</li>
-  <li><b>Любые провайдеры:</b> Поддержка Google Gemini, Groq, OpenAI или локальных серверов (Ollama, LM Studio, LocalAI).</li>
-  <li><b>Пользовательские ИИ-кнопки:</b> Назначение собственных инструкций на панель клавиш.</li>
-  <li><b>Только явный запуск:</b> Сеть используется исключительно при указании вашего API-ключа и нажатии кнопки.</li>
-</ul>
+<b>Free and open source</b>
+TypeMova is licensed under the GNU GPL v3.0. It is a fork of LeanType, built on HeliBoard, OpenBoard and the AOSP LatinIME keyboard — thank you to those projects and their contributors. Development is supported by voluntary donations only; there is no premium tier and nothing is locked.
 
-Создано с ❤️ командой LeanBitLab.
+Type in your language. Your words stay yours.

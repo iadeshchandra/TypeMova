@@ -173,3 +173,8 @@ it later is painful and weaker.
 Owner decisions needed: (a) mark owner — individual vs SyncOps Studio;
 (b) approve agent search + filing budget once quoted; (c) confirm goods
 description scope with the agent.
+
+
+## Decision (2026-12-19)
+
+Owner delegated the choice. Decided: file as individual (Adesh Chandra) — simpler documents, lower official fees in both BD and IN; assign to SyncOps Studio later if/when the studio incorporates. Order stands: evidence pack now, Bangladesh first, India within the 6-month Paris window. Agent quote is the next owner-hand step; no filing yet.

@@ -1,1 +1,1 @@
-Приватна клавіатура з відкритим кодом, налаштуваннями та смарт-функціями
+Free, open-source keyboard. Type in your language — private by design.
