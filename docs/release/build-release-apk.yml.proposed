@@ -1,0 +1,121 @@
+# TypeMova release workflow — PROPOSED replacement for
+# .github/workflows/build-release-apk.yml
+#
+# Staged under docs/release/ because the GitHub connector cannot push
+# workflow files (App token lacks the Workflows permission). The owner
+# applies this via the GitHub web UI: edit .github/workflows/build-release-apk.yml,
+# replace its contents with this file, commit. Then delete this staged copy.
+#
+# Changes vs the inherited LeanType workflow (see docs/release/RELEASE-PLAN.md §5):
+#   - FAILS if RELEASE_KEYSTORE secret is missing (was: silently unsigned APKs)
+#   - secrets passed via env:, not interpolated into shell
+#   - keystore file renamed leantype-release.jks -> typemova-release.jks
+#   - artifact renamed LeanType-Release-APKs -> TypeMova-Release-APKs
+#   - English-only "lite" APK pair removed (no TypeMova language-pack pipeline)
+#   - Telegram post step removed (that was LeanBitLab's channel)
+#   - LeanBitLab language-pack dispatch step removed (not our repo)
+#   - SHA256SUMS.txt generated and attached to the release
+#   - guard: release-notes file for the tag must exist (script otherwise
+#     silently publishes a one-line fallback)
+# Secrets contract unchanged: RELEASE_KEYSTORE, RELEASE_KEY_ALIAS,
+# RELEASE_KEY_PASSWORD, RELEASE_STORE_PASSWORD.
+
+name: Build Release APKs
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+      - 'beta-*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # Signing is mandatory: an unsigned release APK does not install.
+      # If this fails, the four RELEASE_* secrets are not set yet
+      # (see docs/release/RELEASE-PLAN.md section 2).
+      - name: Decode Keystore
+        env:
+          RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE" ]; then
+            echo "::error::RELEASE_KEYSTORE secret is not set. Refusing to build an unsigned release."
+            exit 1
+          fi
+          echo "$RELEASE_KEYSTORE" | base64 -d > typemova-release.jks
+          {
+            echo "keyAlias=$RELEASE_KEY_ALIAS"
+            echo "keyPassword=$RELEASE_KEY_PASSWORD"
+            echo "storeFile=typemova-release.jks"
+            echo "storePassword=$RELEASE_STORE_PASSWORD"
+          } > keystore.properties
+
+      # docs/scripts/generate_release_notes.py reads
+      # docs/releasenote/release_notes_v<version>.md and silently falls back
+      # to a one-liner if it is missing. On a tag, require the real file.
+      - name: Check release notes exist
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          notes="docs/releasenote/release_notes_v${version}.md"
+          if [ ! -f "$notes" ]; then
+            echo "::error::$notes not found. Write the release notes before tagging."
+            exit 1
+          fi
+          echo "Found $notes"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build Release APKs
+        run: |
+          ./gradlew assembleStandardRelease assembleOfflineRelease
+          mkdir dist
+          mv app/build/outputs/apk/*/release/*.apk dist/
+          ls -l dist
+
+      - name: Generate checksums
+        run: |
+          cd dist
+          sha256sum *.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Generate Release Notes
+        run: python3 docs/scripts/generate_release_notes.py
+
+      - name: Upload APKs and Release Notes
+        uses: actions/upload-artifact@v4
+        with:
+          name: TypeMova-Release-APKs
+          path: |
+            dist/*.apk
+            dist/SHA256SUMS.txt
+            docs/releasenote/release_notes_v*.md
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/tags/beta-')
+        with:
+          prerelease: ${{ contains(github.ref_name, 'beta') || contains(github.ref_name, 'alpha') || contains(github.ref_name, 'rc') }}
+          body_path: docs/releasenote/release_notes_temp.md
+          files: |
+            dist/*.apk
+            dist/SHA256SUMS.txt
