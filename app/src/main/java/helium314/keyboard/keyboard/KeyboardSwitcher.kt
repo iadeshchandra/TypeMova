@@ -27,6 +27,8 @@ import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import app.typemova.keyboard.writing.WritingAction
+import app.typemova.keyboard.writing.WritingPreviewStripView
 import helium314.keyboard.compat.isDeviceLocked
 import helium314.keyboard.event.Event
 import helium314.keyboard.keyboard.KeyboardLayoutSet.KeyboardLayoutSetException
@@ -86,6 +88,7 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
     private var mSuggestionStripView: SuggestionStripView? = null
     private var mCjkCandidateStripView: CjkCandidateStripView? = null
     private var mStylePreviewStripView: StylePreviewStripView? = null
+    private var mWritingPreviewStripView: WritingPreviewStripView? = null
     private var mStripContainer: LinearLayout? = null
     private var mClipboardHistoryView: ClipboardHistoryView? = null
     private var mHandwritingView: HandwritingView? = null
@@ -516,6 +519,7 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
         mClipboardEditStripView?.visibility = View.GONE
         mOcrStripScrollView?.visibility = View.GONE
         mStylePreviewStripView?.visibility = View.GONE
+        mWritingPreviewStripView?.visibility = View.GONE
         val isCjkComposing = mLatinIME?.let { CjkInputManager.getInstance(it).isComposing } == true
         if (isCjkComposing) {
             mSuggestionStripView?.visibility = View.GONE
@@ -584,6 +588,7 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
         mClipboardEditStripView?.visibility = View.GONE
         mCjkCandidateStripView?.visibility = View.GONE
         mStylePreviewStripView?.visibility = View.GONE
+        mWritingPreviewStripView?.visibility = View.GONE
         (mEmojiTabStripScrollView ?: mEmojiTabStripView)?.visibility = View.VISIBLE
         mClipboardHistoryView?.let {
             it.animate()?.cancel()
@@ -637,6 +642,7 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
         mCjkCandidateStripView?.visibility = View.GONE
         mSuggestionStripView?.visibility = View.GONE
         mStylePreviewStripView?.visibility = View.GONE
+        mWritingPreviewStripView?.visibility = View.GONE
         mStripContainer?.visibility = getSecondaryStripVisibility()
         mClipboardStripScrollView?.let { scrollView ->
             scrollView.post { scrollView.scrollTo(0, 0) }
@@ -740,6 +746,7 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
         mClipboardStripScrollView?.visibility = View.GONE
         mClipboardEditStripView?.visibility = View.GONE
         mStylePreviewStripView?.visibility = View.GONE
+        mWritingPreviewStripView?.visibility = View.GONE
         mEmojiPalettesView?.visibility = View.GONE
         mClipboardHistoryView?.visibility = View.GONE
         mHandwritingView?.let {
@@ -778,6 +785,7 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
         mClipboardStripScrollView?.visibility = View.GONE
         mClipboardEditStripView?.visibility = View.GONE
         mStylePreviewStripView?.visibility = View.GONE
+        mWritingPreviewStripView?.visibility = View.GONE
         mEmojiPalettesView?.visibility = View.GONE
         mClipboardHistoryView?.visibility = View.GONE
         mHandwritingView?.let {
@@ -818,6 +826,7 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
         mOcrStripScrollView?.visibility = View.GONE
         mCjkCandidateStripView?.visibility = View.GONE
         mStylePreviewStripView?.visibility = View.GONE
+        mWritingPreviewStripView?.visibility = View.GONE
         mSuggestionStripView?.visibility = View.VISIBLE
         mStripContainer?.visibility = View.VISIBLE
         mOcrCameraView?.let {
@@ -872,6 +881,8 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
 
     fun showStyleStrip(targetText: String, onApply: (String) -> Unit) {
         val strip = mStylePreviewStripView ?: return
+        mWritingPreviewStripView?.visibility = View.GONE
+        mWritingPreviewStripView?.clearPreview()
         mSuggestionStripView?.visibility = View.GONE
         mCjkCandidateStripView?.visibility = View.GONE
         mClipboardStripScrollView?.visibility = View.GONE
@@ -889,6 +900,53 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
 
     fun hideStyleStrip() {
         mStylePreviewStripView?.visibility = View.GONE
+        mWritingPreviewStripView?.visibility = View.GONE
+        mWritingPreviewStripView?.clearPreview()
+        val isCjkComposing = mLatinIME?.let { CjkInputManager.getInstance(it).isComposing } == true
+        if (isCjkComposing) {
+            mSuggestionStripView?.visibility = View.GONE
+            mCjkCandidateStripView?.visibility = View.VISIBLE
+        } else {
+            mCjkCandidateStripView?.visibility = View.GONE
+            val stripVisibility = if (Settings.getValues().mToolbarMode == ToolbarMode.HIDDEN) View.GONE else View.VISIBLE
+            mSuggestionStripView?.visibility = stripVisibility
+            mSuggestionStripView?.updateToolbarButtonsActivatedState()
+        }
+    }
+
+    /**
+     * TypeMova Phase 5: shows a writing result for review before it is applied,
+     * in place of the suggestion strip (mirrors [showStyleStrip]).
+     * [applyEnabled] is false for previews with nothing insertable, e.g. a tone
+     * check without a softer rewording.
+     */
+    fun showWritingPreview(
+        title: String,
+        original: String,
+        result: String,
+        disclosure: String,
+        showActions: Boolean,
+        applyEnabled: Boolean = true,
+        onApply: () -> Unit,
+        onDiscard: () -> Unit,
+        onAction: (WritingAction) -> Unit
+    ) {
+        val strip = mWritingPreviewStripView ?: return
+        mSuggestionStripView?.visibility = View.GONE
+        mCjkCandidateStripView?.visibility = View.GONE
+        mClipboardStripScrollView?.visibility = View.GONE
+        mClipboardEditStripView?.visibility = View.GONE
+        mOcrStripScrollView?.visibility = View.GONE
+        mStylePreviewStripView?.visibility = View.GONE
+        strip.showPreview(title, original, result, disclosure, showActions, onApply, onDiscard, onAction)
+        strip.isApplyEnabled = applyEnabled
+        strip.visibility = View.VISIBLE
+        mStripContainer?.visibility = View.VISIBLE
+    }
+
+    fun hideWritingPreview() {
+        mWritingPreviewStripView?.visibility = View.GONE
+        mWritingPreviewStripView?.clearPreview()
         val isCjkComposing = mLatinIME?.let { CjkInputManager.getInstance(it).isComposing } == true
         if (isCjkComposing) {
             mSuggestionStripView?.visibility = View.GONE
@@ -1332,12 +1390,15 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
     val isShowingStyleStrip: Boolean
         get() = mStylePreviewStripView?.visibility == View.VISIBLE
 
+    val isShowingWritingPreview: Boolean
+        get() = mWritingPreviewStripView?.visibility == View.VISIBLE
+
     fun updateStripVisibility(settingsValues: SettingsValues = Settings.getValues()) {
         if (isGifPickerShowing) {
             mStripContainer?.visibility = View.GONE
             return
         }
-        if (isShowingStyleStrip) {
+        if (isShowingStyleStrip || isShowingWritingPreview) {
             mStripContainer?.visibility = View.VISIBLE
             return
         }
@@ -1452,6 +1513,7 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
         mSuggestionStripView = inputView.findViewById(R.id.suggestion_strip_view)
         mCjkCandidateStripView = inputView.findViewById(R.id.cjk_candidate_strip_view)
         mStylePreviewStripView = inputView.findViewById(R.id.style_preview_strip_view)
+        mWritingPreviewStripView = inputView.findViewById(R.id.writing_preview_strip_view)
         mStripContainer = inputView.findViewById(R.id.strip_container)
 
         prefs.registerOnSharedPreferenceChangeListener(mSuggestionStripView)

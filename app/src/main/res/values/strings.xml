@@ -2489,6 +2489,24 @@ New dictionary:
     <string name="font_style">Font Style</string>
     <string name="style_plain">Normal</string>
     <string name="style_active_indicator">Active style: %s</string>
+    <!-- TypeMova Phase 5: writing layer preview, privacy guard, style actions (English source, TODO i18n) -->
+    <string name="writing_preview_apply" tools:ignore="MissingTranslation">Apply</string>
+    <string name="writing_preview_discard" tools:ignore="MissingTranslation">Discard</string>
+    <string name="writing_blocked_password" tools:ignore="MissingTranslation">Writing help is off in password fields. Nothing was sent.</string>
+    <string name="writing_blocked_otp" tools:ignore="MissingTranslation">That looks like a one-time code, so writing help stayed off. Nothing was sent.</string>
+    <string name="writing_blocked_incognito" tools:ignore="MissingTranslation">Writing help is off in incognito mode. Nothing was sent.</string>
+    <!-- Reserved for a localized disclosure; the strip currently shows WritingPrompts.disclosure() -->
+    <string name="writing_disclosure_cloud" tools:ignore="MissingTranslation,UnusedResources">Your text was sent to %1$s to process this request.</string>
+    <string name="writing_disclosure_ondevice" tools:ignore="MissingTranslation">On-device only. Your text was not sent anywhere.</string>
+    <string name="writing_rule_based_label" tools:ignore="MissingTranslation">On-device rules (no AI)</string>
+    <string name="writing_tone_label" tools:ignore="MissingTranslation">Tone: %1$s — %2$s</string>
+    <string name="writing_action_formal" tools:ignore="MissingTranslation">Formal</string>
+    <string name="writing_action_friendly" tools:ignore="MissingTranslation">Friendly</string>
+    <string name="writing_action_short" tools:ignore="MissingTranslation">Short</string>
+    <string name="writing_action_confident" tools:ignore="MissingTranslation">Confident</string>
+    <string name="writing_action_tone" tools:ignore="MissingTranslation">Tone</string>
+    <string name="writing_no_change" tools:ignore="MissingTranslation">No change needed. Your text is already fine.</string>
+    <string name="writing_empty_result" tools:ignore="MissingTranslation">The AI returned no text. Nothing was changed.</string>
     <string name="style_active_none">None (Plain text)</string>
     <string name="voice_transcribe_while_speaking_title">Transcribe while speaking</string>
     <string name="voice_transcribe_while_speaking_summary">Shorter wait for long dictations</string>

@@ -121,4 +121,13 @@
         android:layout_height="@dimen/config_suggestions_strip_height"
         android:visibility="gone"
         style="?attr/suggestionStripViewStyle" />
+    <!-- TypeMova Phase 5: writing preview-before-apply strip. Height is
+         wrap_content (title/disclosure/result/diff/chips/buttons), unlike the
+         fixed-height strips above; it replaces the suggestion strip while shown. -->
+    <app.typemova.keyboard.writing.WritingPreviewStripView
+        android:id="@+id/writing_preview_strip_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        style="?attr/suggestionStripViewStyle" />
 </LinearLayout>
