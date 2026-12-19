@@ -2,7 +2,7 @@
 
 One engine, languages as data. A pack is a JSON file in `docs/phonetic/packs/`; the app
 ships generated Kotlin objects (`app/src/main/java/app/typemova/keyboard/phonetic/KothonPack.kt`,
-`HindiPack.kt`, produced by `docs/phonetic/tools/generate_packs.py`) so
+`HindiPack.kt`, `AssamesePack.kt`, produced by `docs/phonetic/tools/generate_packs.py`) so
 built-in packs need no runtime parser. Large maps are generated as chunked
 private functions merged with `buildMap` (JVM method-size safety). The same JSON schema is the future downloadable-pack format.
 
@@ -59,6 +59,5 @@ Copy a pack JSON, fill the tables, add dictionary/aliases from authored
 common words, add test words, regenerate with
 `python3 docs/phonetic/tools/generate_packs.py`. No engine change.
 Dictionary coverage, sourcing and ambiguous-spelling decisions are recorded
-in `DICTIONARY.md`. Wave-2 Indic
-languages (Assamese, Marathi, Nepali, Odia…) are expected to be mostly
-table work; RTL (Urdu) and non-Indic scripts need engine review first.
+in `DICTIONARY.md`. Wave-2: Assamese shipped 2026-12-19 (as_IN, 867 words) as pure
+table+dictionary work, proving the pattern; Marathi, Nepali, Odia next; RTL (Urdu) and non-Indic scripts need engine review first.

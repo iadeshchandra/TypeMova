@@ -69,3 +69,21 @@ that only usage can reveal.
   phrases, no learned-word feedback yet.
 - Guard list is judgement-curated, not frequency-measured; device testing
   with real chat sentences is the next proof.
+
+## Assamese pack (Wave-2, 2026-12-19)
+
+- 867 dictionary entries, 180 aliases, 460 English-guard words, authored
+  from Assamese language knowledge; no wordlist copied or consulted.
+- Script: Bengali-Assamese with Assamese ৰ (U+09F0) and ৱ (U+09F1);
+  Bengali র never used. Chat `x` = স/শ sound (axom অসম, xomoy সময়);
+  `khy`/`ksh` = ক্ষ, `gy` = জ্ঞ, `ch` = চ, `chh` = ছ, `w` = ৱ.
+- Decisions: `loi` = লৈ (postposition; verb লয় keyed `loy`), `xowa` = শোৱা
+  canonical for sleeping (ghumowa aliases in), `sari` = চাৰি (four) vs
+  `xari` = শাৰী, `paisa` = পাইছা vs `poisa` = পইচা, `he`/`no` are Assamese
+  (হে/নয়) so excluded from the English guard.
+- 669/867 entries differ from pure rule rendering (o/ô, শ/স/ষ, ণ/ন,
+  vowel length); every dictionary/alias/guard entry preview-checked
+  (1,507 checks, 0 fails). Mirror suite 750/750.
+- Limits: authored-common, not corpus-proven; standard (Guwahati-centric)
+  Assamese, dialect forms only via aliases; no main_as.dict bundled, so
+  enabling may show the missing-dictionary dialog (still enables, as Hindi).
