@@ -1,0 +1,8 @@
+First public release (0.1.0) — an early, open build.
+
+• Kothon Bangla phonetic (kemon acho → কেমন আছো) and Hindi phonetic
+• Smart clipboard: masked OTP chip with auto-delete, sensitive clips skipped by default, folders, entity actions
+• Snippets: saved replies and text expansion with the ,, trigger
+• Writing layer, preview before apply: your own AI key, or on-device
+• GIFs via a separate plugin app with your own key
+• Standard and fully Offline flavours. No account, ads or telemetry.

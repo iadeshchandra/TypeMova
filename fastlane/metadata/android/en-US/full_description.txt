@@ -1,52 +1,41 @@
-LeanType is a fast, privacy-focused, and highly customizable open-source keyboard for Android, built on the solid foundations of AOSP and HeliBoard. Designed for smooth typing, rich ergonomics, and modular productivity, LeanType gives you complete control over your keyboard experience with zero data tracking.
+TypeMova is a free, open-source keyboard for Android. Type how you speak, in your own language — and send it how you meant it. No account, no ads, no telemetry, no paywall: every feature is free, forever.
 
-<b>🛡️ Privacy & Offline First:</b>
+This is an early release (version 0.1.0). It is built in the open and improving quickly; please expect rough edges and tell us what breaks.
+
+<b>Type how you speak</b>
 <ul>
-  <li><b>100% Open Source:</b> No telemetry, no ads, and no background tracking.</li>
-  <li><b>Strict Data Privacy:</b> Your keystrokes and data remain entirely on your device.</li>
-  <li><b>Zero Sensitive Permissions:</b> Operates without contacts, location, or intrusive permissions.</li>
+  <li><b>Kothon (Bangla phonetic):</b> type Bangla the way you chat — <i>kemon acho</i> becomes কেমন আছো. A 1,201-word starter dictionary understands everyday chat spelling, conjuncts and mixed Bangla–English sentences.</li>
+  <li><b>Hindi phonetic:</b> type Hindi in Roman letters and get Devanagari.</li>
+  <li>More languages are planned as packs; the phonetic engine is language-generic by design.</li>
 </ul>
 
-<b>⌨️ Ergonomics & Fluid Typing:</b>
+<b>Send how you meant it</b>
 <ul>
-  <li><b>Gesture Typing:</b> Smooth swipe typing with adjustable sensitivity and preview.</li>
-  <li><b>Multilingual Support:</b> Multi-language typing with auto-correction, suggestions, and Gboard dictionary import.</li>
-  <li><b>Trackpad Cursor & Text Editing:</b> Swipe across the spacebar or use the dedicated DPAD text editing panel for precision cursor movement and selection.</li>
-  <li><b>Floating Keyboard:</b> Native, draggable, and resizable floating window for comfortable multitasking without overlay permissions.</li>
-  <li><b>One-Handed & Split Modes:</b> Optimized layouts for phones, foldables, and tablets.</li>
-  <li><b>Hardware Keyboard Support:</b> Full candidate selection and auto-correction for external Bluetooth/USB keyboards.</li>
+  <li><b>Writing layer:</b> grammar, tone and rewrite help that always shows a preview before anything is applied — your text is never changed behind your back.</li>
+  <li><b>Your choice of engine:</b> bring your own API key (Gemini, Groq, or any OpenAI-compatible provider), or run a model fully on-device (GGUF). The keyboard is complete with AI switched off.</li>
+  <li><b>Rule-based fixes</b> work locally with no AI and no network at all.</li>
 </ul>
 
-<b>🎨 Deep Customization & Sound Packs:</b>
+<b>A clipboard that respects you</b>
 <ul>
-  <li><b>Material You & Themes:</b> Dynamic system color matching, dark/light themes, and custom background wallpaper with blur.</li>
-  <li><b>Key Ergonomics:</b> Independent corner radius controls for normal, function, and action keys, plus adjustable key gaps and padding scales.</li>
-  <li><b>Tactile Key Audio:</b> Built-in low-latency sound engine featuring Cherry MX, Vintage Typewriter, Retro CRT, Soft Velvet, and custom sound pack import.</li>
+  <li><b>OTP care:</b> one-time codes appear as a masked chip and are auto-deleted.</li>
+  <li><b>Sensitive clips are skipped by default</b> — passwords and codes are not saved to history unless you choose otherwise.</li>
+  <li><b>Folders and entity actions:</b> organise clips, and act on what you copied (call a number, open a link, and similar).</li>
+  <li><b>Snippets:</b> one unified system for saved replies and text expansion — type <i>,,</i> to bring them up.</li>
 </ul>
 
-<b>⚡ Clipboard & Productivity:</b>
+<b>GIFs without giving the keyboard the internet</b>
 <ul>
-  <li><b>Smart Clipboard Manager:</b> Search clips in real-time, edit text directly in the toolbar, pin favorites, and 5-second undo for deletions.</li>
-  <li><b>Inline Math Solver:</b> Type equations directly (e.g., 25*4= or 150-20%=) for instant calculation in the suggestion strip.</li>
-  <li><b>Dynamic Text Expander:</b> Expand text shortcuts with dynamic variables like date, time, and clipboard content.</li>
-  <li><b>Screenshot Suggestions:</b> Instant 1-tap sharing and text extraction for recently captured screenshots.</li>
-  <li><b>Modular Backup & Restore:</b> Selectively export and import your layouts, themes, dictionaries, and clipboard history.</li>
+  <li>GIF search lives in a <b>separate plugin app</b> using your own KLIPY or GIPHY key, so the core keyboard itself does not need network access for GIFs.</li>
 </ul>
 
-<b>🧩 Modular Input & Plugins:</b>
+<b>Two flavours, your choice</b>
 <ul>
-  <li><b>Voice Typing:</b> Accurate on-device speech-to-text powered by Whisper models.</li>
-  <li><b>Handwriting Recognition:</b> Draw characters and symbols directly on an in-keyboard canvas.</li>
-  <li><b>Camera & Screenshot OCR:</b> Extract text from real-world documents or screenshots with an in-keyboard viewfinder.</li>
-  <li><b>In-Keyboard Translation:</b> Translate text instantly via offline models or cloud translation.</li>
+  <li><b>Standard</b> has internet permission for optional features you switch on yourself: update checks, dictionary downloads, and cloud AI with your own key. Text is sent only when you explicitly trigger an AI or GIF action, to the provider you chose. Password fields, OTPs and incognito typing are never sent.</li>
+  <li><b>Offline</b> has no internet permission at all — Android itself guarantees it cannot go online.</li>
 </ul>
 
-<b>🤖 Smart AI Tools (Completely Optional):</b>
-<ul>
-  <li><b>On-Demand Proofreading:</b> Fix grammar, adjust tone, or rephrase text when you choose to use it.</li>
-  <li><b>Flexible Providers:</b> Connect to Google Gemini, Groq, OpenAI, or self-hosted local LLMs (Ollama, LM Studio, LocalAI).</li>
-  <li><b>Custom AI Keys:</b> Program quick toolbar buttons with custom prompt instructions.</li>
-  <li><b>Fully Opt-in:</b> Network access is only used if you provide an API key and explicitly trigger an AI request.</li>
-</ul>
+<b>Free and open source</b>
+TypeMova is licensed under the GNU GPL v3.0. It is a fork of LeanType, built on HeliBoard, OpenBoard and the AOSP LatinIME keyboard — thank you to those projects and their contributors. Development is supported by voluntary donations only; there is no premium tier and nothing is locked.
 
-Built with ❤️ by LeanBitLab.
+Type in your language. Your words stay yours.
