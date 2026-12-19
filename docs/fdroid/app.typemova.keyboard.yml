@@ -1,0 +1,97 @@
+# F-Droid metadata draft for TypeMova — NOT yet submitted.
+#
+# Submission route (owner-hand, later): this file belongs in the fdroiddata
+# repository (https://gitlab.com/fdroid/fdroiddata) as
+# metadata/<applicationId>.yml, submitted as a merge request there.
+# F-Droid builds the app from source on their builders and signs it with
+# their key; nothing is uploaded by us.
+#
+# !!! APPLICATION ID DECISION (read before submitting) !!!
+# The repo has two flavours (dimension "privacy" in app/build.gradle.kts):
+#   standard -> applicationId app.typemova.keyboard         (has INTERNET)
+#   offline  -> applicationId app.typemova.keyboard.offline (no INTERNET)
+# F-Droid builds ONE flavour per metadata file, and the metadata filename
+# must equal the built APK's applicationId. This draft recommends the
+# OFFLINE flavour (see AntiFeatures assessment below), so at submission
+# time this file must be renamed to:
+#   metadata/app.typemova.keyboard.offline.yml
+# It is staged under the base name only because that is where it lives in
+# this repo's docs. If the Standard flavour is ever submitted instead, keep
+# this filename, switch the build flavour to "standard", and add the
+# NonFreeNet anti-feature described below.
+#
+# AntiFeatures assessment (2026-12-19, against main 04064f0):
+# - NonFreeNet ("promotes a non-free network service"): the Standard
+#   flavour can, only when the user pastes their own API key and taps an
+#   AI action, send text to Gemini / Groq / an OpenAI-compatible endpoint
+#   of the user's choosing; update checks and dictionary downloads also
+#   use the network. That is optional and user-configured, but F-Droid
+#   reviewers commonly still apply NonFreeNet to such builds. The GIF
+#   feature is NOT in this app: it lives in a separate plugin app
+#   (app.typemova.keyboard.gif, own INTERNET permission, user's own
+#   KLIPY/GIPHY key) which is not part of this submission.
+# - The Offline flavour has no INTERNET permission at all
+#   (app/src/standard/AndroidManifest.xml is the only manifest adding it),
+#   the cloud-AI dependency is standardImplementation-only, and the
+#   writing layer runs on-device (GGUF) or rule-based. Expected result:
+#   no anti-features. Reviewers may still ask about dormant cloud code
+#   paths in shared source; be ready to point at the flavour split.
+# - No Ads, Tracking, NonFreeAdd, NonFreeDep or KnownVuln known: no
+#   account, no telemetry, no ads, no proprietary SDKs in the offline
+#   build. NOTE for reviewers: ONNX Runtime ships prebuilt native
+#   libraries inside its AAR (upstream comment in app/build.gradle.kts);
+#   F-Droid may require the usual prebuilt-binary discussion/removal.
+# - Licence: LICENSE is the GNU GPL v3 text; source headers carry
+#   SPDX-License-Identifier: GPL-3.0-only (some AOSP-derived files
+#   Apache-2.0 AND GPL-3.0-only). LICENSE-Apache-2.0 and
+#   LICENSE-CC-BY-SA-4.0 also exist in the repo root (upstream assets);
+#   the app as distributed is GPL-3.0-only, matching NOTICE.md.
+
+Categories:
+  - Keyboard & IME
+  - Writing
+License: GPL-3.0-only
+AuthorName: SyncOps Studio
+SourceCode: https://github.com/iadeshchandra/TypeMova
+IssueTracker: https://github.com/iadeshchandra/TypeMova/issues
+# TODO(owner): set once a public privacy-policy URL exists (docs/PRIVACY.md
+# in this repo can serve via its GitHub URL after it lands on main).
+# PrivacyPolicy: https://github.com/iadeshchandra/TypeMova/blob/main/docs/PRIVACY.md
+# TODO(owner): donation link if/when one exists. No paywall, donations only.
+# Donate: <url>
+
+AutoName: TypeMova Keyboard
+
+# Name/Summary/Description are normally taken from the fastlane metadata in
+# the repo (fastlane/metadata/android/<locale>/), which F-Droid reads
+# directly — including the new bn-BD and replaced hi-IN locales. They are
+# deliberately not duplicated here.
+
+RepoType: git
+Repo: https://github.com/iadeshchandra/TypeMova.git
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 1
+    # TODO(owner): replace with the full commit SHA of the tagged release
+    # build. Placeholder below is main at drafting time (04064f0); F-Droid
+    # requires the exact commit the release was built from, ideally the
+    # commit a v0.1.0 tag points at.
+    commit: 04064f017210fc4e2f17a0e7ebdc9f3fb87b1705
+    # Builds the "offline" product flavour (assembleOfflineRelease):
+    # applicationId app.typemova.keyboard.offline, no INTERNET permission.
+    gradle:
+      - offline
+
+# No release tags exist yet, so update checking stays off. Once releases
+# are tagged (e.g. v0.1.0, v0.2.0) switch to:
+#   AutoUpdateMode: Version v%v
+#   UpdateCheckMode: Tags
+# and F-Droid will propose new builds automatically. versionCode must
+# increase with every release (currently 1 in app/build.gradle.kts);
+# AutoUpdateMode relies on the versionName/versionCode in the tagged
+# commit's build.gradle.kts.
+AutoUpdateMode: None
+UpdateCheckMode: None
+CurrentVersion: 0.1.0
+CurrentVersionCode: 1
