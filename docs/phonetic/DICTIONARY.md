@@ -105,3 +105,24 @@ that only usage can reveal.
   dictionaries bundled (missing-dictionary dialog may show on enable, as
   Hindi/Assamese); uppercase Shift tokens (T/D/N/R/L/Sh/Th/Dh) are inert
   while the engine lowercases input — dictionary carries those spellings.
+
+## Urdu + Punjabi + Gujarati packs (Wave-2 batch 2, 2026-12-20)
+
+- Urdu (ur_PK, RTL Nastaliq): 922 dictionary, 170 aliases, 444 guard, on the
+  new `arabic-abjad-v1` engine strategy (see PACK-FORMAT.md). Punjabi
+  (pa_IN, Gurmukhi): 938/170/443. Gujarati (gu_IN): 916/170/443. Authored
+  from language knowledge; no wordlist copied or consulted.
+- Urdu: dictionary decides homophone loan letters (س/ص/ث, ز/ذ/ض/ظ, ت/ط,
+  ہ/ح, خ/کھ, غ/گھ, ق/ک), hamza forms and izafat; rules never invent them.
+  Short vowels unwritten, aspirates are consonant+ھ, final nasalisation ں.
+  Unknown words get the regular abjad reading + raw roman as alternate.
+- Punjabi: tippi ਂ for `ng`; nukta letters in table (ਸ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼); addak
+  gemination has no roman token — common geminated words are dictionary
+  entries, unknown ones under-mark (known bounded gap). `.` → । danda.
+- Gujarati: no headline; z=ઝ, L=ળ dictionary-carried where chat is plain;
+  `.` → । danda.
+- Every dictionary/alias/guard entry preview-checked in the mirror sweep;
+  guard ∩ dictionary = 0 in all three packs.
+- Limits: no main_ur/main_pa/main_gu prediction dictionaries; Urdu RTL
+  composing underline/cursor and Nastaliq font rendering need device
+  verification in host apps; Shift tokens inert while engine lowercases.

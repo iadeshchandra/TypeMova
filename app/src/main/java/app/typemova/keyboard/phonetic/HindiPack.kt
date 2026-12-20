@@ -200,6 +200,8 @@ val HindiPack: PhoneticPack = PhoneticPack(
             "with", "without", "woman", "work", "world", "worried", "would", "write", "wrong",
             "year", "yes", "yesterday", "yet", "you", "young", "your", "yours", "youtube",
         ),
+    engineStrategy = "indic",
+    direction = "ltr",
 )
 
 private fun hindiDictionary1(): Map<String, String> = mapOf(

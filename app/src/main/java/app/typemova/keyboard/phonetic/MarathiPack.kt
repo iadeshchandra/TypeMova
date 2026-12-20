@@ -146,6 +146,8 @@ val MarathiPack: PhoneticPack = PhoneticPack(
             "would", "write", "wrong", "year", "yes", "yesterday", "yet", "you", "young", "your",
             "yours", "youtube",
         ),
+    engineStrategy = "indic",
+    direction = "ltr",
 )
 
 private fun marathiDictionary1(): Map<String, String> = mapOf(

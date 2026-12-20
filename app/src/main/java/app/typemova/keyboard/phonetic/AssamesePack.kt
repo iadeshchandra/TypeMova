@@ -324,6 +324,8 @@ val AssamesePack: PhoneticPack = PhoneticPack(
             "worried", "would", "write", "wrong", "year", "yes", "yesterday", "yet", "you",
             "young", "your", "yours", "youtube",
         ),
+    engineStrategy = "indic",
+    direction = "ltr",
 )
 
 private fun assameseDictionary1(): Map<String, String> = mapOf(

@@ -63,7 +63,49 @@ def _syllables(units):
         out.append(('bare', cluster, None, None))
     return out
 
+def _render_abjad(word, pack):
+    """arabic-abjad-v1 mirror of PhoneticEngine.renderAbjad — keep in lock-step."""
+    cons, vows = pack['consonants'], pack['vowels']
+    out, i, prev_nasal = [], 0, False
+    while i < len(word):
+        matched, mlen, nasal = None, 0, None
+        for length in (3, 2, 1):
+            sub = word[i:i+length]
+            if len(sub) < length:
+                continue
+            for cand in (sub, sub.lower()):
+                if cand in cons:
+                    matched, mlen = cons[cand], length; break
+                if cand in vows and cand != 'ri':
+                    independent, matra = vows[cand]
+                    if not out:
+                        matched = independent
+                    elif cand in ('e', 'ai') and i + length < len(word):
+                        matched = 'ی'
+                    else:
+                        matched = matra
+                    mlen = length
+                    if cand not in ('a', 'i', 'u'):
+                        nasal = cand in ('e', 'ai', 'o', 'au', 'ou')
+                    break
+            if matched is not None:
+                break
+        if matched is None:
+            out.append(word[i]); prev_nasal = False; i += 1
+        else:
+            if matched == cons.get('n') and prev_nasal and i + mlen == len(word):
+                matched = pack['signs']['ng']
+            out.append(matched)
+            if nasal is not None:
+                prev_nasal = nasal
+            elif matched in cons.values():
+                prev_nasal = False
+            i += mlen
+    return ''.join(out)
+
 def _render(word, pack, o_inherent_variant=False):
+    if pack.get('requiresEngine') == 'arabic-abjad-v1':
+        return _render_abjad(word, pack)
     units = _tokenize(word, pack)
     sylls = _syllables(units)
     flags = pack['flags']
@@ -134,6 +176,8 @@ def transliterate_text(text, pack):
             buf += ch
         elif ch.isdigit() and pack['flags'].get('digitsNative'):
             flush(); out.append(pack['digits'][int(ch)])
+        elif pack.get('requiresEngine') == 'arabic-abjad-v1' and ch in pack['punctuation']:
+            flush(); out.append(pack['punctuation'][ch])
         else:
             flush(); out.append(ch)
     flush()

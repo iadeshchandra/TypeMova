@@ -145,6 +145,8 @@ val KothonPack: PhoneticPack = PhoneticPack(
             "worried", "would", "write", "wrong", "year", "yes", "yesterday", "yet", "you",
             "young", "your", "yours", "youtube",
         ),
+    engineStrategy = "indic",
+    direction = "ltr",
 )
 
 private fun kothonDictionary1(): Map<String, String> = mapOf(

@@ -62,6 +62,7 @@
     gaa: Ga/ga # This is a preliminary keyboard layout.
     gl_ES: Galician (Spain)/qwerty+
     gu: Gujarati/gujarati
+    gu_IN: Gujarati (India) (Phonetic)/qwerty_gujarati
     ha: Hausa/hausa # This is a preliminary keyboard layout.
     hi: Hindi/hindi
     hi: Hindi/hindi_compact
@@ -110,6 +111,7 @@
     ne_NP: Nepali (Nepal) Traditional/nepali_traditional
     nl: Dutch/qwerty
     nl_BE: Dutch (Belgium)/azerty
+    pa_IN: Punjabi (India) (Phonetic)/qwerty_punjabi
     pl: Polish/qwerty
     pms: Piedmontese/qwerty
     pt_BR: Portuguese (Brazil)/qwerty
@@ -139,6 +141,7 @@
     ur_PK: Urdu Pakistan
     uk: Ukrainian/ukrainian
     uk: Ukrainian (Extended)/ukrainian_extended
+    ur_PK: Urdu (Pakistan) (Phonetic)/qwerty_urdu
     uz_UZ: Uzbek (Uzbekistan)/uzbek # This is a preliminary keyboard layout.
     vi: Vietnamese/qwerty
     yo: Yoruba/yoruba
@@ -158,6 +161,18 @@
         android:supportsSwitchingToNextInputMethod="true"
         android:supportsInlineSuggestions="true"
         tools:targetApi="r">
+    <!-- TypeMova Punjabi phonetic (chat spelling) on QWERTY. Distinct layout
+         name qwerty_punjabi keeps locale+layout identity unique. Gesture typing is
+         off on phonetic subtypes (InputLogic batch-input guard, inherited). -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_punjabi_pa_IN"
+        android:subtypeId="0xa2144c14"
+        android:imeSubtypeLocale="pa_IN"
+        android:languageTag="pa-IN"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty_punjabi,PhoneticPack=punjabi,EmojiCapable"
+        android:isAsciiCapable="true"
+    />
     <subtype android:icon="@drawable/ic_ime_switcher"
         android:label="@string/subtype_en_US"
         android:subtypeId="0xc9194f98"
@@ -656,6 +671,18 @@
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:gujarati,EmojiCapable"
         android:isAsciiCapable="false"
+    />
+    <!-- TypeMova Gujarati phonetic (chat spelling) on QWERTY. Distinct layout
+         name qwerty_gujarati keeps locale+layout identity unique. Gesture typing is
+         off on phonetic subtypes (InputLogic batch-input guard, inherited). -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_gujarati_gu_IN"
+        android:subtypeId="0xa2144c15"
+        android:imeSubtypeLocale="gu_IN"
+        android:languageTag="gu-IN"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty_gujarati,PhoneticPack=gujarati,EmojiCapable"
+        android:isAsciiCapable="true"
     />
     <subtype android:icon="@drawable/ic_ime_switcher"
         android:label="@string/subtype_generic"
@@ -1441,6 +1468,18 @@
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:urdu|SYMBOLS:symbols_arabic,EmojiCapable"
         android:isAsciiCapable="false"
+    />
+    <!-- TypeMova Urdu phonetic (chat spelling) on QWERTY. Distinct layout
+         name qwerty_urdu keeps locale+layout identity unique. Gesture typing is
+         off on phonetic subtypes (InputLogic batch-input guard, inherited). -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_urdu_ur_PK"
+        android:subtypeId="0xa2144c13"
+        android:imeSubtypeLocale="ur_PK"
+        android:languageTag="ur-PK"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty_urdu,PhoneticPack=urdu,EmojiCapable"
+        android:isAsciiCapable="true"
     />
     <!-- This Uzbek keyboard is a preliminary layout.
            This isn't based on the final specification. -->

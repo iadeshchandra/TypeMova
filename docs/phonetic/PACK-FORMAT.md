@@ -1,7 +1,7 @@
 # TypeMova phonetic pack format
 
 One engine, languages as data. A pack is a JSON file in `docs/phonetic/packs/`; the app
-ships generated Kotlin objects (<!-- wave2:objects -->`KothonPack.kt`, `HindiPack.kt`, `AssamesePack.kt`, `NepaliPack.kt`, `MarathiPack.kt`<!-- /wave2:objects --> in `app/src/main/java/app/typemova/keyboard/phonetic/`, produced by `docs/phonetic/tools/generate_packs.py`) so
+ships generated Kotlin objects (<!-- wave2:objects -->`KothonPack.kt`, `HindiPack.kt`, `AssamesePack.kt`, `NepaliPack.kt`, `MarathiPack.kt`, `UrduPack.kt`, `PunjabiPack.kt`, `GujaratiPack.kt`<!-- /wave2:objects --> in `app/src/main/java/app/typemova/keyboard/phonetic/`, produced by `docs/phonetic/tools/generate_packs.py`) so
 built-in packs need no runtime parser. Large maps are generated as chunked
 private functions merged with `buildMap` (JVM method-size safety). The same JSON schema is the future downloadable-pack format.
 
@@ -34,6 +34,8 @@ common words, and alternates surface as candidates — never hidden rewrites.
 | `dictionary` | Authored common words: roman → native. Decides ambiguous spellings. |
 | `aliases` | Chat spellings → canonical roman (`kmon` → `kemon`, `valo` → `bhalo`). |
 | `englishGuard` | English words that stay English in mixed typing. **Heuristic** — a guard list, not language detection; the transliteration is still offered as a candidate. |
+| `requiresEngine` | Optional. Absent = Indic virama/matra strategy. `"arabic-abjad-v1"` (Urdu) selects the abjad strategy; generated as `engineStrategy`. |
+| `direction` | Optional. `"rtl"` for Urdu, else `"ltr"`. Native text is always emitted in logical order. |
 
 ## Engine semantics (shared Indic logic, not per-language code)
 
@@ -49,6 +51,14 @@ common words, and alternates surface as candidates — never hidden rewrites.
    last candidate. Dictionary therefore wins over rules, and a guard word
    must never also be a dictionary key in the same pack.
 5. **WYSIWYG:** preview is candidate #1; commit returns exactly the preview.
+6. **arabic-abjad-v1 (Urdu):** same lookup order; the rule path emits letters only —
+   short a/i/u unwritten (initial carrier ا), long vowels positional
+   (aa=ا, ee/ii=ی, oo/uu/o/au/ou=و, e/ai=ے final / ی medial, initial آ/ای/او/اے),
+   aspirates are consonant+ھ digraphs from the table, word-final -n after a vowel
+   nasalises to ں, pronounced `ng` stays نگ. Rules never invent hamza (ء ؤ ئ),
+   izafat, or homophone loan letters (ص ث ذ ض ظ ط ح) — dictionary decides those.
+   Punctuation maps on commit (. → ۔, ? → ؟, , → ،, ; → ؛). Logical order only;
+   the platform shaper joins, Android bidi owns visual order.
 6. Incremental `Session` recomputes preview per keystroke from the roman
    buffer, so backspace and mid-word edits stay consistent.
 
@@ -58,4 +68,4 @@ Copy a pack JSON, fill the tables, add dictionary/aliases from authored
 common words, add test words, regenerate with
 `python3 docs/phonetic/tools/generate_packs.py`. No engine change.
 Dictionary coverage, sourcing and ambiguous-spelling decisions are recorded
-in `DICTIONARY.md`. <!-- wave2:status -->Wave-2 shipped so far: Assamese (2026-12-19), then Nepali, Marathi (2026-12-20, cumulative batches). Urdu runs on the `arabic-abjad-v1` strategy (below); all other Wave-2 packs are pure table+dictionary work on the Indic engine.<!-- /wave2:status -->
+in `DICTIONARY.md`. <!-- wave2:status -->Wave-2 shipped so far: Assamese (2026-12-19), then Nepali, Marathi, Urdu, Punjabi, Gujarati (2026-12-20, cumulative batches). Urdu runs on the `arabic-abjad-v1` strategy (below); all other Wave-2 packs are pure table+dictionary work on the Indic engine.<!-- /wave2:status -->

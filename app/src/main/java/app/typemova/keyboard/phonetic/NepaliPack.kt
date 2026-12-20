@@ -262,6 +262,8 @@ val NepaliPack: PhoneticPack = PhoneticPack(
             "wind", "winter", "wish", "with", "without", "woman", "work", "world", "worried",
             "would", "write", "wrong", "year", "yes", "yesterday", "yet", "you", "young", "your",
         ),
+    engineStrategy = "indic",
+    direction = "ltr",
 )
 
 private fun nepaliDictionary1(): Map<String, String> = mapOf(

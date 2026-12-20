@@ -108,7 +108,7 @@ object Constants {
             /** The subtype extra value used to specify the combining rules. */
             const val COMBINING_RULES = "CombiningRules"
 
-            /** TypeMova: phonetic pack id for transliteration subtypes (kothon, hindi, assamese, nepali, marathi). */
+            /** TypeMova: phonetic pack id for transliteration subtypes (kothon, hindi, assamese, nepali, marathi, urdu, punjabi, gujarati). */
             const val PHONETIC_PACK = "PhoneticPack"
 
             /** Overrides the general popup order setting */

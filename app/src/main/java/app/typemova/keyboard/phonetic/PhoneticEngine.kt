@@ -74,6 +74,11 @@ class PhoneticEngine(val pack: PhoneticPack) {
                     flush()
                     out.append(pack.digits[ch - '0'])
                 }
+                pack.engineStrategy == "arabic-abjad-v1" && ch.toString() in pack.punctuation -> {
+                    // Urdu punctuation on commit (. -> ۔, ? -> ؟, , -> ،, ; -> ؛).
+                    flush()
+                    out.append(pack.punctuation.getValue(ch.toString()))
+                }
                 else -> {
                     flush()
                     out.append(ch)
@@ -186,7 +191,75 @@ class PhoneticEngine(val pack: PhoneticPack) {
         return out
     }
 
-    private fun render(word: String, oInherentVariant: Boolean = false): String {
+    private fun render(word: String, oInherentVariant: Boolean = false): String =
+        if (pack.engineStrategy == "arabic-abjad-v1") renderAbjad(word)
+        else renderIndic(word, oInherentVariant)
+
+    /**
+     * arabic-abjad-v1 (Urdu): emit logical-order letters only; the platform
+     * shaper joins them and non-joiners break joining naturally. Short a/i/u
+     * are unwritten except word-initially (carrier ا); long vowels are
+     * positional letters (aa=ا, ee/ii=ی, oo/uu/o/au/ou=و, e/ai=ے final /
+     * ی medial, initial carrier forms from the pack's vowel pairs);
+     * aspirates already include ھ in the consonant table. Word-final -n
+     * after a vowel nasalises to ں; pronounced ng stays نگ. Rules never
+     * invent hamza forms, izafat, or homophone loan letters (ص ث ذ ض ظ ط ح):
+     * those are dictionary-only. Unknown words get this regular reading as
+     * candidate #1 with raw roman still offered — never a silent invention.
+     */
+    private fun renderAbjad(word: String): String {
+        val out = StringBuilder()
+        var i = 0
+        var prevNasalVowel = false
+        while (i < word.length) {
+            var matched: String? = null
+            var matchedLength = 0
+            var matchedNasalVowel: Boolean? = null
+            for (length in 3 downTo 1) {
+                if (i + length > word.length) continue
+                val sub = word.substring(i, i + length)
+                for (cand in listOf(sub, sub.lowercase())) {
+                    pack.consonants[cand]?.let { matched = it; matchedLength = length }
+                    if (matched == null && cand != "ri") {
+                        pack.vowels[cand]?.let { forms ->
+                            val isInitial = out.isEmpty()
+                            val isFinal = i + length == word.length
+                            matched = when {
+                                isInitial -> forms.independent
+                                (cand == "e" || cand == "ai") && !isFinal -> "ی"
+                                else -> forms.matra
+                            }
+                            matchedLength = length
+                            // Nasalisation follows e/ai/o/au/ou (mein, hain, gaaon),
+                            // never aa (farmaan فرمان) and short a/i/u do not reset it.
+                            if (cand !in setOf("a", "i", "u")) {
+                                matchedNasalVowel = cand in setOf("e", "ai", "o", "au", "ou")
+                            }
+                        }
+                    }
+                    if (matched != null) break
+                }
+                if (matched != null) break
+            }
+            val text = matched
+            if (text == null) {
+                out.append(word[i])
+                prevNasalVowel = false
+                i++
+            } else {
+                val isFinalN = text == pack.consonants["n"] && prevNasalVowel &&
+                    i + matchedLength == word.length
+                out.append(if (isFinalN) pack.signs.getValue("ng") else text)
+                val nasal = matchedNasalVowel
+                if (nasal != null) prevNasalVowel = nasal
+                else if (text in pack.consonants.values) prevNasalVowel = false
+                i += matchedLength
+            }
+        }
+        return out.toString()
+    }
+
+    private fun renderIndic(word: String, oInherentVariant: Boolean = false): String {
         val sylls = syllables(tokenize(word))
         val out = StringBuilder()
         sylls.forEachIndexed { idx, syll ->

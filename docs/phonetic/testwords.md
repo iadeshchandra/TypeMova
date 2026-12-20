@@ -618,3 +618,309 @@ Sentences: `moi bhal asu` → মই ভাল আছোঁ; `tumi kenekuwa asa`
 | tu udya yetos | तू उद्या येतोस |
 | mala pani pahije | मला पाणी पाहिजे |
 | dhanyavaad mitra | धन्यवाद मित्र |
+
+## Urdu (ur_PK) — Wave-2 batch 2
+
+| Type | Get |
+|---|---|
+| kya haal hai | کیا حال ہے |
+| mera naam | میرا نام |
+| aap kaise hain | آپ کیسے ہیں |
+| mujhe nahi pata | مجھے نہیں پتا |
+| bahut shukriya | بہت شکریہ |
+| kal milte hain | کل ملتے ہیں |
+| ghar jana hai | گھر جانا ہے |
+| khana khaya | کھانا کھایا |
+| paani pio | پانی پیو |
+| theek hai | ٹھیک ہے |
+| aadha | آدھا |
+| aao | آؤ |
+| aaye | آئے |
+| akela | اکیلا |
+| anda | انڈا |
+| baad | بعد |
+| bachpan | بچپن |
+| baitha | بیٹھا |
+| bandar | بندر |
+| batakh | بطخ |
+| beej | بیج |
+| bhara | بھرا |
+| bhoola | بھولا |
+| biwi | بیوی |
+| burhapa | بڑھاپا |
+| chahna | چاہنا |
+| chalta | چلتا |
+| chehra | چہرہ |
+| chupa | چھپا |
+| daftar | دفتر |
+| degchi | دیگچی |
+| deti | دیتی |
+| diya | دیا |
+| dulhan | دلہن |
+| fasl | فصل |
+| ganda | گندا |
+| gham | غم |
+| girna | گرنا |
+| haarna | ہارنا |
+| halka | ہلکا |
+| hasta | ہنستا |
+| humein | ہمیں |
+| islamabad | اسلام‌آباد |
+| jaldi | جلدی |
+| jawani | جوانی |
+| jhoot | جھوٹ |
+| kaam | کام |
+| kaisa | کیسا |
+| kandha | کندھا |
+| karti | کرتی |
+| khajoor | کھجور |
+| khat | خط |
+| khelo | کھیلو |
+| khuda | خدا |
+| kisi | کسی |
+| kurta | کرتا |
+| lagta | لگتا |
+| lehsun | لہسن |
+| liya | لیا |
+| maattha | ماتھا |
+| makkhan | مکھن |
+| mareez | مریض |
+| mazdoor | مزدور |
+| mili | ملی |
+| mohalla | محلہ |
+| munh | منہ |
+| nabi | نبی |
+| nana | نانا |
+| naya | نیا |
+| paanchwa | پانچواں |
+| pakadna | پکڑنا |
+| parhai | پڑھائی |
+| patta | پتہ |
+| pehla | پہلا |
+| poocha | پوچھا |
+| pyar | پیار |
+| raho | رہو |
+| rehti | رہتی |
+| ruko | رکو |
+| sach | سچ |
+| sakna | سکنا |
+| samjho | سمجھو |
+| seb | سیب |
+| shaitan | شیطان |
+| sikhana | سکھانا |
+| somwaar | سوموار |
+| sunehra | سنہرا |
+| tab | تب |
+| teen | تین |
+| thi | تھی |
+
+## Punjabi (pa_IN) — Wave-2 batch 2
+
+| Type | Get |
+|---|---|
+| sat sri akal | ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ |
+| tusi kidan ho | ਤੁਸੀਂ ਕਿੱਦਾਂ ਹੋ |
+| mera naam | ਮੇਰਾ ਨਾਮ |
+| menu nahi pata | ਮੈਨੂੰ ਨਹੀਂ ਪਤਾ |
+| bahut dhanvaad | ਬਹੁਤ ਧੰਨਵਾਦ |
+| kal milde han | ਕੱਲ੍ਹ ਮਿਲਦੇ ਹਾਂ |
+| ghar jana hai | ਘਰ ਜਾਣਾ ਹੈ |
+| khana khada | ਖਾਣਾ ਖਾਧਾ |
+| paani pio | ਪਾਣੀ ਪੀਓ |
+| theek hai | ਠੀਕ ਹੈ |
+| aadmi | ਆਦਮੀ |
+| adhyapak | ਅਧਿਆਪਕ |
+| allah | ਅੱਲ੍ਹਾ |
+| ardaas | ਅਰਦਾਸ |
+| aundi | ਆਉਂਦੀ |
+| badhiya | ਵਧੀਆ |
+| bakra | ਬੱਕਰਾ |
+| bannheya | ਬੰਨ੍ਹਿਆ |
+| beej | ਬੀਜ |
+| bhejya | ਭੇਜਿਆ |
+| bilkul | ਬਿਲਕੁਲ |
+| bolya | ਬੋਲਿਆ |
+| chabi | ਚਾਬੀ |
+| chalana | ਚਲਾਉਣਾ |
+| chandigarh | ਚੰਡੀਗੜ੍ਹ |
+| chhadna | ਛੱਡਣਾ |
+| chukna | ਚੁੱਕਣਾ |
+| daftar | ਦਫ਼ਤਰ |
+| dastar | ਦਸਤਾਰ |
+| denda | ਦਿੰਦਾ |
+| diggna | ਡਿੱਗਣਾ |
+| duja | ਦੂਜਾ |
+| fakhr | ਫ਼ਖ਼ਰ |
+| gali | ਗਲੀ |
+| gayi | ਗਈ |
+| gobhi | ਗੋਭੀ |
+| haathi | ਹਾਥੀ |
+| han | ਹਾਂ |
+| hath | ਹੱਥ |
+| hun | ਹੁਣ |
+| jaan | ਜਾਂ |
+| jande | ਜਾਂਦੇ |
+| jeebh | ਜੀਭ |
+| jit | ਜਿੱਤ |
+| kahani | ਕਹਾਣੀ |
+| kandh | ਕੰਧ |
+| karega | ਕਰੇਗਾ |
+| kebab | ਕਬਾਬ |
+| khaas | ਖ਼ਾਸ |
+| kharbooja | ਖਰਬੂਜ਼ਾ |
+| kheldi | ਖੇਡਦੀ |
+| khulna | ਖੁੱਲ੍ਹਣਾ |
+| kinni | ਕਿੰਨੀ |
+| kooda | ਕੂੜਾ |
+| laal | ਲਾਲ |
+| lakad | ਲੱਕੜ |
+| lekin | ਲੇਕਿਨ |
+| likhya | ਲਿਖਿਆ |
+| maaf | ਮਾਫ਼ |
+| main | ਮੈਂ |
+| mangna | ਮੰਗਣਾ |
+| masroof | ਮਸਰੂਫ਼ |
+| menu | ਮੈਨੂੰ |
+| mirch | ਮਿਰਚ |
+| mor | ਮੋਰ |
+| naal | ਨਾਲ |
+| namaste | ਨਮਸਤੇ |
+| nau | ਨੌਂ |
+| nimbu | ਨਿੰਬੂ |
+| paijama | ਪਜਾਮਾ |
+| panjah | ਪੰਜਾਹ |
+| parivar | ਪਰਿਵਾਰ |
+| paya | ਪਾਇਆ |
+| phadna | ਫੜਨਾ |
+| puchna | ਪੁੱਛਣਾ |
+| pyar | ਪਿਆਰ |
+| rakho | ਰੱਖੋ |
+| rondi | ਰੋਂਦੀ |
+| saaf | ਸਾਫ਼ |
+| safa | ਸਫ਼ਾ |
+| salwar | ਸਲਵਾਰ |
+| sangat | ਸੰਗਤ |
+| sau | ਸੌ |
+| sham | ਸ਼ਾਮ |
+| shuru | ਸ਼ੁਰੂ |
+| soch | ਸੋਚ |
+| sonda | ਸੌਂਦਾ |
+| sunya | ਸੁਣਿਆ |
+| talwaar | ਤਲਵਾਰ |
+| teekha | ਤਿੱਖਾ |
+
+## Gujarati (gu_IN) — Wave-2 batch 2
+
+| Type | Get |
+|---|---|
+| kem cho | કેમ છો |
+| maru naam | મારું નામ |
+| mane nahi khabar | મને નહીં ખબર |
+| khub aabhar | ખૂબ આભાર |
+| kaale maliye | કાલે મળીએ |
+| ghar javu chhe | ઘર જવું છે |
+| khavanu khadhu | ખાવાનું ખાધું |
+| pani pio | પાણી પીઓ |
+| barabar chhe | બરાબર છે |
+| tame kyaan cho | તમે ક્યાં છો |
+| aabhar | આભાર |
+| aapvu | આપવું |
+| aavtikaal | આવતીકાલ |
+| ajeeb | અજીબ |
+| ane | અને |
+| badhi | બધી |
+| banavu | બનાવું |
+| barabar | બરાબર |
+| bethi | બેઠી |
+| bhanvanu | ભણવાનું |
+| bhul | ભૂલ |
+| bolvu | બોલવું |
+| chale | ચાલે |
+| char | ચાર |
+| chhodvu | છોડવું |
+| chulo | ચૂલો |
+| dardi | દર્દી |
+| dharm | ધર્મ |
+| diwali | દિવાળી |
+| dupatto | દુપટ્ટો |
+| farsh | ફર્શ |
+| game | ગમે |
+| gaya | ગયા |
+| ghetu | ઘેટું |
+| guruvar | ગુરુવાર |
+| halwo | હલવો |
+| hathiyar | હથિયાર |
+| ichchhu | ઈચ્છું |
+| jaldi | જલ્દી |
+| jau | જાઉં |
+| jhumku | ઝૂમખું |
+| jove | જોવે |
+| kaan | કાન |
+| kaho | કહો |
+| kanya | કન્યા |
+| karu | કરું |
+| kela | કેળાં |
+| khabho | ખભો |
+| kharidyu | ખરીદ્યું |
+| kholu | ખોલું |
+| kidi | કીડી |
+| kuvo | કૂવો |
+| lagyu | લાગ્યું |
+| lassi | લસ્સી |
+| limbu | લીંબુ |
+| maaryu | માર્યું |
+| makkhan | માખણ |
+| mandir | મંદિર |
+| mari | મારી |
+| maut | મોત |
+| mokalvu | મોકલવું |
+| mukyu | મૂક્યું |
+| nahayo | નહાયો |
+| naraaz | નારાજ |
+| neta | નેતા |
+| ordo | ઓરડો |
+| padvu | પડવું |
+| pakdyu | પકડ્યું |
+| parantu | પરંતુ |
+| patthar | પથ્થર |
+| piu | પીઉં |
+| puchhvu | પૂછવું |
+| radu | રડું |
+| ramo | રમો |
+| rokavu | રોકાવું |
+| saat | સાત |
+| salwar | સલવાર |
+| samje | સમજે |
+| sapnu | સપનું |
+| shake | શકે |
+| shikhavyu | શીખવ્યું |
+| shukravar | શુક્રવાર |
+| sue | સૂએ |
+| suvu | સૂવું |
+| tamari | તમારી |
+| tari | તારી |
+| thi | થી |
+| triju | ત્રીજું |
+| undhiyu | ઊંધિયું |
+| uthyo | ઉઠ્યો |
+
+### Urdu arabic-abjad-v1 rule path (unknown words, regular reading)
+
+| Type | Get |
+|---|---|
+| mazaar | مزار |
+| dildaar | دلدار |
+| shabnam | شبنم |
+| gulzaar | گلزار |
+| bahaar | بہار |
+| farmaan | فرمان |
+| bhaari | بھار |
+| thaalee | تھالی |
+| aazaad | آزاد |
+| eemaan | ایمان |
+| kise | کسے |
+| khaamosh | کھاموش |
+| kya haal hai? | کیا حال ہے؟ |
+| theek hai, shukriya. | ٹھیک ہے، شکریہ۔ |
+
+Rules never invent hamza/izafat/homophone loan letters; `bhaari` shows the honest regular reading (short i unwritten) — بھاری is typed bhaaree or dictionary-carried.

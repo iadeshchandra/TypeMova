@@ -99,8 +99,12 @@ class InputLogic(
 
     private var mLastComposedWord: LastComposedWord = LastComposedWord.NOT_A_COMPOSED_WORD
     private val mWordComposer = WordComposer()
-    // TypeMova phonetic (Kothon/Hindi): non-null only on PhoneticPack subtypes.
+    // TypeMova phonetic: non-null only on PhoneticPack subtypes.
     // The roman buffer stays in mWordComposer; display/commit text is the engine preview.
+    // RTL packs (Urdu) emit logical-order text; composing/commit pass it verbatim to
+    // setComposingText/commitText, so Android bidi shaping owns visual order and the
+    // cursor sits at the logical end. No reversal anywhere in this path — device
+    // verification of the composing underline/cursor in host apps is still owed.
     private var mPhoneticManager: PhoneticInputManager? = null
     private val mConnection = RichInputConnection(mLatinIME)
     private val mRecapitalizeStatus = RecapitalizeStatus()
