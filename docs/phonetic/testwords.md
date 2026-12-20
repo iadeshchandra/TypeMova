@@ -415,3 +415,206 @@ check, and incremental per-keystroke session checks.
 | mobile | mobile |
 
 Sentences: `moi bhal asu` → মই ভাল আছোঁ; `tumi kenekuwa asa` → তুমি কেনেকুৱা আছা; `moi online asu` → মই online আছোঁ; `aji bihu` → আজি বিহু; `2026` → ২০২৬; `moi ghorot asu` → মই ঘৰত আছোঁ; `apuni kot ase` → আপুনি ক'ত আছে
+
+## Nepali (ne_NP) — Wave-2 batch 1
+
+| Type | Get |
+|---|---|
+| namaste | नमस्ते |
+| mero | मेरो |
+| naam | नाम |
+| kasto | कस्तो |
+| chha | छ |
+| sanchai | सन्चै |
+| thik | ठीक |
+| dhanyabad | धन्यवाद |
+| tapai | तपाईं |
+| timi | तिमी |
+| hami | हामी |
+| nepal | नेपाल |
+| kathmandu | काठमाडौं |
+| pokhara | पोखरा |
+| aaja | आज |
+| bholi | भोलि |
+| hijo | हिजो |
+| ahile | अहिले |
+| ghar | घर |
+| pani | पानी |
+| khana | खाना |
+| bhat | भात |
+| chiya | चिया |
+| sathi | साथी |
+| aama | आमा |
+| buba | बुबा |
+| ramro | राम्रो |
+| thulo | ठूलो |
+| sano | सानो |
+| dherai | धेरै |
+| thorai | थोरै |
+| maya | माया |
+| khusi | खुसी |
+| garchhu | गर्छु |
+| garchha | गर्छ |
+| garnuhunchha | गर्नुहुन्छ |
+| garyo | गर्यो |
+| janchhu | जान्छु |
+| gayo | गयो |
+| aauchha | आउँछ |
+| aayo | आयो |
+| khanchhu | खान्छु |
+| padhchhu | पढ्छु |
+| lekhchhu | लेख्छु |
+| baschhu | बस्छु |
+| bujhnu | बुझ्नु |
+| bhannu | भन्नु |
+| sunnu | सुन्नु |
+| hernu | हेर्नु |
+| kina | किन |
+| kasari | कसरी |
+| kati | कति |
+| kahile | कहिले |
+| kaha | कहाँ |
+| ek | एक |
+| dui | दुई |
+| tin | तीन |
+| paanch | पाँच |
+| das | दश |
+| bis | बीस |
+| saya | सय |
+| hajar | हजार |
+| sombar | सोमबार |
+| shanibar | शनिबार |
+| dashain | दशैं |
+| tihar | तिहार |
+| bidyalaya | विद्यालय |
+| aspatal | अस्पताल |
+| bazar | बजार |
+| sadak | सडक |
+| himal | हिमाल |
+| nadi | नदी |
+| phul | फूल |
+| kukur | कुकुर |
+| biralo | बिरालो |
+| gai | गाई |
+| ghoda | घोडा |
+| kitaab | किताब |
+| saagar | सागर |
+| nagar | नगर |
+| kamal | कमल |
+| xa | छ |
+| tmro | तिम्रो |
+| voli | भोलि |
+| please | please |
+| thanks | thanks |
+| coffee | coffee |
+| plz | please |
+| 2026 | २०२६ |
+| 12 | १२ |
+| mero 2 ota ghar | मेरो २ ओटा घर |
+| namaste tapai kasto hunuhunchha | नमस्ते तपाईं कस्तो हुनुहुन्छ |
+| ma nepal bata aayeko hu | म नेपाल बाट आएको हु |
+| mero naam ram ho | मेरो नाम राम हो |
+| aaja ma ghar janchhu | आज म घर जान्छु |
+| timi bholi aaunchhau | तिमी भोलि आउँछौ |
+| malai pani chahinchha | मलाई पानी चाहिन्छ |
+| dhanyabad sathi | धन्यवाद साथी |
+
+## Marathi (mr_IN) — Wave-2 batch 1
+
+| Type | Get |
+|---|---|
+| namaskar | नमस्कार |
+| majha | माझा |
+| naav | नाव |
+| kasa | कसा |
+| ahes | आहेस |
+| bara | बरा |
+| changla | चांगला |
+| dhanyavaad | धन्यवाद |
+| tumhi | तुम्ही |
+| tu | तू |
+| aamhi | आम्ही |
+| maharashtra | महाराष्ट्र |
+| mumbai | मुंबई |
+| pune | पुणे |
+| aaj | आज |
+| udya | उद्या |
+| kaal | काल |
+| ata | आता |
+| ghar | घर |
+| pani | पाणी |
+| jevan | जेवण |
+| bhaat | भात |
+| chaha | चहा |
+| mitra | मित्र |
+| aai | आई |
+| baba | बाबा |
+| motha | मोठा |
+| lahan | लहान |
+| khup | खूप |
+| thoda | थोडा |
+| prem | प्रेम |
+| anand | आनंद |
+| karto | करतो |
+| karte | करते |
+| kela | केला |
+| jato | जातो |
+| gela | गेला |
+| yeto | येतो |
+| aala | आला |
+| khato | खातो |
+| vachto | वाचतो |
+| lihito | लिहितो |
+| basto | बसतो |
+| samajne | समजणे |
+| sangne | सांगणे |
+| aikne | ऐकणे |
+| baghne | बघणे |
+| ka | का |
+| kase | कसे |
+| kiti | किती |
+| kadhi | कधी |
+| kuthe | कुठे |
+| ek | एक |
+| don | दोन |
+| teen | तीन |
+| paach | पाच |
+| daha | दहा |
+| vees | वीस |
+| shambhar | शंभर |
+| hajar | हजार |
+| somvar | सोमवार |
+| shanivar | शनिवार |
+| diwali | दिवाळी |
+| shala | शाळा |
+| davakhana | दवाखाना |
+| bazar | बाजार |
+| rasta | रस्ता |
+| dongar | डोंगर |
+| nadi | नदी |
+| phul | फूल |
+| kutra | कुत्रा |
+| manjar | मांजर |
+| gaay | गाय |
+| ghoda | घोडा |
+| pustak | पुस्तक |
+| saagar | सागर |
+| nagar | नगर |
+| kamal | कमल |
+| mazha | माझा |
+| dhanyavad | धन्यवाद |
+| paani | पाणी |
+| please | please |
+| thanks | thanks |
+| coffee | coffee |
+| plz | please |
+| 2026 | २०२६ |
+| 12 | १२ |
+| majhi 2 ghare | माझी २ घरे |
+| namaskar tumhi kase aahat | नमस्कार तुम्ही कसे आहात |
+| mi maharashtra madhun aalo | मी महाराष्ट्र मधून आलो |
+| majhe naav ram ahe | माझे नाव राम आहे |
+| aaj mi ghari jato | आज मी घरी जातो |
+| tu udya yetos | तू उद्या येतोस |
+| mala pani pahije | मला पाणी पाहिजे |
+| dhanyavaad mitra | धन्यवाद मित्र |

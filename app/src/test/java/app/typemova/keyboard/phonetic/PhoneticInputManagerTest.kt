@@ -19,6 +19,8 @@ class PhoneticInputManagerTest {
     fun registryResolvesKnownPacksOnly() {
         assertEquals("kothon", kothon.packId)
         assertEquals("hindi", hindi.packId)
+        assertEquals("nepali", PhoneticInputManager.forPackId("nepali")!!.packId)
+        assertEquals("marathi", PhoneticInputManager.forPackId("marathi")!!.packId)
         assertNull(PhoneticInputManager.forPackId(null))
         assertNull(PhoneticInputManager.forPackId("unknown"))
         assertNull(PhoneticInputManager.forPackId(""))

@@ -98,10 +98,12 @@
     ml_IN: Malayalam (India)/malayalam
     mn_MN: Mongolian (Mongolia)/mongolian
     mr_IN: Marathi (India)/marathi
+    mr_IN: Marathi (India) (Phonetic)/qwerty_marathi
     ms_MY: Malay (Malaysia)/qwerty
     mwl: Mirandese/qwerty
     mg: Malagasy/qwerty
     nb: Norwegian Bokmål/qwerty+
+    ne_NP: Nepali (Nepal) (Phonetic)/qwerty_nepali
     nn: Norwegian Nynorsk/qwerty+
     nn_NO: Norwegian Nynorsk (Norway)/qwerty+
     ne_NP: Nepali (Nepal) Romanized/nepali_romanized
@@ -1056,6 +1058,18 @@
         android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:marathi,NoShiftKey,EmojiCapable"
         android:isAsciiCapable="false"
     />
+    <!-- TypeMova Marathi phonetic (chat spelling) on QWERTY. Distinct layout
+         name qwerty_marathi keeps locale+layout identity unique. Gesture typing is
+         off on phonetic subtypes (InputLogic batch-input guard, inherited). -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_marathi_mr_IN"
+        android:subtypeId="0xa2144c12"
+        android:imeSubtypeLocale="mr_IN"
+        android:languageTag="mr-IN"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty_marathi,PhoneticPack=marathi,EmojiCapable"
+        android:isAsciiCapable="true"
+    />
     <subtype android:icon="@drawable/ic_ime_switcher"
         android:label="@string/subtype_generic"
         android:subtypeId="0x84c87c61"
@@ -1127,6 +1141,18 @@
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:nepali_traditional,NoShiftProximityCorrection,EmojiCapable"
         android:isAsciiCapable="false"
+    />
+    <!-- TypeMova Nepali phonetic (chat spelling) on QWERTY. Distinct layout
+         name qwerty_nepali keeps locale+layout identity unique. Gesture typing is
+         off on phonetic subtypes (InputLogic batch-input guard, inherited). -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_nepali_ne_NP"
+        android:subtypeId="0xa2144c11"
+        android:imeSubtypeLocale="ne_NP"
+        android:languageTag="ne-NP"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty_nepali,PhoneticPack=nepali,EmojiCapable"
+        android:isAsciiCapable="true"
     />
     <subtype android:icon="@drawable/ic_ime_switcher"
         android:label="@string/subtype_generic"

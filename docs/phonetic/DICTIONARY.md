@@ -87,3 +87,21 @@ that only usage can reveal.
 - Limits: authored-common, not corpus-proven; standard (Guwahati-centric)
   Assamese, dialect forms only via aliases; no main_as.dict bundled, so
   enabling may show the missing-dictionary dialog (still enables, as Hindi).
+
+## Nepali + Marathi packs (Wave-2 batch 1, 2026-12-20)
+
+- Nepali (ne_NP): 961 dictionary, 120 aliases, 455 guard. Marathi (mr_IN):
+  944 dictionary, 209 aliases, 455 guard. Authored from language knowledge;
+  no wordlist copied or consulted.
+- Both Devanagari, Hindi flags (`aMedialInherent`, `ngAsAnusvara`, native
+  digits, `.` → । danda). No nukta letters (z=ज, f=फ, q=क); Marathi ळ words
+  are dictionary-carried (lowercase chat rarely marks ळ; `shala` शाळा).
+- Decisions: Nepali `pani` पानी over पनि (`pni`/`panii` for "also"), `tara`
+  तर over तारा (`taara`), x-spellings aliased (`xa` छ); Marathi `bara` बरा
+  over बारा (`baara`), `keli` केली over केळी (`kelii`).
+- Every dictionary/alias/guard entry preview-checked in the mirror sweep;
+  guard ∩ dictionary = 0 in both packs.
+- Limits: authored-common, not corpus-proven; no main_ne/main_mr prediction
+  dictionaries bundled (missing-dictionary dialog may show on enable, as
+  Hindi/Assamese); uppercase Shift tokens (T/D/N/R/L/Sh/Th/Dh) are inert
+  while the engine lowercases input — dictionary carries those spellings.
