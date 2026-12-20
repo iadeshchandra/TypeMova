@@ -5,7 +5,7 @@ The JSON packs are the single source of truth. Run after editing a pack:
     python3 docs/phonetic/tools/generate_packs.py
 
 Output goes to the app source tree:
-    app/src/main/java/app/typemova/keyboard/phonetic/{Kothon,Hindi,Assamese,Nepali,Marathi,Urdu,Punjabi,Gujarati,Tamil,Telugu}Pack.kt
+    app/src/main/java/app/typemova/keyboard/phonetic/{Kothon,Hindi,Assamese,Nepali,Marathi,Urdu,Punjabi,Gujarati,Tamil,Telugu,Malayalam,Kannada,Odia}Pack.kt
 
 Large maps (dictionary/aliases) are emitted as chunked private functions
 (200 entries each) merged with buildMap, so no single generated method
@@ -133,3 +133,6 @@ if __name__ == '__main__':
     generate('gujarati', 'GujaratiPack')
     generate('tamil', 'TamilPack')
     generate('telugu', 'TeluguPack')
+    generate('malayalam', 'MalayalamPack')
+    generate('kannada', 'KannadaPack')
+    generate('odia', 'OdiaPack')

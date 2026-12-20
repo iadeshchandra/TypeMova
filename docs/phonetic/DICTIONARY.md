@@ -145,3 +145,20 @@ that only usage can reveal.
 - Limits: no main_ta/main_te prediction dictionaries; final-virama and
   ற/ள/ண/ட-type distinctions are dictionary-only; Shift tokens inert while
   the engine lowercases input.
+
+## Malayalam + Kannada + Odia packs (Wave-2 batch 4, 2026-12-20)
+
+- Malayalam (ml_IN): 978 dictionary, 185 aliases, 440 guard. Kannada
+  (kn_IN): 950/185/440. Odia (or_IN): 940/185/440. Authored from language
+  knowledge; no wordlist copied or consulted.
+- Inherent `a` pronounced final (empty matra, `aa` long); short/long e/o
+  distinct in Malayalam/Kannada with dictionary deciding chat `e/o`; Odia
+  has single e/o letters and `.` → । danda (Malayalam/Kannada period).
+- Malayalam chillu-final words (അവൻ, അവൾ, ഞാൻ) dictionary-carried with
+  atomic chillu codepoints; rules cannot produce final chillu/virama.
+  Odia ଡ଼/ଢ଼ chat spellings (plain d/dh) dictionary-carried.
+- Every dictionary/alias/guard entry preview-checked in the mirror sweep;
+  guard ∩ dictionary = 0 in all three packs.
+- Limits: no main_ml/main_kn/main_or prediction dictionaries; final
+  virama/chillu dictionary-only; Shift tokens (T/D/N/Sh/R/L/E/O) inert
+  while the engine lowercases input.

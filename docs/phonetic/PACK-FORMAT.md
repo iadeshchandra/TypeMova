@@ -1,7 +1,7 @@
 # TypeMova phonetic pack format
 
 One engine, languages as data. A pack is a JSON file in `docs/phonetic/packs/`; the app
-ships generated Kotlin objects (<!-- wave2:objects -->`KothonPack.kt`, `HindiPack.kt`, `AssamesePack.kt`, `NepaliPack.kt`, `MarathiPack.kt`, `UrduPack.kt`, `PunjabiPack.kt`, `GujaratiPack.kt`, `TamilPack.kt`, `TeluguPack.kt`<!-- /wave2:objects --> in `app/src/main/java/app/typemova/keyboard/phonetic/`, produced by `docs/phonetic/tools/generate_packs.py`) so
+ships generated Kotlin objects (<!-- wave2:objects -->`KothonPack.kt`, `HindiPack.kt`, `AssamesePack.kt`, `NepaliPack.kt`, `MarathiPack.kt`, `UrduPack.kt`, `PunjabiPack.kt`, `GujaratiPack.kt`, `TamilPack.kt`, `TeluguPack.kt`, `MalayalamPack.kt`, `KannadaPack.kt`, `OdiaPack.kt`<!-- /wave2:objects --> in `app/src/main/java/app/typemova/keyboard/phonetic/`, produced by `docs/phonetic/tools/generate_packs.py`) so
 built-in packs need no runtime parser. Large maps are generated as chunked
 private functions merged with `buildMap` (JVM method-size safety). The same JSON schema is the future downloadable-pack format.
 
@@ -68,4 +68,4 @@ Copy a pack JSON, fill the tables, add dictionary/aliases from authored
 common words, add test words, regenerate with
 `python3 docs/phonetic/tools/generate_packs.py`. No engine change.
 Dictionary coverage, sourcing and ambiguous-spelling decisions are recorded
-in `DICTIONARY.md`. <!-- wave2:status -->Wave-2 shipped so far: Assamese (2026-12-19), then Nepali, Marathi, Urdu, Punjabi, Gujarati, Tamil, Telugu (2026-12-20, cumulative batches). Urdu runs on the `arabic-abjad-v1` strategy (below); all other Wave-2 packs are pure table+dictionary work on the Indic engine.<!-- /wave2:status -->
+in `DICTIONARY.md`. <!-- wave2:status -->Wave-2 shipped so far: Assamese (2026-12-19), then Nepali, Marathi, Urdu, Punjabi, Gujarati, Tamil, Telugu, Malayalam, Kannada, Odia (2026-12-20, cumulative batches). Urdu runs on the `arabic-abjad-v1` strategy (below); all other Wave-2 packs are pure table+dictionary work on the Indic engine.<!-- /wave2:status -->

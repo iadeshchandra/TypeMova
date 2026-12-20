@@ -87,6 +87,7 @@
     km_KH: Khmer (Cambodia)/khmer
     kn_IN: Kannada (India)/kannada
     kn_IN: Kannada Extended (India)/kannada
+    kn_IN: Kannada (India) (Phonetic)/qwerty_kannada
     ky: Kyrgyz/russian
     la: Latin
     lg: Luganda/luganda # This is a preliminary keyboard layout.
@@ -97,6 +98,7 @@
     mhr: Mari (Eastern)
     mk: Macedonian/macedonian
     ml_IN: Malayalam (India)/malayalam
+    ml_IN: Malayalam (India) (Phonetic)/qwerty_malayalam
     mn_MN: Mongolian (Mongolia)/mongolian
     mr_IN: Marathi (India)/marathi
     mr_IN: Marathi (India) (Phonetic)/qwerty_marathi
@@ -111,6 +113,7 @@
     ne_NP: Nepali (Nepal) Traditional/nepali_traditional
     nl: Dutch/qwerty
     nl_BE: Dutch (Belgium)/azerty
+    or_IN: Odia (India) (Phonetic)/qwerty_odia
     pa_IN: Punjabi (India) (Phonetic)/qwerty_punjabi
     pl: Polish/qwerty
     pms: Piedmontese/qwerty
@@ -166,6 +169,18 @@
     <!-- TypeMova Punjabi phonetic (chat spelling) on QWERTY. Distinct layout
          name qwerty_punjabi keeps locale+layout identity unique. Gesture typing is
          off on phonetic subtypes (InputLogic batch-input guard, inherited). -->
+    <!-- TypeMova Odia phonetic (chat spelling) on QWERTY. Distinct layout
+         name qwerty_odia keeps locale+layout identity unique. Gesture typing is
+         off on phonetic subtypes (InputLogic batch-input guard, inherited). -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_odia_or_IN"
+        android:subtypeId="0xa2144c1a"
+        android:imeSubtypeLocale="or_IN"
+        android:languageTag="or-IN"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty_odia,PhoneticPack=odia,EmojiCapable"
+        android:isAsciiCapable="true"
+    />
     <subtype android:icon="@drawable/ic_ime_switcher"
         android:label="@string/subtype_punjabi_pa_IN"
         android:subtypeId="0xa2144c14"
@@ -917,6 +932,18 @@
         android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:korean,CombiningRules=hangul,SupportTouchPositionCorrection,EmojiCapable"
         android:isAsciiCapable="false"
     />
+    <!-- TypeMova Kannada phonetic (chat spelling) on QWERTY. Distinct layout
+         name qwerty_kannada keeps locale+layout identity unique. Gesture typing is
+         off on phonetic subtypes (InputLogic batch-input guard, inherited). -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_kannada_kn_IN"
+        android:subtypeId="0xa2144c19"
+        android:imeSubtypeLocale="kn_IN"
+        android:languageTag="kn-IN"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty_kannada,PhoneticPack=kannada,EmojiCapable"
+        android:isAsciiCapable="true"
+    />
 	<subtype android:icon="@drawable/ic_ime_switcher"
         android:label="@string/subtype_generic_phonetic"
         android:subtypeId="0x3f5a9c12"
@@ -1059,6 +1086,18 @@
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:malayalam,NoShiftKey,EmojiCapable"
         android:isAsciiCapable="false"
+    />
+    <!-- TypeMova Malayalam phonetic (chat spelling) on QWERTY. Distinct layout
+         name qwerty_malayalam keeps locale+layout identity unique. Gesture typing is
+         off on phonetic subtypes (InputLogic batch-input guard, inherited). -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_malayalam_ml_IN"
+        android:subtypeId="0xa2144c18"
+        android:imeSubtypeLocale="ml_IN"
+        android:languageTag="ml-IN"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty_malayalam,PhoneticPack=malayalam,EmojiCapable"
+        android:isAsciiCapable="true"
     />
     <subtype android:icon="@drawable/ic_ime_switcher"
         android:label="@string/subtype_generic"
