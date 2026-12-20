@@ -24,6 +24,8 @@ class PhoneticInputManagerTest {
         assertEquals("urdu", PhoneticInputManager.forPackId("urdu")!!.packId)
         assertEquals("punjabi", PhoneticInputManager.forPackId("punjabi")!!.packId)
         assertEquals("gujarati", PhoneticInputManager.forPackId("gujarati")!!.packId)
+        assertEquals("tamil", PhoneticInputManager.forPackId("tamil")!!.packId)
+        assertEquals("telugu", PhoneticInputManager.forPackId("telugu")!!.packId)
         assertNull(PhoneticInputManager.forPackId(null))
         assertNull(PhoneticInputManager.forPackId("unknown"))
         assertNull(PhoneticInputManager.forPackId(""))

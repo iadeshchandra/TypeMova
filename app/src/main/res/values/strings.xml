@@ -1006,6 +1006,8 @@
     <string name="subtype_urdu_ur_PK">%s (Urdu phonetic)</string>
     <string name="subtype_punjabi_pa_IN">%s (Punjabi phonetic)</string>
     <string name="subtype_gujarati_gu_IN">%s (Gujarati phonetic)</string>
+    <string name="subtype_tamil_ta_IN">%s (Tamil phonetic)</string>
+    <string name="subtype_telugu_te_IN">%s (Telugu phonetic)</string>
     <!-- Description for "LANGUAGE_NAME" (Compact) keyboard subtype with explicit keyboard layout -->
     <string name="subtype_generic_compact">%s (Compact)</string>
     <!-- Description for "LANGUAGE_NAME" (Phonetic) keyboard subtype with explicit keyboard layout -->

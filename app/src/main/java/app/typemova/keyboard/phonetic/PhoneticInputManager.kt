@@ -66,6 +66,8 @@ class PhoneticInputManager(private val engine: PhoneticEngine) {
             UrduPack.id -> PhoneticInputManager(PhoneticEngine(UrduPack))
             PunjabiPack.id -> PhoneticInputManager(PhoneticEngine(PunjabiPack))
             GujaratiPack.id -> PhoneticInputManager(PhoneticEngine(GujaratiPack))
+            TamilPack.id -> PhoneticInputManager(PhoneticEngine(TamilPack))
+            TeluguPack.id -> PhoneticInputManager(PhoneticEngine(TeluguPack))
             else -> null
         }
     }

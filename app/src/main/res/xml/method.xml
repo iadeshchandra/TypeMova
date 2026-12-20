@@ -130,9 +130,11 @@
     sv: Swedish/qwerty+
     sw: Swahili/qwerty
     ta_IN: Tamil (India)/tamil
+    ta_IN: Tamil (India) (Phonetic)/qwerty_tamil
     ta_LK: Tamil (Sri Lanka)/tamil # Disabled in conjunction with si_LK.
     ta_SG: Tamil (Singapore)/tamil
     te_IN: Telugu (India)/telugu
+    te_IN: Telugu (India) (Phonetic)/qwerty_telugu
     th: Thai/thai
     ti_ET: Tigrinya (Ethiopia)/tigrinya
     tl: Tagalog/qwerty+
@@ -1367,6 +1369,18 @@
         android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:tamil,NoShiftKey,EmojiCapable"
         android:isAsciiCapable="false"
     />
+    <!-- TypeMova Tamil phonetic (chat spelling) on QWERTY. Distinct layout
+         name qwerty_tamil keeps locale+layout identity unique. Gesture typing is
+         off on phonetic subtypes (InputLogic batch-input guard, inherited). -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_tamil_ta_IN"
+        android:subtypeId="0xa2144c16"
+        android:imeSubtypeLocale="ta_IN"
+        android:languageTag="ta-IN"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty_tamil,PhoneticPack=tamil,EmojiCapable"
+        android:isAsciiCapable="true"
+    />
     <!-- TODO: Enabling/Disabling ta_LK subtype must be aligned with si_LK subtype. -->
     <!-- ta_LK disabled alongside si_LK subtype due to lack of combination rules.
     <subtype android:icon="@drawable/ic_ime_switcher_dark"
@@ -1396,6 +1410,18 @@
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:telugu,NoShiftKey,EmojiCapable"
         android:isAsciiCapable="false"
+    />
+    <!-- TypeMova Telugu phonetic (chat spelling) on QWERTY. Distinct layout
+         name qwerty_telugu keeps locale+layout identity unique. Gesture typing is
+         off on phonetic subtypes (InputLogic batch-input guard, inherited). -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_telugu_te_IN"
+        android:subtypeId="0xa2144c17"
+        android:imeSubtypeLocale="te_IN"
+        android:languageTag="te-IN"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:qwerty_telugu,PhoneticPack=telugu,EmojiCapable"
+        android:isAsciiCapable="true"
     />
     <subtype android:icon="@drawable/ic_ime_switcher"
         android:label="@string/subtype_generic"

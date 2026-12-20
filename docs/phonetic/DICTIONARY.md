@@ -126,3 +126,22 @@ that only usage can reveal.
 - Limits: no main_ur/main_pa/main_gu prediction dictionaries; Urdu RTL
   composing underline/cursor and Nastaliq font rendering need device
   verification in host apps; Shift tokens inert while engine lowercases.
+
+## Tamil + Telugu packs (Wave-2 batch 3, 2026-12-20)
+
+- Tamil (ta_IN): 878 dictionary, 183 aliases, 447 guard. Telugu (te_IN):
+  754 dictionary, 258 aliases, 445 guard. Authored from language knowledge;
+  no wordlist copied or consulted.
+- Inherent short `a` in every position (empty matra); long vowels doubled
+  (`aa`/`ee`/`oo`), long e/o via `ae`/`oa` tokens with dictionary carrying
+  chat-short spellings. Period stays a period (no danda).
+- Tamil collapses aspirate/voiced tokens onto the single Tamil letter
+  (kh/gh/g=க, th/dh/d=த); ழ=`zh`; ங is a full consonant (no anusvara rule).
+  Telugu sunna via `ngAsAnusvara`, chat m/n spellings dictionary-carried.
+- Word-final pulli/sunna is dictionary-carried (rules render the bare final
+  consonant without virama) — pronouns/verb forms front-loaded for this.
+- Every dictionary/alias/guard entry preview-checked in the mirror sweep;
+  guard ∩ dictionary = 0 in both packs.
+- Limits: no main_ta/main_te prediction dictionaries; final-virama and
+  ற/ள/ண/ட-type distinctions are dictionary-only; Shift tokens inert while
+  the engine lowercases input.
