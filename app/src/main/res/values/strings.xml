@@ -127,6 +127,10 @@
     <!-- Confirmation text for clearing all learned words, from the learned words screen -->
     <string name="clear_learned_words_details">This deletes every word and next-word suggestion learned from your typing, in all languages. Your personal dictionary and blocked words are kept. This cannot be undone.</string>
     <string name="clear_learned_words_success">Learned words cleared</string>
+    <!-- Menu entry and dialog for erasing learned phonetic spellings, on the learned words screen -->
+    <string name="clear_phonetic_learned_title">Clear phonetic learned words</string>
+    <string name="clear_phonetic_learned_details">This deletes every phonetic spelling learned from your typing (for example Kothon or Hindi phonetic words), in all languages. The built-in dictionaries are kept. This cannot be undone.</string>
+    <string name="clear_phonetic_learned_success">Phonetic learned words cleared</string>
     <!-- Option name for adding learned words to personal dictionary -->
     <string name="auto_add_learned_words">Auto-add learned words</string>
     <!-- Description for option to add learned words to system-wide user dictionary -->

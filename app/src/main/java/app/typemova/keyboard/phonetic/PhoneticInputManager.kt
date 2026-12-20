@@ -12,7 +12,10 @@ package app.typemova.keyboard.phonetic
  * WYSIWYG law: [commitText] returns exactly [preview] — space commits what
  * the composing region showed, by construction.
  */
-class PhoneticInputManager(private val engine: PhoneticEngine) {
+class PhoneticInputManager(
+    private val engine: PhoneticEngine,
+    private val learnedStore: LearnedStore? = null,
+) {
 
     val packId: String get() = engine.pack.id
 
@@ -21,7 +24,7 @@ class PhoneticInputManager(private val engine: PhoneticEngine) {
         if (roman.isEmpty()) return emptyList()
         val digitSuffix = roman.takeLastWhile { it.isDigit() }
         if (digitSuffix.isEmpty() || !engine.pack.flags.digitsNative) {
-            return engine.transliterate(roman)
+            return withLearned(roman)
         }
         // Mixed word+digits (bangla123): transliterate the letter part,
         // map the digit tail to native glyphs (বাংলা১২৩).
@@ -30,9 +33,43 @@ class PhoneticInputManager(private val engine: PhoneticEngine) {
         if (letters.isEmpty()) {
             return listOf(Candidate(nativeDigits, CandidateSource.RULE, 1.0))
         }
-        return engine.transliterate(letters).map { candidate ->
+        return withLearned(letters).map { candidate ->
             Candidate(candidate.text + nativeDigits, candidate.source, candidate.score)
         }
+    }
+
+    /**
+     * Engine candidates with this user's learned spellings merged in
+     * (see LearnedWords.mergeCandidates for the promotion rule). Lookup
+     * key is the alias-canonical roman, same key learn() records under,
+     * so kmon and kemon share one learned entry.
+     */
+    private fun withLearned(letters: String): List<Candidate> {
+        val candidates = engine.transliterate(letters)
+        val store = learnedStore ?: return candidates
+        val nowMs = System.currentTimeMillis()
+        val learned = store.lookup(packId, canonicalRoman(letters), nowMs)
+        return LearnedWords.mergeCandidates(candidates, learned, nowMs)
+    }
+
+    private fun canonicalRoman(letters: String): String {
+        val lower = letters.lowercase()
+        return engine.pack.aliases[lower] ?: lower
+    }
+
+    /**
+     * Record a committed pair for learning. InputLogic calls this on
+     * phonetic commit (COMMIT) and on strip picks (EXPLICIT_PICK for a
+     * non-preview pick). Digit tails are stripped and the guard inside
+     * the store refuses password/incognito/no-learning contexts.
+     */
+    fun recordLearn(
+        roman: String, native: String, kind: LearnKind,
+        context: LearnContext, nowMs: Long = System.currentTimeMillis(),
+    ): Boolean {
+        val store = learnedStore ?: return false
+        val (letters, nativeCore) = LearnedWords.normalizePair(roman, native) ?: return false
+        return store.record(packId, canonicalRoman(letters), nativeCore, kind, nowMs, context)
     }
 
     /** What the composing region shows for the current roman buffer. */
@@ -40,6 +77,10 @@ class PhoneticInputManager(private val engine: PhoneticEngine) {
 
     /** What a separator commits: exactly the preview. */
     fun commitText(roman: String): String = preview(roman)
+
+    /** Prefix completions from the authored pack dictionary (interim prediction). */
+    fun completions(roman: String, exclude: Set<String>): List<Candidate> =
+        PackSuggestionProvider.completions(engine.pack, roman, exclude)
 
     /** Alternates for the suggestion strip (everything after the preview). */
     fun alternates(roman: String): List<Candidate> = candidates(roman).drop(1)
@@ -57,20 +98,23 @@ class PhoneticInputManager(private val engine: PhoneticEngine) {
 
     companion object {
         /** Registry: subtype extra PhoneticPack=<id> -> manager, null = not phonetic. */
-        fun forPackId(packId: String?): PhoneticInputManager? = when (packId) {
-            KothonPack.id -> PhoneticInputManager(PhoneticEngine(KothonPack))
-            HindiPack.id -> PhoneticInputManager(PhoneticEngine(HindiPack))
-            AssamesePack.id -> PhoneticInputManager(PhoneticEngine(AssamesePack))
-            NepaliPack.id -> PhoneticInputManager(PhoneticEngine(NepaliPack))
-            MarathiPack.id -> PhoneticInputManager(PhoneticEngine(MarathiPack))
-            UrduPack.id -> PhoneticInputManager(PhoneticEngine(UrduPack))
-            PunjabiPack.id -> PhoneticInputManager(PhoneticEngine(PunjabiPack))
-            GujaratiPack.id -> PhoneticInputManager(PhoneticEngine(GujaratiPack))
-            TamilPack.id -> PhoneticInputManager(PhoneticEngine(TamilPack))
-            TeluguPack.id -> PhoneticInputManager(PhoneticEngine(TeluguPack))
-            MalayalamPack.id -> PhoneticInputManager(PhoneticEngine(MalayalamPack))
-            KannadaPack.id -> PhoneticInputManager(PhoneticEngine(KannadaPack))
-            OdiaPack.id -> PhoneticInputManager(PhoneticEngine(OdiaPack))
+        fun forPackId(
+            packId: String?,
+            learnedStore: LearnedStore? = null,
+        ): PhoneticInputManager? = when (packId) {
+            KothonPack.id -> PhoneticInputManager(PhoneticEngine(KothonPack), learnedStore)
+            HindiPack.id -> PhoneticInputManager(PhoneticEngine(HindiPack), learnedStore)
+            AssamesePack.id -> PhoneticInputManager(PhoneticEngine(AssamesePack), learnedStore)
+            NepaliPack.id -> PhoneticInputManager(PhoneticEngine(NepaliPack), learnedStore)
+            MarathiPack.id -> PhoneticInputManager(PhoneticEngine(MarathiPack), learnedStore)
+            UrduPack.id -> PhoneticInputManager(PhoneticEngine(UrduPack), learnedStore)
+            PunjabiPack.id -> PhoneticInputManager(PhoneticEngine(PunjabiPack), learnedStore)
+            GujaratiPack.id -> PhoneticInputManager(PhoneticEngine(GujaratiPack), learnedStore)
+            TamilPack.id -> PhoneticInputManager(PhoneticEngine(TamilPack), learnedStore)
+            TeluguPack.id -> PhoneticInputManager(PhoneticEngine(TeluguPack), learnedStore)
+            MalayalamPack.id -> PhoneticInputManager(PhoneticEngine(MalayalamPack), learnedStore)
+            KannadaPack.id -> PhoneticInputManager(PhoneticEngine(KannadaPack), learnedStore)
+            OdiaPack.id -> PhoneticInputManager(PhoneticEngine(OdiaPack), learnedStore)
             else -> null
         }
     }

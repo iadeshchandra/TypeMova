@@ -59,7 +59,7 @@ data class PhoneticPack(
     )
 }
 
-enum class CandidateSource { DICTIONARY, ALIAS, RULE, VARIANT, ENGLISH }
+enum class CandidateSource { DICTIONARY, ALIAS, RULE, VARIANT, ENGLISH, LEARNED }
 
 data class Candidate(
     val text: String,

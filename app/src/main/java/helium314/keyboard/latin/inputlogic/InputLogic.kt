@@ -18,6 +18,9 @@ import android.view.KeyEvent
 import android.view.inputmethod.CorrectionInfo
 import android.view.inputmethod.EditorInfo
 import androidx.annotation.VisibleForTesting
+import app.typemova.keyboard.phonetic.LearnContext
+import app.typemova.keyboard.phonetic.LearnKind
+import app.typemova.keyboard.phonetic.LearnedWordsFileStore
 import app.typemova.keyboard.phonetic.PhoneticInputManager
 import app.typemova.keyboard.writing.RuleBasedFixer
 import app.typemova.keyboard.writing.WritingAction
@@ -161,7 +164,12 @@ class InputLogic(
         get() = mSuggestedWords
 
     fun startInput(combiningSpec: String?, phoneticPack: String?, settingsValues: SettingsValues) {
-        mPhoneticManager = PhoneticInputManager.forPackId(phoneticPack)
+        // learned phonetic words: no store at all when personalization is off,
+        // so neither lookup nor learning can happen (see LearnedWordsGuard)
+        mPhoneticManager = PhoneticInputManager.forPackId(
+            phoneticPack,
+            if (settingsValues.mUsePersonalizedDicts) LearnedWordsFileStore.get(mLatinIME) else null
+        )
         mCapsLockFromRecapitalize = false
         mEnteredText = null
         mWordBeingCorrectedByCursor = null
@@ -459,6 +467,21 @@ class InputLogic(
                 return inputTransaction
             }
 
+            // TypeMova phonetic: a strip pick is the strongest learning signal.
+            // Picking a non-preview alternate is EXPLICIT_PICK (counts toward
+            // promotion); picking the preview itself is a plain commit.
+            // rawSuggestion, not the live-styled text: learn the real spelling.
+            mPhoneticManager?.let { manager ->
+                val roman = mWordComposer.getTypedWord()
+                if (roman.isNotEmpty()) {
+                    val kind = if (rawSuggestion == manager.preview(roman)) {
+                        LearnKind.COMMIT
+                    } else {
+                        LearnKind.EXPLICIT_PICK
+                    }
+                    manager.recordLearn(roman, rawSuggestion, kind, phoneticLearnContext(settingsValues))
+                }
+            }
             val isImmediate = settingsValues.mAutospaceAfterSuggestion && settingsValues.mImmediateAutoSpace && settingsValues.shouldInsertSpacesAutomatically() && !mConnection.hasTextAfterCursor()
             val cursorMovedBack = commitChosenWord(
                 settingsValues, suggestion, LastComposedWord.COMMIT_TYPE_MANUAL_PICK,
@@ -3397,6 +3420,18 @@ class InputLogic(
         }
     }
 
+    /**
+     * Guard context for phonetic learning. mIncognitoModeEnabled already
+     * folds in password/no-learning for most apps, but the explicit fields
+     * keep the guard correct for non-incognito-quirk apps too.
+     */
+    private fun phoneticLearnContext(settingsValues: SettingsValues) = LearnContext(
+        passwordField = settingsValues.mInputAttributes.mIsPasswordField,
+        incognito = settingsValues.mIncognitoModeEnabled,
+        noLearning = settingsValues.mInputAttributes.mNoLearning,
+        personalizedEnabled = settingsValues.mUsePersonalizedDicts,
+    )
+
     /** Composing text to display: engine preview on phonetic subtypes, raw typed word otherwise. */
     private fun composingDisplayText(): String {
         val typedWord = mWordComposer.getTypedWord()
@@ -3424,6 +3459,14 @@ class InputLogic(
                 SuggestedWordInfo.NOT_AN_INDEX, SuggestedWordInfo.NOT_A_CONFIDENCE
             )
         }
+        // interim prediction: authored-pack prefix completions (no binary dict yet)
+        for (candidate in manager.completions(roman, candidates.map { it.text }.toSet())) {
+            infos += SuggestedWordInfo(
+                candidate.text, "", (candidate.score * 1000).toInt(),
+                SuggestedWordInfo.KIND_COMPLETION, Dictionary.DICTIONARY_USER_TYPED,
+                SuggestedWordInfo.NOT_AN_INDEX, SuggestedWordInfo.NOT_A_CONFIDENCE
+            )
+        }
         return SuggestedWords(infos, null, typedInfo, true, false, false, inputStyle, sequenceNumber)
     }
 
@@ -3435,6 +3478,11 @@ class InputLogic(
             // phonetic subtypes commit exactly the preview the user saw (WYSIWYG)
             val commitWord = mPhoneticManager?.commitText(typedWord) ?: typedWord
             val cursorMovedBack = commitChosenWord(settingsValues, commitWord, LastComposedWord.COMMIT_TYPE_USER_TYPED_WORD, separatorString)
+            // accepting the preview reinforces frequency; it never promotes
+            // an alternate by itself (see LearnedWords ranking decision)
+            mPhoneticManager?.recordLearn(
+                typedWord, commitWord, LearnKind.COMMIT, phoneticLearnContext(settingsValues)
+            )
             StatsUtils.onWordCommitUserTyped(typedWord, isBatchMode)
             return cursorMovedBack
         }

@@ -577,7 +577,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         val settingsValues = Settings.getValues()
         val currentLocale = KeyboardSwitcher.getInstance().keyboard?.mId?.mSubtype?.locale
             ?: RichInputMethodManager.getInstance().currentSubtypeLocale
-        val isMissingDict = settingsValues.mShowDownloadButtonInToolbar && isMainDictionaryMissing(context, currentLocale)
+        val isMissingDict = settingsValues.mShowDownloadButtonInToolbar && RichInputMethodManager.getInstance().phoneticPackExtraValueOfCurrentSubtype == null && isMainDictionaryMissing(context, currentLocale)
         val promptView = if (isMissingDict) {
             val isCompact = !suggestions.isEmpty && !suggestions.isPunctuationSuggestions && suggestions.getWordCountToShow() > 0
             getMissingDictPromptView(currentLocale, isCompact)

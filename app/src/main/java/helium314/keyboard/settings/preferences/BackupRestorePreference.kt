@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.Checkbox
+import app.typemova.keyboard.phonetic.LearnedWordsFileStore
 import helium314.keyboard.dictionarypack.DictionaryPackConstants
 import helium314.keyboard.keyboard.KeyboardSwitcher
 import helium314.keyboard.keyboard.emoji.SupportedEmojis
@@ -357,6 +358,8 @@ private fun restoreLauncher(
                             filesDir.listFiles()?.forEach {
                                 if (it.name.startsWith("UserHistoryDictionary")) it.delete()
                             }
+                            // learned phonetic words are typing history too
+                            File(filesDir, LearnedWordsFileStore.FILE_NAME).delete()
                         }
                         if (replaced.contains(BackupCategory.API_KEYS)) {
                             ProofreadService(ctx).clearSecureSettings()
@@ -441,6 +444,9 @@ private fun restoreLauncher(
                     Database.copyFromDb(restoredDb, ctx)
                 }
                 Handler(Looper.getMainLooper()).post {
+                    // the file may have been replaced: drop the in-memory copy
+                    // so the next learn-save cannot clobber the restored data
+                    LearnedWordsFileStore.get(ctx).reloadFromDisk()
                     FeedbackManager.message(ctx, R.string.backup_restored)
                     AppUpgrade.checkVersionUpgrade(ctx)
                     AppUpgrade.transferOldPinnedClips(ctx)
@@ -624,6 +630,8 @@ private val layoutsRegex = "layouts${File.separator}.*${LayoutUtilsCustom.CUSTOM
 // the next-word dictionary is a directory of .dict.header and .dict.body files
 private val dictsRegex = "dicts${File.separator}.*${File.separator}.*\\.dict(\\.header|\\.body)?".toRegex()
 private val historyDictRegex = "UserHistoryDictionary.*${File.separator}UserHistoryDictionary.*\\.(body|header)".toRegex()
+// TypeMova: learned phonetic words (roman -> native), typing-history category
+private val phoneticLearnedRegex = "phonetic_learned_words\\.json".toRegex()
 // files only: a sub-folder there would sit where the picture itself has to be written
 private val bgImgRegex = "custom_background_image[^${File.separator}]*".toRegex()
 private val fontRegex = "custom_font".toRegex()
@@ -636,6 +644,7 @@ internal val backupFilePatterns by lazy { listOf(
     layoutsRegex, // can't expect a period at the end, as this would break restoring older backups
     dictsRegex,
     historyDictRegex,
+    phoneticLearnedRegex,
     bgImgRegex,
     fontRegex,
     emojiFontRegex,
@@ -736,7 +745,7 @@ internal fun getCategoryForFilePath(path: String): BackupCategory? {
     if (path.startsWith("text_expander_images${File.separator}") || path.startsWith("text_expander_images/")) {
         return BackupCategory.TEXT_EXPANDER
     }
-    if (path.startsWith("UserHistoryDictionary")) {
+    if (path.startsWith("UserHistoryDictionary") || path == LearnedWordsFileStore.FILE_NAME) {
         return BackupCategory.TYPING_HISTORY
     }
     if (path == Database.NAME

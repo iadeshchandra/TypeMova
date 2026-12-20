@@ -28,6 +28,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import app.typemova.keyboard.phonetic.LearnedWordsFileStore
 import helium314.keyboard.latin.LatinIME
 import helium314.keyboard.latin.LearnedWord
 import helium314.keyboard.latin.R
@@ -55,6 +56,7 @@ fun LearnedWordsScreen(onClickBack: () -> Unit) {
     val ctx = LocalContext.current
     var words: List<LearnedWord>? by remember { mutableStateOf(null) }
     var showClearDialog by remember { mutableStateOf(false) }
+    var showClearPhoneticDialog by remember { mutableStateOf(false) }
     var sort by remember { mutableStateOf(LearnedWordSort.MOST_USED) } // not saved, the default is back next time
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(lifecycleOwner) {
@@ -71,7 +73,10 @@ fun LearnedWordsScreen(onClickBack: () -> Unit) {
         onClickBack = onClickBack,
         title = { Text(if (list == null) stringResource(R.string.learned_words) else "${stringResource(R.string.learned_words)} (${list.size})") },
         filteredItems = { term -> list.orEmpty().filter { it.word.startsWith(term, ignoreCase = true) } },
-        menu = listOf(stringResource(R.string.clear_all) to { showClearDialog = true }) + listOf(
+        menu = listOf(
+            stringResource(R.string.clear_all) to { showClearDialog = true },
+            stringResource(R.string.clear_phonetic_learned_title) to { showClearPhoneticDialog = true }
+        ) + listOf(
             LearnedWordSort.ALPHABETICAL to R.string.user_dict_sort_alphabetical,
             LearnedWordSort.LAST_ADDED to R.string.user_dict_sort_last_added
         ).map { (order, label) ->
@@ -118,11 +123,27 @@ fun LearnedWordsScreen(onClickBack: () -> Unit) {
             onConfirmed = {
                 showClearDialog = false
                 PersonalizationHelper.clearUserHistory(ctx)
+                // "clear all learned" includes learned phonetic spellings
+                LearnedWordsFileStore.get(ctx).eraseAll()
                 words = emptyList()
                 Toast.makeText(ctx, ctx.getString(R.string.clear_learned_words_success), Toast.LENGTH_SHORT).show()
             },
             title = { Text(stringResource(R.string.clear_learned_words_title)) },
             content = { Text(stringResource(R.string.clear_learned_words_details)) },
+            confirmButtonText = stringResource(R.string.clear_all),
+            cancelButtonText = stringResource(android.R.string.cancel),
+        )
+    }
+    if (showClearPhoneticDialog) {
+        ConfirmationDialog(
+            onDismissRequest = { showClearPhoneticDialog = false },
+            onConfirmed = {
+                showClearPhoneticDialog = false
+                LearnedWordsFileStore.get(ctx).eraseAll()
+                Toast.makeText(ctx, ctx.getString(R.string.clear_phonetic_learned_success), Toast.LENGTH_SHORT).show()
+            },
+            title = { Text(stringResource(R.string.clear_phonetic_learned_title)) },
+            content = { Text(stringResource(R.string.clear_phonetic_learned_details)) },
             confirmButtonText = stringResource(R.string.clear_all),
             cancelButtonText = stringResource(android.R.string.cancel),
         )
