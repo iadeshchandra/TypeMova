@@ -64,6 +64,7 @@ import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.settings.dialogs.MultiListPickerDialog
 import helium314.keyboard.settings.WithSmallTitle
+import helium314.keyboard.latin.utils.SubtypeLocaleUtils
 import helium314.keyboard.latin.utils.SubtypeLocaleUtils.displayName
 import helium314.keyboard.latin.utils.locale
 import helium314.keyboard.latin.utils.UncachedInputMethodManagerUtils
@@ -75,7 +76,26 @@ import helium314.keyboard.settings.preferences.isGestureLibInstalled
 import helium314.keyboard.settings.preferences.Preference
 import helium314.keyboard.settings.preferences.TextInputPreference
 import kotlinx.coroutines.delay
+import app.typemova.keyboard.setup.SetupDemo
+import app.typemova.keyboard.setup.SetupEvent
+import app.typemova.keyboard.setup.SetupLanguagePicker
+import app.typemova.keyboard.setup.SetupLanguages
+import app.typemova.keyboard.setup.SetupStatus
+import app.typemova.keyboard.setup.SetupStep
+import app.typemova.keyboard.setup.SetupStore
 
+/**
+ * First-run setup wizard. The page flow, skip/resume and pack selection are
+ * governed by the pure-Kotlin state machine in
+ * app.typemova.keyboard.setup (SetupStateMachine.kt); this composable only
+ * renders the current page and feeds it events. State persists via
+ * SetupStore on every transition, so skipping and reopening from Settings
+ * resumes where the user left off. SettingsActivity still owns the
+ * auto-show gate (PREF_SETUP_WIZARD_DISMISSED) and the close/finish
+ * callbacks. Pages: welcome+privacy, enable, select default, languages
+ * (13 phonetic packs first), try-first-word demo, then the inherited
+ * libraries / appearance / correction / AI pages.
+ */
 @Composable
 fun WelcomeWizard(
     close: () -> Unit,
@@ -83,12 +103,32 @@ fun WelcomeWizard(
 ) {
     val ctx = LocalContext.current
     val imm = ctx.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-    fun determineStep(): Int = when {
-        !UncachedInputMethodManagerUtils.isThisImeEnabled(ctx, imm) -> 0
-        !UncachedInputMethodManagerUtils.isThisImeCurrent(ctx, imm) -> 2
-        else -> 3
+    fun imeEnabled() = UncachedInputMethodManagerUtils.isThisImeEnabled(ctx, imm)
+    fun imeCurrent() = UncachedInputMethodManagerUtils.isThisImeCurrent(ctx, imm)
+    val resumedFromSkip = remember { SetupStore.load(ctx)?.status == SetupStatus.SKIPPED }
+    var setupState by remember {
+        // Seed the pack selection from already-enabled phonetic subtypes so
+        // the demo and finish summary reflect reality on a reopened wizard.
+        val opening = SetupStore.openingState(ctx, imeEnabled(), imeCurrent())
+        val alreadyEnabled = SubtypeSettings.getEnabledSubtypes(false)
+            .mapNotNull { SubtypeLocaleUtils.getPhoneticPackExtraValue(it) }
+            .filter { SetupLanguages.byId(it) != null }
+        mutableStateOf(
+            if (opening.selectedPackIds.isEmpty() && alreadyEnabled.isNotEmpty()) {
+                opening.copy(
+                    selectedPackIds = alreadyEnabled,
+                    demoPackId = alreadyEnabled.first(),
+                )
+            } else {
+                opening
+            }
+        )
     }
-    var step by rememberSaveable { mutableIntStateOf(determineStep()) }
+    val step = setupState.step.ordinal
+    fun apply(event: SetupEvent) {
+        setupState = setupState.onEvent(event)
+        SetupStore.save(ctx, setupState)
+    }
     var requiresRestart by rememberSaveable { mutableStateOf(false) }
     // a loaded library or plugin only works after a restart, so every way out of the wizard restarts
     fun restartIfNeeded() {
@@ -101,17 +141,23 @@ fun WelcomeWizard(
         restartIfNeeded()
     }
     val skip = {
+        apply(SetupEvent.Skip)
         close()
         restartIfNeeded()
+    }
+    // System back steps back where the machine allows it, else skips
+    // (which persists the resume point) instead of trapping the user.
+    BackHandler(enabled = !requiresRestart && step > 0) {
+        if (setupState.step.canGoBack) apply(SetupEvent.Back) else skip()
     }
     var refreshTrigger by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(step) {
-        if (step == 2) {
-            while (!UncachedInputMethodManagerUtils.isThisImeCurrent(ctx, imm)) {
+        if (step == SetupStep.SELECT.ordinal) {
+            while (!imeCurrent()) {
                 delay(50)
             }
-            step = 3
+            apply(SetupEvent.SystemState(imeEnabled = true, imeCurrent = true))
         }
     }
     val useWideLayout = isWideScreen()
@@ -152,7 +198,7 @@ fun WelcomeWizard(
         Column(Modifier.fillMaxSize()) {
             // Progress indicator
             Row(Modifier.fillMaxWidth().padding(bottom = 16.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-                for (i in 1..7) {
+                for (i in 1..setupState.progressSegments) {
                     Box(
                         modifier = Modifier
                             .height(6.dp)
@@ -216,11 +262,11 @@ fun WelcomeWizard(
 
     @Composable fun steps() {
         if (step == 0)
-            Step0(onClick = { step = 1 }, onSkip = skip)
+            Step0(onClick = { apply(SetupEvent.Start(imeEnabled(), imeCurrent())) }, onSkip = skip)
         else
             Column(Modifier.fillMaxSize()) {
                 val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                    step = determineStep()
+                    apply(SetupEvent.SystemState(imeEnabled(), imeCurrent()))
                 }
                 if (step == 1) {
                     Step(
@@ -267,8 +313,17 @@ fun WelcomeWizard(
                         stringResource(R.string.setup_step3_instruction_languages),
                         stringResource(R.string.next_step),
                         painterResource(R.drawable.ic_arrow_right),
-                        { step++ }
+                        { apply(SetupEvent.Next) }
                     ) {
+                        // TypeMova phonetic packs first; the inherited
+                        // all-subtypes picker below covers native layouts.
+                        SetupLanguagePicker(
+                            selectedPackIds = setupState.selectedPackIds,
+                            onTogglePack = { packId, on ->
+                                apply(SetupEvent.TogglePack(packId, on))
+                            },
+                        )
+                        Spacer(Modifier.height(12.dp))
                         WithSmallTitle(stringResource(R.string.setup_typing_languages_title)) {
                             Column(
                                 modifier = Modifier
@@ -338,12 +393,29 @@ fun WelcomeWizard(
                 } else if (step == 4) {
                     Step(
                         4,
+                        stringResource(R.string.typemova_setup_demo_title),
+                        stringResource(R.string.typemova_setup_demo_instruction),
+                        stringResource(R.string.next_step),
+                        painterResource(R.drawable.ic_arrow_right),
+                        { apply(SetupEvent.Next) },
+                        { apply(SetupEvent.Back) }
+                    ) {
+                        SetupDemo(
+                            selectedPackIds = setupState.selectedPackIds,
+                            demoPackId = setupState.demoPackId,
+                            onSelectDemoPack = { apply(SetupEvent.SelectDemoPack(it)) },
+                            onDemoTyped = { apply(SetupEvent.DemoTyped(it)) },
+                        )
+                    }
+                } else if (step == 5) {
+                    Step(
+                        5,
                         stringResource(R.string.setup_step4_title_libraries),
                         stringResource(R.string.setup_step4_instruction_libraries),
                         stringResource(R.string.next_step),
                         painterResource(R.drawable.ic_arrow_right),
-                        { step++ },
-                        { step-- }
+                        { apply(SetupEvent.Next) },
+                        { apply(SetupEvent.Back) }
                     ) {
                         val trigger = refreshTrigger // Force recomposition
                         val locale = helium314.keyboard.latin.RichInputMethodManager.getInstance().currentSubtype.locale
@@ -406,15 +478,15 @@ fun WelcomeWizard(
                             )
                         }
                     }
-                } else if (step == 5) {
+                } else if (step == 6) {
                     Step(
-                        5,
+                        6,
                         stringResource(R.string.settings_screen_appearance),
                         "",
                         stringResource(R.string.next_step),
                         painterResource(R.drawable.ic_arrow_right),
-                        { step++ },
-                        { step-- }
+                        { apply(SetupEvent.Next) },
+                        { apply(SetupEvent.Back) }
                     ) {
                         SetupSettings(
                             Settings.PREF_THEME_STYLE,
@@ -427,15 +499,15 @@ fun WelcomeWizard(
                             Settings.PREF_SOUND_ON,
                         )
                     }
-                } else if (step == 6) {
+                } else if (step == 7) {
                     Step(
-                        6,
+                        7,
                         stringResource(R.string.settings_screen_correction),
                         "",
                         stringResource(R.string.next_step),
                         painterResource(R.drawable.ic_arrow_right),
-                        { step++ },
-                        { step-- }
+                        { apply(SetupEvent.Next) },
+                        { apply(SetupEvent.Back) }
                     ) {
                         SetupSettings(
                             Settings.PREF_AUTO_CORRECTION,
@@ -457,7 +529,7 @@ fun WelcomeWizard(
                     }
 
                     Step(
-                        7,
+                        8,
                         stepTitle,
                         stepInstruction,
                         stringResource(R.string.setup_finish_action),
@@ -468,11 +540,23 @@ fun WelcomeWizard(
                                     SubtypeSettings.addEnabledSubtype(ctx.prefs(), subtype)
                                 }
                             }
+                            setupState = setupState.onEvent(SetupEvent.Finish)
+                            // commit: finish() may exit the process right after
+                            SetupStore.saveBlocking(ctx, setupState)
                             finish()
                             restartIfNeeded()
                         },
-                        { step-- }
+                        { apply(SetupEvent.Back) }
                     ) {
+                        Text(
+                            stringResource(
+                                R.string.typemova_setup_finish_summary,
+                                setupState.selectedPackIds.size,
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(Modifier.height(12.dp))
                         if (BuildConfig.FLAVOR == "standard" || BuildConfig.FLAVOR == "standardfull") {
                             val service = remember { helium314.keyboard.latin.utils.ProofreadService(ctx) }
                             var currentProvider by remember { mutableStateOf(service.getProvider()) }
@@ -640,6 +724,16 @@ fun WelcomeWizard(
             modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp),
             contentAlignment = Alignment.TopCenter
         ) {
+            Column {
+            if (resumedFromSkip && step > 0) {
+                Text(
+                    stringResource(R.string.typemova_setup_resume_note),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                    textAlign = TextAlign.Center,
+                )
+            }
             if (useWideLayout)
                 Row {
                     Box(Modifier.weight(0.4f).padding(end = 16.dp)) {
@@ -654,6 +748,7 @@ fun WelcomeWizard(
                     bigText()
                     steps()
                 }
+            }
         }
     }
 }
@@ -783,6 +878,22 @@ fun Step0(onClick: () -> Unit, onSkip: () -> Unit = {}) {
                 WelcomeFeatureItem(
                     title = stringResource(R.string.setup_step0_feature3_title),
                     description = stringResource(R.string.setup_step0_feature3_desc)
+                )
+
+                androidx.compose.material3.HorizontalDivider(
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                )
+
+                // The privacy promise, in plain words, before any system
+                // permission-style step asks the user to enable a keyboard.
+                WelcomeFeatureItem(
+                    title = stringResource(R.string.typemova_setup_privacy_title),
+                    description = stringResource(R.string.typemova_setup_privacy_body)
+                )
+                Text(
+                    text = stringResource(R.string.typemova_setup_privacy_free),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary
                 )
 
                 Spacer(Modifier.height(8.dp))

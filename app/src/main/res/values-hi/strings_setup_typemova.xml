@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TypeMova setup wizard strings, Hindi (authored Batch A; native review pending). -->
+<resources>
+    <string name="typemova_setup_privacy_title">हमारा प्राइवेसी वादा</string>
+    <string name="typemova_setup_privacy_body">आप जो टाइप करते हैं, वह आपके फ़ोन पर ही रहता है। TypeMova में कोई अकाउंट नहीं, कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं — और कीबोर्ड पूरी तरह ऑफ़लाइन काम करता है। वैकल्पिक ऑनलाइन सुविधाएँ — जैसे GIF खोजना, या खुद जोड़ी हुई क्लाउड AI कुंजी — सिर्फ़ तब जुड़ती हैं जब आप उनका इस्तेमाल करें, और आपकी टाइपिंग कभी नहीं भेजतीं।</string>
+    <string name="typemova_setup_privacy_free">हमेशा मुफ़्त और ओपन सोर्स। कोई पेवॉल नहीं, कोई सब्सक्रिप्शन नहीं।</string>
+    <string name="typemova_setup_resume_note">वापस स्वागत है — जहाँ छोड़ा था, वहीं से सेटअप जारी है।</string>
+
+    <string name="typemova_setup_phonetic_title">चैट की तरह अपनी भाषा में लिखें</string>
+    <string name="typemova_setup_phonetic_summary">चैट में जैसे अंग्रेज़ी अक्षरों में लिखते हैं, वैसे ही लिखें — TypeMova टाइप करते-करते आपकी लिपि में बदल देगा। आप जो-जो भाषाएँ इस्तेमाल करते हैं, सब चालू करें।</string>
+    <string name="typemova_setup_phonetic_example" formatted="false">%1$s → %2$s</string>
+    <string name="typemova_setup_native_layouts_note">अपनी लिपि का लेआउट पसंद है (जैसे प्रभात, इन्स्क्रिप्ट या तमिल लेआउट)? सभी लेआउट नीचे हैं, और बाद में कभी भी Settings → Language &amp; layouts में मिलेंगे।</string>
+
+    <string name="typemova_setup_demo_title">अपना पहला शब्द आज़माएँ</string>
+    <string name="typemova_setup_demo_instruction">चैट में जैसे लिखते, वैसे एक शब्द लिखें — और देखें वह आपकी लिपि कैसे बनता है। यही असली रूपांतरण है, लाइव।</string>
+    <string name="typemova_setup_demo_field_label">अंग्रेज़ी अक्षरों में लिखें (%s)</string>
+    <string name="typemova_setup_demo_try_example" formatted="false">आज़माएँ: “%1$s” लिखने के लिए टैप करें → %2$s</string>
+    <string name="typemova_setup_demo_preview_label">आपको दिखेगा</string>
+    <string name="typemova_setup_demo_alternates">यह भी हो सकता है: %s</string>
+    <string name="typemova_setup_demo_note">स्पेस दबाने पर ठीक वही बैठेगा जो प्रीव्यू में दिख रहा है — अचानक बदलाव कभी नहीं। अगर TypeMova पहले से आपका कीबोर्ड है, तो यहाँ टाइप करते ही रूपांतरण होगा; यही इस सुविधा का काम है।</string>
+
+    <string name="typemova_setup_finish_summary">लगभग हो गया — %d फ़ोनेटिक भाषा(एँ) चालू हैं। बाद में Settings से सब बदल सकते हैं, और यह सेटअप कभी भी फिर चला सकते हैं।</string>
+</resources>

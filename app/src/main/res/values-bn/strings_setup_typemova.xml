@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TypeMova setup wizard strings, Bangla (authored Batch A; native review pending). -->
+<resources>
+    <string name="typemova_setup_privacy_title">আমাদের গোপনীয়তার প্রতিশ্রুতি</string>
+    <string name="typemova_setup_privacy_body">আপনি যা টাইপ করেন, তা আপনার ফোনেই থাকে। TypeMova-তে কোনো অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, ট্র্যাকিং নেই — আর কিবোর্ডটি সম্পূর্ণ অফলাইনে কাজ করে। ঐচ্ছিক অনলাইন সুবিধা — যেমন GIF খোঁজা, বা নিজে যোগ করা ক্লাউড AI কী — শুধু আপনি ব্যবহার করলেই সংযোগ করে, এবং কখনোই আপনার টাইপ করা লেখা পাঠায় না।</string>
+    <string name="typemova_setup_privacy_free">চিরদিন ফ্রি ও ওপেন সোর্স। কোনো পেওয়াল নেই, সাবস্ক্রিপশন নেই।</string>
+    <string name="typemova_setup_resume_note">ফিরে আসায় স্বাগতম — যেখানে ছেড়েছিলেন, সেখান থেকেই সেটআপ চলছে।</string>
+
+    <string name="typemova_setup_phonetic_title">চ্যাটের মতো করে নিজের ভাষায় লিখুন</string>
+    <string name="typemova_setup_phonetic_summary">চ্যাটে যেভাবে ইংরেজি অক্ষরে লেখেন, সেভাবেই লিখুন — TypeMova টাইপ করার সঙ্গে সঙ্গে আপনার হরফে বদলে দেবে। আপনি যে যে ভাষা ব্যবহার করেন, সব চালু করুন।</string>
+    <string name="typemova_setup_phonetic_example" formatted="false">%1$s → %2$s</string>
+    <string name="typemova_setup_native_layouts_note">নিজের হরফের লেআউট পছন্দ (যেমন প্রভাত, ইনস্ক্রিপ্ট বা তামিল লেআউট)? সব লেআউট নিচেই আছে, আর পরে যেকোনো সময় Settings → Language &amp; layouts থেকে পাবেন।</string>
+
+    <string name="typemova_setup_demo_title">আপনার প্রথম শব্দটি চেষ্টা করুন</string>
+    <string name="typemova_setup_demo_instruction">চ্যাটে যেভাবে লিখতেন, সেভাবে একটি শব্দ লিখুন — দেখুন কীভাবে তা আপনার হরফ হয়ে যায়। এটাই আসল রূপান্তর, সরাসরি।</string>
+    <string name="typemova_setup_demo_field_label">ইংরেজি অক্ষরে লিখুন (%s)</string>
+    <string name="typemova_setup_demo_try_example" formatted="false">চেষ্টা করুন: “%1$s” লিখতে ট্যাপ করুন → %2$s</string>
+    <string name="typemova_setup_demo_preview_label">আপনি দেখবেন</string>
+    <string name="typemova_setup_demo_alternates">আরও হতে পারে: %s</string>
+    <string name="typemova_setup_demo_note">স্পেস দিলে ঠিক প্রিভিউতে যা দেখছেন, সেটাই বসবে — হঠাৎ বদলে যাওয়ার ভয় নেই। TypeMova ইতিমধ্যে আপনার কিবোর্ড হলে এখানে টাইপ করলেই রূপান্তর হবে; সেটাই এই সুবিধার কাজ।</string>
+
+    <string name="typemova_setup_finish_summary">প্রায় শেষ — %dটি ফোনেটিক ভাষা চালু আছে। পরে Settings থেকে সব বদলাতে পারবেন, আর এই সেটআপ যেকোনো সময় আবার চালাতে পারবেন।</string>
+</resources>

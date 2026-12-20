@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TypeMova setup wizard strings (Batch A). Authored EN + Bangla + Hindi;
+     other locales fall back to English until translated. -->
+<resources>
+    <string name="typemova_setup_privacy_title">Our privacy promise</string>
+    <string name="typemova_setup_privacy_body">What you type stays on your phone. TypeMova has no account, no ads and no tracking, and the keyboard itself works fully offline. Optional online features — like GIF search or a cloud AI key you add yourself — only connect when you use them, and never send your typing.</string>
+    <string name="typemova_setup_privacy_free">Free and open source, forever. No paywall, no subscription.</string>
+    <string name="typemova_setup_resume_note">Welcome back — continuing your setup where you left off.</string>
+
+    <string name="typemova_setup_phonetic_title">Type in your language, the chat way</string>
+    <string name="typemova_setup_phonetic_summary">Write with English letters the way you chat — TypeMova turns it into your script as you type. Switch on every language you use.</string>
+    <string name="typemova_setup_phonetic_example" formatted="false">%1$s → %2$s</string>
+    <string name="typemova_setup_native_layouts_note">Prefer a native-script layout (like Probhat, Inscript or a Tamil layout)? Every layout is below, and always available later in Settings → Language &amp; layouts.</string>
+
+    <string name="typemova_setup_demo_title">Try your first word</string>
+    <string name="typemova_setup_demo_instruction">Type a word the way you would chat it, and watch it become your script. This is the real conversion, live.</string>
+    <string name="typemova_setup_demo_field_label">Type in English letters (%s)</string>
+    <string name="typemova_setup_demo_try_example" formatted="false">Try it: tap to type “%1$s” → %2$s</string>
+    <string name="typemova_setup_demo_preview_label">You will see</string>
+    <string name="typemova_setup_demo_alternates">Also possible: %s</string>
+    <string name="typemova_setup_demo_note">Space commits exactly what the preview shows — never a surprise rewrite. If TypeMova is already your keyboard, typing here converts as you go; that is the feature working.</string>
+
+    <string name="typemova_setup_finish_summary">Almost done — %d phonetic language(s) switched on. You can change everything later in Settings, and rerun this setup any time.</string>
+</resources>
