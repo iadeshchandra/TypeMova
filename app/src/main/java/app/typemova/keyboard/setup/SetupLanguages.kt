@@ -14,7 +14,7 @@ package app.typemova.keyboard.setup
  * shipped subtypes.
  *
  * [exampleRoman] -> [exampleNative] pairs are dictionary entries of the
- * packs themselves (docs/phonetic/packs/*.json), so the demo's first word
+ * packs themselves (the pack JSON files in docs/phonetic), so the demo's first word
  * is guaranteed to preview exactly as shown; a unit test asserts
  * PhoneticInputManager preview equality for all 13.
  */
