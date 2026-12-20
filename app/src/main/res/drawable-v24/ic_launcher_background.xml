@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive-icon background must fill the whole 108dp canvas; the launcher
+     applies the mask. (Previously a circle, which left transparent corners
+     under squircle/rounded-rect masks.) Flat deep navy, docs/ICON-SPEC.md. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="512"
-    android:viewportHeight="512">
-    <!-- TypeMova deep navy squircle background -->
+    android:viewportWidth="108"
+    android:viewportHeight="108">
     <path
         android:fillColor="#020617"
-        android:pathData="M256,0C114.6,0,0,114.6,0,256S114.6,512,256,512,512,397.4,512,256,397.4,0,256,0Z"/>
+        android:pathData="M0,0h108v108h-108z"/>
 </vector>

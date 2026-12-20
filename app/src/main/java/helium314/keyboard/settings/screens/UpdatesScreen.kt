@@ -91,7 +91,7 @@ fun UpdatesScreen(
     val isAppUpdateAvailable = remember(updateTrigger) { AppUpdatesManager.hasAppUpdate(context) }
     val latestVersionTag = remember(updateTrigger) { AppUpdatesManager.getAppLatestVersion(context) }
     val pluginStatuses = remember(updateTrigger) { AppUpdatesManager.getInstalledPluginStatuses(context) }
-    var isAutoCheckEnabled by remember { mutableStateOf(prefs.getBoolean(AppUpdatesManager.PREF_AUTO_CHECK, true)) }
+    var isAutoCheckEnabled by remember { mutableStateOf(prefs.getBoolean(AppUpdatesManager.PREF_AUTO_CHECK, false)) }
 
     fun checkForUpdates() {
         if (!isOnlineFlavor) return

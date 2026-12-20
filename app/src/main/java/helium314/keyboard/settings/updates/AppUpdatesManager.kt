@@ -215,7 +215,8 @@ object AppUpdatesManager {
     suspend fun checkUpdatesIfNeeded(context: Context) {
         if (BuildConfig.FLAVOR != "standard") return
         val prefs = context.prefs()
-        val isAutoCheckEnabled = prefs.getBoolean(PREF_AUTO_CHECK, true)
+        // opt-in: no network traffic until the user enables auto-check (docs/INTERNET-AUDIT.md)
+        val isAutoCheckEnabled = prefs.getBoolean(PREF_AUTO_CHECK, false)
         if (!isAutoCheckEnabled) return
 
         val freqDays = prefs.getString(PREF_FREQUENCY, "7")?.toLongOrNull() ?: 7L
@@ -236,9 +237,11 @@ object AppUpdatesManager {
                 fetchLatestTag(Links.GITHUB_RELEASES_API)
             }
 
-            // fetch the latest tag of every plugin, not only installed ones, so a plugin installed later
-            // shows its update state without waiting for the next check
-            val latestTagsDeferred = PLUGINS.map { plugin -> plugin to async { fetchLatestTag(plugin.repoReleasesApi) } }
+            // only query plugins that are actually installed: an update check must not
+            // phone home about features the user never added (docs/INTERNET-AUDIT.md)
+            val latestTagsDeferred = PLUGINS
+                .filter { it.getInstalledVersion(context) != null }
+                .map { plugin -> plugin to async { fetchLatestTag(plugin.repoReleasesApi) } }
 
             val appRemoteTag = appUpdateDeferred.await()
             val latestTags = latestTagsDeferred.map { (plugin, tag) -> plugin to tag.await() }
