@@ -6,6 +6,7 @@ import android.content.Context
 import android.os.SystemClock
 import helium314.keyboard.latin.ClipboardHistoryEntry
 import app.typemova.keyboard.clipboard.ClipFolder
+import app.typemova.keyboard.clipboard.ClipBulkMove
 import app.typemova.keyboard.clipboard.FolderPolicy
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.Log
@@ -126,6 +127,38 @@ class ClipboardDao private constructor(private val db: Database) {
         db.writableDatabase.update(TABLE, cv, "$COLUMN_ID = ${entry.id}", null)
         val pos = cache.indexOf(entry)
         if (pos != -1) listener?.onClipChanged(pos)
+    }
+
+    /**
+     * Batch B: move many clips to [folderId] (null = unfile) in one update.
+     * Planning is pure ([ClipBulkMove.plan]): an unknown target folder moves
+     * nothing, unknown clip ids are skipped, clips already filed there are
+     * not rewritten. Returns how many clips actually changed folder.
+     */
+    @Synchronized
+    fun setClipsFolder(clipIds: Collection<Long>, folderId: Long?): Int {
+        val plan = ClipBulkMove.plan(
+            clipIds,
+            folderId,
+            folderCache.mapTo(HashSet()) { it.id },
+            cache.associate { it.id to it.folderId }
+        )
+        if (plan.toMove.isEmpty()) return 0
+        val cv = ContentValues(1)
+        if (folderId == null) cv.putNull(COLUMN_FOLDER_ID) else cv.put(COLUMN_FOLDER_ID, folderId)
+        val placeholders = plan.toMove.joinToString(",") { "?" }
+        db.writableDatabase.update(
+            TABLE, cv, "$COLUMN_ID IN ($placeholders)",
+            plan.toMove.map { it.toString() }.toTypedArray()
+        )
+        val moved = plan.toMove.toSet()
+        cache.forEachIndexed { pos, entry ->
+            if (entry.id in moved) {
+                entry.folderId = folderId
+                listener?.onClipChanged(pos)
+            }
+        }
+        return plan.toMove.size
     }
 
     @Synchronized

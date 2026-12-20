@@ -657,6 +657,10 @@ class ClipboardHistoryManager(
 
     fun setClipFolder(clipId: Long, folderId: Long?) = clipboardDao?.setClipFolder(clipId, folderId)
 
+    /** Batch B: bulk move; returns how many clips actually changed folder. */
+    fun setClipsFolder(clipIds: Collection<Long>, folderId: Long?): Int =
+        clipboardDao?.setClipsFolder(clipIds, folderId) ?: 0
+
     fun getHistorySize() = clipboardDao?.count() ?: 0
 
     fun getClips() = clipboardDao?.getClips() ?: emptyList()

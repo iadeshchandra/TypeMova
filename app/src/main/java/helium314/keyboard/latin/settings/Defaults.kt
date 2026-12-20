@@ -246,6 +246,8 @@ object Defaults {
     const val PREF_OPENAI_USE_MAX_COMPLETION_TOKENS = false
     const val PREF_OPENAI_OMIT_TEMPERATURE = false
     const val PREF_CLOUD_AI_MAX_TOKENS = 4096
+    // Batch B: pre-send AI disclosure defaults ON for cloud sends (see WritingSendPolicy)
+    const val PREF_WRITING_PRESEND_DISCLOSURE = true
     const val PREF_ENABLE_CLIPBOARD_HISTORY = true
     const val PREF_CLIPBOARD_HISTORY_RETENTION_TIME = 15 // minutes
     const val PREF_CLIPBOARD_HISTORY_MAX_ENTRIES = 510 // above 500 means no limit

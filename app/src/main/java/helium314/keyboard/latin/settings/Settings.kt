@@ -520,6 +520,7 @@ class Settings private constructor() : SharedPreferences.OnSharedPreferenceChang
         const val PREF_OPENAI_USE_MAX_COMPLETION_TOKENS = "openai_use_max_completion_tokens"
         const val PREF_OPENAI_OMIT_TEMPERATURE = "openai_omit_temperature"
         const val PREF_CLOUD_AI_MAX_TOKENS = "cloud_ai_max_tokens"
+        const val PREF_WRITING_PRESEND_DISCLOSURE = "writing_presend_disclosure"
 
         const val PREF_ENABLE_CLIPBOARD_HISTORY = "enable_clipboard_history"
         const val PREF_SUGGEST_SCREENSHOTS = "suggest_screenshots"

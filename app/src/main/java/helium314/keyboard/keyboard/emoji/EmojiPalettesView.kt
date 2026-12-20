@@ -7,6 +7,7 @@
 
 package helium314.keyboard.keyboard.emoji
 
+import app.typemova.keyboard.emoji.EmojiSeedSearch
 import helium314.keyboard.latin.utils.applyKeyboardStyle
 import helium314.keyboard.latin.utils.keyboardSearchBarBackground
 import androidx.core.graphics.ColorUtils
@@ -966,7 +967,7 @@ class EmojiPalettesView @JvmOverloads constructor(
     private fun performSearch(query: String?) {
         Log.d("EmojiSearch", "performSearch: ${query?.length ?: 0} chars")
         val dict = sDictionaryFacilitator
-        if (dict == null || query.isNullOrEmpty()) {
+        if (query.isNullOrEmpty()) {
             mSearchAdapter?.submitList(Collections.emptyList())
             if (Settings.getValues().mSplitToolbar) {
                 if (dict == null) {
@@ -978,20 +979,31 @@ class EmojiPalettesView @JvmOverloads constructor(
             return
         }
 
-        val suggestions = dict.getSuggestions(query.splitOnWhitespace())
-        val results = ArrayList<String>()
-        for (info in suggestions) {
-            if (info.isEmoji) {
-                results.add(info.mWord)
+        // Batch B: Bangla/Banglish seed results first (no dictionary
+        // download needed, so search still answers when dict == null),
+        // then dictionary matches the seed did not already cover.
+        val dictionaryResults = ArrayList<String>()
+        if (dict != null) {
+            for (info in dict.getSuggestions(query.splitOnWhitespace())) {
+                if (info.isEmoji) {
+                    dictionaryResults.add(info.mWord)
+                }
             }
         }
+        val results = EmojiSeedSearch.merge(query, dictionaryResults)
 
         Log.d("EmojiSearch", "Found ${results.size} results")
         mSearchAdapter?.submitList(results)
         mSearchResultsList?.scrollToPosition(0)
 
-        if (Settings.getValues().mSplitToolbar && results.isNotEmpty()) {
-            pushEmojisToSuggestionBar(results)
+        if (Settings.getValues().mSplitToolbar) {
+            if (results.isNotEmpty()) {
+                pushEmojisToSuggestionBar(results)
+            } else if (dict == null) {
+                updateSplitToolbarEmojiSuggestions()
+            } else {
+                populateSuggestionBarWithRecents()
+            }
         }
     }
 

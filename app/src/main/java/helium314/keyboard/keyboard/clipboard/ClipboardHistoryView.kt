@@ -739,6 +739,7 @@ class ClipboardHistoryView @JvmOverloads constructor(
     private var selectionCountTextView: TextView? = null
     private var selectionSelectAllButton: ImageButton? = null
     private var selectionPinButton: ImageButton? = null
+    private var selectionFolderButton: ImageButton? = null
     private var selectionDeleteButton: ImageButton? = null
 
     val inSelectionMode: Boolean
@@ -823,6 +824,24 @@ class ClipboardHistoryView @JvmOverloads constructor(
         selectionPinButton = pinButton
         clipboardStrip.addView(pinButton)
 
+        // Batch B: move the whole selection to a folder (or unfile it)
+        val folderButton = ImageButton(context).apply {
+            layoutParams = stripKeyLayoutParams()
+            setImageResource(R.drawable.ic_clipboard_folder_rounded)
+            setBackgroundResource(R.drawable.toolbar_key_background)
+            setColorFilter(colors.get(ColorType.KEY_ICON))
+            colors.setColor(background, ColorType.TOOL_BAR_EXPAND_KEY_BACKGROUND)
+            contentDescription = context.getString(R.string.clipboard_folder_move_title)
+            setOnClickListener {
+                val selected = clipboardAdapter.getSelectedEntries()
+                if (selected.isNotEmpty()) {
+                    showMoveToFolderDialog(selected.map { it.id })
+                }
+            }
+        }
+        selectionFolderButton = folderButton
+        clipboardStrip.addView(folderButton)
+
         val deleteButton = ImageButton(context).apply {
             layoutParams = stripKeyLayoutParams()
             setImageResource(R.drawable.ic_bin_rounded)
@@ -860,6 +879,7 @@ class ClipboardHistoryView @JvmOverloads constructor(
         selectionCountTextView = null
         selectionSelectAllButton = null
         selectionPinButton = null
+        selectionFolderButton = null
         selectionDeleteButton = null
 
         val clipboardStrip = KeyboardSwitcher.getInstance().clipboardStrip ?: return
@@ -901,6 +921,11 @@ class ClipboardHistoryView @JvmOverloads constructor(
                 if (allPinned) R.string.clipboard_action_unpin else R.string.clipboard_action_pin
             )
             btn.setColorFilter(if (allPinned) colors.get(ColorType.CLIPBOARD_PIN) else colors.get(ColorType.KEY_ICON))
+        }
+
+        selectionFolderButton?.let { btn ->
+            btn.isEnabled = hasSelection
+            btn.alpha = if (hasSelection) 1.0f else 0.4f
         }
 
         selectionDeleteButton?.let { btn ->
@@ -1100,31 +1125,60 @@ class ClipboardHistoryView @JvmOverloads constructor(
     }
 
     /** Long-press pill "Folder": file this clip, unfile it, or create a folder for it. */
-    private fun showMoveToFolderDialog(entry: ClipboardHistoryEntry) {
+    private fun showMoveToFolderDialog(entry: ClipboardHistoryEntry) =
+        showMoveToFolderDialog(listOf(entry.id))
+
+    /**
+     * Batch B: move one or many clips to a folder, unfile them, or create a
+     * folder for them. A bulk move ends selection mode (moved clips may
+     * leave the current folder filter) and reports how many actually moved.
+     */
+    private fun showMoveToFolderDialog(clipIds: List<Long>) {
         val folders = clipboardHistoryManager.getFolders()
         val labels = mutableListOf(context.getString(R.string.clipboard_folder_unfiled))
         folders.forEach { labels.add(it.name) }
         labels.add(context.getString(R.string.clipboard_folder_new))
+        fun finish(moved: Int) {
+            if (clipIds.size > 1) {
+                stopSelectionMode()
+                if (moved > 0) {
+                    KeyboardSwitcher.getInstance().showToast(
+                        context.resources.getQuantityString(
+                            R.plurals.clipboard_folder_moved, moved, moved
+                        ),
+                        false
+                    )
+                }
+            }
+            clipboardAdapter.refresh()
+        }
         showImeDialog(
             android.app.AlertDialog.Builder(getPlatformDialogThemeContext(context))
                 .setTitle(context.getString(R.string.clipboard_folder_move_title))
                 .setItems(labels.toTypedArray()) { _, which ->
                     when {
-                        which == 0 -> clipboardHistoryManager.setClipFolder(entry.id, null)
-                        which <= folders.size ->
-                            clipboardHistoryManager.setClipFolder(entry.id, folders[which - 1].id)
+                        which == 0 ->
+                            finish(clipboardHistoryManager.setClipsFolder(clipIds, null))
+                        which <= folders.size -> finish(
+                            clipboardHistoryManager.setClipsFolder(
+                                clipIds, folders[which - 1].id
+                            )
+                        )
                         else -> showFolderNameDialog(
                             context.getString(R.string.clipboard_folder_new), ""
                         ) { name ->
                             val folder = clipboardHistoryManager.createFolder(name)
-                            if (folder == null) showFolderNameError() else {
-                                clipboardHistoryManager.setClipFolder(entry.id, folder.id)
+                            if (folder == null) {
+                                showFolderNameError()
+                                clipboardAdapter.refresh()
+                            } else {
+                                val moved = clipboardHistoryManager
+                                    .setClipsFolder(clipIds, folder.id)
                                 buildFolderChips()
+                                finish(moved)
                             }
-                            clipboardAdapter.refresh()
                         }
                     }
-                    clipboardAdapter.refresh()
                 }
         )
     }

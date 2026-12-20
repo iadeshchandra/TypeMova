@@ -182,12 +182,23 @@ class WritingPreviewStripView @JvmOverloads constructor(
         showActions: Boolean,
         onApply: () -> Unit,
         onDiscard: () -> Unit,
-        onAction: (WritingAction) -> Unit
+        onAction: (WritingAction) -> Unit,
+        // Batch B: the same strip carries the pre-send disclosure
+        // (Send/Cancel) and the no-key rules offer (Use rules/Cancel);
+        // null keeps the preview's Apply/Discard labels.
+        applyLabel: String? = null,
+        discardLabel: String? = null
     ) {
         onApplyListener = onApply
         onDiscardListener = onDiscard
         onActionListener = onAction
         isApplyEnabled = true
+        val applyText = applyLabel ?: context.getString(R.string.writing_preview_apply)
+        applyButton.text = applyText
+        applyButton.contentDescription = applyText
+        val discardText = discardLabel ?: context.getString(R.string.writing_preview_discard)
+        discardButton.text = discardText
+        discardButton.contentDescription = discardText
 
         titleView.text = title
         disclosureView.text = disclosure
@@ -281,6 +292,7 @@ class WritingPreviewStripView @JvmOverloads constructor(
             WritingAction.FRIENDLY to R.string.writing_action_friendly,
             WritingAction.SHORT to R.string.writing_action_short,
             WritingAction.CONFIDENT to R.string.writing_action_confident,
+            WritingAction.SYNONYMS to R.string.writing_action_synonyms,
             WritingAction.TONE_CHECK to R.string.writing_action_tone
         )
     }

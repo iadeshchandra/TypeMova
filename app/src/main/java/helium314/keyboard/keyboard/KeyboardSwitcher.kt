@@ -929,7 +929,9 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
         applyEnabled: Boolean = true,
         onApply: () -> Unit,
         onDiscard: () -> Unit,
-        onAction: (WritingAction) -> Unit
+        onAction: (WritingAction) -> Unit,
+        applyLabel: String? = null,
+        discardLabel: String? = null
     ) {
         val strip = mWritingPreviewStripView ?: return
         mSuggestionStripView?.visibility = View.GONE
@@ -938,7 +940,7 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
         mClipboardEditStripView?.visibility = View.GONE
         mOcrStripScrollView?.visibility = View.GONE
         mStylePreviewStripView?.visibility = View.GONE
-        strip.showPreview(title, original, result, disclosure, showActions, onApply, onDiscard, onAction)
+        strip.showPreview(title, original, result, disclosure, showActions, onApply, onDiscard, onAction, applyLabel, discardLabel)
         strip.isApplyEnabled = applyEnabled
         strip.visibility = View.VISIBLE
         mStripContainer?.visibility = View.VISIBLE
