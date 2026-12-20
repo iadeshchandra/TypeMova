@@ -28,6 +28,7 @@ import app.typemova.keyboard.writing.WritingParseResult
 import app.typemova.keyboard.writing.WritingPrivacyGuard
 import app.typemova.keyboard.writing.WritingPrompts
 import app.typemova.keyboard.writing.WritingResponseParser
+import app.typemova.keyboard.writing.WritingSendPolicy
 import helium314.keyboard.compat.AppQuirksManager
 import helium314.keyboard.compat.isDeviceLocked
 import helium314.keyboard.event.Event
@@ -63,6 +64,7 @@ import helium314.keyboard.latin.common.splitOnWhitespace
 import helium314.keyboard.latin.define.DebugFlags
 import helium314.keyboard.latin.dictionary.Dictionary
 import helium314.keyboard.latin.dictionary.DictionaryFactory
+import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.settings.SettingsValues
 import helium314.keyboard.latin.settings.SpacingAndPunctuations
@@ -72,6 +74,7 @@ import helium314.keyboard.latin.utils.DictionaryInfoUtils
 import helium314.keyboard.latin.utils.InputTypeUtils
 import helium314.keyboard.latin.utils.IntentUtils
 import helium314.keyboard.latin.utils.Log
+import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.latin.utils.ProofreadHelper
 import helium314.keyboard.latin.utils.ProofreadService
 import helium314.keyboard.latin.utils.RecapitalizeMode
@@ -799,16 +802,139 @@ class InputLogic(
      * ProofreadService.getProvider() always returns GROQ, so the flavor decides
      * on-device vs cloud; only the standard flavor asks the service.
      */
-    private fun writingDisclosure(): String {
-        if (BuildConfig.FLAVOR == "offline") {
-            return WritingPrompts.disclosure("on-device model", true)
-        }
-        val providerLabel = when (ProofreadService(mLatinIME).getProvider()) {
+    /** Cloud provider label, or null on the offline (on-device) flavor. */
+    private fun writingProviderLabel(): String? {
+        if (BuildConfig.FLAVOR == "offline") return null
+        return when (ProofreadService(mLatinIME).getProvider()) {
             ProofreadService.AIProvider.GEMINI -> "Gemini"
             ProofreadService.AIProvider.GROQ -> "Groq"
             ProofreadService.AIProvider.OPENAI -> "OpenAI-compatible"
         }
+    }
+
+    private fun writingDisclosure(): String {
+        val providerLabel = writingProviderLabel()
+            ?: return WritingPrompts.disclosure("on-device model", true)
         return WritingPrompts.disclosure(providerLabel, false)
+    }
+
+    // --- Batch B: pre-send disclosure + no-key rule fallback (WritingSendPolicy) ---
+
+    /**
+     * One-shot Send consent, bound to the exact disclosed text and expiring
+     * after 15s, so a stale flag can never skip a later disclosure.
+     */
+    private var mWritingSendConfirmedText: String? = null
+    private var mWritingSendConfirmedAt: Long = 0L
+
+    /** Whether a key/token is configured for the selected cloud provider. */
+    private fun writingHasCloudKey(): Boolean {
+        val service = ProofreadService(mLatinIME)
+        return when (service.getProvider()) {
+            ProofreadService.AIProvider.GEMINI -> service.hasApiKey()
+            ProofreadService.AIProvider.GROQ -> service.getGroqToken() != null
+            ProofreadService.AIProvider.OPENAI -> service.getHuggingFaceToken() != null
+        }
+    }
+
+    /**
+     * Gate checked after the privacy guard, before any AI dispatch. Returns
+     * true when the caller may dispatch now. Otherwise it has taken over:
+     * the disclosure strip (Send re-enters via [redispatch] with the
+     * one-shot flag set, so the caller re-reads and re-verifies the field),
+     * the labelled on-device rule fix, or a needs-key toast. Nothing is
+     * sent while the disclosure is showing, and Send re-verifies the text
+     * still matches what was disclosed.
+     */
+    private fun gateWritingSend(
+        action: WritingAction?,
+        title: String,
+        text: String,
+        hasSelection: Boolean,
+        redispatch: () -> Unit
+    ): Boolean {
+        val confirmedText = mWritingSendConfirmedText
+        mWritingSendConfirmedText = null
+        if (confirmedText != null && confirmedText == text &&
+            SystemClock.elapsedRealtime() - mWritingSendConfirmedAt < 15_000L
+        ) {
+            return true
+        }
+        if (text.isBlank()) return true // existing empty-text errors handle it
+        val providerLabel = writingProviderLabel()
+        val decision = WritingSendPolicy.decide(
+            WritingSendPolicy.kindOf(action),
+            onDevice = providerLabel == null,
+            hasKey = providerLabel != null && writingHasCloudKey(),
+            disclosureEnabled = mLatinIME.prefs().getBoolean(
+                Settings.PREF_WRITING_PRESEND_DISCLOSURE,
+                Defaults.PREF_WRITING_PRESEND_DISCLOSURE
+            )
+        )
+        when (decision) {
+            WritingSendPolicy.Decision.SEND -> return true
+            WritingSendPolicy.Decision.CONFIRM -> showWritingGateStrip(
+                title,
+                WritingSendPolicy.preSendMessage(providerLabel!!, text, hasSelection),
+                R.string.writing_presend_send
+            ) {
+                if (readAiInput(hasSelection) != text) {
+                    KeyboardSwitcher.getInstance()
+                        .showToast(mLatinIME.getString(R.string.ai_cancelled), true)
+                } else {
+                    mWritingSendConfirmedText = text
+                    mWritingSendConfirmedAt = SystemClock.elapsedRealtime()
+                    redispatch()
+                }
+            }
+            WritingSendPolicy.Decision.RULE_FIX ->
+                handleWritingRuleFix(text, hasSelection, noKey = true)
+            WritingSendPolicy.Decision.OFFER_RULE_FIX -> showWritingGateStrip(
+                title,
+                WritingSendPolicy.noKeyOfferMessage(providerLabel!!, title),
+                R.string.writing_use_rules
+            ) {
+                handleWritingRuleFix(text, hasSelection, noKey = true)
+            }
+            WritingSendPolicy.Decision.NEEDS_KEY -> KeyboardSwitcher.getInstance().showToast(
+                mLatinIME.getString(
+                    if (ProofreadService(mLatinIME).getProvider() ==
+                        ProofreadService.AIProvider.GEMINI
+                    ) R.string.proofread_no_api_key else R.string.huggingface_no_token
+                ),
+                true
+            )
+        }
+        return false
+    }
+
+    /** Disclosure/offer strip: same preview strip, Send-or-rules / Cancel. */
+    private fun showWritingGateStrip(
+        title: String,
+        message: String,
+        applyLabelRes: Int,
+        onApply: () -> Unit
+    ) {
+        KeyboardSwitcher.getInstance().showWritingPreview(
+            title = title,
+            original = message,
+            result = message,
+            disclosure = "",
+            showActions = false,
+            applyEnabled = true,
+            onApply = {
+                KeyboardSwitcher.getInstance().hideWritingPreview()
+                onApply()
+            },
+            onDiscard = {
+                KeyboardSwitcher.getInstance().hideWritingPreview()
+                KeyboardSwitcher.getInstance()
+                    .showToast(mLatinIME.getString(R.string.ai_cancelled), true)
+            },
+            onAction = {},
+            applyLabel = mLatinIME.getString(applyLabelRes),
+            discardLabel = mLatinIME.getString(R.string.writing_presend_cancel)
+        )
     }
 
     private fun writingActionTitle(action: WritingAction): String = mLatinIME.getString(
@@ -819,8 +945,9 @@ class InputLogic(
             WritingAction.SHORT -> R.string.writing_action_short
             WritingAction.CONFIDENT -> R.string.writing_action_confident
             WritingAction.TONE_CHECK -> R.string.writing_action_tone
+            WritingAction.SYNONYMS -> R.string.writing_action_synonyms
             WritingAction.TRANSLATE -> R.string.translate
-            // ELABORATE/SYNONYMS have no chip or string yet
+            // ELABORATE has no chip or string yet
             else -> R.string.custom_ai_keys_title
         }
     )
@@ -876,7 +1003,11 @@ class InputLogic(
      * On-device rule-based fix, offered as the fallback preview when an AI
      * proofread result is invalid, empty or cut off. No text leaves the device.
      */
-    private fun handleWritingRuleFix(original: String, hasSelection: Boolean) {
+    private fun handleWritingRuleFix(
+        original: String,
+        hasSelection: Boolean,
+        noKey: Boolean = false
+    ) {
         val fixed = RuleBasedFixer.fix(original)
         if (fixed.text.isBlank() || fixed.text == original) {
             KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.writing_no_change), false)
@@ -887,7 +1018,10 @@ class InputLogic(
             original = original,
             previewText = fixed.text,
             applyText = fixed.text,
-            disclosure = mLatinIME.getString(R.string.writing_disclosure_ondevice),
+            disclosure = mLatinIME.getString(
+                if (noKey) R.string.writing_no_key_rule_disclosure
+                else R.string.writing_disclosure_ondevice
+            ),
             showActions = true,
             hasSelection = hasSelection
         )
@@ -902,6 +1036,10 @@ class InputLogic(
             return
         }
         if (!writingPrivacyAllows(original)) return
+        val sendAllowed = gateWritingSend(
+            action, writingActionTitle(action), original, hasSelection
+        ) { runWritingAction(action, original, hasSelection) }
+        if (!sendAllowed) return
         KeyboardSwitcher.getInstance().hideWritingPreview()
         val targetEditorInfo = getCurrentInputEditorInfo()
         val targetPackage = targetEditorInfo?.packageName
@@ -998,6 +1136,11 @@ class InputLogic(
         val hasSelection = mConnection.hasSelection()
         val textToProofread = readAiInput(hasSelection)
         if (!writingPrivacyAllows(textToProofread)) return
+        val sendAllowed = gateWritingSend(
+            WritingAction.FIX, mLatinIME.getString(R.string.proofread),
+            textToProofread, hasSelection
+        ) { handleProofread() }
+        if (!sendAllowed) return
 
         mTextBeforeProofread = textToProofread
         val targetEditorInfo = getCurrentInputEditorInfo()
@@ -1082,6 +1225,11 @@ class InputLogic(
             KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.translate_no_text), false)
             return
         }
+        val sendAllowed = gateWritingSend(
+            WritingAction.TRANSLATE, mLatinIME.getString(R.string.translate),
+            textToTranslate, hasSelection
+        ) { handleTranslate() }
+        if (!sendAllowed) return
 
         mTextBeforeTranslate = textToTranslate
         val targetEditorInfo = getCurrentInputEditorInfo()
@@ -3445,18 +3593,26 @@ class InputLogic(
         if (roman.isEmpty()) return SuggestedWords.getEmptyInstance()
         val candidates = manager.candidates(roman)
         if (candidates.isEmpty()) return SuggestedWords.getEmptyInstance()
-        val typedInfo = SuggestedWordInfo(
-            candidates.first().text, "", SuggestedWordInfo.MAX_SCORE, SuggestedWordInfo.KIND_TYPED,
+        fun phoneticInfo(text: String, score: Int, kind: Int) = SuggestedWordInfo(
+            text, "", score, kind,
             Dictionary.DICTIONARY_USER_TYPED, SuggestedWordInfo.NOT_AN_INDEX,
             SuggestedWordInfo.NOT_A_CONFIDENCE
+        ).apply {
+            // TalkBack hears the native candidate and the roman typed form;
+            // the visible strip and the committed text stay native-only.
+            mAccessibilityLabel = mLatinIME.getString(
+                R.string.phonetic_candidate_accessibility, text, roman
+            )
+        }
+        val typedInfo = phoneticInfo(
+            candidates.first().text, SuggestedWordInfo.MAX_SCORE, SuggestedWordInfo.KIND_TYPED
         )
         val infos = ArrayList<SuggestedWordInfo>()
         infos += typedInfo
         for (candidate in candidates.drop(1)) {
-            infos += SuggestedWordInfo(
-                candidate.text, "", (candidate.score * 1000).toInt(),
-                SuggestedWordInfo.KIND_COMPLETION, Dictionary.DICTIONARY_USER_TYPED,
-                SuggestedWordInfo.NOT_AN_INDEX, SuggestedWordInfo.NOT_A_CONFIDENCE
+            infos += phoneticInfo(
+                candidate.text, (candidate.score * 1000).toInt(),
+                SuggestedWordInfo.KIND_COMPLETION
             )
         }
         // interim prediction: authored-pack prefix completions (no binary dict yet)
@@ -3895,6 +4051,11 @@ class InputLogic(
         val hasSelection = mConnection.hasSelection()
         val textToProcess = readAiInput(hasSelection)
         if (!writingPrivacyAllows(textToProcess)) return
+        val sendAllowed = gateWritingSend(
+            null, mLatinIME.getString(R.string.custom_ai_keys_title),
+            textToProcess, hasSelection
+        ) { handleCustomAIKey(index) }
+        if (!sendAllowed) return
         // the selection and the cursor are changed only when the result is inserted: some apps (e.g.
         // Nine Mail) hide the keyboard when the selection changes, which would cancel the request
 
