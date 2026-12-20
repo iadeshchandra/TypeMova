@@ -2520,6 +2520,17 @@ New dictionary:
     <string name="writing_action_short" tools:ignore="MissingTranslation">Short</string>
     <string name="writing_action_confident" tools:ignore="MissingTranslation">Confident</string>
     <string name="writing_action_tone" tools:ignore="MissingTranslation">Tone</string>
+    <string name="writing_action_synonyms" tools:ignore="MissingTranslation">Synonyms</string>
+    <string name="writing_presend_send" tools:ignore="MissingTranslation">Send</string>
+    <string name="writing_presend_cancel" tools:ignore="MissingTranslation">Cancel</string>
+    <string name="writing_use_rules" tools:ignore="MissingTranslation">Use on-device rules</string>
+    <string name="writing_no_key_rule_disclosure" tools:ignore="MissingTranslation">No AI key is set, so this used on-device rules only. Your text was not sent anywhere.</string>
+    <string name="writing_presend_disclosure_title" tools:ignore="MissingTranslation">Confirm before sending to AI</string>
+    <string name="writing_presend_disclosure_summary" tools:ignore="MissingTranslation">Show the provider and text length before your text is sent to a cloud AI provider. On-device actions never ask.</string>
+    <plurals name="clipboard_folder_moved" tools:ignore="MissingTranslation">
+        <item quantity="one">Moved %1$d clip</item>
+        <item quantity="other">Moved %1$d clips</item>
+    </plurals>
     <string name="writing_no_change" tools:ignore="MissingTranslation">No change needed. Your text is already fine.</string>
     <string name="writing_empty_result" tools:ignore="MissingTranslation">The AI returned no text. Nothing was changed.</string>
     <string name="style_active_none">None (Plain text)</string>
