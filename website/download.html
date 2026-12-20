@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download TypeMova — Standard, Offline & GIF plugin</title>
+<meta name="description" content="Download TypeMova for Android from GitHub Releases: Standard vs Offline flavours and the optional GIF plugin explained, with checksum verification and install steps.">
+<link rel="canonical" href="https://typemova.web.app/download">
+<meta name="theme-color" content="#020617">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TypeMova">
+<meta property="og:title" content="Download TypeMova — Standard, Offline & GIF plugin">
+<meta property="og:description" content="Download TypeMova for Android from GitHub Releases: Standard vs Offline flavours and the optional GIF plugin explained, with checksum verification and install steps.">
+<meta property="og:url" content="https://typemova.web.app/download">
+<meta property="og:image" content="https://typemova.web.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/"><span class="key" aria-hidden="true">T</span>TypeMova</a>
+<nav aria-label="Main"><a href="/">Home</a><a href="/download" aria-current="page">Download</a><a href="/privacy">Privacy</a><a href="/faq">FAQ</a><a href="/donate">Donate</a></nav>
+</div></header>
+<main id="main">
+
+<section><div class="wrap prose" style="max-width:none">
+<h1 style="font-size:clamp(2rem,5vw,2.8rem)">Download TypeMova</h1>
+<p class="sub">The first public release (v0.1.0) is being prepared on GitHub Releases.
+Wide real-device testing is still ahead, so expect rough edges — and please
+<a href="https://github.com/iadeshchandra/TypeMova/issues">report them</a> with your phone model and Android version.</p>
+<div class="cta" style="justify-content:flex-start">
+<a class="btn primary" href="https://github.com/iadeshchandra/TypeMova/releases">GitHub Releases</a>
+<a class="btn ghost" href="https://github.com/iadeshchandra/TypeMova">Source code</a></div>
+
+<h2 style="margin-top:2.6rem">Which file do I install?</h2>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Flavour</th><th scope="col">File on the release page</th><th scope="col">Internet</th><th scope="col">Who it is for</th></tr></thead>
+<tbody>
+<tr><td><strong>Standard</strong> (recommended)</td><td><code>1-TypeMova_&lt;version&gt;-standard-release.apk</code></td>
+<td>Optional — only for features you switch on (updates, dictionary downloads, your own AI key)</td>
+<td>Most people; enables the GIF plugin and bring-your-own-key writing help.</td></tr>
+<tr><td><strong>Offline</strong></td><td><code>2-TypeMova_&lt;version&gt;-offline-release.apk</code></td>
+<td><strong>None at all</strong> — no internet permission in the app</td>
+<td>Maximum privacy. Typing, all 13 phonetic packs, clipboard, Snippets and rule-based fixes work fully on-device; GIF search and cloud AI are unavailable (local emoji/stickers only).</td></tr>
+<tr><td><strong>GIF plugin</strong> (separate app, optional)</td><td>Released alongside the keyboard when ready</td>
+<td>Its own internet permission, in its own app</td>
+<td>Only if you want GIF search. Needs your own free KLIPY or GIPHY key. Keeping it separate is what lets the core keyboard stay offline-capable.</td></tr>
+</tbody></table></div>
+<p>Both flavours include all 13 phonetic languages, smart clipboard, Snippets,
+OTP one-tap paste with auto-delete, and incognito mode.</p>
+
+<h2>Install in four steps</h2>
+<ol class="steps">
+<li>Open <a href="https://github.com/iadeshchandra/TypeMova/releases">GitHub Releases</a> and download the APK for your flavour, plus <code>SHA256SUMS.txt</code>.</li>
+<li>Verify the download matches its published checksum: <code>sha256sum -c SHA256SUMS.txt</code> (on Windows, <code>Get-FileHash</code> in PowerShell). If it does not match, do not install it.</li>
+<li>Install the APK (Android 6.0 / API 23 or newer). Android may ask you to allow installs from your browser or file manager — that is normal for apps installed outside a store.</li>
+<li>Enable TypeMova in <strong>Settings → Languages &amp; input → On-screen keyboard</strong>, then select it as your current keyboard and pick your language pack. Keep your previous keyboard installed while TypeMova is in early release.</li>
+</ol>
+
+<h2>Other stores</h2>
+<ul class="tight">
+<li><strong>F-Droid: planned</strong>, after the first GitHub release and device testing. Note for later: F-Droid-signed and GitHub-signed copies cannot update over each other — pick one source and stay with it.</li>
+<li><strong>Google Play: later.</strong> There is no Play listing yet; anything claiming to be TypeMova on a store today is not us.</li>
+</ul>
+<div class="callout"><p style="margin:0"><strong>Honest limits today:</strong> the writing layer is
+English-first; GIF search needs the plugin app plus your own KLIPY/GIPHY key;
+real-device testing is still narrow (early release).</p></div>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap cols">
+<div><strong style="color:var(--ink)">TypeMova</strong><br>Type in your language.<br>Built by SyncOps Studio — <em>Work that proves itself.</em></div>
+<div><strong style="color:var(--ink)">Site</strong><ul>
+<li><a href="/download">Download</a></li><li><a href="/privacy">Privacy</a></li>
+<li><a href="/faq">FAQ</a></li><li><a href="/donate">Donate</a></li></ul></div>
+<div><strong style="color:var(--ink)">Project</strong><ul>
+<li><a href="https://github.com/iadeshchandra/TypeMova">GitHub repository</a></li>
+<li><a href="https://github.com/iadeshchandra/TypeMova/releases">Releases</a></li>
+<li><a href="https://github.com/iadeshchandra/TypeMova/issues">Report a bug</a></li>
+<li><a href="https://github.com/iadeshchandra/TypeMova/blob/main/LICENSE">GPL-3.0 licence</a></li></ul></div>
+<div>100% free &amp; open source, forever.<br>No ads. No account. No tracking —<br>this website included.</div>
+</div></footer>
+</body>
+</html>
