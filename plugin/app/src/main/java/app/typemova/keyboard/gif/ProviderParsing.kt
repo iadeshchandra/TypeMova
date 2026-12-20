@@ -14,6 +14,12 @@ data class ParsedItem(
 data class ParsedPage(val items: List<ParsedItem>, val nextPos: String?)
 
 object ProviderParsing {
+    const val MAX_ITEMS = 100
+    const val MAX_URL_CHARS = 2048
+
+    private fun saneDim(value: Int?): Int = (value ?: 200).coerceIn(1, 4096)
+    private fun saneUrl(value: String?): String? =
+        value?.takeIf { it.length in 1..MAX_URL_CHARS && it.startsWith("https://") }
     private fun Map<*, *>.str(k: String): String? = this[k] as? String
     private fun Map<*, *>.int(k: String): Int? =
         (this[k] as? Number)?.toInt() ?: (this[k] as? String)?.toIntOrNull()
@@ -23,16 +29,16 @@ object ProviderParsing {
     /** GIPHY: data[] {id, images:{fixed_width:{url,width,height}, original:{url,...}}},
      *  pagination {offset,count,total_count}. Stickers use same shape. */
     fun parseGiphy(root: Map<*, *>, kind: Int): ParsedPage {
-        val items = root.arr("data").mapNotNull { raw ->
+        val items = root.arr("data").take(MAX_ITEMS).mapNotNull { raw ->
             val d = raw as? Map<*, *> ?: return@mapNotNull null
             val images = d.obj("images") ?: return@mapNotNull null
             val preview = images.obj("fixed_width") ?: images.obj("downsized") ?: return@mapNotNull null
             val original = images.obj("original") ?: preview
             val id = d.str("id") ?: return@mapNotNull null
-            val previewUrl = preview.str("url") ?: return@mapNotNull null
-            val mediaUrl = original.str("url") ?: previewUrl
+            val previewUrl = saneUrl(preview.str("url")) ?: return@mapNotNull null
+            val mediaUrl = saneUrl(original.str("url")) ?: previewUrl
             ParsedItem(id, kind, previewUrl, mediaUrl,
-                preview.int("width") ?: 200, preview.int("height") ?: 200,
+                saneDim(preview.int("width")), saneDim(preview.int("height")),
                 d.str("username")?.takeIf { it.isNotBlank() })
         }
         val pg = root.obj("pagination")
@@ -48,19 +54,22 @@ object ProviderParsing {
      *  Tolerant to flat variants: preview falls back across renditions. */
     fun parseKlipy(root: Map<*, *>, kind: Int): ParsedPage {
         val data = root.obj("data") ?: root
-        val items = data.arr("data").mapNotNull { raw ->
+        val items = data.arr("data").take(MAX_ITEMS).mapNotNull { raw ->
             val d = raw as? Map<*, *> ?: return@mapNotNull null
             val id = d.str("id") ?: d.int("id")?.toString() ?: return@mapNotNull null
             val file = d.obj("file")
             val renditions = listOf("md", "hd", "sm", "xs").mapNotNull { file?.obj(it) }
             fun pickUrl(r: Map<*, *>?): String? =
                 r?.obj("gif")?.str("url") ?: r?.obj("webp")?.str("url") ?: r?.str("url")
-            val previewUrl = renditions.firstNotNullOfOrNull { pickUrl(it) }
-                ?: d.str("preview_url") ?: return@mapNotNull null
-            val mediaUrl = renditions.asReversed().firstNotNullOfOrNull { pickUrl(it) } ?: previewUrl
+            val previewUrl = saneUrl(
+                renditions.firstNotNullOfOrNull { pickUrl(it) } ?: d.str("preview_url")
+            ) ?: return@mapNotNull null
+            val mediaUrl = saneUrl(
+                renditions.asReversed().firstNotNullOfOrNull { pickUrl(it) }
+            ) ?: previewUrl
             val dims = renditions.firstOrNull()?.obj("gif") ?: renditions.firstOrNull()
             ParsedItem(id, kind, previewUrl, mediaUrl,
-                dims?.int("width") ?: 200, dims?.int("height") ?: 200,
+                saneDim(dims?.int("width")), saneDim(dims?.int("height")),
                 d.str("title")?.takeIf { it.isNotBlank() })
         }
         val hasNext = data["has_next"] as? Boolean ?: false

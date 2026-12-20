@@ -8,6 +8,8 @@ package app.typemova.keyboard.writing
  */
 object WritingDiff {
 
+    const val MAX_SUMMARY_CHARS = 512
+
     data class Summary(val removed: String, val added: String, val unchanged: Boolean)
 
     fun summarize(original: String, result: String): Summary {
@@ -49,8 +51,12 @@ object WritingDiff {
             }
         }
 
+        // Cap the copies: the preview only ever shows a short diff line, and
+        // a 100k-char rewrite must not allocate two 100k summary strings.
         val removed = original.substring(prefix, original.length - suffix).trim()
+            .take(MAX_SUMMARY_CHARS)
         val added = result.substring(prefix, result.length - suffix).trim()
+            .take(MAX_SUMMARY_CHARS)
         return Summary(removed, added, false)
     }
 }

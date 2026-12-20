@@ -9,6 +9,8 @@ package app.typemova.keyboard.writing
  */
 object WritingPrivacyGuard {
 
+    const val MAX_SCAN_CHARS = 8192
+
     enum class FieldKind { NORMAL, PASSWORD, OTP, NUMBER }
 
     enum class Decision { ALLOW, BLOCK_PASSWORD, BLOCK_OTP, BLOCK_INCOGNITO }
@@ -39,8 +41,13 @@ object WritingPrivacyGuard {
      * number inside a sentence is not OTP-like.
      */
     fun isOtpLike(text: String): Boolean {
-        val normalized = buildString(text.length) {
-            for (ch in text.trim()) {
+        // Bounded scan (head of the text): a bare/grouped code is short by
+        // definition, and keyword+code pairs in real messages sit near the
+        // start. Residual: a code buried past the bound in a huge document
+        // is not detected here; password-field and incognito blocks still apply.
+        val bounded = text.trim().take(MAX_SCAN_CHARS)
+        val normalized = buildString(bounded.length) {
+            for (ch in bounded) {
                 append(
                     when (ch.code) {
                         in 0x09E6..0x09EF -> '0' + (ch.code - 0x09E6) // Bengali digits

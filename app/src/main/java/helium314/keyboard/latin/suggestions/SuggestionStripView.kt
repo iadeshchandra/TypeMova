@@ -40,6 +40,9 @@ import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.view.AccessibilityDelegateCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.forEach
 import androidx.core.view.isVisible
 import com.leanbitlab.leantype.voice.VoiceConstants
@@ -129,6 +132,15 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             val word = if (outlineColor != null) OutlinedTextView(context, outlineColor)
                 else TextView(context, null, R.attr.suggestionWordStyle)
             word.contentDescription = resources.getString(R.string.spoken_empty_suggestion)
+            word.isFocusable = true
+            ViewCompat.setAccessibilityDelegate(word, object : AccessibilityDelegateCompat() {
+                override fun onInitializeAccessibilityNodeInfo(
+                    host: View, info: AccessibilityNodeInfoCompat
+                ) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    info.className = "android.widget.Button"
+                }
+            })
             word.setOnClickListener(this)
             word.setOnLongClickListener(this)
             if (customTypeface != null)
@@ -385,14 +397,18 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     }
 
     fun setRtl(isRtlLanguage: Boolean) {
-        val newLayoutDirection: Int
-        if (!Settings.getValues().mVarToolbarDirection)
-            newLayoutDirection = LAYOUT_DIRECTION_LOCALE
-        else {
-            newLayoutDirection = if (isRtlLanguage) LAYOUT_DIRECTION_RTL else LAYOUT_DIRECTION_LTR
-            direction = if (isRtlLanguage) -1 else 1
-            toolbarExpandKey.scaleX = (if (toolbarContainer.visibility != VISIBLE) 1f else -1f) * direction
+        // TypeMova Batch E: an RTL subtype (Urdu phonetic) must lay the strip
+        // out RTL even when variable toolbar direction is off or the toolbar
+        // is hidden (which forces mVarToolbarDirection false) and even on an
+        // LTR system locale. Previously that path used LAYOUT_DIRECTION_LOCALE
+        // and left [direction] stale from the previous subtype.
+        direction = if (isRtlLanguage) -1 else 1
+        val newLayoutDirection = when {
+            isRtlLanguage -> LAYOUT_DIRECTION_RTL
+            Settings.getValues().mVarToolbarDirection -> LAYOUT_DIRECTION_LTR
+            else -> LAYOUT_DIRECTION_LOCALE
         }
+        toolbarExpandKey.scaleX = (if (toolbarContainer.visibility != VISIBLE) 1f else -1f) * direction
         layoutDirection = newLayoutDirection
         suggestionsStrip.layoutDirection = newLayoutDirection
     }

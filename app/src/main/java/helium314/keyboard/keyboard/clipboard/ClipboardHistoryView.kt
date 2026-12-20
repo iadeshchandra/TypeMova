@@ -31,6 +31,9 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
 import androidx.core.graphics.ColorUtils
+import androidx.core.view.AccessibilityDelegateCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import helium314.keyboard.event.HapticEvent
 import helium314.keyboard.keyboard.InlineCursorTextView
@@ -775,6 +778,7 @@ class ClipboardHistoryView @JvmOverloads constructor(
         clipboardStrip.addView(closeButton)
 
         val countTextView = TextView(context).apply {
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
             gravity = Gravity.CENTER_VERTICAL or Gravity.START
             textSize = 16f
@@ -934,6 +938,57 @@ class ClipboardHistoryView @JvmOverloads constructor(
         }
     }
 
+    /** TalkBack button role for TextView chips/pill actions. */
+    private fun makeButtonRole(view: View) {
+        view.isFocusable = true
+        ViewCompat.setAccessibilityDelegate(view, object : AccessibilityDelegateCompat() {
+            override fun onInitializeAccessibilityNodeInfo(
+                host: View, info: AccessibilityNodeInfoCompat
+            ) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = "android.widget.Button"
+            }
+        })
+    }
+
+    /**
+     * Batch E chip standard: 48dp touch target (was ~28dp), button role,
+     * selected state announced. Height grows the panel by ~20dp per chip
+     * row; that is the honest cost of a tappable target.
+     */
+    private fun configureChip(chip: TextView, label: String, longPressHint: Boolean = false) {
+        val density = resources.displayMetrics.density
+        chip.text = label
+        chip.contentDescription = if (longPressHint) {
+            context.getString(R.string.clipboard_folder_chip_a11y, label)
+        } else label
+        chip.textSize = 13f
+        chip.gravity = Gravity.CENTER
+        chip.minHeight = (48 * density).toInt()
+        chip.minimumHeight = (48 * density).toInt()
+        chip.minWidth = (48 * density).toInt()
+        chip.setPadding((12 * density).toInt(), (5 * density).toInt(), (12 * density).toInt(), (5 * density).toInt())
+        chip.layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply {
+            val margin = (3 * density).toInt()
+            setMargins(margin, margin, margin, margin)
+        }
+        makeButtonRole(chip)
+    }
+
+    private fun setChipSelected(chip: TextView, selected: Boolean) {
+        chip.isSelected = selected
+        ViewCompat.setStateDescription(
+            chip, context.getString(
+                if (selected) R.string.a11y_selected else R.string.a11y_not_selected
+            )
+        )
+        // 0.65 alpha failed contrast for unselected labels; selection is
+        // already carried by background colour + announced state.
+        chip.alpha = if (selected) 1f else 0.85f
+    }
+
     // TypeMova Phase 3/3.5: type filter chips above the clip list (labels from string resources).
     private fun buildFilterChips() {
         val container = findViewById<LinearLayout>(R.id.clipboard_filter_chips) ?: return
@@ -947,19 +1002,9 @@ class ClipboardHistoryView @JvmOverloads constructor(
             ClipFilter.ADDRESS to R.string.clipboard_filter_address,
             ClipFilter.PHONE to R.string.clipboard_filter_phone
         ).map { (filter, resId) -> filter to context.getString(resId) }
-        val density = resources.displayMetrics.density
         for ((filter, label) in chips) {
             val chip = TextView(context).apply {
-                text = label
-                contentDescription = label
-                textSize = 13f
-                setPadding((12 * density).toInt(), (5 * density).toInt(), (12 * density).toInt(), (5 * density).toInt())
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply {
-                    val margin = (3 * density).toInt()
-                    setMargins(margin, margin, margin, margin)
-                }
+                configureChip(this, label)
                 setOnClickListener {
                     clipboardAdapter.setTypeFilter(filter)
                     updateFilterChipStyles()
@@ -982,7 +1027,7 @@ class ClipboardHistoryView @JvmOverloads constructor(
                 setColor(colors.get(if (selected) ColorType.ACTION_KEY_BACKGROUND else ColorType.POPUP_KEYS_BACKGROUND))
             }
             chip.setTextColor(colors.get(ColorType.KEY_TEXT))
-            chip.alpha = if (selected) 1f else 0.65f
+            setChipSelected(chip, selected)
         }
     }
 
@@ -993,19 +1038,10 @@ class ClipboardHistoryView @JvmOverloads constructor(
         val container = findViewById<LinearLayout>(R.id.clipboard_folder_chips) ?: return
         container.removeAllViews()
         folderChipViews.clear()
-        val density = resources.displayMetrics.density
         fun addChip(selection: Long, label: String, folder: ClipFolder? = null, onClick: (() -> Unit)? = null) {
             val chip = TextView(context).apply {
-                text = label
-                contentDescription = label
-                textSize = 13f
-                setPadding((12 * density).toInt(), (5 * density).toInt(), (12 * density).toInt(), (5 * density).toInt())
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply {
-                    val margin = (3 * density).toInt()
-                    setMargins(margin, margin, margin, margin)
-                }
+                // Long-press rename/delete must be discoverable by TalkBack.
+                configureChip(this, label, longPressHint = folder != null)
                 setOnClickListener {
                     if (onClick != null) onClick() else {
                         clipboardAdapter.setFolderSelection(selection)
@@ -1055,7 +1091,7 @@ class ClipboardHistoryView @JvmOverloads constructor(
                 setColor(colors.get(if (selected) ColorType.ACTION_KEY_BACKGROUND else ColorType.POPUP_KEYS_BACKGROUND))
             }
             chip.setTextColor(colors.get(ColorType.KEY_TEXT))
-            chip.alpha = if (selected) 1f else 0.65f
+            setChipSelected(chip, selected)
         }
     }
 
@@ -1351,6 +1387,7 @@ class ClipboardHistoryView @JvmOverloads constructor(
 
         // TypeMova Phase 3.5: move-to-folder button
         actionFolderButton?.let { folderBtn ->
+            makeButtonRole(folderBtn)
             folderBtn.setTextColor(colors.get(ColorType.KEY_TEXT))
             folderBtn.setOnClickListener {
                 dismissActionPill()
@@ -1364,6 +1401,7 @@ class ClipboardHistoryView @JvmOverloads constructor(
         listOf(actionEntityButton, actionEntityButton2).forEachIndexed { index, entityBtn ->
             val entityAction = entityActions.getOrNull(index)
             if (entityBtn != null && entityAction != null) {
+                makeButtonRole(entityBtn)
                 entityBtn.visibility = View.VISIBLE
                 entityBtn.text = entityActionLabel(entityAction)
                 entityBtn.contentDescription = entityActionLabel(entityAction)

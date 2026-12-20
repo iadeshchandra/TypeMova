@@ -41,7 +41,8 @@ object FolderPolicy {
      * name still yields a folder instead of a dead-end error.
      */
     fun normalizeName(raw: String): String? {
-        val collapsed = raw.replace(WHITESPACE_RUN, " ").trim()
+        // Bound the regex input; the stored name is capped at 40 chars anyway.
+        val collapsed = raw.trim().take(1024).replace(WHITESPACE_RUN, " ").trim()
         if (collapsed.isEmpty()) return null
         if (collapsed.length <= MAX_NAME_LENGTH) return collapsed
         return collapsed.take(MAX_NAME_LENGTH).trimEnd().ifEmpty { null }

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-License-Identifier: GPL-3.0-only
+    TypeMova Batch E accessibility strings. Separate file so the batch never
+    clobbers the large shared strings.xml; Android merges values files.
+    English source; translations TODO (same status as Phase 3.5 labels).
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Phonetic suggestion candidate: native word, then roman typed form -->
+    <string name="phonetic_candidate_accessibility" tools:ignore="MissingTranslation">%1$s, typed %2$s</string>
+
+    <string name="a11y_selected" tools:ignore="MissingTranslation">Selected</string>
+    <string name="a11y_not_selected" tools:ignore="MissingTranslation">Not selected</string>
+    <string name="a11y_expanded" tools:ignore="MissingTranslation">Expanded</string>
+    <string name="a11y_collapsed" tools:ignore="MissingTranslation">Collapsed</string>
+
+    <!-- Clipboard cards (merged TalkBack label parts) -->
+    <string name="clipboard_pinned_header_a11y" tools:ignore="MissingTranslation">Pinned clips, %1$d, %2$s</string>
+    <string name="clipboard_clip_a11y_empty" tools:ignore="MissingTranslation">Empty clip</string>
+    <string name="clipboard_a11y_pinned" tools:ignore="MissingTranslation">Pinned</string>
+    <string name="clipboard_a11y_image_clip" tools:ignore="MissingTranslation">Image clip</string>
+    <string name="clipboard_a11y_otp_clip" tools:ignore="MissingTranslation">One-time code ending %1$s</string>
+    <string name="clipboard_a11y_long_press" tools:ignore="MissingTranslation">Long press for actions</string>
+    <string name="clipboard_snippet_a11y" tools:ignore="MissingTranslation">%1$s: %2$s. %3$s</string>
+    <string name="clipboard_a11y_reply" tools:ignore="MissingTranslation">Saved reply</string>
+    <string name="clipboard_a11y_snippet" tools:ignore="MissingTranslation">Snippet</string>
+    <string name="clipboard_folder_chip_a11y" tools:ignore="MissingTranslation">%1$s folder, long press for options</string>
+
+    <!-- Learned words -->
+    <string name="learned_words_delete_a11y" tools:ignore="MissingTranslation">Delete learned word %1$s</string>
+</resources>

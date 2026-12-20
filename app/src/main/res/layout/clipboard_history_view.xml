@@ -175,8 +175,8 @@
 
                     <ImageButton
                         android:id="@+id/clip_action_pin"
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:padding="9dp"
                         android:scaleType="fitCenter"
                         android:background="?android:attr/selectableItemBackgroundBorderless"
@@ -184,8 +184,8 @@
 
                     <ImageButton
                         android:id="@+id/clip_action_edit"
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:padding="9dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_edit"
@@ -194,8 +194,8 @@
 
                     <ImageButton
                         android:id="@+id/clip_action_delete"
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:padding="9dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_bin_rounded"
@@ -206,7 +206,7 @@
                     <TextView
                         android:id="@+id/clip_action_folder"
                         android:layout_width="wrap_content"
-                        android:layout_height="42dp"
+                        android:layout_height="48dp"
                         android:gravity="center"
                         android:paddingHorizontal="10dp"
                         android:text="@string/clipboard_action_folder"
@@ -218,7 +218,7 @@
                     <TextView
                         android:id="@+id/clip_action_entity"
                         android:layout_width="wrap_content"
-                        android:layout_height="42dp"
+                        android:layout_height="48dp"
                         android:gravity="center"
                         android:paddingHorizontal="10dp"
                         android:textSize="13sp"
@@ -229,7 +229,7 @@
                     <TextView
                         android:id="@+id/clip_action_entity_2"
                         android:layout_width="wrap_content"
-                        android:layout_height="42dp"
+                        android:layout_height="48dp"
                         android:gravity="center"
                         android:paddingHorizontal="10dp"
                         android:textSize="13sp"
@@ -238,8 +238,8 @@
 
                     <ImageButton
                         android:id="@+id/clip_action_select"
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:padding="9dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_check_circle_outline"

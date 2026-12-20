@@ -18,15 +18,24 @@ import java.net.URLEncoder
  * is unverified until a user key exists — errors surface honestly via GifException.
  */
 object JsonBridge {
-    fun toGeneric(v: Any?): Any? = when (v) {
-        is JSONObject -> v.keys().asSequence().associateWith { toGeneric(v.get(it)) }
-        is JSONArray -> (0 until v.length()).map { toGeneric(v.get(it)) }
-        JSONObject.NULL -> null
-        else -> v
+    // Depth-capped: a hostile/broken provider payload must not stack-overflow
+    // the conversion. Real provider pages nest ~5 deep.
+    fun toGeneric(v: Any?, depth: Int = 0): Any? {
+        if (depth > 32) return null
+        return when (v) {
+            is JSONObject -> v.keys().asSequence()
+                .associateWith { toGeneric(v.get(it), depth + 1) }
+            is JSONArray -> (0 until minOf(v.length(), 500)).map { toGeneric(v.get(it), depth + 1) }
+            JSONObject.NULL -> null
+            else -> v
+        }
     }
 }
 
 object Http {
+    const val MAX_JSON_CHARS = 2_000_000
+
+    @Suppress("UNCHECKED_CAST")
     fun getJson(url: String): Map<*, *> {
         val conn = URL(url).openConnection() as HttpURLConnection
         conn.connectTimeout = 10_000; conn.readTimeout = 15_000
@@ -38,26 +47,40 @@ object Http {
                 429 -> throw GifException(Contract.ERR_RATE_LIMITED, "Provider rate limit reached")
                 else -> throw GifException(Contract.ERR_NETWORK, "Provider HTTP ${conn.responseCode}")
             }
-            val text = conn.inputStream.bufferedReader().use { it.readText() }
-            return JsonBridge.toGeneric(JSONObject(text)) as Map<*, *>
+            // Bounded read: provider JSON pages are tens of KB, never MBs.
+            val text = conn.inputStream.bufferedReader().use { reader ->
+                val sb = StringBuilder()
+                val buffer = CharArray(8192)
+                while (true) {
+                    val read = reader.read(buffer)
+                    if (read < 0) break
+                    sb.append(buffer, 0, read)
+                    if (sb.length > MAX_JSON_CHARS) {
+                        throw GifException(Contract.ERR_NETWORK, "Provider response too large")
+                    }
+                }
+                sb.toString()
+            }
+            return JsonBridge.toGeneric(JSONObject(text)) as? Map<*, *>
+                ?: throw GifException(Contract.ERR_NETWORK, "Provider response not an object")
         } catch (e: GifException) { throw e }
         catch (e: IOException) { throw GifException(Contract.ERR_NETWORK, e.message ?: "network") }
         finally { conn.disconnect() }
     }
-    fun q(s: String): String = URLEncoder.encode(s, "UTF-8")
+    fun q(s: String): String = URLEncoder.encode(s.take(512), "UTF-8")
 }
 
 class GiphyClient(private val apiKey: String) {
     private fun endpoint(kind: Int, action: String) =
         "https://api.giphy.com/v1/${if (kind == Contract.KIND_STICKER) "stickers" else "gifs"}/$action"
     fun search(kind: Int, query: String, pos: String?, limit: Int): ParsedPage {
-        val offset = pos?.toIntOrNull() ?: 0
+        val offset = (pos?.toIntOrNull() ?: 0).coerceIn(0, 100_000)
         val url = "${endpoint(kind, "search")}?api_key=${Http.q(apiKey)}&q=${Http.q(query)}" +
             "&limit=$limit&offset=$offset&rating=pg&bundle=messaging_non_clips"
         return ProviderParsing.parseGiphy(Http.getJson(url), kind)
     }
     fun trending(kind: Int, pos: String?, limit: Int): ParsedPage {
-        val offset = pos?.toIntOrNull() ?: 0
+        val offset = (pos?.toIntOrNull() ?: 0).coerceIn(0, 100_000)
         val url = "${endpoint(kind, "trending")}?api_key=${Http.q(apiKey)}" +
             "&limit=$limit&offset=$offset&rating=pg&bundle=messaging_non_clips"
         return ProviderParsing.parseGiphy(Http.getJson(url), kind)
@@ -72,13 +95,13 @@ class KlipyClient(private val apiKey: String) {
         else -> "gifs"
     }
     fun search(kind: Int, query: String, pos: String?, limit: Int): ParsedPage {
-        val page = pos?.toIntOrNull() ?: 1
+        val page = (pos?.toIntOrNull() ?: 1).coerceIn(1, 10_000)
         val url = "https://api.klipy.com/api/v1/${Http.q(apiKey)}/${kindPath(kind)}/search" +
             "?q=${Http.q(query)}&page=$page&per_page=$limit&rating=pg"
         return ProviderParsing.parseKlipy(Http.getJson(url), kind)
     }
     fun trending(kind: Int, pos: String?, limit: Int): ParsedPage {
-        val page = pos?.toIntOrNull() ?: 1
+        val page = (pos?.toIntOrNull() ?: 1).coerceIn(1, 10_000)
         val url = "https://api.klipy.com/api/v1/${Http.q(apiKey)}/${kindPath(kind)}/trending" +
             "?page=$page&per_page=$limit&rating=pg"
         return ProviderParsing.parseKlipy(Http.getJson(url), kind)

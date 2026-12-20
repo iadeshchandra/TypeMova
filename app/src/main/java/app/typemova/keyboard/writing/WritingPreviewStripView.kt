@@ -14,6 +14,7 @@ import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.graphics.ColorUtils
+import androidx.core.view.ViewCompat
 import helium314.keyboard.latin.R
 
 /**
@@ -64,6 +65,8 @@ class WritingPreviewStripView @JvmOverloads constructor(
     init {
         orientation = VERTICAL
         setBackgroundColor(Color.TRANSPARENT)
+        // TalkBack: announce the preview when it replaces the suggestion strip.
+        accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         val padH = dp(12)
         setPadding(padH, dp(8), padH, dp(4))
 
@@ -72,6 +75,7 @@ class WritingPreviewStripView @JvmOverloads constructor(
             setTypeface(null, Typeface.BOLD)
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
+            ViewCompat.setAccessibilityHeading(this, true)
         }
         addView(titleView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
 
@@ -79,7 +83,7 @@ class WritingPreviewStripView @JvmOverloads constructor(
         // on-device). Two lines so the full sentence survives on narrow screens.
         disclosureView = TextView(context).apply {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-            maxLines = 2
+            maxLines = 4
             ellipsize = TextUtils.TruncateAt.END
         }
         addView(disclosureView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
@@ -114,10 +118,10 @@ class WritingPreviewStripView @JvmOverloads constructor(
                 contentDescription = label
                 isAllCaps = false
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-                setMinWidth(0)
-                minimumWidth = 0
-                setMinHeight(dp(40))
-                minimumHeight = dp(40)
+                setMinWidth(dp(48))
+                minimumWidth = dp(48)
+                setMinHeight(dp(48))
+                minimumHeight = dp(48)
                 setPadding(dp(12), 0, dp(12), 0)
                 setOnClickListener { onActionListener?.invoke(action) }
             }.also { chip ->
@@ -203,8 +207,10 @@ class WritingPreviewStripView @JvmOverloads constructor(
         titleView.text = title
         disclosureView.text = disclosure
         disclosureView.visibility = if (disclosure.isBlank()) View.GONE else View.VISIBLE
-        resultView.text = result
-        resultView.contentDescription = result
+        val shownResult = if (result.length <= MAX_PREVIEW_CHARS) result
+            else result.take(MAX_PREVIEW_CHARS).trimEnd() + "…"
+        resultView.text = shownResult
+        resultView.contentDescription = shownResult
 
         val summary = WritingDiff.summarize(original, result)
         val diffText = diffLine(summary.removed, summary.added)
@@ -234,6 +240,7 @@ class WritingPreviewStripView @JvmOverloads constructor(
         diffView.text = ""
         diffView.contentDescription = null
         diffView.visibility = View.GONE
+        isApplyEnabled = true
     }
 
     private fun diffLine(removed: String, added: String): String {
@@ -241,9 +248,9 @@ class WritingPreviewStripView @JvmOverloads constructor(
         val addedPart = added.trim()
         return when {
             removedPart.isEmpty() && addedPart.isEmpty() -> ""
-            removedPart.isEmpty() -> "+ ${truncate(addedPart)}"
-            addedPart.isEmpty() -> "− ${truncate(removedPart)}"
-            else -> "− ${truncate(removedPart)}  →  + ${truncate(addedPart)}"
+            removedPart.isEmpty() -> "+ \u2068${truncate(addedPart)}\u2069"
+            addedPart.isEmpty() -> "− \u2068${truncate(removedPart)}\u2069"
+            else -> "− \u2068${truncate(removedPart)}\u2069  →  + \u2068${truncate(addedPart)}\u2069"
         }
     }
 
@@ -285,6 +292,7 @@ class WritingPreviewStripView @JvmOverloads constructor(
 
     private companion object {
         const val DIFF_PART_MAX_CHARS = 60
+        const val MAX_PREVIEW_CHARS = 4000
         const val SECONDARY_ALPHA = 179 // ~70% of 255
 
         val CHIP_ACTIONS: List<Pair<WritingAction, Int>> = listOf(

@@ -19,6 +19,8 @@ sealed interface WritingParseResult {
  */
 object WritingResponseParser {
 
+    const val MAX_RAW_CHARS = 200_000
+
     private val PREAMBLE = Regex(
         """^\s*(?:sure[!.]?\s*)?(?:""" +
             """here(?:'s| is| are)\b[^:\n]{0,60}(?::|\n)|""" +
@@ -42,6 +44,9 @@ object WritingResponseParser {
     )
 
     fun parse(action: WritingAction, raw: String, original: String): WritingParseResult {
+        // A runaway/hostile provider response must not be split/copied whole
+        // on the main thread. 200k chars is far beyond any keyboard rewrite.
+        if (raw.length > MAX_RAW_CHARS) return WritingParseResult.Invalid("too-large")
         val cleaned = clean(raw, original)
         if (cleaned.isEmpty()) return WritingParseResult.Invalid("empty")
 

@@ -91,6 +91,9 @@ open class SuggestedWords(
         private var mDebugString = ""
         private var mIsEmoji: Boolean? = null
         var mDisplayLabel: String? = null
+        /** TalkBack label when it must differ from the visible word (phonetic
+         *  candidates: native word + the roman that was typed). Never committed. */
+        var mAccessibilityLabel: String? = null
         var mShortcutPrefixLength: Int = 0
         var mImageUri: String? = null
 

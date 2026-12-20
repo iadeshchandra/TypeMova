@@ -19,9 +19,28 @@ class PhoneticInputManager(
 
     val packId: String get() = engine.pack.id
 
+    // One-entry memo: composing preview, strip candidates and commit all ask
+    // for the same roman buffer within one keystroke; transliterate once.
+    private var memoRoman: String? = null
+    private var memoCandidates: List<Candidate> = emptyList()
+
     /** Ranked candidates for the roman buffer; first entry is the preview. */
     fun candidates(roman: String): List<Candidate> {
         if (roman.isEmpty()) return emptyList()
+        if (roman == memoRoman) return memoCandidates
+        val result = computeCandidates(roman)
+        memoRoman = roman
+        memoCandidates = result
+        return result
+    }
+
+    private fun computeCandidates(roman: String): List<Candidate> {
+        // A pasted/held long token is not a chat word: keep it verbatim
+        // (preview == commit still holds) instead of re-rendering an
+        // ever-growing buffer on every keystroke.
+        if (roman.length > MAX_ROMAN_CHARS) {
+            return listOf(Candidate(roman, CandidateSource.ENGLISH, 1.0))
+        }
         val digitSuffix = roman.takeLastWhile { it.isDigit() }
         if (digitSuffix.isEmpty() || !engine.pack.flags.digitsNative) {
             return withLearned(roman)
@@ -29,7 +48,7 @@ class PhoneticInputManager(
         // Mixed word+digits (bangla123): transliterate the letter part,
         // map the digit tail to native glyphs (বাংলা১২৩).
         val letters = roman.dropLast(digitSuffix.length)
-        val nativeDigits = digitSuffix.map { engine.pack.digits[it - '0'] }.joinToString("")
+        val nativeDigits = digitSuffix.map { engine.pack.digits.getOrNull(it - '0') ?: it }.joinToString("")
         if (letters.isEmpty()) {
             return listOf(Candidate(nativeDigits, CandidateSource.RULE, 1.0))
         }
@@ -93,10 +112,12 @@ class PhoneticInputManager(
     fun nativeDigit(codePoint: Int): String? {
         if (!engine.pack.flags.digitsNative) return null
         if (codePoint !in '0'.code..'9'.code) return null
-        return engine.pack.digits[codePoint - '0'.code].toString()
+        return engine.pack.digits.getOrNull(codePoint - '0'.code)?.toString()
     }
 
     companion object {
+        const val MAX_ROMAN_CHARS = 96
+
         /** Registry: subtype extra PhoneticPack=<id> -> manager, null = not phonetic. */
         fun forPackId(
             packId: String?,

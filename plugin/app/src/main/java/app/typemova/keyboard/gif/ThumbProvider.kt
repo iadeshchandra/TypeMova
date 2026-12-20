@@ -3,11 +3,11 @@ package app.typemova.keyboard.gif
 
 import android.content.ContentProvider
 import android.content.ContentValues
+import android.content.pm.PackageManager
 import android.database.Cursor
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import java.io.File
-import java.net.URL
 import java.util.concurrent.Executors
 
 /**
@@ -28,15 +28,32 @@ class ThumbProvider : ContentProvider() {
     override fun update(uri: Uri, v: ContentValues?, s: String?, a: Array<out String>?): Int = 0
 
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor? {
-        val url = Uri.decode(uri.lastPathSegment ?: return null)
         val ctx = context ?: return null
+        // Exported provider: only the same-signer keyboard may ask it to
+        // fetch arbitrary URLs (SSRF / key-adjacent abuse otherwise).
+        val calling = callingPackage
+        if (calling != null && calling != ctx.packageName) {
+            val allowed = try {
+                ctx.packageManager.checkSignatures(calling, ctx.packageName) ==
+                    PackageManager.SIGNATURE_MATCH
+            } catch (e: Exception) {
+                false
+            }
+            if (!allowed) return null
+        }
+        val url = Uri.decode(uri.lastPathSegment ?: return null)
+        if (!SafeDownload.isAllowedUrl(url)) return null
         val dir = File(ctx.cacheDir, "thumbs").apply { mkdirs() }
         val file = File(dir, url.hashCode().toString())
         if (!file.exists()) {
-            val future = io.submit<ByteArray> { URL(url).openStream().use { it.readBytes() } }
-            val bytes = runCatching { future.get() }.getOrNull() ?: return null
-            if (!CachePolicy().fits(bytes.size.toLong())) return null
-            file.writeBytes(bytes)
+            val future = io.submit<Boolean> {
+                SafeDownload.downloadToFile(url, file, SafeDownload.MAX_THUMB_BYTES)
+            }
+            val ok = runCatching { future.get() }.getOrDefault(false)
+            if (!ok || !CachePolicy().fits(file.length())) {
+                file.delete()
+                return null
+            }
         }
         return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
     }

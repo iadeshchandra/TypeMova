@@ -75,8 +75,10 @@ object SmartClipPolicy {
         pinned: Boolean,
         otpExpiryMillis: Long
     ): Long? {
-        if (type == ClipType.OTP) return timestamp + otpExpiryMillis
-        if (isSensitiveFlag) return timestamp + SENSITIVE_EXPIRY_MILLIS
+        // Saturating add: a corrupt/future timestamp must not wrap into
+        // the past and instantly expire (or overflow-crash downstream).
+        if (type == ClipType.OTP) return saturatingAdd(timestamp, otpExpiryMillis)
+        if (isSensitiveFlag) return saturatingAdd(timestamp, SENSITIVE_EXPIRY_MILLIS)
         if (pinned) return null
         return null
     }
@@ -99,6 +101,11 @@ object SmartClipPolicy {
     ): Boolean = isExpired(
         expiresAt(type, isSensitiveFlag, timestamp, pinned, otpExpiryMillis), now
     )
+
+    private fun saturatingAdd(a: Long, b: Long): Long =
+        if (b > 0 && a > Long.MAX_VALUE - b) Long.MAX_VALUE
+        else if (b < 0 && a < Long.MIN_VALUE - b) Long.MIN_VALUE
+        else a + b
 
     fun matchesFilter(type: ClipType, filter: ClipFilter): Boolean = when (filter) {
         ClipFilter.ALL -> true

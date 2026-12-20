@@ -18,6 +18,8 @@ data class SnippetItem(val id: String, val title: String, val body: String, val 
 object SnippetSearch {
 
     const val REPLY_PREFIX = "reply:"
+    const val MAX_QUERY_CHARS = 128
+    const val MAX_BODY_SCAN_CHARS = 4096
 
     fun isReply(item: SnippetItem): Boolean =
         item.kind == SnippetKind.REPLY ||
@@ -38,7 +40,7 @@ object SnippetSearch {
      * Empty/blank query returns the items in original order.
      */
     fun search(items: List<SnippetItem>, query: String): List<SnippetItem> {
-        val q = query.trim().lowercase()
+        val q = query.trim().take(MAX_QUERY_CHARS).lowercase()
         if (q.isEmpty()) return items
         fun rank(item: SnippetItem): Int? {
             val title = item.title.lowercase()
@@ -46,7 +48,9 @@ object SnippetSearch {
             return when {
                 title.startsWith(q) || display.startsWith(q) -> 0
                 title.contains(q) || display.contains(q) -> 1
-                item.body.lowercase().contains(q) -> 2
+                // Bounded body scan without a lowercase copy of a huge
+                // template on every search keystroke.
+                item.body.take(MAX_BODY_SCAN_CHARS).contains(q, ignoreCase = true) -> 2
                 else -> null
             }
         }

@@ -4,8 +4,11 @@ package app.typemova.keyboard.gif
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Binder
 import android.os.IBinder
+import android.os.Process
 import android.os.ParcelFileDescriptor
 import com.leanbitlab.leantype.gif.Contract
 import com.leanbitlab.leantype.gif.GifException
@@ -14,7 +17,6 @@ import com.leanbitlab.leantype.gif.IGifCallback
 import com.leanbitlab.leantype.gif.IGifEngine
 import com.leanbitlab.leantype.gif.ProviderInfo
 import java.io.File
-import java.net.URL
 import java.util.concurrent.Executors
 
 /**
@@ -31,6 +33,25 @@ class GifEngineService : Service() {
     private fun key(provider: String): String? =
         prefs.getString("key_$provider", null)?.takeIf { it.isNotBlank() }
 
+    /**
+     * The service is exported so the keyboard (a different app) can bind.
+     * Without a caller check any installed app could bind and read the
+     * user's BYOK API key back through getCredential. Only a caller signed
+     * with the same certificate as this plugin (the TypeMova keyboard) is
+     * served. Device-test note: debug keyboard + debug plugin must share a
+     * signing key, otherwise GIF fails loudly with ERR_DENIED, never silently.
+     */
+    private fun callerAllowed(): Boolean {
+        val callingUid = Binder.getCallingUid()
+        if (callingUid == Process.myUid()) return true
+        return try {
+            packageManager.checkSignatures(callingUid, Process.myUid()) ==
+                PackageManager.SIGNATURE_MATCH
+        } catch (e: Exception) {
+            false
+        }
+    }
+
     private fun providers(): List<ProviderInfo> = listOf(
         ProviderInfo("klipy", "KLIPY",
             Contract.KINDS_GIF or Contract.KINDS_STICKER or Contract.KINDS_MEME or Contract.KINDS_ANIMATED_EMOJI,
@@ -42,7 +63,8 @@ class GifEngineService : Service() {
             listOf("api_key"), key("giphy") != null, true, "Powered by GIPHY")
     )
 
-    private fun page(provider: String, kind: Int, query: String?, pos: String?, limit: Int): ParsedPage {
+    private fun page(provider: String, kind: Int, query: String?, pos: String?, rawLimit: Int): ParsedPage {
+        val limit = rawLimit.coerceIn(1, 50)
         val k = key(provider) ?: throw GifException(Contract.ERR_NOT_CONFIGURED,
             "Add your $provider API key in TypeMova GIF settings")
         return when (provider) {
@@ -59,6 +81,10 @@ class GifEngineService : Service() {
     }
 
     private fun run(requestId: Int, cb: IGifCallback, block: () -> Unit) {
+        if (!callerAllowed()) {
+            runCatching { cb.onError(requestId, Contract.ERR_DENIED, "Caller not trusted") }
+            return
+        }
         io.execute {
             try { block() } catch (e: GifException) {
                 runCatching { cb.onError(requestId, e.code, e.message) }
@@ -70,15 +96,19 @@ class GifEngineService : Service() {
 
     private val binder = object : IGifEngine.Stub() {
         override fun getContractVersion(): Int = Contract.VERSION
-        override fun listProviders(): List<ProviderInfo> = providers()
-        override fun hasCredential(provider: String): Boolean = key(provider) != null
+        override fun listProviders(): List<ProviderInfo> =
+            if (callerAllowed()) providers() else emptyList()
+        override fun hasCredential(provider: String): Boolean =
+            callerAllowed() && key(provider) != null
         override fun setCredential(provider: String, field: String, value: String): Boolean {
-            if (field != "api_key") return false
-            prefs.edit().putString("key_$provider", value.trim()).apply(); return true
+            if (!callerAllowed() || field != "api_key") return false
+            prefs.edit().putString("key_$provider", value.trim().take(512)).apply(); return true
         }
-        override fun clearCredential(provider: String) { prefs.edit().remove("key_$provider").apply() }
+        override fun clearCredential(provider: String) {
+            if (callerAllowed()) prefs.edit().remove("key_$provider").apply()
+        }
         override fun getCredential(provider: String, field: String): String? =
-            if (field == "api_key") key(provider) else null
+            if (callerAllowed() && field == "api_key") key(provider) else null
 
         override fun search(requestId: Int, provider: String, query: String, pos: String?, limit: Int, cb: IGifCallback) =
             searchKind(requestId, provider, Contract.KIND_GIF, query, pos, limit, cb)
@@ -99,10 +129,13 @@ class GifEngineService : Service() {
             val dir = File(cacheDir, "media").apply { mkdirs() }
             val file = File(dir, url.hashCode().toString())
             if (!file.exists()) {
-                val bytes = URL(url).openStream().use { it.readBytes() }
-                if (!cachePolicy.fits(bytes.size.toLong()))
-                    throw GifException(Contract.ERR_OTHER, "Media too large")
-                file.writeBytes(bytes); evict(dir, file.name)
+                if (!SafeDownload.downloadToFile(url, file, SafeDownload.MAX_MEDIA_BYTES) ||
+                    !cachePolicy.fits(file.length())
+                ) {
+                    file.delete()
+                    throw GifException(Contract.ERR_OTHER, "Media download failed or too large")
+                }
+                evict(dir, file.name)
             }
             val mime = when {
                 url.contains(".webp") -> "image/webp"

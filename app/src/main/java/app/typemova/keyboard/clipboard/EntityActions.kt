@@ -17,6 +17,8 @@ data class ClipAction(
 
 object EntityActions {
 
+    const val MAX_MAPS_QUERY_CHARS = 512
+
     fun actionsFor(text: String): List<ClipAction> {
         val actions = mutableListOf<ClipAction>()
         val seen = mutableSetOf<String>()
@@ -61,7 +63,9 @@ object EntityActions {
             emit(
                 ClipAction(
                     ActionKind.OPEN_MAPS, "Open in Maps",
-                    "geo:0,0?q=" + urlEncode(text.trim())
+                    // Cap the query: a maps search never needs a whole document,
+                    // and intent URIs have practical length limits.
+                    "geo:0,0?q=" + urlEncode(text.trim().take(MAX_MAPS_QUERY_CHARS))
                 )
             )
         }

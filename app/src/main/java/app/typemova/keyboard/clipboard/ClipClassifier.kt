@@ -35,6 +35,11 @@ data class ClipEntity(val type: ClipType, val value: String, val start: Int, val
 
 object ClipClassifier {
 
+    /** Whole-clip checks only ever need a bounded head; see [classify]. */
+    const val MAX_CLASSIFY_CHARS = 4096
+    const val MAX_ENTITY_SCAN_CHARS = 16384
+    const val MAX_ENTITIES = 64
+
     private val OTP_STANDALONE = Regex("""^\d{4,8}$""")
     private val OTP_KEYWORDS = Regex(
         """(?i)\b(otp|code|verification|verify|pin|passcode|one[- ]?time|2fa|auth)\b"""
@@ -70,6 +75,14 @@ object ClipClassifier {
 
     fun classify(text: String, imageUri: String? = null): ClipType {
         if (!imageUri.isNullOrBlank()) return ClipType.IMAGE
+        // Bounded: classify runs for every clip on panel refresh / expiry
+        // sweep, and a clip can be megabytes. Whole-clip types (OTP, link,
+        // email, phone, date) are short by definition, so past the bound
+        // only the address heuristic still runs, on the head.
+        if (text.length > MAX_CLASSIFY_CHARS) {
+            return if (isAddress(text.take(MAX_CLASSIFY_CHARS))) ClipType.ADDRESS
+            else ClipType.TEXT
+        }
         val t = text.trim()
         if (t.isEmpty()) return ClipType.TEXT
         if (extractOtp(t) != null) return ClipType.OTP
@@ -87,7 +100,10 @@ object ClipClassifier {
      * or 20 chars after a standalone 4-8 digit run.
      */
     fun extractOtp(text: String): String? {
-        val t = text.trim()
+        // Bounded head scan; real OTP messages are short. A code buried
+        // past the bound in a huge clip is missed (labelled limit) rather
+        // than regex-scanning megabytes on the main thread.
+        val t = text.trim().take(MAX_CLASSIFY_CHARS)
         if (OTP_STANDALONE.matches(t)) return t
         if (!OTP_KEYWORDS.containsMatchIn(t)) return null
         for (m in OTP_CANDIDATE.findAll(t)) {
@@ -99,6 +115,7 @@ object ClipClassifier {
 
     /** Whole-clip phone check. Short digit runs (<=8) are OTP territory, never phone. */
     fun isPhone(text: String): Boolean {
+        if (text.length > 32) return false // longest form: +15 digits + separators
         val compact = text.trim().replace(Regex("""[\s\-()]"""), "")
         if (BD_MOBILE.matches(compact)) return true
         if (INTL_PHONE.matches(compact)) return true
@@ -108,6 +125,7 @@ object ClipClassifier {
 
     /** Epoch millis (UTC midnight) for a whole-clip date, or null if not a valid date. */
     fun parseDateMillis(text: String): Long? {
+        if (text.length > 32) return null // longest accepted form is well under this
         val t = text.trim()
         for (pattern in DATE_PATTERNS) {
             val fmt = SimpleDateFormat(pattern, Locale.ENGLISH)
@@ -139,9 +157,10 @@ object ClipClassifier {
      * Overlap resolution prefers LINK > EMAIL > PHONE > DATE > OTP.
      */
     fun entities(text: String): List<ClipEntity> {
+        val boundedText = text.take(MAX_ENTITY_SCAN_CHARS)
         val found = mutableListOf<ClipEntity>()
         fun add(type: ClipType, regex: Regex, validate: (String) -> Boolean = { true }) {
-            for (m in regex.findAll(text)) {
+            for (m in regex.findAll(boundedText)) {
                 val v = m.value.trimEnd('.', ',', ';', ')')
                 if (v.isEmpty() || !validate(v)) continue
                 found += ClipEntity(type, v, m.range.first, m.range.first + v.length)
@@ -151,8 +170,8 @@ object ClipClassifier {
         add(ClipType.EMAIL, EMAIL)
         add(ClipType.PHONE, PHONE_EMBEDDED) { isPhone(it) }
         add(ClipType.DATE, DATE_EMBEDDED) { parseDateMillis(it) != null }
-        extractOtp(text)?.let { code ->
-            val idx = text.indexOf(code)
+        extractOtp(boundedText)?.let { code ->
+            val idx = boundedText.indexOf(code)
             if (idx >= 0) found += ClipEntity(ClipType.OTP, code, idx, idx + code.length)
         }
         val rank = mapOf(
@@ -161,8 +180,12 @@ object ClipClassifier {
         )
         val kept = mutableListOf<ClipEntity>()
         for (e in found.sortedWith(compareBy({ it.start }, { rank[it.type] ?: 9 }))) {
-            if (kept.none { e.start < it.end && it.start < e.end }) kept += e
+            val last = kept.lastOrNull()
+            if (last == null || e.start >= last.end) {
+                kept += e
+                if (kept.size >= MAX_ENTITIES) break
+            }
         }
-        return kept.sortedBy { it.start }
+        return kept
     }
 }

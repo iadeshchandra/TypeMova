@@ -14,6 +14,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.view.AccessibilityDelegateCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import android.content.res.ColorStateList
@@ -198,7 +201,11 @@ class ClipboardAdapter(
             filteredList = null
         } else {
             val allClips = clipboardHistoryManager?.getClips() ?: emptyList()
-            filteredList = allClips.filter { it.text.contains(query, ignoreCase = true) }
+            // Bounded head scan per keystroke; a clip can be megabytes.
+            // Trade-off: a match buried past the bound in a huge clip is missed.
+            filteredList = allClips.filter {
+                it.text.take(8192).contains(query, ignoreCase = true)
+            }
         }
         refresh()
     }
@@ -255,6 +262,19 @@ class ClipboardAdapter(
         notifyDataSetChanged()
     }
 
+    /** TalkBack: clickable cards/chips announce the button role, not plain text. */
+    internal fun makeButtonRole(view: View) {
+        view.isFocusable = true
+        ViewCompat.setAccessibilityDelegate(view, object : AccessibilityDelegateCompat() {
+            override fun onInitializeAccessibilityNodeInfo(
+                host: View, info: AccessibilityNodeInfoCompat
+            ) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = "android.widget.Button"
+            }
+        })
+    }
+
     companion object {
         private const val VIEW_TYPE_HEADER = 0
         private const val VIEW_TYPE_CLIP = 1
@@ -262,10 +282,12 @@ class ClipboardAdapter(
     }
 
     override fun getItemViewType(position: Int): Int {
-        return when (displayList[position]) {
+        // RecyclerView can ask for a stale position during a refresh race.
+        return when (displayList.getOrNull(position)) {
             is ClipboardDisplayItem.Header -> VIEW_TYPE_HEADER
             is ClipboardDisplayItem.Clip -> VIEW_TYPE_CLIP
             is ClipboardDisplayItem.Snippet -> VIEW_TYPE_SNIPPET
+            null -> VIEW_TYPE_CLIP
         }
     }
 
@@ -295,10 +317,11 @@ class ClipboardAdapter(
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        when (val item = displayList[position]) {
+        when (val item = displayList.getOrNull(position)) {
             is ClipboardDisplayItem.Header -> (holder as HeaderViewHolder).bind(item)
             is ClipboardDisplayItem.Clip -> (holder as ClipViewHolder).setContent(item.entry)
             is ClipboardDisplayItem.Snippet -> (holder as SnippetViewHolder).setContent(item)
+            null -> Unit // stale position, next refresh rebinds
         }
     }
 
@@ -355,6 +378,7 @@ class ClipboardAdapter(
                 background = createCardBackground(this)
                 clipToOutline = true
                 
+                makeButtonRole(this)
                 setOnClickListener {
                     isPinnedFolded = !isPinnedFolded
                     refresh()
@@ -371,6 +395,17 @@ class ClipboardAdapter(
                     append(header.count)
                     append(")")
                 }
+                contentDescription = context.getString(
+                    R.string.clipboard_pinned_header_a11y, header.count,
+                    context.getString(
+                        if (header.isFolded) R.string.a11y_collapsed else R.string.a11y_expanded
+                    )
+                )
+                ViewCompat.setStateDescription(
+                    this, context.getString(
+                        if (header.isFolded) R.string.a11y_collapsed else R.string.a11y_expanded
+                    )
+                )
             }
         }
     }
@@ -394,6 +429,7 @@ class ClipboardAdapter(
                 background = createCardBackground(this)
                 isHapticFeedbackEnabled = false
                 clipToOutline = true
+                makeButtonRole(this)
             }
             selectIconView = view.findViewById(R.id.clipboard_entry_select_icon)
             selectedOverlay = view.findViewById(R.id.clipboard_entry_selected_overlay)
@@ -426,6 +462,12 @@ class ClipboardAdapter(
             clipboardLayoutParams.setItemProperties(view)
             val colors = Settings.getValues().mColors
             colors.setColor(pinnedIconView, ColorType.CLIPBOARD_PIN)
+            // One merged TalkBack stop per card (see setContent label);
+            // children must not become separate stops with partial labels
+            // (the pin icon even carried a wrong "pinned first" label).
+            for (child in listOf(selectIconView, pinnedIconView, imageView, contentView)) {
+                child.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }
         }
 
         fun setContent(historyEntry: ClipboardHistoryEntry?) {
@@ -461,7 +503,11 @@ class ClipboardAdapter(
                 contentView.visibility = View.GONE
                 imageContainer.visibility = View.VISIBLE
                 val file = java.io.File(historyEntry.imageUri)
-                if (file.exists()) {
+                if (!file.exists()) {
+                    imageView.tag = null
+                    imageView.setImageDrawable(null)
+                    imageView.contentDescription = null
+                } else {
                     imageView.contentDescription = historyEntry.text // "[Image]" or "[Screenshot]"
                     val tag = file.absolutePath
                     imageView.tag = tag
@@ -482,6 +528,47 @@ class ClipboardAdapter(
                 contentView.text = historyEntry?.text?.take(1000) // truncate displayed text for performance reasons
             }
             pinnedIconView.visibility = if (historyEntry?.isPinned == true) View.VISIBLE else View.GONE
+            itemView.isSelected = isSelected
+            ViewCompat.setStateDescription(
+                itemView,
+                if (isSelectionMode) itemView.context.getString(
+                    if (isSelected) R.string.a11y_selected else R.string.a11y_not_selected
+                ) else null
+            )
+            itemView.contentDescription = clipAccessibilityLabel(historyEntry, isSelected)
+        }
+
+        private fun clipAccessibilityLabel(
+            entry: ClipboardHistoryEntry?, isSelected: Boolean
+        ): String {
+            val ctx = itemView.context
+            if (entry == null) return ctx.getString(R.string.clipboard_clip_a11y_empty)
+            val parts = mutableListOf<String>()
+            if (entry.isPinned) parts += ctx.getString(R.string.clipboard_a11y_pinned)
+            if (isSelectionMode) parts += ctx.getString(
+                if (isSelected) R.string.a11y_selected else R.string.a11y_not_selected
+            )
+            when {
+                entry.imageUri != null ->
+                    parts += ctx.getString(R.string.clipboard_a11y_image_clip)
+                else -> {
+                    val text = entry.text
+                    // One-time codes are masked for TalkBack too (last two
+                    // digits only, like the paste chip); tap still pastes.
+                    val otp = if (text.trim().length <= 64) {
+                        ClipClassifier.extractOtp(text)
+                    } else null
+                    if (otp != null) {
+                        parts += ctx.getString(
+                            R.string.clipboard_a11y_otp_clip, otp.takeLast(2)
+                        )
+                    } else if (text.isNotBlank()) {
+                        parts += text.take(200)
+                    }
+                }
+            }
+            if (!isSelectionMode) parts += ctx.getString(R.string.clipboard_a11y_long_press)
+            return parts.joinToString(", ")
         }
 
         @SuppressLint("ClickableViewAccessibility")
@@ -546,10 +633,12 @@ class ClipboardAdapter(
             view.findViewById<View>(R.id.clipboard_entry_selected_overlay)?.visibility = View.GONE
             view.findViewById<View>(R.id.clipboard_entry_pinned_icon).visibility = View.GONE
             view.findViewById<View>(R.id.clipboard_entry_image_container).visibility = View.GONE
+            contentView.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             view.apply {
                 background = createCardBackground(this)
                 isHapticFeedbackEnabled = false
                 clipToOutline = true
+                makeButtonRole(this)
                 setOnClickListener {
                     if (isSelectionMode) return@setOnClickListener
                     val snippet = current ?: return@setOnClickListener
@@ -572,7 +661,14 @@ class ClipboardAdapter(
                     append(snippet.item.body.take(200))
                 }
             }
-            itemView.contentDescription = title
+            itemView.contentDescription = itemView.context.getString(
+                R.string.clipboard_snippet_a11y,
+                itemView.context.getString(
+                    if (isReply) R.string.clipboard_a11y_reply else R.string.clipboard_a11y_snippet
+                ),
+                title,
+                snippet.item.body.take(200)
+            )
         }
     }
 }

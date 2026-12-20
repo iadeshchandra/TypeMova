@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +37,7 @@ import helium314.keyboard.latin.personalization.PersonalizationHelper
 import helium314.keyboard.settings.SearchScreen
 import helium314.keyboard.settings.dialogs.ConfirmationDialog
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 internal enum class LearnedWordSort { MOST_USED, ALPHABETICAL, LAST_ADDED }
@@ -68,7 +70,10 @@ fun LearnedWordsScreen(onClickBack: () -> Unit) {
             }
         }
     }
-    val list = words?.let { sortLearnedWords(it, sort) }
+    val scope = rememberCoroutineScope()
+    // Sorting a large learned list on every recomposition is main-thread
+    // waste; recompute only when the words or the sort actually change.
+    val list = remember(words, sort) { words?.let { sortLearnedWords(it, sort) } }
     SearchScreen(
         onClickBack = onClickBack,
         title = { Text(if (list == null) stringResource(R.string.learned_words) else "${stringResource(R.string.learned_words)} (${list.size})") },
@@ -80,7 +85,8 @@ fun LearnedWordsScreen(onClickBack: () -> Unit) {
             LearnedWordSort.ALPHABETICAL to R.string.user_dict_sort_alphabetical,
             LearnedWordSort.LAST_ADDED to R.string.user_dict_sort_last_added
         ).map { (order, label) ->
-            "${stringResource(R.string.user_dict_sort_title)}: ${stringResource(label)}" to { sort = order }
+            val prefix = if (order == sort) "✓ " else ""
+            "$prefix${stringResource(R.string.user_dict_sort_title)}: ${stringResource(label)}" to { sort = order }
         },
         content = if (list != null && list.isEmpty()) { {
             Text(
@@ -108,10 +114,17 @@ fun LearnedWordsScreen(onClickBack: () -> Unit) {
                         )
                     }
                     IconButton(onClick = {
-                        LatinIME.getInstance()?.getDictionaryFacilitator()?.removeLearnedWord(item.word, item.locale)
+                        // Dictionary write/flush must not run on the main thread.
+                        scope.launch(Dispatchers.IO) {
+                            LatinIME.getInstance()?.getDictionaryFacilitator()
+                                ?.removeLearnedWord(item.word, item.locale)
+                        }
                         words = words?.minus(item)
                     }) {
-                        Icon(painterResource(R.drawable.ic_bin), stringResource(R.string.delete))
+                        Icon(
+                            painterResource(R.drawable.ic_bin),
+                            stringResource(R.string.learned_words_delete_a11y, item.word)
+                        )
                     }
                 }
             }

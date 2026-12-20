@@ -105,8 +105,13 @@ object RuleBasedFixer {
     private val EXTRA_SPACES = Regex(""" {3,}""")
 
     private const val MAX_CHANGES = 12
+    const val MAX_CHARS = 20_000
 
     fun fix(text: String): Result {
+        // Ten regex passes over an unbounded selection would jank the IME
+        // main thread. Past the cap, return the text untouched (the caller
+        // shows its no-change message) instead of a partial edit.
+        if (text.length > MAX_CHARS) return Result(text, emptyList())
         val changes = mutableListOf<String>()
         val out = StringBuilder()
         var pos = 0

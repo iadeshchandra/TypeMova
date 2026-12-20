@@ -543,6 +543,9 @@ internal class SuggestionStripLayoutHelper(
 
     private fun layoutWord(context: Context, positionInStrip: Int, width: Int, suggestedWords: SuggestedWords): TextView {
         val wordView = mWordViews[positionInStrip]
+        // Each candidate follows its own script direction (Urdu RTL, roman
+        // alternate LTR) regardless of the strip's layout direction.
+        wordView.textDirection = View.TEXT_DIRECTION_FIRST_STRONG
         val word = wordView.text
         val tagIndex = wordView.tag as? Int
         val wordInfo = if (tagIndex != null && tagIndex < suggestedWords.size()) suggestedWords.getInfo(tagIndex) else null
@@ -617,7 +620,7 @@ internal class SuggestionStripLayoutHelper(
         wordView.contentDescription = if (TextUtils.isEmpty(word))
             context.resources.getString(R.string.spoken_empty_suggestion)
         else
-            word.toString()
+            wordInfo?.mAccessibilityLabel ?: word.toString()
         val text = getEllipsizedTextWithSettingScaleX(word, width, wordView.paint)
         val scaleX = wordView.textScaleX
         wordView.text = text

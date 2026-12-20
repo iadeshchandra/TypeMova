@@ -18,6 +18,10 @@ package app.typemova.keyboard.phonetic
  */
 class PhoneticEngine(val pack: PhoneticPack) {
 
+    // Precomputed once: renderAbjad runs per keystroke and must not scan
+    // the consonant value collection for every token.
+    private val consonantValues: Set<String> = pack.consonants.values.toSet()
+
     /** Ranked candidates for one roman word; first entry is the preview. */
     fun transliterate(word: String): List<Candidate> {
         if (word.isEmpty()) return emptyList()
@@ -72,7 +76,8 @@ class PhoneticEngine(val pack: PhoneticPack) {
                 ch.isLetter() || ch == '-' -> buf.append(ch)
                 ch.isDigit() && pack.flags.digitsNative -> {
                     flush()
-                    out.append(pack.digits[ch - '0'])
+                    // Corrupt/short digit table: keep the ASCII digit, never crash.
+                    out.append(pack.digits.getOrNull(ch - '0') ?: ch)
                 }
                 pack.engineStrategy == "arabic-abjad-v1" && ch.toString() in pack.punctuation -> {
                     // Urdu punctuation on commit (. -> ۔, ? -> ؟, , -> ،, ; -> ؛).
@@ -95,7 +100,7 @@ class PhoneticEngine(val pack: PhoneticPack) {
             private set
 
         fun onKey(ch: Char): String {
-            buffer += ch
+            if (buffer.length < MAX_BUFFER_CHARS) buffer += ch
             return preview(buffer)
         }
 
@@ -109,6 +114,10 @@ class PhoneticEngine(val pack: PhoneticPack) {
             buffer = ""
             return text
         }
+    }
+
+    companion object {
+        const val MAX_BUFFER_CHARS = 128
     }
 
     // ---- internals: tokenize -> syllables -> render (mirrors tests/engine_mirror.py) ----
@@ -133,7 +142,7 @@ class PhoneticEngine(val pack: PhoneticPack) {
             if (pack.flags.ngAsAnusvara && word.regionMatches(i, "ng", 0, 2, ignoreCase = true)) {
                 val next = word.getOrNull(i + 2)
                 if (next == null || next.lowercaseChar() !in "aeiou") {
-                    units += Unit.Sign(pack.signs.getValue("ng"))
+                    units += Unit.Sign(pack.signs["ng"] ?: "ng")
                     i += 2
                     continue
                 }
@@ -249,10 +258,10 @@ class PhoneticEngine(val pack: PhoneticPack) {
             } else {
                 val isFinalN = text == pack.consonants["n"] && prevNasalVowel &&
                     i + matchedLength == word.length
-                out.append(if (isFinalN) pack.signs.getValue("ng") else text)
+                out.append(if (isFinalN) pack.signs["ng"] ?: text else text)
                 val nasal = matchedNasalVowel
                 if (nasal != null) prevNasalVowel = nasal
-                else if (text in pack.consonants.values) prevNasalVowel = false
+                else if (text in consonantValues) prevNasalVowel = false
                 i += matchedLength
             }
         }
