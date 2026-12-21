@@ -82,9 +82,6 @@ import helium314.keyboard.latin.utils.ResourceUtils
 import helium314.keyboard.latin.utils.getPlatformDialogThemeContext
 import helium314.keyboard.settings.SettingsActivity
 import java.io.File
-import java.io.FileOutputStream
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.ArrayList
 import java.util.Collections
 import java.util.HashMap
@@ -1630,57 +1627,45 @@ class EmojiPalettesView @JvmOverloads constructor(
 
         ExecutorUtils.getBackgroundExecutor(ExecutorUtils.KEYBOARD).execute {
             try {
-                val url = URL(urlStr)
-                val conn = url.openConnection() as HttpURLConnection
-                conn.setRequestProperty("User-Agent", Links.USER_AGENT)
-                conn.connectTimeout = 15000
-                conn.readTimeout = 15000
-                conn.instanceFollowRedirects = true
-                conn.connect()
-
-                if (conn.responseCode != HttpURLConnection.HTTP_OK) {
-                    throw java.io.IOException("Server returned HTTP " + conn.responseCode)
+                val cachePath = DictionaryInfoUtils.getCacheDirectoryForLocale(locale, context)
+                    ?: throw java.io.IOException("Cache path is null")
+                // Queue 6 (M11): https + per-hop validation + timeouts + cap;
+                // streamed to a temp file so no partial dictionary remains.
+                val targetFile = File(cachePath, "emoji_$lang.dict")
+                val tmpFile = File(cachePath, "emoji_$lang.dict.part-download")
+                helium314.keyboard.latin.utils.HardenedHttp.downloadToFile(
+                    urlStr, tmpFile,
+                    helium314.keyboard.latin.utils.DownloadPolicy.MAX_DICTIONARY_BYTES,
+                    Links.USER_AGENT
+                )
+                if (!tmpFile.renameTo(targetFile)) {
+                    tmpFile.copyTo(targetFile, overwrite = true)
+                    tmpFile.delete()
                 }
 
-                val cachePath = DictionaryInfoUtils.getCacheDirectoryForLocale(locale, context)
-                if (cachePath != null) {
-                    val targetFile = File(cachePath, "emoji_$lang.dict")
-                    conn.inputStream.use { `is` ->
-                        FileOutputStream(targetFile).use { fos ->
-                            val buffer = ByteArray(4096)
-                            var length: Int
-                            while (`is`.read(buffer).also { length = it } > 0) {
-                                fos.write(buffer, 0, length)
-                            }
+                val prefs = DeviceProtectedUtils.getSharedPreferences(context)
+                prefs.edit()
+                    .putString("pref_dict_download_link_emoji_" + locale.toString(), urlStr)
+                    .putString("pref_dict_download_link_emoji_" + locale.toLanguageTag(), urlStr)
+                    .apply()
+
+                this@EmojiPalettesView.post {
+                    Toast.makeText(context, context.getString(R.string.emoji_dict_loaded_success), Toast.LENGTH_SHORT).show()
+                    closeDictionaryFacilitator()
+                    initDictionaryFacilitator()
+                    mIsDownloadingEmojiDict = false
+                    updateSplitToolbarEmojiSuggestions()
+                    if (mInSearchMode) {
+                        val query = mSearchBar?.text?.toString() ?: ""
+                        if (!Settings.getValues().mSplitToolbar) {
+                            stopSearchMode(returnToKeyboard = false)
+                            startSearchMode()
+                            mSearchBar?.setText(query)
+                            mSearchBar?.setSelection(query.length)
+                        } else {
+                            performSearch(query)
                         }
                     }
-
-                    val prefs = DeviceProtectedUtils.getSharedPreferences(context)
-                    prefs.edit()
-                        .putString("pref_dict_download_link_emoji_" + locale.toString(), urlStr)
-                        .putString("pref_dict_download_link_emoji_" + locale.toLanguageTag(), urlStr)
-                        .apply()
-
-                    this@EmojiPalettesView.post {
-                        Toast.makeText(context, context.getString(R.string.emoji_dict_loaded_success), Toast.LENGTH_SHORT).show()
-                        closeDictionaryFacilitator()
-                        initDictionaryFacilitator()
-                        mIsDownloadingEmojiDict = false
-                        updateSplitToolbarEmojiSuggestions()
-                        if (mInSearchMode) {
-                            val query = mSearchBar?.text?.toString() ?: ""
-                            if (!Settings.getValues().mSplitToolbar) {
-                                stopSearchMode(returnToKeyboard = false)
-                                startSearchMode()
-                                mSearchBar?.setText(query)
-                                mSearchBar?.setSelection(query.length)
-                            } else {
-                                performSearch(query)
-                            }
-                        }
-                    }
-                } else {
-                    throw java.io.IOException("Cache path is null")
                 }
             } catch (e: Exception) {
                 Log.e("EmojiSearch", "Failed to download dictionary", e)

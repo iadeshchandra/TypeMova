@@ -25,8 +25,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
 
 data class PluginInfo(
     val id: String,
@@ -277,21 +275,15 @@ object AppUpdatesManager {
     }
 
     private fun fetchLatestTag(apiUrl: String): String? {
+        // Queue 6 (M11): https + validated redirects + timeouts + 2 MiB cap.
+        val response = helium314.keyboard.latin.utils.HardenedHttp.fetchText(apiUrl, "LeanType-Android")
+            ?: return null
         return try {
-            val url = URL(apiUrl)
-            val conn = url.openConnection() as HttpURLConnection
-            conn.connectTimeout = 6000
-            conn.readTimeout = 6000
-            conn.setRequestProperty("User-Agent", "LeanType-Android")
-            conn.connect()
-            if (conn.responseCode == 200) {
-                val response = conn.inputStream.bufferedReader().use { it.readText() }
-                val json = JSONObject(response)
-                json.optString("tag_name", "").trim().ifEmpty { null }
-            } else null
+            JSONObject(response).optString("tag_name", "").trim().ifEmpty { null }
         } catch (e: Exception) {
-            Log.w(TAG, "Failed to check update from $apiUrl: ${e.message}")
+            Log.w(TAG, "Failed to parse update response")
             null
         }
     }
+
 }

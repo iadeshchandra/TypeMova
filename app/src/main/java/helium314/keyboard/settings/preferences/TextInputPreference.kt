@@ -25,6 +25,8 @@ fun TextInputPreference(
     showValue: Boolean = true,
     // Secrets (API keys) must not be copied into plain prefs (audit H1).
     persistToPrefs: Boolean = true,
+    // Queue 5 (audit M6): masked field + FLAG_SECURE dialog for keys.
+    isSecret: Boolean = false,
     neutralButtonText: String? = null,
     onNeutral: () -> Unit = { },
     onConfirmed: (String) -> Unit = { }
@@ -50,7 +52,8 @@ fun TextInputPreference(
             checkTextValid = checkTextValid,
             singleLine = singleLine,
             neutralButtonText = neutralButtonText,
-            onNeutral = onNeutral
+            onNeutral = onNeutral,
+            isSecret = isSecret
         )
     }
 }

@@ -21,8 +21,10 @@ app's private storage:
 - Your settings, themes and layouts.
 - API keys you paste for optional AI/GIF features. Cloud-AI keys are
   stored in encrypted storage in the Standard flavour; GIF keys are
-  stored only in the GIF plugin app's private storage — the keyboard
-  itself keeps no copy of a GIF key. (Older versions could leave a plain
+  stored in encrypted storage inside the GIF plugin app — the keyboard
+  itself keeps no copy of a GIF key. If encrypted storage ever becomes
+  unavailable, keys are treated as not saved and you are told; they are
+  never quietly stored without encryption instead. (Older versions could leave a plain
   copy of a key in the keyboard's settings; updating removes any such
   copy automatically, once, without touching the real key, and restoring
   an old backup cannot bring a plain copy back.) Keys are sent only to
@@ -101,18 +103,51 @@ refuses oversized pack files. Only install packs from sources you
 trust. A pack never gets your typed text; it only changes words the
 app shows you.
 
+**Downloads.** Dictionaries, plugins, sound/language/emoji packs and
+models are fetched over HTTPS only, with size limits, and a checksum
+from the publisher's manifest is verified whenever the manifest provides
+one. A download that redirects to an insecure or local-network address
+is refused.
+
+**Custom AI endpoints.** If you point TypeMova at your own server
+(Ollama, LM Studio, self-hosted), "Allow insecure connections" applies
+only to that one server host you approved — never to built-in providers
+(Gemini/Groq/OpenAI), whose certificates are always checked, and never
+to any other host.
+
+**Automation.** Other apps cannot switch your keyboard language or
+layout unless you turn on "Allow automation broadcasts" (off by
+default), and the clipboard panel can never be opened that way.
+
+**Logs.** If you save or share a log from About, API keys, tokens and
+secret-bearing links are scrubbed out of it first.
+
 ## Clipboard and OTP handling
 
 - Clipboard history is stored only on your device.
-- **Sensitive clips are skipped by default:** content that looks like a
-  password or code is not saved to history unless you change that
-  setting.
+- **Sensitive clips are skipped by default:** content marked
+  confidential by the app you copied from (including images), and
+  one-time codes — even inside a sentence like "Your code is 123456" —
+  are not saved to history unless you change that setting ("Don't keep
+  passwords and codes", on by default). Pasting still works.
 - Detected one-time codes are shown as a **masked chip** (the digits are
   hidden) and are **auto-deleted** after use/short expiry instead of
-  sitting in your history.
+  sitting in your history. If you turn the skip setting off and a code
+  is kept, it still expires on time — pinning cannot make a code live
+  forever.
+- If you dismiss a paste suggestion, only a scrambled fingerprint
+  (hash) of that clip is remembered so it is not suggested again — the
+  clip text itself is not kept for that.
+- Screenshot suggestions are off unless you turn them on (and grant
+  the media permission). When on, a fresh screenshot can be copied
+  into clipboard history on your device; only actual screenshots are
+  matched, not your other photos.
 - Incognito typing pauses learning and clipboard saving.
 - You can view, pin, organise (folders) and delete clips and Snippets
   at any time inside the keyboard.
+- **Key-entry screens are protected:** API key and backup-passphrase
+  fields are masked while you type (with a Show/Hide button), and
+  those screens block screenshots and screen recording.
 
 ## Permissions, in plain words
 
@@ -176,8 +211,10 @@ TypeMova একটি ফ্রি, ওপেন-সোর্স কীবোর
   সংশোধন ব্যবহার করলে কিছুই বাইরে যায় না।
 - পাসওয়ার্ডের ঘর, OTP আর ইনকগনিটো টাইপিং কখনো কোথাও পাঠানো হয় না,
   সেগুলো থেকে শেখাও হয় না।
-- সংবেদনশীল ক্লিপ ডিফল্টভাবে সংরক্ষণ হয় না; OTP ঢাকা চিপ হিসেবে এসে
-  নিজে নিজে মুছে যায়।
+- সংবেদনশীল ক্লিপ ডিফল্টভাবে সংরক্ষণ হয় না (ছবিসহ, এবং বাক্যের ভেতরে
+  থাকা OTP-ও); OTP ঢাকা চিপ হিসেবে এসে নিজে নিজে মুছে যায়। API কী ও
+  ব্যাকআপ পাসফ্রেজ লেখার ঘর ঢাকা থাকে এবং ওই স্ক্রিনে স্ক্রিনশট নেওয়া
+  যায় না।
 - GIF থাকে আলাদা প্লাগইন অ্যাপে, নিজের ইন্টারনেট অনুমতি নিয়ে, যাতে মূল
   কীবোর্ডের তা না লাগে। প্লাগইনটি সম্পূর্ণ ঐচ্ছিক।
 - তথ্য মোছা আপনার হাতেই: অ্যাপের ভিতরে ক্লিপ/স্নিপেট/শেখা শব্দ মুছুন,

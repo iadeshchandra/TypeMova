@@ -6,8 +6,6 @@ import helium314.keyboard.settings.updates.AppUpdatesManager
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.net.HttpURLConnection
-import java.net.URL
 
 object PluginUpdateHelper {
     /**
@@ -46,25 +44,11 @@ object PluginUpdateHelper {
     }
 
     suspend fun fetchLatestReleaseTag(repoName: String): String? = withContext(Dispatchers.IO) {
-        try {
-            val url = URL("https://api.github.com/repos/$repoName/releases/latest")
-            val conn = url.openConnection() as HttpURLConnection
-            conn.setRequestProperty("User-Agent", "HeliboardL")
-            conn.connectTimeout = 5000
-            conn.readTimeout = 5000
-            conn.connect()
-            try {
-                if (conn.responseCode == 200) {
-                    val response = conn.inputStream.bufferedReader().use { it.readText() }
-                    tagNameRegex.find(response)?.groupValues?.getOrNull(1)
-                } else {
-                    null
-                }
-            } finally {
-                conn.disconnect()
-            }
-        } catch (_: Exception) {
-            null
-        }
+        // Queue 6 (M11): https + validated redirects + timeouts + 2 MiB cap.
+        val response = helium314.keyboard.latin.utils.HardenedHttp.fetchText(
+            "https://api.github.com/repos/$repoName/releases/latest", "HeliboardL"
+        ) ?: return@withContext null
+        tagNameRegex.find(response)?.groupValues?.getOrNull(1)
     }
+
 }

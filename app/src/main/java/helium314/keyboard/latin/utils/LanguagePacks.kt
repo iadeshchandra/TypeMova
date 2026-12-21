@@ -19,8 +19,6 @@ import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import java.io.File
 import java.io.InputStream
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.MessageDigest
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -264,33 +262,25 @@ object LanguagePacks {
         for (locale in wantedLocales(context)) {
             val url = "$RELEASES_URL/download/$tag/$locale.apk"
             try {
-                val conn = URL(url).openConnection() as HttpURLConnection
-                conn.setRequestProperty("User-Agent", "LeanType")
-                conn.connectTimeout = 10_000
-                conn.readTimeout = 20_000
-                if (conn.responseCode != HttpURLConnection.HTTP_OK) {
-                    Log.i(TAG, "no pack at $url (${conn.responseCode})")
-                    conn.disconnect()
-                    continue
-                }
-                val length = conn.contentLengthLong
-                if (length > MAX_PACK_BYTES) {
-                    Log.w(TAG, "pack at $url declares $length bytes, over the cap")
-                    conn.disconnect()
-                    return Inspection(Result.TOO_LARGE) to null
-                }
-                val copied = conn.inputStream.use { copyCapped(it, temp, onProgress, length) }
-                conn.disconnect()
-                if (copied < 0) {
-                    temp.delete()
-                    return Inspection(Result.TOO_LARGE) to null
-                }
+                // Queue 6 (M11): https + per-hop redirect validation +
+                // timeouts + the existing 8 MiB pack cap while streaming.
+                HardenedHttp.downloadToFile(
+                    url, temp, MAX_PACK_BYTES, "LeanType",
+                    connectTimeoutMs = 10_000, readTimeoutMs = 20_000,
+                    onProgress = onProgress
+                )
                 val inspection = inspect(context, temp)
                 if (inspection.result != Result.OK) {
                     temp.delete()
                     return inspection to null
                 }
                 return inspection to temp
+            } catch (e: HardenedHttp.DownloadException) {
+                temp.delete()
+                if (e.message?.contains("cap") == true) {
+                    return Inspection(Result.TOO_LARGE) to null
+                }
+                Log.i(TAG, "no pack at $url (${e.message})")
             } catch (e: Exception) {
                 Log.w(TAG, "download of $url failed", e)
             }

@@ -3,8 +3,7 @@ package helium314.keyboard.latin.sound
 
 import android.util.Log
 import kotlinx.serialization.json.Json
-import java.net.HttpURLConnection
-import java.net.URL
+import helium314.keyboard.latin.utils.HardenedHttp
 
 data class SoundPackInfo(
     val id: String,
@@ -234,24 +233,17 @@ object SoundPackUrls {
     fun getPreset(id: String): SoundPackInfo? = null
 
     fun fetchRemoteIndex(indexUrl: String = DEFAULT_INDEX_URL): List<RemoteSoundPack> {
+        // Queue 6 (M11): https-only, validated redirects, timeouts, 2 MiB cap.
+        val body = HardenedHttp.fetchText(indexUrl, "LeanType", headers = mapOf("Accept" to "application/json"))
+        if (body == null) {
+            Log.w(TAG, "Failed to fetch remote sound pack index")
+            return FALLBACK_CATALOG
+        }
         return try {
-            val url = URL(indexUrl)
-            val connection = (url.openConnection() as HttpURLConnection).apply {
-                connectTimeout = 8000
-                readTimeout = 8000
-                requestMethod = "GET"
-                setRequestProperty("Accept", "application/json")
-                setRequestProperty("User-Agent", "LeanType")
-            }
-            if (connection.responseCode == HttpURLConnection.HTTP_OK) {
-                val body = connection.inputStream.bufferedReader().use { it.readText() }
-                val parsed = json.decodeFromString<RemoteSoundPackIndex>(body)
-                if (parsed.packs.isNotEmpty()) parsed.packs else FALLBACK_CATALOG
-            } else {
-                FALLBACK_CATALOG
-            }
+            val parsed = json.decodeFromString<RemoteSoundPackIndex>(body)
+            if (parsed.packs.isNotEmpty()) parsed.packs else FALLBACK_CATALOG
         } catch (e: Throwable) {
-            Log.w(TAG, "Failed to fetch remote sound pack index from $indexUrl: ${e.message}")
+            Log.w(TAG, "Failed to parse remote sound pack index: ${e.message}")
             FALLBACK_CATALOG
         }
     }

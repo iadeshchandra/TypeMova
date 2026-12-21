@@ -5,59 +5,76 @@ import java.time.LocalDateTime
 import java.util.Date
 
 /**
+ * Queue 6 (M10): every message (and exception text, which can embed a
+ * key-bearing URL) is LogScrubber-scrubbed before storage and logcat.
+ *
  * Logger that does the android logging, but also allows reading the log in the app.
  * It's only a little slower than the android logger, but since both are used we end up at
  * half performance (still fast enough to not be noticeable, unless spamming thousands of log lines)
  */
 object Log {
     fun wtf(tag: String?, message: String) {
-        log(LogLine('F', tag, message))
-        android.util.Log.wtf(tag, message)
+        val scrubbed = LogScrubber.scrub(message)
+        log(LogLine('F', tag, scrubbed))
+        android.util.Log.wtf(tag, scrubbed)
     }
 
     fun e(tag: String?, message: String, e: Throwable?) {
-        log(LogLine('E', tag, "$message\n${e?.stackTraceToString()}"))
-        android.util.Log.e(tag, message, e)
+        val scrubbed = LogScrubber.scrub(message + "
+" + (e?.stackTraceToString() ?: ""))
+        log(LogLine('E', tag, scrubbed))
+        android.util.Log.e(tag, scrubbed)
     }
 
     fun e(tag: String?, message: String) {
-        log(LogLine('E', tag, message))
-        android.util.Log.e(tag, message)
+        val scrubbed = LogScrubber.scrub(message)
+        log(LogLine('E', tag, scrubbed))
+        android.util.Log.e(tag, scrubbed)
     }
 
     fun w(tag: String?, message: String, e: Throwable?) {
-        log(LogLine('W', tag, "$message\n${e?.stackTraceToString()}"))
-        android.util.Log.w(tag, message, e)
+        val scrubbed = LogScrubber.scrub(message + "
+" + (e?.stackTraceToString() ?: ""))
+        log(LogLine('W', tag, scrubbed))
+        android.util.Log.w(tag, scrubbed)
     }
 
     fun w(tag: String?, message: String) {
-        log(LogLine('W', tag, message))
-        android.util.Log.w(tag, message)
+        val scrubbed = LogScrubber.scrub(message)
+        log(LogLine('W', tag, scrubbed))
+        android.util.Log.w(tag, scrubbed)
     }
 
     fun i(tag: String?, message: String, e: Throwable?) {
-        log(LogLine('I', tag, "$message\n${e?.stackTraceToString()}"))
-        android.util.Log.i(tag, message, e)
+        val scrubbed = LogScrubber.scrub(message + "
+" + (e?.stackTraceToString() ?: ""))
+        log(LogLine('I', tag, scrubbed))
+        android.util.Log.i(tag, scrubbed)
     }
 
     fun i(tag: String?, message: String) {
-        log(LogLine('I', tag, message))
-        android.util.Log.i(tag, message)
+        val scrubbed = LogScrubber.scrub(message)
+        log(LogLine('I', tag, scrubbed))
+        android.util.Log.i(tag, scrubbed)
     }
 
     fun d(tag: String?, message: String, e: Throwable?) {
-        log(LogLine('D', tag, "$message\n${e?.stackTraceToString()}"))
-        android.util.Log.d(tag, message, e)
+        val scrubbed = LogScrubber.scrub(message + "
+" + (e?.stackTraceToString() ?: ""))
+        log(LogLine('D', tag, scrubbed))
+        android.util.Log.d(tag, scrubbed)
     }
 
     fun d(tag: String?, message: String) {
-        log(LogLine('D', tag, message))
-        android.util.Log.d(tag, message)
+        val scrubbed = LogScrubber.scrub(message)
+        log(LogLine('D', tag, scrubbed))
+        android.util.Log.d(tag, scrubbed)
     }
 
     fun v(tag: String?, message: String) {
-        log(LogLine('V', tag, message))
-        android.util.Log.v(tag, message)
+        val scrubbed = LogScrubber.scrub(message)
+        log(LogLine('V', tag, scrubbed))
+        android.util.Log.v(tag, scrubbed)
     }
 
     private fun log(line: LogLine) {

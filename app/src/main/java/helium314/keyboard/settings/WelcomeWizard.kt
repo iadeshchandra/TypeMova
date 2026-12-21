@@ -584,7 +584,7 @@ fun WelcomeWizard(
                                     when (currentProvider) {
                                         helium314.keyboard.latin.utils.ProofreadService.AIProvider.GEMINI -> {
                                             helium314.keyboard.settings.Setting(ctx, helium314.keyboard.settings.SettingsWithoutKey.GEMINI_API_KEY, R.string.gemini_api_key_title, R.string.gemini_api_key_summary) { setting ->
-                                                TextInputPreference(setting, service.getApiKey() ?: "", showValue = false, persistToPrefs = false, onConfirmed = {
+                                                TextInputPreference(setting, service.getApiKey() ?: "", showValue = false, persistToPrefs = false, isSecret = true, onConfirmed = {
                                                     service.setApiKey(it)
                                                     refreshTrigger++
                                                 })
@@ -592,7 +592,7 @@ fun WelcomeWizard(
                                         }
                                         helium314.keyboard.latin.utils.ProofreadService.AIProvider.GROQ -> {
                                             helium314.keyboard.settings.Setting(ctx, helium314.keyboard.settings.SettingsWithoutKey.GROQ_TOKEN, R.string.groq_token_title, R.string.groq_token_summary) { setting ->
-                                                TextInputPreference(setting, service.getGroqToken() ?: "", showValue = false, persistToPrefs = false, onConfirmed = {
+                                                TextInputPreference(setting, service.getGroqToken() ?: "", showValue = false, persistToPrefs = false, isSecret = true, onConfirmed = {
                                                     service.setGroqToken(it)
                                                     refreshTrigger++
                                                 })
@@ -600,7 +600,7 @@ fun WelcomeWizard(
                                         }
                                         helium314.keyboard.latin.utils.ProofreadService.AIProvider.OPENAI -> {
                                             helium314.keyboard.settings.Setting(ctx, helium314.keyboard.settings.SettingsWithoutKey.HUGGINGFACE_TOKEN, R.string.huggingface_token_title, R.string.huggingface_token_summary) { setting ->
-                                                TextInputPreference(setting, service.getHuggingFaceToken() ?: "", showValue = false, persistToPrefs = false, onConfirmed = {
+                                                TextInputPreference(setting, service.getHuggingFaceToken() ?: "", showValue = false, persistToPrefs = false, isSecret = true, onConfirmed = {
                                                     service.setHuggingFaceToken(it)
                                                     refreshTrigger++
                                                 })

@@ -7,7 +7,9 @@
 # replace its contents with this file, commit. Then delete this staged copy.
 #
 # Changes vs the inherited LeanType workflow (see docs/release/RELEASE-PLAN.md §5):
-#   - FAILS if RELEASE_KEYSTORE secret is missing (was: silently unsigned APKs)
+#   - FAILS if any RELEASE_* secret is missing (was: silently unsigned APKs)
+#   - verifies every APK is signed (apksigner) and gates the Offline APK
+#     on tools/check_offline_permissions.py (queue 7: no INTERNET, M1)
 #   - secrets passed via env:, not interpolated into shell
 #   - keystore file renamed leantype-release.jks -> typemova-release.jks
 #   - artifact renamed LeanType-Release-APKs -> TypeMova-Release-APKs
@@ -56,10 +58,14 @@ jobs:
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
         run: |
-          if [ -z "$RELEASE_KEYSTORE" ]; then
-            echo "::error::RELEASE_KEYSTORE secret is not set. Refusing to build an unsigned release."
-            exit 1
-          fi
+          missing=0
+          for name in RELEASE_KEYSTORE RELEASE_KEY_ALIAS RELEASE_KEY_PASSWORD RELEASE_STORE_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name secret is not set. Refusing to build an unsigned release."
+              missing=1
+            fi
+          done
+          [ "$missing" -eq 0 ] || exit 1
           echo "$RELEASE_KEYSTORE" | base64 -d > typemova-release.jks
           {
             echo "keyAlias=$RELEASE_KEY_ALIAS"
@@ -91,6 +97,19 @@ jobs:
           mkdir dist
           mv app/build/outputs/apk/*/release/*.apk dist/
           ls -l dist
+
+      # Queue 7 gates, on the built APKs (not the source): every release
+      # APK must actually be signed, and the Offline APK's merged
+      # manifest must carry no INTERNET / ACCESS_NETWORK_STATE.
+      - name: Verify signing and Offline permissions
+        run: |
+          build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          for apk in dist/*.apk; do
+            "$build_tools/apksigner" verify --verbose "$apk"
+          done
+          offline=$(ls dist/*offline*.apk)
+          [ "$(echo "$offline" | wc -l)" -eq 1 ] || { echo "::error::expected exactly one offline APK, got: $offline"; exit 1; }
+          python3 tools/check_offline_permissions.py --aapt2 "$build_tools/aapt2" "$offline"
 
       - name: Generate checksums
         run: |

@@ -6,9 +6,6 @@ import android.os.Build
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.io.FileOutputStream
-import java.net.HttpURLConnection
-import java.net.URL
 
 /**
  * Helper class to download the gesture typing library from a trusted source.
@@ -54,48 +51,16 @@ object GestureLibraryDownloader {
         val downloadUrl = source ?: return@withContext Result.failure(Exception("Unsupported device architecture"))
         
         try {
-            Log.i(TAG, "Downloading gesture library from: $downloadUrl")
-            
-            val url = URL(downloadUrl)
-            val connection = (url.openConnection() as HttpURLConnection).apply {
-                connectTimeout = CONNECT_TIMEOUT_MS
-                readTimeout = READ_TIMEOUT_MS
-                requestMethod = "GET"
-                setRequestProperty("User-Agent", USER_AGENT)
-                instanceFollowRedirects = true
-            }
-            
-            val responseCode = connection.responseCode
-            if (responseCode != HttpURLConnection.HTTP_OK) {
-                Log.e(TAG, "Download failed with response code: $responseCode")
-                return@withContext Result.failure(Exception("Download failed: HTTP $responseCode"))
-            }
-            
-            val contentLength = connection.contentLength
+            // Queue 6 (M11): https + per-hop validation + timeouts + cap.
+            // URL is pinned to a commit; no manifest hash exists for the .so.
             val tempFile = File(context.filesDir, "tmplib_download")
-            
-            connection.inputStream.use { input ->
-                FileOutputStream(tempFile).use { output ->
-                    val buffer = ByteArray(8192)
-                    var bytesRead: Int
-                    var totalBytesRead = 0L
-                    
-                    while (input.read(buffer).also { bytesRead = it } != -1) {
-                        output.write(buffer, 0, bytesRead)
-                        totalBytesRead += bytesRead
-                        
-                        if (contentLength > 0) {
-                            val progress = ((totalBytesRead * 100) / contentLength).toInt()
-                            onProgress?.invoke(progress)
-                        }
-                    }
-                }
-            }
-            
+            HardenedHttp.downloadToFile(
+                downloadUrl, tempFile, DownloadPolicy.MAX_GESTURE_LIB_BYTES, USER_AGENT,
+                connectTimeoutMs = CONNECT_TIMEOUT_MS, readTimeoutMs = READ_TIMEOUT_MS
+            ) { progress -> onProgress?.invoke((progress * 100).toInt()) }
             Log.i(TAG, "Download complete: ${tempFile.length()} bytes")
             Result.success(tempFile)
-            
-        } catch (e: Exception) {
+                } catch (e: Exception) {
             Log.e(TAG, "Download failed", e)
             Result.failure(e)
         }

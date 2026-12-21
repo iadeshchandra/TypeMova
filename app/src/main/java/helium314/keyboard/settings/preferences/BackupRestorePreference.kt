@@ -27,6 +27,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.MutableState
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -363,6 +365,9 @@ private fun PassphraseDialog(
     val mismatch = requireConfirmation && confirmation.isNotEmpty() &&
         passphrase != confirmation
     ThreeButtonAlertDialog(
+        // Queue 5 (audit M6): FLAG_SECURE on the passphrase window, so
+        // screenshots and recents thumbnails cannot capture it.
+        properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
         onDismissRequest = onDismissRequest,
         onConfirmed = { onConfirmed(passphrase.toCharArray()) },
         checkOk = {
@@ -837,7 +842,12 @@ private fun settingsToJsonStream(settings: Map<*, Any?>, out: OutputStream) {
  * The checksum of a gesture typing library lets the keyboard load native code from its files. The library
  * itself is not in backups, so its checksum must not come from one either.
  */
-private val neverRestoredKeys = setOf(Settings.PREF_LIBRARY_CHECKSUM)
+private val neverRestoredKeys = setOf(
+    Settings.PREF_LIBRARY_CHECKSUM,
+    // Queue 5 (audit M8): the legacy plaintext dismissed-clip marker is
+    // never exported or restored; only its hash travels, under CLIPBOARD.
+    "last_dismissed_clipboard_text"
+)
 
 /**
  * Whether the preference [key] is written to backups and replaced by a restore of [categories].
@@ -992,7 +1002,11 @@ internal fun getCategoryForPrefKey(key: String): BackupCategory {
         lower.contains("password")
     ) return BackupCategory.API_KEYS
     // Dismissed-clip residue is clipboard content, not a general setting.
+    // Queue 5 (audit M8): new installs store only a hash of the dismissed
+    // clip; the legacy plaintext key stays categorised so old backups
+    // still classify it as clipboard content, never a general setting.
     if (key == "last_dismissed_clipboard_text" ||
+        key == "last_dismissed_clipboard_hash" ||
         key == "last_dismissed_screenshot_uri" ||
         key == "deleted_screenshot_uris"
     ) return BackupCategory.CLIPBOARD

@@ -34,8 +34,9 @@ import java.util.Locale
 
 /**
  * Service for proofreading text using Google's Gemini AI API or HuggingFace Inference API.
- * Stores the API key securely using EncryptedSharedPreferences (API 23+)
- * or regular SharedPreferences with obfuscation (API 21-22).
+ * Stores the API key in EncryptedSharedPreferences. If encrypted storage
+ * cannot be created it fails closed (FailClosedPrefs + user notice):
+ * keys are never written to plaintext prefs (audit M4).
  */
 class ProofreadService(private val context: Context) {
 
@@ -135,17 +136,21 @@ class ProofreadService(private val context: Context) {
 
     private fun fetchGeminiModels(): List<String> {
         val apiKey = getApiKey() ?: return AVAILABLE_MODELS
-        val urlString = context.getString(R.string.config_gemini_models_endpoint, apiKey)
+        // Queue 6 (M10): key in the x-goog-api-key header, never in the URL
+        // (URLs land in logs/proxies; headers do not).
+        val urlString = context.getString(R.string.config_gemini_models_endpoint)
         val url = URL(urlString)
         val connection = url.openConnection() as HttpURLConnection
         return try {
             connection.connectTimeout = 5000
             connection.readTimeout = 5000
             connection.requestMethod = "GET"
+            connection.instanceFollowRedirects = false
+            connection.setRequestProperty("x-goog-api-key", apiKey)
             connection.setRequestProperty("User-Agent", "LeanType/1.0")
             connection.connect()
             if (connection.responseCode == 200) {
-                val response = connection.inputStream.bufferedReader().use { it.readText() }
+                val response = HardenedHttp.readTextCapped(connection)
                 val json = JSONObject(response)
                 val modelsArray = json.optJSONArray("models") ?: return AVAILABLE_MODELS
                 val models = mutableListOf<String>()
@@ -174,11 +179,12 @@ class ProofreadService(private val context: Context) {
             connection.connectTimeout = 5000
             connection.readTimeout = 5000
             connection.requestMethod = "GET"
+            connection.instanceFollowRedirects = false
             connection.setRequestProperty("Authorization", "Bearer $token")
             connection.setRequestProperty("User-Agent", "LeanType/1.0")
             connection.connect()
             if (connection.responseCode == 200) {
-                val response = connection.inputStream.bufferedReader().use { it.readText() }
+                val response = HardenedHttp.readTextCapped(connection)
                 val json = JSONObject(response)
                 val data = json.optJSONArray("data") ?: return GroqModels.AVAILABLE_MODELS
                 val models = mutableListOf<String>()
@@ -325,11 +331,28 @@ class ProofreadService(private val context: Context) {
         securePrefs.edit().putString(KEY_HF_ENDPOINT, endpoint.trim()).apply()
     }
 
-    fun isAllowInsecureConnections(): Boolean =
-        context.prefs().getBoolean(
-            helium314.keyboard.latin.settings.Settings.PREF_AI_ALLOW_INSECURE_CONNECTIONS,
-            helium314.keyboard.latin.settings.Defaults.PREF_AI_ALLOW_INSECURE_CONNECTIONS
-        )
+    /**
+     * Queue 6 (M2): insecure allowance is per custom-endpoint host, never
+     * global. The legacy ai_allow_insecure_connections boolean is
+     * deliberately not read (it meant "any host"); built-in provider
+     * hosts are never bypassed (InsecureEndpointPolicy).
+     */
+    fun insecureAllowedHosts(): Set<String> =
+        context.prefs().getStringSet(
+            helium314.keyboard.latin.settings.Settings.PREF_AI_INSECURE_ALLOWED_HOSTS,
+            emptySet()
+        ) ?: emptySet()
+
+    fun isAllowInsecureConnectionsFor(endpoint: String): Boolean =
+        InsecureEndpointPolicy.isInsecureAllowed(endpoint, insecureAllowedHosts())
+
+    fun setInsecureAllowedFor(endpoint: String, enabled: Boolean) {
+        val updated = InsecureEndpointPolicy.withOptIn(insecureAllowedHosts(), endpoint, enabled)
+        context.prefs().edit().putStringSet(
+            helium314.keyboard.latin.settings.Settings.PREF_AI_INSECURE_ALLOWED_HOSTS,
+            updated
+        ).apply()
+    }
 
     fun getCloudMaxTokens(): Int =
         context.prefs().getInt(
@@ -613,7 +636,7 @@ class ProofreadService(private val context: Context) {
 
         val endpoint = getHuggingFaceEndpoint()
         val isHttp = endpoint.startsWith("http://", ignoreCase = true)
-        val allowInsecure = isAllowInsecureConnections()
+        val allowInsecure = isAllowInsecureConnectionsFor(endpoint)
 
         if (isHttp && !allowInsecure) {
             return Result.failure(
@@ -675,7 +698,8 @@ class ProofreadService(private val context: Context) {
             } else if (responseCode == HttpURLConnection.HTTP_UNAVAILABLE) {
                 Result.failure(ProofreadException(context.getString(R.string.api_error_service_unavailable)))
             } else {
-                Result.failure(ProofreadException("API error ($responseCode): $responseText"))
+                Result.failure(ProofreadException(
+                    "API error ($responseCode): ${LogScrubber.scrubCapped(responseText)}"))
             }
         } catch (e: Exception) {
             Log.e("ProofreadService", "Request failed", e)
@@ -724,7 +748,8 @@ class ProofreadService(private val context: Context) {
     ): Pair<Int, String> {
         val url = URL(endpoint)
         val connection = url.openConnection() as HttpURLConnection
-        if (allowInsecure && connection is javax.net.ssl.HttpsURLConnection && !NetworkUtils.isPublicProviderHost(url.host)) {
+        if (allowInsecure && connection is javax.net.ssl.HttpsURLConnection &&
+            !InsecureEndpointPolicy.isBuiltInHost(url.host)) {
             bypassSSLVerification(connection)
         }
         try {
@@ -833,7 +858,8 @@ class ProofreadService(private val context: Context) {
                 Result.failure(ProofreadException("Invalid API response format"))
             }
         } catch (e: Exception) {
-            Log.e("ProofreadService", "Failed to parse response: $response", e)
+            // Queue 6 (M10): never log the body — it can echo the user's text.
+            Log.e("ProofreadService", "Failed to parse response (${LogScrubber.describeBody(response)})", e)
             Result.failure(ProofreadException("Failed to parse response: ${e.message}"))
         }
     }
@@ -957,7 +983,7 @@ class ProofreadService(private val context: Context) {
         val twoHyphens = "--"
 
         val isHttp = endpoint.startsWith("http://", ignoreCase = true)
-        val allowInsecure = isAllowInsecureConnections()
+        val allowInsecure = isAllowInsecureConnectionsFor(endpoint)
         if (isHttp && !allowInsecure) {
             return Result.failure(ProofreadException(context.getString(R.string.insecure_connection_blocked)))
         }
@@ -970,7 +996,8 @@ class ProofreadService(private val context: Context) {
         } catch (e: Exception) {
             return Result.failure(ProofreadException("Request failed: ${e.message}"))
         }
-        if (allowInsecure && connection is javax.net.ssl.HttpsURLConnection && !NetworkUtils.isPublicProviderHost(url.host)) {
+        if (allowInsecure && connection is javax.net.ssl.HttpsURLConnection &&
+            !InsecureEndpointPolicy.isBuiltInHost(url.host)) {
             bypassSSLVerification(connection)
         }
 
@@ -1052,6 +1079,12 @@ class ProofreadService(private val context: Context) {
         @Volatile
         private var sharedSecurePrefs: SharedPreferences? = null
 
+        @Volatile
+        private var secureStorageNoticeShown = false
+
+        /** True when encrypted storage failed and keys are unavailable (M4). */
+        fun isSecureStorageUnavailable(): Boolean = sharedSecurePrefs === FailClosedPrefs
+
         private fun getSecurePrefs(context: Context): SharedPreferences {
             sharedSecurePrefs?.let { return it }
             synchronized(this) {
@@ -1069,9 +1102,22 @@ class ProofreadService(private val context: Context) {
                         EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
                     ).also { sharedSecurePrefs = it }
                 } catch (e: Exception) {
-                    // Fallback to regular prefs if encryption fails (not cached, so the next instance retries)
-                    Log.w("ProofreadService", "Failed to create encrypted prefs, using regular prefs", e)
-                    context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                    // Queue 6 (M4): fail closed. No plaintext fallback under
+                    // the same name; reads act as "no key saved", writes are
+                    // discarded, the encrypted file is untouched for a later
+                    // retry, and the user is told once per process.
+                    Log.w("ProofreadService", "Encrypted prefs unavailable; failing closed", e)
+                    if (!secureStorageNoticeShown) {
+                        secureStorageNoticeShown = true
+                        Handler(Looper.getMainLooper()).post {
+                            android.widget.Toast.makeText(
+                                context.applicationContext,
+                                R.string.secure_storage_unavailable,
+                                android.widget.Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    }
+                    FailClosedPrefs.also { sharedSecurePrefs = it }
                 }
             }
         }

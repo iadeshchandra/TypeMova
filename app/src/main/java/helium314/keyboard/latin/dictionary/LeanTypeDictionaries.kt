@@ -6,14 +6,12 @@ import android.content.Intent
 import androidx.core.content.edit
 import helium314.keyboard.dictionarypack.DictionaryPackConstants
 import helium314.keyboard.latin.common.Links
-import helium314.keyboard.latin.utils.ChecksumCalculator
 import helium314.keyboard.latin.utils.DictionaryInfoUtils
 import helium314.keyboard.latin.utils.Log
+import helium314.keyboard.latin.utils.HardenedHttp
 import helium314.keyboard.latin.utils.downloadFile
 import helium314.keyboard.latin.utils.prefs
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.Locale
 import org.json.JSONObject
 
@@ -55,16 +53,10 @@ object LeanTypeDictionaries {
 
     /** Blocking. Falls back to [cached] if the manifest can't be read. */
     fun fetch(context: Context, locale: Locale): Language? = runCatching {
-        val connection = URL(MANIFEST_URL).openConnection() as HttpURLConnection
-        connection.setRequestProperty("User-Agent", Links.USER_AGENT)
-        connection.connectTimeout = 10000
-        connection.readTimeout = 10000
-        try {
-            val manifest = connection.inputStream.use { it.reader().readText() }
-            find(manifest, locale).also { cacheFile(context).writeText(manifest) } // not saved if it can't be parsed
-        } finally {
-            connection.disconnect()
-        }
+        // Queue 6 (M11): https + validated redirects + timeouts + 2 MiB cap.
+        val manifest = HardenedHttp.fetchText(MANIFEST_URL, Links.USER_AGENT)
+            ?: throw java.io.IOException("manifest fetch failed")
+        find(manifest, locale).also { cacheFile(context).writeText(manifest) } // not saved if it can't be parsed
     }.getOrElse {
         Log.w("LeanTypeDictionaries", "could not read the manifest", it)
         cached(context, locale)
@@ -81,11 +73,11 @@ object LeanTypeDictionaries {
         val zip = File(context.cacheDir, "leantype_dict.zip")
         val staging = File(context.cacheDir, "leantype_dict")
         try {
-            if (!downloadFile(download.url, zip, onProgress)) return false
-            if (!ChecksumCalculator.checksum(zip).equals(download.sha256, ignoreCase = true)) {
-                Log.e("LeanTypeDictionaries", "checksum mismatch for ${download.url}")
-                return false
-            }
+            // Queue 6 (M11): manifest sha256 + byte size are mandatory —
+            // verified over the streamed bytes inside downloadFile, and a
+            // malformed hash refuses the download before it starts.
+            if (!downloadFile(download.url, zip, onProgress,
+                    expectedSha256 = download.sha256, expectedBytes = download.bytes)) return false
             val main = DictPackInstaller.unpackLanguagePack(zip, staging) ?: return false
             if (DictionaryInfoUtils.getDictionaryFileHeaderOrNull(main) == null) return false
             val installed = DictPackInstaller.installLanguagePack(main, localeDir) ?: return false

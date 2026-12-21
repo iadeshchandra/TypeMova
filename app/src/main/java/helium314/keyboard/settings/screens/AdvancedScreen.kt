@@ -197,6 +197,15 @@ private fun createAdvancedSettings(context: Context) = listOfNotNull(
             onClick = { SettingsDestination.navigateTo(SettingsDestination.BackgroundServices) }
         ) { NextScreenIcon() }
     },
+    Setting(context, SettingsWithoutKey.AUTOMATION_BROADCASTS, R.string.automation_broadcasts_title, R.string.automation_broadcasts_summary) { setting ->
+        // Queue 6 (M3): opt-in, default off; clipboard never via broadcast.
+        SwitchPreference(
+            name = setting.title,
+            description = setting.description,
+            key = Settings.PREF_AUTOMATION_BROADCASTS,
+            default = Defaults.PREF_AUTOMATION_BROADCASTS
+        )
+    },
     Setting(context, SettingsWithoutKey.DEBUG_SETTINGS, R.string.debug_settings_title) {
         Preference(
             name = it.title,
@@ -253,6 +262,7 @@ private fun createAdvancedSettings(context: Context) = listOfNotNull(
             TextInputDialog(
                 onDismissRequest = { showDialog = false },
                 textInputLabel = { Text(stringResource(R.string.gemini_api_key_hint)) },
+                isSecret = true,
                 initialText = service.getApiKey() ?: "",
                 onConfirmed = { service.setApiKey(it) },
                 title = { Text(stringResource(R.string.gemini_api_key_title)) },
@@ -343,6 +353,7 @@ private fun createAdvancedSettings(context: Context) = listOfNotNull(
             TextInputDialog(
                 onDismissRequest = { showDialog = false },
                 textInputLabel = { Text(stringResource(R.string.groq_token_hint)) },
+                isSecret = true,
                 initialText = service.getGroqToken() ?: "",
                 onConfirmed = { 
                     service.setGroqToken(it)
@@ -378,6 +389,7 @@ private fun createAdvancedSettings(context: Context) = listOfNotNull(
             TextInputDialog(
                 onDismissRequest = { showDialog = false },
                 textInputLabel = { Text(stringResource(R.string.huggingface_token_hint)) },
+                isSecret = true,
                 initialText = service.getHuggingFaceToken() ?: "",
                 onConfirmed = { service.setHuggingFaceToken(it) },
                 title = { Text(stringResource(R.string.huggingface_token_title)) },
@@ -468,7 +480,43 @@ private fun createAdvancedSettings(context: Context) = listOfNotNull(
         SwitchPreference(setting, Defaults.PREF_OPENAI_OMIT_TEMPERATURE)
     },
     Setting(context, SettingsWithoutKey.AI_ALLOW_INSECURE_CONNECTIONS, R.string.ai_allow_insecure_connections_title, R.string.ai_allow_insecure_connections_summary) { setting ->
-        SwitchPreference(setting, Defaults.PREF_AI_ALLOW_INSECURE_CONNECTIONS)
+        // Queue 6 (M2): scoped to the current custom endpoint host only.
+        // Built-in providers cannot be opted in; a new endpoint host
+        // starts off until the user opts in for that host.
+        val ctx = LocalContext.current
+        val service = remember { helium314.keyboard.latin.utils.ProofreadService(ctx) }
+        val endpoint = service.getHuggingFaceEndpoint()
+        val host = helium314.keyboard.latin.utils.InsecureEndpointPolicy.hostOf(endpoint)
+        val canOptIn = helium314.keyboard.latin.utils.InsecureEndpointPolicy.canOptIn(endpoint)
+        var allowed by remember(endpoint) {
+            mutableStateOf(service.isAllowInsecureConnectionsFor(endpoint))
+        }
+        Preference(
+            name = setting.title,
+            description = if (canOptIn && host != null) {
+                stringResource(R.string.ai_allow_insecure_connections_summary_v2, host)
+            } else {
+                stringResource(R.string.ai_allow_insecure_connections_builtin_summary)
+            },
+            enabled = canOptIn,
+            onClick = {
+                if (canOptIn) {
+                    allowed = !allowed
+                    service.setInsecureAllowedFor(endpoint, allowed)
+                }
+            }
+        ) {
+            androidx.compose.material3.Switch(
+                checked = allowed && canOptIn,
+                onCheckedChange = { checked ->
+                    if (canOptIn) {
+                        allowed = checked
+                        service.setInsecureAllowedFor(endpoint, checked)
+                    }
+                },
+                enabled = canOptIn
+            )
+        }
     },
     Setting(context, SettingsWithoutKey.WRITING_PRESEND_DISCLOSURE, R.string.writing_presend_disclosure_title, R.string.writing_presend_disclosure_summary) { setting ->
         SwitchPreference(setting, Defaults.PREF_WRITING_PRESEND_DISCLOSURE)

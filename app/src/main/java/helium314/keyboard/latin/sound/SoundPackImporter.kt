@@ -10,11 +10,10 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.InputStream
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.MessageDigest
 import java.util.UUID
 import java.util.zip.ZipInputStream
+import helium314.keyboard.latin.utils.HardenedHttp
 
 object SoundPackImporter {
     private const val TAG = "SoundPackImporter"
@@ -434,35 +433,18 @@ object SoundPackImporter {
     ): Boolean {
         val tempZip = File(context.cacheDir, "sound_dl_${UUID.randomUUID()}.zip")
         return try {
-            val url = URL(pack.downloadUrl)
-            val connection = (url.openConnection() as HttpURLConnection).apply {
-                connectTimeout = 12000
-                readTimeout = 15000
-                setRequestProperty("User-Agent", "LeanType")
-            }
-            if (connection.responseCode != HttpURLConnection.HTTP_OK) {
-                Log.e(TAG, "Download failed with HTTP ${connection.responseCode}")
-                return false
-            }
-
-            val contentLength: Long = if (connection.contentLength > 0) connection.contentLength.toLong() else if (pack.sizeBytes > 0) pack.sizeBytes else -1L
-            var downloadedBytes = 0L
-
-            connection.inputStream.use { input ->
-                FileOutputStream(tempZip).use { output ->
-                    val buffer = ByteArray(8192)
-                    var read = input.read(buffer)
-                    while (read != -1) {
-                        output.write(buffer, 0, read)
-                        downloadedBytes += read
-                        if (contentLength > 0) {
-                            onProgress(downloadedBytes.toFloat() / contentLength.toFloat())
-                        }
-                        read = input.read(buffer)
-                    }
-                }
-            }
-
+            // Queue 6 (M11): https-only + per-hop redirect validation +
+            // timeouts + the importer's own 10 MiB zip cap enforced while
+            // streaming (was: unbounded stream, cap only checked on import).
+            // A sha256 from the index is mandatory when present (malformed
+            // or mismatched refuses); the built-in fallback catalog carries
+            // no hash, so those rely on https + cap + zip rules on import.
+            HardenedHttp.downloadToFile(
+                pack.downloadUrl, tempZip, SoundPackRules.MAX_ZIP_SIZE, "LeanType",
+                expectedSha256 = pack.sha256.takeIf { it.isNotBlank() },
+                connectTimeoutMs = 12_000, readTimeoutMs = 15_000,
+                onProgress = onProgress
+            )
             val sha = pack.sha256.takeIf { it.isNotBlank() }
             val installedId = importFromZipFile(context, tempZip, expectedSha256 = sha)
             installedId != null

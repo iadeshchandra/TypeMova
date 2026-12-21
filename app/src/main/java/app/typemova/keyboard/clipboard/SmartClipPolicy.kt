@@ -15,6 +15,16 @@ package app.typemova.keyboard.clipboard
  *    Sensitive expiry is fixed: it does NOT follow the OTP expiry setting.
  *  - Ordinary pinned clips never expire; ordinary unpinned clips have no
  *    expiry from this policy (retention caps live in the storage layer).
+ *
+ * Queue 5 (audit M7/M8/M9): [shouldStore] is the production capture gate
+ * (ClipboardHistoryManager.fetchPrimaryClip and the screenshot harvest).
+ * It covers embedded OTPs (via [ClipClassifier.extractOtp], not just a
+ * bare digit run) and sensitive-flagged IMAGE clips, which previously
+ * bypassed the check entirely. The user's "don't keep passwords and
+ * codes" setting maps to [shouldStore] `skipSensitive` + `storeOtp`:
+ * turning it off is the explicit opt-in to keep such clips, and OTPs
+ * kept that way still expire (see [expiresAt]) even when pinned.
+ * Incognito and password-field clips are never stored either way.
  */
 enum class ClipFilter { ALL, TEXT, LINK, IMAGE, OTP, ADDRESS, PHONE, EMAIL, DATE }
 
@@ -44,17 +54,89 @@ object SmartClipPolicy {
     fun otpExpiryMillis(minutes: Int): Long =
         sanitizeOtpExpiryMinutes(minutes) * 60_000L
 
+    /**
+     * Production capture gate. Defaults preserve the original strict
+     * behaviour (sensitive-flagged and OTP clips never stored); the
+     * capture path passes the user's setting explicitly:
+     * `skipSensitive = setting, storeOtp = !setting`.
+     *
+     * [hasImage] clips carry no readable text at capture time (the image
+     * wins over any caption), so the OTP text check does not apply to
+     * them — but a sensitive-flagged image is skipped exactly like
+     * sensitive text when [skipSensitive] is on. Blank text with no
+     * image is never stored.
+     */
     fun shouldStore(
         isSensitiveFlag: Boolean,
         text: String,
         incognito: Boolean,
         fromPasswordField: Boolean,
-        storeOtp: Boolean = false
+        storeOtp: Boolean = false,
+        hasImage: Boolean = false,
+        skipSensitive: Boolean = true
     ): Boolean {
-        if (incognito || fromPasswordField || isSensitiveFlag) return false
-        if (text.isBlank()) return false
-        if (!storeOtp && ClipClassifier.classify(text) == ClipType.OTP) return false
+        if (incognito || fromPasswordField) return false
+        if (text.isBlank() && !hasImage) return false
+        if (skipSensitive && isSensitiveFlag) return false
+        // classify() is embedded-OTP aware: "Your OTP is 483920" is OTP,
+        // not just a bare "483920" (audit M7).
+        if (!hasImage && !storeOtp && ClipClassifier.classify(text) == ClipType.OTP) return false
         return true
+    }
+
+    // ---- Dismissed-clip hash (audit M8) ----
+
+    /**
+     * Domain-separated SHA-256 of a dismissed clip's text, hex-encoded.
+     * Only this hash is persisted (never the clip itself), so the
+     * "don't suggest this again" marker cannot leak the dismissed
+     * password/code into prefs or a backup. Honest limit: the hash is
+     * unsalted, so a short/low-entropy clip could be guessed offline by
+     * someone who already holds the prefs file — it stops readable
+     * disclosure, it is not encryption.
+     */
+    fun dismissedHash(text: String): String {
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(("typemova-dismissed-v1:" + text).toByteArray(Charsets.UTF_8))
+        return digest.joinToString("") { "%02x".format(it) }
+    }
+
+    /** True when [text] is the clip whose [dismissedHash] was stored. */
+    fun isDismissed(text: String, storedHash: String?): Boolean =
+        !storedHash.isNullOrEmpty() && dismissedHash(text) == storedHash
+
+    // ---- Expiry timer (audit M9) ----
+
+    /** One stored clip's expiry inputs, for [nextSweepDelayMillis]. */
+    data class ClipExpiryInput(
+        val type: ClipType,
+        val isSensitiveFlag: Boolean,
+        val timestamp: Long,
+        val pinned: Boolean
+    )
+
+    /**
+     * Milliseconds from [now] until the next clip expires, or null when
+     * nothing stored will expire. Already-expired clips yield 0 (sweep
+     * now). The capture/panel layer arms a timer for this delay so an
+     * OTP is deleted when its lifetime ends while the keyboard is open,
+     * not only at the next panel open; the open-time sweep remains the
+     * backstop for time spent hidden.
+     */
+    fun nextSweepDelayMillis(
+        clips: List<ClipExpiryInput>,
+        now: Long,
+        otpExpiryMillis: Long = OTP_EXPIRY_MILLIS
+    ): Long? {
+        var earliest: Long? = null
+        for (clip in clips) {
+            val expiry = expiresAt(
+                clip.type, clip.isSensitiveFlag, clip.timestamp, clip.pinned, otpExpiryMillis
+            ) ?: continue
+            if (earliest == null || expiry < earliest) earliest = expiry
+        }
+        val next = earliest ?: return null
+        return if (next <= now) 0L else next - now
     }
 
     /** Expiry epoch millis, or null for "never expires under this policy". */

@@ -82,6 +82,58 @@ class ClipboardHistoryManager(
     private var screenshotObserver: ContentObserver? = null
     private var screenshotDebounceRunnable: Runnable? = null
 
+    // Queue 5 (audit M9): timer that sweeps expired OTP clips at their
+    // expiry moment while the keyboard is open, instead of only at the
+    // next panel open. Armed by sweepExpiredSmartClips(); cancelled with
+    // the rest of mainHandler's callbacks when the input view finishes.
+    private val expirySweepRunnable = Runnable { sweepExpiredSmartClips() }
+
+    /**
+     * Queue 5 (audit M7): the one production capture gate. Every path
+     * that writes a clip to history goes through
+     * [SmartClipPolicy.shouldStore] with the user's settings mapped in.
+     * fromPasswordField is false here because capture has no editor
+     * info (the clip was copied in another app); the copying app's
+     * IS_SENSITIVE flag is the password proxy, and incognito is checked
+     * again inside the policy.
+     */
+    private fun captureAllowed(isSensitiveFlag: Boolean, text: String, hasImage: Boolean): Boolean {
+        val settings = latinIME.mSettings.current
+        return SmartClipPolicy.shouldStore(
+            isSensitiveFlag = isSensitiveFlag,
+            text = text,
+            incognito = settings.mIncognitoModeEnabled,
+            fromPasswordField = false,
+            storeOtp = !settings.mClipboardSkipSensitive,
+            hasImage = hasImage,
+            skipSensitive = settings.mClipboardSkipSensitive
+        )
+    }
+
+    /**
+     * Queue 5 (audit M8): the dismissed-clip marker is a hash, never the
+     * clip text. A legacy plaintext marker from an older version is
+     * converted to its hash and removed the first time it is read.
+     */
+    private fun dismissedClipHash(prefs: android.content.SharedPreferences): String? {
+        val legacy = prefs.getString("last_dismissed_clipboard_text", null)
+        if (!legacy.isNullOrEmpty()) {
+            val hash = SmartClipPolicy.dismissedHash(legacy)
+            prefs.edit()
+                .remove("last_dismissed_clipboard_text")
+                .putString("last_dismissed_clipboard_hash", hash)
+                .apply()
+            return hash
+        }
+        if (legacy != null) {
+            prefs.edit().remove("last_dismissed_clipboard_text").apply()
+        }
+        return prefs.getString("last_dismissed_clipboard_hash", null)
+    }
+
+    private fun isDismissedClip(prefs: android.content.SharedPreferences, text: String): Boolean =
+        SmartClipPolicy.isDismissed(text, dismissedClipHash(prefs))
+
     private fun registerScreenshotObserver() {
         if (screenshotObserver != null) return
         val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -197,12 +249,12 @@ class ClipboardHistoryManager(
                                 fullPath = it.getString(dataIndex) ?: ""
                             }
 
+                            // Queue 5 (audit M7): screenshots only. The old
+                            // match also harvested any recent photo under
+                            // Pictures/ or DCIM/ into clipboard history.
                             val isScreenshot = fileName.contains("Screenshot", ignoreCase = true)
-                                || fileName.contains("Screen", ignoreCase = true)
                                 || fullPath.contains("Screenshot", ignoreCase = true)
                                 || fullPath.contains("Screenshots", ignoreCase = true)
-                                || fullPath.contains("Pictures", ignoreCase = true)
-                                || fullPath.contains("DCIM", ignoreCase = true)
                             if (isScreenshot) {
                                 val idIndex = it.getColumnIndexOrThrow(android.provider.MediaStore.Images.Media._ID)
                                 val id = it.getLong(idIndex)
@@ -216,13 +268,18 @@ class ClipboardHistoryManager(
                                     continue
                                 }
 
-                                if (cachedScreenshotInfo?.uri != contentUri) {
+                                val isNewScreenshot = cachedScreenshotInfo?.uri != contentUri
+                                if (isNewScreenshot) {
                                     dontShowCurrentSuggestion = false
                                 }
                                 cachedScreenshotInfo = ScreenshotInfo(contentUri, fileName, fullPath, dateAdded)
-                                
-                                // TypeMova Phase 3: incognito never stores clips, screenshots included
-                                if (latinIME.mSettings.current.mClipboardHistoryEnabled && !latinIME.mSettings.current.mIncognitoModeEnabled) {
+
+                                // Queue 5 (audit M7): same capture gate as
+                                // copied clips; only a newly seen screenshot
+                                // is stored, so re-scans cannot refresh its
+                                // timestamp and keep it alive indefinitely.
+                                if (isNewScreenshot && latinIME.mSettings.current.mClipboardHistoryEnabled
+                                    && captureAllowed(isSensitiveFlag = false, text = "[Screenshot]", hasImage = true)) {
                                     val cachedPath = cacheImage(contentUri)
                                     if (cachedPath != null && !deletedSet.contains(cachedPath) && !deletedSet.contains(contentUri.toString())) {
                                         clipboardDao?.addClip(System.currentTimeMillis(), false, "[Screenshot]", cachedPath)
@@ -313,8 +370,7 @@ class ClipboardHistoryManager(
         } else {
             null
         }
-        val lastDismissedClipboard = prefs.getString("last_dismissed_clipboard_text", "")
-        if (!currentText.isNullOrEmpty() && currentText != lastDismissedClipboard && currentText != lastPrimaryClipText) {
+        if (!currentText.isNullOrEmpty() && !isDismissedClip(prefs, currentText) && currentText != lastPrimaryClipText) {
             dontShowCurrentSuggestion = false
         }
         if (latinIME.mSettings.current.mSuggestScreenshots) {
@@ -396,7 +452,10 @@ class ClipboardHistoryManager(
                 lastPrimaryClipTimestamp = currentTimestamp
                 dontShowCurrentSuggestion = false
                 val prefs = latinIME.prefs()
-                prefs.edit().remove("last_dismissed_clipboard_text").apply()
+                prefs.edit()
+                    .remove("last_dismissed_clipboard_text")
+                    .remove("last_dismissed_clipboard_hash")
+                    .apply()
 
                 // Immediately update suggestion strip on UI thread without waiting for background DB I/O
                 mainHandler.post {
@@ -444,8 +503,15 @@ class ClipboardHistoryManager(
             val timeStamp = ClipboardManagerCompat.getClipTimestamp(clipData)
             var content = ""
             var imageUri: String? = null
-            
+            // Queue 5 (audit M7): gate BEFORE copying an image into app
+            // storage — a sensitive-flagged image clip previously bypassed
+            // the check (imageUri != null) and was stored, and even a
+            // skipped image had already been copied to filesDir.
+            val isSensitiveFlag =
+                ClipboardManagerCompat.getClipSensitivity(clipData.description) == true
+
             if (hasImage && clipItem.uri != null) {
+                if (!captureAllowed(isSensitiveFlag, text = "", hasImage = true)) return
                 // Determine mime type and copy to local cache
                 imageUri = cacheImage(clipItem.uri)
                 if (imageUri != null) {
@@ -455,12 +521,16 @@ class ClipboardHistoryManager(
             if (hasText && imageUri == null) {
                 content = clipItem.coerceToText(latinIME)?.toString() ?: ""
             }
-            
+
             if (TextUtils.isEmpty(content) && imageUri == null) return
-            // passwords (marked as sensitive by the copying app) and one-time codes are not kept in the history
-            if (latinIME.mSettings.current.mClipboardSkipSensitive && imageUri == null
-                && isSensitiveForHistory(clipData.description, content)) return
+            // Passwords (marked sensitive by the copying app) and one-time
+            // codes — bare or embedded in a sentence — are not kept in
+            // history while "don't keep passwords and codes" is on.
+            if (imageUri == null && !captureAllowed(isSensitiveFlag, content, hasImage = false)) return
             clipboardDao?.addClip(timeStamp, false, content, imageUri)
+            // Arm the expiry timer for a just-stored OTP (kept only when
+            // the user turned the skip setting off).
+            mainHandler.post { sweepExpiredSmartClips() }
         }
     }
 
@@ -633,14 +703,34 @@ class ClipboardHistoryManager(
                 helium314.keyboard.latin.settings.Settings.getValues()?.mClipboardOtpExpiryMinutes
                     ?: SmartClipPolicy.DEFAULT_OTP_EXPIRY_MINUTES
             )
-            dao.getClips()
+            val clips = dao.getClips()
+            val expiredIds = clips
                 .filter {
                     SmartClipPolicy.isExpired(
                         ClipClassifier.classify(it.text, it.imageUri), false, it.timeStamp, it.isPinned, now,
                         otpExpiryMillis
                     )
                 }
-                .forEach { dao.deleteClipById(it.id) }
+                .map { it.id }
+                .toSet()
+            expiredIds.forEach { dao.deleteClipById(it) }
+            // Queue 5 (audit M9): arm a timer for the next expiry so a
+            // code dies on time while the keyboard stays open. Minimum
+            // 1s avoids a busy loop under clock skew; hidden time is
+            // covered by the sweep on next input-view start / panel open.
+            val nextDelay = SmartClipPolicy.nextSweepDelayMillis(
+                clips.filter { it.id !in expiredIds }.map {
+                    SmartClipPolicy.ClipExpiryInput(
+                        ClipClassifier.classify(it.text, it.imageUri), false, it.timeStamp, it.isPinned
+                    )
+                },
+                now,
+                otpExpiryMillis
+            )
+            mainHandler.removeCallbacks(expirySweepRunnable)
+            if (nextDelay != null) {
+                mainHandler.postDelayed(expirySweepRunnable, nextDelay.coerceAtLeast(1_000L))
+            }
         } catch (e: Exception) {
             helium314.keyboard.latin.utils.Log.w("ClipboardHistoryManager", "smart clip sweep failed: ${e.message}")
         }
@@ -679,10 +769,6 @@ class ClipboardHistoryManager(
         return clipData.getItemAt(0)?.coerceToText(latinIME) ?: ""
     }
 
-    /** Clip marked as sensitive (e.g. by password managers), or a one-time code (4 to 8 digits) */
-    private fun isSensitiveForHistory(description: android.content.ClipDescription?, content: String): Boolean =
-        ClipboardManagerCompat.getClipSensitivity(description) == true || isOneTimeCode(content)
-
     private fun isClipSensitive(inputType: Int): Boolean {
         ClipboardManagerCompat.getClipSensitivity(clipboardManager.primaryClip?.description)?.let { return it }
         return InputTypeUtils.isPasswordInputType(inputType)
@@ -708,9 +794,8 @@ class ClipboardHistoryManager(
                 if (System.currentTimeMillis() - timeStamp <= RECENT_TIME_MILLIS) {
                     val content = clipItem?.coerceToText(latinIME)
                     val prefs = latinIME.prefs()
-                    val lastDismissedText = prefs.getString("last_dismissed_clipboard_text", "")
                     val numberOk = !InputTypeUtils.isNumberInputType(inputType) || content?.isValidNumber() == true
-                    if (!TextUtils.isEmpty(content) && content.toString() != lastDismissedText && numberOk) {
+                    if (!TextUtils.isEmpty(content) && !isDismissedClip(prefs, content.toString()) && numberOk) {
                         textClipContent = content
                         textClipTimestamp = timeStamp
                     }
@@ -793,7 +878,14 @@ class ClipboardHistoryManager(
         closeButton.setImageDrawable(latinIME.mKeyboardSwitcher.keyboard?.mIconsSet?.getIconDrawable(ToolbarKey.CLOSE_HISTORY.name.lowercase()))
         closeButton.setOnClickListener {
             val prefs = latinIME.prefs()
-            prefs.edit().putString("last_dismissed_clipboard_text", content.toString()).apply()
+            // Queue 5 (audit M8): store only the hash of the dismissed clip.
+            prefs.edit()
+                .remove("last_dismissed_clipboard_text")
+                .putString(
+                    "last_dismissed_clipboard_hash",
+                    SmartClipPolicy.dismissedHash(content.toString())
+                )
+                .apply()
             AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(KeyCode.NOT_SPECIFIED, it, HapticEvent.KEY_PRESS)
             binding.root.isGone = true
             removeClipboardSuggestion()
@@ -846,8 +938,9 @@ class ClipboardHistoryManager(
         val isAlreadySuggested = contentUri.toString() == lastSuggestedScreenshotUri
 
         if (!isAlreadySuggested) {
-            // TypeMova Phase 3: incognito never stores clips, screenshots included
-            if (latinIME.mSettings.current.mClipboardHistoryEnabled && !latinIME.mSettings.current.mIncognitoModeEnabled) {
+            // Queue 5 (audit M7): same capture gate as copied clips.
+            if (latinIME.mSettings.current.mClipboardHistoryEnabled
+                && captureAllowed(isSensitiveFlag = false, text = "[Screenshot]", hasImage = true)) {
                 ExecutorUtils.getBackgroundExecutor(ExecutorUtils.KEYBOARD).execute {
                     val cachedPath = cacheImage(contentUri)
                     if (cachedPath != null) {

@@ -83,8 +83,6 @@ import helium314.keyboard.settings.SettingsActivity
 import androidx.compose.runtime.collectAsState
 import java.io.File
 import java.io.FileOutputStream
-import java.net.HttpURLConnection
-import java.net.URL
 
 @Composable
 fun VoiceSettingsScreen(
@@ -151,14 +149,11 @@ fun VoiceSettingsScreen(
         isCheckingUpdate = true
         scope.launch(Dispatchers.IO) {
             try {
-                val url = URL(Links.VOICE_PLUGIN_RELEASES_API)
-                val conn = url.openConnection() as HttpURLConnection
-                conn.setRequestProperty("User-Agent", "HeliboardL")
-                conn.connectTimeout = 8000
-                conn.readTimeout = 8000
-                conn.connect()
-                if (conn.responseCode == 200) {
-                    val response = conn.inputStream.bufferedReader().use { it.readText() }
+                // Queue 6 (M11): https + validated redirects + timeouts + cap.
+                val response = helium314.keyboard.latin.utils.HardenedHttp.fetchText(
+                    Links.VOICE_PLUGIN_RELEASES_API, "HeliboardL"
+                )
+                if (response != null) {
                     val match = tagNameRegex.find(response)
                     if (match != null) {
                         val tag = match.groupValues[1]
@@ -732,7 +727,7 @@ fun VoiceSettingsScreen(
                                     }
                                     try {
                                         context.startActivity(intent)
-                                    } catch (_: Exception) {
+                        } catch (_: Exception) {
                                         try {
                                             context.startActivity(Intent(android.provider.Settings.ACTION_SETTINGS).apply {
                                                 flags = Intent.FLAG_ACTIVITY_NEW_TASK

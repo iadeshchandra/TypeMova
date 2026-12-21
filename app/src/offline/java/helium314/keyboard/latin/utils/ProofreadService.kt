@@ -182,6 +182,11 @@ class ProofreadService(private val context: Context) {
     fun getHuggingFaceEndpoint(): String = "Offline Mode"
     fun setHuggingFaceEndpoint(endpoint: String) { /* No-op */ }
 
+    // Queue 6 (M2) parity with the standard flavour: no network, never allowed.
+    fun insecureAllowedHosts(): Set<String> = emptySet()
+    fun isAllowInsecureConnectionsFor(endpoint: String): Boolean = false
+    fun setInsecureAllowedFor(endpoint: String, enabled: Boolean) { /* No-op */ }
+
     fun getGroqToken(): String? = null
     fun setGroqToken(token: String?) { /* No-op */ }
 

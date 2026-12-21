@@ -4,7 +4,6 @@ package helium314.keyboard.latin.utils
 
 import android.content.Context
 import android.content.Intent
-import helium314.keyboard.compat.contentLengthLongCompat
 import helium314.keyboard.dictionarypack.DictionaryPackConstants
 import android.net.Uri
 import android.os.Handler
@@ -45,7 +44,6 @@ import androidx.core.content.edit
 import helium314.keyboard.compat.locale
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.dictionary.MainDictChoice
-import helium314.keyboard.latin.common.FileUtils
 import helium314.keyboard.latin.common.Links
 import helium314.keyboard.latin.common.LocaleUtils
 import helium314.keyboard.latin.common.LocaleUtils.constructLocale
@@ -258,82 +256,45 @@ private fun hasAnythingOtherThanExtractedMainDictionary(context: Context, dir: F
     return false
 }
 
-/** Downloads [linkUrl] into [tempFile], blocking. On failure the file is deleted. */
-fun downloadFile(linkUrl: String, tempFile: File, onProgress: ((Float) -> Unit)? = null): Boolean {
-        var success = false
-        var openConn: java.net.HttpURLConnection? = null
-        try {
-            if (tempFile.exists()) {
-                tempFile.delete()
+/**
+ * Downloads [linkUrl] into [tempFile], blocking. On failure the file is deleted.
+ * Queue 6 (M11): https-only with per-hop redirect validation, timeouts and a
+ * 64 MiB cap via HardenedHttp; when a manifest supplied [expectedSha256] /
+ * [expectedBytes] they are mandatory (malformed or mismatched = failure).
+ */
+fun downloadFile(
+    linkUrl: String,
+    tempFile: File,
+    onProgress: ((Float) -> Unit)? = null,
+    expectedSha256: String? = null,
+    expectedBytes: Long = -1L
+): Boolean {
+    val mainHandler = Handler(Looper.getMainLooper())
+    var lastProgressTime = 0L
+    return try {
+        if (tempFile.exists()) tempFile.delete()
+        val bytes = HardenedHttp.downloadToFile(
+            linkUrl, tempFile, DownloadPolicy.MAX_DICTIONARY_BYTES, Links.USER_AGENT,
+            expectedSha256 = expectedSha256, expectedBytes = expectedBytes
+        ) { progress ->
+            val now = SystemClock.uptimeMillis()
+            if (now - lastProgressTime >= 50L || progress >= 1f) {
+                lastProgressTime = now
+                mainHandler.post { onProgress?.invoke(progress) }
             }
-            var url = java.net.URL(linkUrl)
-            var connection = url.openConnection() as java.net.HttpURLConnection
-            connection.setRequestProperty("User-Agent", Links.USER_AGENT)
-            connection.connectTimeout = 15000
-            connection.readTimeout = 15000
-            connection.instanceFollowRedirects = true
-            
-            var conn = connection
-            openConn = conn
-            var status = conn.responseCode
-            var redirectCount = 0
-            while ((status == java.net.HttpURLConnection.HTTP_MOVED_TEMP || 
-                    status == java.net.HttpURLConnection.HTTP_MOVED_PERM || 
-                    status == 307 || status == 308) && redirectCount < 5) {
-                val newUrl = conn.getHeaderField("Location") ?: break
-                conn.disconnect()
-                val nextUrl = java.net.URL(newUrl)
-                conn = nextUrl.openConnection() as java.net.HttpURLConnection
-                openConn = conn
-                conn.setRequestProperty("User-Agent", Links.USER_AGENT)
-                conn.connectTimeout = 15000
-                conn.readTimeout = 15000
-                conn.instanceFollowRedirects = true
-                status = conn.responseCode
-                redirectCount++
-            }
-            
-            if (status == java.net.HttpURLConnection.HTTP_OK) {
-                val expectedLength = conn.contentLengthLongCompat().takeIf { it > 0 } ?: conn.contentLength.toLong()
-                val lastModified = conn.lastModified
-                val mainHandler = Handler(Looper.getMainLooper())
-                var lastProgressTime = 0L
-                conn.inputStream.use { input ->
-                    tempFile.outputStream().use { output ->
-                        FileUtils.copyStreamWithProgress(input, output, expectedLength) { progress ->
-                            val now = SystemClock.uptimeMillis()
-                            if (now - lastProgressTime >= 50L || progress >= 1f) {
-                                lastProgressTime = now
-                                mainHandler.post { onProgress?.invoke(progress) }
-                            }
-                        }
-                    }
-                }
-                val downloadedLength = tempFile.length()
-                if (expectedLength > 0 && downloadedLength != expectedLength) {
-                    Log.e("DictionaryUtils", "Downloaded size ($downloadedLength) does not match Content-Length ($expectedLength)")
-                    tempFile.delete()
-                } else if (downloadedLength < 1024) {
-                    Log.e("DictionaryUtils", "Downloaded dictionary file is suspiciously small ($downloadedLength bytes)")
-                    tempFile.delete()
-                } else {
-                    if (lastModified > 0L) {
-                        tempFile.setLastModified(lastModified)
-                    }
-                    success = true
-                }
-            } else {
-                Log.e("DictionaryUtils", "HTTP error downloading dictionary: $status")
-            }
-        } catch (e: Exception) {
-            Log.e("DictionaryUtils", "Failed to download dictionary", e)
-            if (tempFile.exists()) {
-                tempFile.delete()
-            }
-        } finally {
-            openConn?.disconnect()
         }
-        return success
+        if (bytes < 1024) {
+            Log.e("DictionaryUtils", "Downloaded dictionary file is suspiciously small ($bytes bytes)")
+            tempFile.delete()
+            false
+        } else {
+            true
+        }
+    } catch (e: Exception) {
+        Log.e("DictionaryUtils", "Failed to download dictionary", e)
+        if (tempFile.exists()) tempFile.delete()
+        false
+    }
 }
 
 // ponytail: Dynamic dictionary downloader using HTTP URL connection with User-Agent, redirects, and timeouts.
@@ -381,35 +342,18 @@ fun DownloadableDictionaryRow(locale: Locale, desc: String, link: String, refres
         if (isInstalled && !isOffline) {
             withContext(Dispatchers.IO) {
                 try {
-                    val url = java.net.URL(link)
-                    val connection = url.openConnection() as java.net.HttpURLConnection
-                    connection.requestMethod = "HEAD"
-                    connection.setRequestProperty("User-Agent", Links.USER_AGENT)
-                    connection.connectTimeout = 5000
-                    connection.readTimeout = 5000
-                    connection.instanceFollowRedirects = true
-                    var status = connection.responseCode
-                    var conn = connection
-                    var redirectCount = 0
-                    while ((status == java.net.HttpURLConnection.HTTP_MOVED_TEMP || 
-                            status == java.net.HttpURLConnection.HTTP_MOVED_PERM || 
-                            status == 307 || status == 308) && redirectCount < 5) {
-                        val newUrl = conn.getHeaderField("Location") ?: break
+                    // Queue 6 (M11): same https/per-hop validation as downloads.
+                    val conn = HardenedHttp.open(
+                        link, Links.USER_AGENT,
+                        connectTimeoutMs = 5000, readTimeoutMs = 5000, method = "HEAD"
+                    )
+                    try {
+                        if (conn.responseCode == java.net.HttpURLConnection.HTTP_OK) {
+                            onlineLastModified = conn.lastModified
+                        }
+                    } finally {
                         conn.disconnect()
-                        val nextUrl = java.net.URL(newUrl)
-                        conn = nextUrl.openConnection() as java.net.HttpURLConnection
-                        conn.requestMethod = "HEAD"
-                        conn.setRequestProperty("User-Agent", Links.USER_AGENT)
-                        conn.connectTimeout = 5000
-                        conn.readTimeout = 5000
-                        conn.instanceFollowRedirects = true
-                        status = conn.responseCode
-                        redirectCount++
                     }
-                    if (status == java.net.HttpURLConnection.HTTP_OK) {
-                        onlineLastModified = conn.lastModified
-                    }
-                    conn.disconnect()
                 } catch (e: Exception) {
                     android.util.Log.e("DictionaryUtils", "Failed to check online last modified", e)
                 }

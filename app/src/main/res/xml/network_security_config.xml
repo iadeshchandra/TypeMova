@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config xmlns:tools="http://schemas.android.com/tools">
     <!--
-        Custom AI endpoints are entered by the user at runtime (Ollama, LM Studio, self-hosted servers,
-        self-signed or private-CA certificates), so the base config has to stay open for them. Plain HTTP
-        is still blocked in the app unless "Allow insecure connections" is enabled.
+        Queue 6 (audit M2): a custom AI endpoint is typed by the user at runtime
+        (Ollama, LM Studio, self-hosted), so its host cannot be listed here and
+        the base config must stay cleartext-permitted at platform level or no
+        LAN endpoint could ever work. The app-level gate is the real control:
+        cleartext and certificate bypass are allowed ONLY for the exact custom
+        endpoint host the user opted in for (InsecureEndpointPolicy), never for
+        any other host and never for built-in providers. User-installed CAs are
+        no longer trusted by default; a self-signed/private-CA endpoint works
+        only through that same per-host opt-in.
     -->
-    <base-config cleartextTrafficPermitted="true" tools:ignore="InsecureBaseConfiguration,AcceptsUserCertificates">
+    <base-config cleartextTrafficPermitted="true" tools:ignore="InsecureBaseConfiguration">
         <trust-anchors>
             <certificates src="system" />
-            <certificates src="user" />
         </trust-anchors>
     </base-config>
 

@@ -71,58 +71,20 @@ object CjkPluginLoader {
             }
         ).distinct()
 
+        // Queue 6 (M11): https-only, every redirect hop validated before
+        // following, timeouts, 256 MiB cap. No manifest hash exists for
+        // plugin APKs; integrity is the PluginTrust certificate pinning
+        // checked before the downloaded code is ever loaded.
         for (urlStr in urlsToTry) {
             try {
-                val url = java.net.URL(urlStr)
-                val conn = url.openConnection() as java.net.HttpURLConnection
-                conn.instanceFollowRedirects = true
-                conn.setRequestProperty("User-Agent", "HeliboardL")
-                conn.connect()
-
-                var redirectConn = conn
-                var status = redirectConn.responseCode
-                var redirectCount = 0
-                while ((status == java.net.HttpURLConnection.HTTP_MOVED_TEMP ||
-                        status == java.net.HttpURLConnection.HTTP_MOVED_PERM ||
-                        status == java.net.HttpURLConnection.HTTP_SEE_OTHER) && redirectCount < 5) {
-                    val newUrl = redirectConn.getHeaderField("Location")
-                    redirectConn.disconnect()
-                    val nextUrl = java.net.URL(redirectConn.url, newUrl)
-                    // the downloaded code runs inside the keyboard, never fetch it unencrypted
-                    if (nextUrl.protocol != "https") throw java.io.IOException("Insecure redirect")
-                    redirectConn = nextUrl.openConnection() as java.net.HttpURLConnection
-                    redirectConn.setRequestProperty("User-Agent", "HeliboardL")
-                    redirectConn.connect()
-                    status = redirectConn.responseCode
-                    redirectCount++
-                }
-
-                if (status != java.net.HttpURLConnection.HTTP_OK) {
-                    redirectConn.disconnect()
-                    continue
-                }
-
-                val contentLength = redirectConn.contentLength.toFloat()
-                var bytesCopied = 0L
-
-                redirectConn.inputStream.use { input ->
-                    java.io.FileOutputStream(tempFile).use { output ->
-                        val buffer = ByteArray(8192)
-                        var read = input.read(buffer)
-                        while (read != -1) {
-                            output.write(buffer, 0, read)
-                            bytesCopied += read
-                            if (contentLength > 0 && onProgress != null) {
-                                onProgress(bytesCopied / contentLength)
-                            }
-                            read = input.read(buffer)
-                        }
-                    }
-                }
-                redirectConn.disconnect()
+                helium314.keyboard.latin.utils.HardenedHttp.downloadToFile(
+                    urlStr, tempFile,
+                    helium314.keyboard.latin.utils.DownloadPolicy.MAX_PLUGIN_APK_BYTES,
+                    "HeliboardL", onProgress = onProgress
+                )
                 if (tempFile.length() > 0) return true
             } catch (e: Exception) {
-                Log.w(TAG, "Download attempt failed for $urlStr", e)
+                Log.w(TAG, "Download attempt failed", e)
             }
         }
         return false

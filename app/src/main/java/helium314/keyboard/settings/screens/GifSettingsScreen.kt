@@ -42,7 +42,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.SecureFlagPolicy
 import com.leanbitlab.leantype.gif.ProviderInfo
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.common.Links
@@ -313,6 +319,8 @@ fun GifSettingsScreen(
         var credentialInput by remember(provider.id) {
             mutableStateOf("")
         }
+        // Queue 5 (audit M6): key field masked by default, show/hide toggle.
+        var credentialVisible by remember(provider.id) { mutableStateOf(false) }
 
         LaunchedEffect(provider.id) {
             val result = manager.call { engine -> engine.getCredential(provider.id, targetField) }
@@ -336,6 +344,8 @@ fun GifSettingsScreen(
         val isCurrentActive = provider.configured && isEnabled && provider.id == effectiveActiveId
 
         PreferenceDialog(
+            // Queue 5 (audit M6): FLAG_SECURE — this dialog shows a key field.
+            properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
             onDismissRequest = { selectedProviderForConfig = null },
             title = if (provider.credentialFields.isNotEmpty()) {
                 stringResource(R.string.gif_dialog_title)
@@ -482,6 +492,21 @@ fun GifSettingsScreen(
                         onValueChange = { credentialInput = it },
                         label = { Text(stringResource(R.string.gif_enter_api_key)) },
                         singleLine = true,
+                        visualTransformation = if (credentialVisible) {
+                            VisualTransformation.None
+                        } else {
+                            PasswordVisualTransformation()
+                        },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        trailingIcon = {
+                            TextButton(onClick = { credentialVisible = !credentialVisible }) {
+                                Text(
+                                    stringResource(
+                                        if (credentialVisible) R.string.secret_hide else R.string.secret_show
+                                    )
+                                )
+                            }
+                        },
                         modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(modifier = Modifier.height(4.dp))

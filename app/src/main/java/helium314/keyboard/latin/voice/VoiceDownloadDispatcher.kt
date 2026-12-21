@@ -10,7 +10,6 @@ import android.widget.Toast
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import com.leanbitlab.leantype.voice.ModelImportRequest
-import helium314.keyboard.compat.contentLengthLongCompat
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.NetworkUtils
@@ -21,9 +20,6 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
-import java.io.FileOutputStream
-import java.net.HttpURLConnection
-import java.net.URL
 
 object VoiceDownloadDispatcher {
     private const val TAG = "VoiceDownloadDispatcher"
@@ -78,52 +74,20 @@ object VoiceDownloadDispatcher {
         if (tempFile.exists()) tempFile.delete()
 
         try {
-            Log.i(TAG, "Starting in-app download for ${model.displayName} from ${model.downloadUrl}")
-            var currentUrl = URL(model.downloadUrl)
-            var conn = currentUrl.openConnection() as HttpURLConnection
-            conn.instanceFollowRedirects = true
-            conn.setRequestProperty("User-Agent", "LeanType-Android")
-            conn.connectTimeout = 15000
-            conn.readTimeout = 60000
-            conn.connect()
-
-            var redirectCount = 0
-            while ((conn.responseCode == HttpURLConnection.HTTP_MOVED_PERM ||
-                        conn.responseCode == HttpURLConnection.HTTP_MOVED_TEMP ||
-                        conn.responseCode == 307 || conn.responseCode == 308) && redirectCount < 8) {
-                val location = conn.getHeaderField("Location") ?: break
-                currentUrl = URL(currentUrl, location) // the header may be relative
-                conn.disconnect()
-                conn = currentUrl.openConnection() as HttpURLConnection
-                conn.instanceFollowRedirects = true
-                conn.setRequestProperty("User-Agent", "LeanType-Android")
-                conn.connectTimeout = 15000
-                conn.readTimeout = 60000
-                conn.connect()
-                redirectCount++
-            }
-
-            if (conn.responseCode != HttpURLConnection.HTTP_OK) {
-                throw Exception("Server returned HTTP ${conn.responseCode}")
-            }
-
-            val totalBytes = conn.contentLengthLongCompat()
-            var downloadedBytes = 0L
-
-            conn.inputStream.use { input ->
-                FileOutputStream(tempFile).use { output ->
-                    val buffer = ByteArray(32768)
-                    var bytesRead: Int
-                    while (input.read(buffer).also { bytesRead = it } != -1) {
-                        output.write(buffer, 0, bytesRead)
-                        downloadedBytes += bytesRead
-                        if (totalBytes > 0L) {
-                            val prog = (downloadedBytes.toFloat() / totalBytes.toFloat()).coerceIn(0f, 1f)
-                            ensureActive()
-                            downloadProgress.floatValue = prog // read once per frame, no need to switch threads
-                        }
-                    }
-                }
+            Log.i(TAG, "Starting in-app download for ${model.displayName}")
+            // Queue 6 (M11): https-only, every redirect hop validated before
+            // following, timeouts, 512 MiB cap (largest listed model is
+            // 182 MB). The registry carries no sha256 for voice models, so
+            // integrity rests on https + cap; sha256 stays null to the
+            // plugin rather than inventing a hash we do not have.
+            helium314.keyboard.latin.utils.HardenedHttp.downloadToFile(
+                model.downloadUrl, tempFile,
+                helium314.keyboard.latin.utils.DownloadPolicy.MAX_VOICE_MODEL_BYTES,
+                "LeanType-Android",
+                connectTimeoutMs = 15_000, readTimeoutMs = 60_000
+            ) { progress ->
+                ensureActive()
+                downloadProgress.floatValue = progress
             }
 
             Log.i(TAG, "Download complete (${tempFile.length()} bytes). Dispatching import to voice plugin...")

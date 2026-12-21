@@ -7,7 +7,6 @@ import android.content.Intent
 import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.core.content.edit
-import helium314.keyboard.compat.contentLengthLongCompat
 import helium314.keyboard.latin.utils.protectedPrefs
 import helium314.keyboard.latin.utils.getActivity
 import androidx.compose.foundation.layout.Arrangement
@@ -52,10 +51,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CancellationException
 import java.io.File
-import java.io.FileOutputStream
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
 
 @Composable
 fun LoadEmojiLibPreference(
@@ -100,29 +96,17 @@ fun LoadEmojiLibPreference(
         scope.launch(Dispatchers.IO) {
             try {
                 val urlStr = "${Links.DICTIONARY_URL}${Links.DICTIONARY_DOWNLOAD_SUFFIX}${Links.DICTIONARY_EMOJI_CLDR_SUFFIX}$dictName"
-                val url = URL(urlStr)
-                val conn = url.openConnection() as HttpURLConnection
-                conn.setRequestProperty("User-Agent", Links.USER_AGENT)
-                conn.connectTimeout = 15000
-                conn.readTimeout = 15000
-                conn.instanceFollowRedirects = true
-                conn.connect()
-
-                if (conn.responseCode != HttpURLConnection.HTTP_OK) {
-                    throw IOException("Server returned HTTP ${conn.responseCode}")
-                }
-
                 if (cachePath != null) {
+                    // Queue 6 (M11): https + per-hop validation + timeouts +
+                    // cap, streamed to a temp file then moved into place.
                     val targetFile = File(cachePath, dictName)
-                    val contentLength = conn.contentLengthLongCompat().takeIf { it > 0 } ?: conn.contentLength.toLong()
                     writeViaTempFile(targetFile, File(ctx.filesDir, TMP_NAME)) { tmpFile ->
-                        conn.inputStream.use { input ->
-                            FileOutputStream(tmpFile).use { output ->
-                                FileUtils.copyStreamWithProgress(input, output, contentLength) { downloadProgress = it }
-                            }
-                        }
-                        // a dropped connection can end the stream without an error
-                        if (contentLength > 0 && tmpFile.length() != contentLength) throw IOException("Incomplete download")
+                        helium314.keyboard.latin.utils.HardenedHttp.downloadToFile(
+                            urlStr, tmpFile,
+                            helium314.keyboard.latin.utils.DownloadPolicy.MAX_DICTIONARY_BYTES,
+                            Links.USER_AGENT,
+                            onProgress = { downloadProgress = it }
+                        )
                     }
                     ctx.protectedPrefs().edit {
                         putString("pref_dict_download_link_emoji_${locale}", urlStr)

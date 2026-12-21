@@ -269,7 +269,7 @@ fun createAboutSettings(context: Context) = listOf(
                         ProcessBuilder("logcat", "-d", "-b", "all", "*:W").start().inputStream.use { stream ->
                             stream.bufferedReader().useLines { lines: Sequence<String> ->
                                 for (line: String in lines) {
-                                    writer.write(line)
+                                    writer.write(helium314.keyboard.latin.utils.LogScrubber.scrub(line))
                                     writer.newLine()
                                 }
                             }
@@ -277,7 +277,7 @@ fun createAboutSettings(context: Context) = listOf(
                         writer.newLine()
                         writer.newLine()
                         for (line in Log.getLog()) {
-                            writer.write(line.toString())
+                            writer.write(helium314.keyboard.latin.utils.LogScrubber.scrub(line.toString()))
                             writer.newLine()
                         }
                     }
@@ -333,7 +333,7 @@ fun createAboutSettings(context: Context) = listOf(
                                             ProcessBuilder("logcat", "-d", "-b", "all", "*:W").start().inputStream.use { stream ->
                                                 stream.bufferedReader().useLines { lines ->
                                                     for (line in lines) {
-                                                        writer.write(line)
+                                                        writer.write(helium314.keyboard.latin.utils.LogScrubber.scrub(line))
                                                         writer.newLine()
                                                     }
                                                 }
@@ -344,7 +344,7 @@ fun createAboutSettings(context: Context) = listOf(
                                         writer.newLine()
                                         writer.newLine()
                                         for (line in Log.getLog()) {
-                                            writer.write(line.toString())
+                                            writer.write(helium314.keyboard.latin.utils.LogScrubber.scrub(line.toString()))
                                             writer.newLine()
                                         }
                                     }

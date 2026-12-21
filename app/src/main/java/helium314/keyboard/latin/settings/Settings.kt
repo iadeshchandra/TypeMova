@@ -517,6 +517,10 @@ class Settings private constructor() : SharedPreferences.OnSharedPreferenceChang
         const val PREF_OFFLINE_MAX_TOKENS = "offline_max_tokens"
         const val PREF_OFFLINE_KEEP_MODEL_LOADED = "offline_keep_model_loaded"
         const val PREF_AI_ALLOW_INSECURE_CONNECTIONS = "ai_allow_insecure_connections"
+        // Queue 6 (M2): per-host insecure opt-in set; the legacy boolean above is no longer read.
+        const val PREF_AI_INSECURE_ALLOWED_HOSTS = "ai_insecure_allowed_hosts"
+        // Queue 6 (M3): exported automation broadcasts, opt-in default off.
+        const val PREF_AUTOMATION_BROADCASTS = "automation_broadcasts_enabled"
         const val PREF_OPENAI_USE_MAX_COMPLETION_TOKENS = "openai_use_max_completion_tokens"
         const val PREF_OPENAI_OMIT_TEMPERATURE = "openai_omit_temperature"
         const val PREF_CLOUD_AI_MAX_TOKENS = "cloud_ai_max_tokens"
@@ -611,6 +615,7 @@ class Settings private constructor() : SharedPreferences.OnSharedPreferenceChang
             "last_shown_emoticon_group",
             "last_shown_unicode_symbol_group",
             "last_dismissed_clipboard_text",
+            "last_dismissed_clipboard_hash",
             "last_dismissed_screenshot_uri",
             "deleted_screenshot_uris",
             "settings_open_count"
