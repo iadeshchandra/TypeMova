@@ -991,6 +991,11 @@
     <string name="insecure_connection_blocked">असुरक्षित HTTP कनेक्शन अवरुद्ध. AI सेटिंग्स में \'असुरक्षित कनेक्शन की अनुमति दें\' सक्षम करें।</string>
     <string name="ai_allow_insecure_connections_title">असुरक्षित कनेक्शन की अनुमति दें</string>
     <string name="ai_allow_insecure_connections_summary">HTTP कनेक्शन की अनुमति दें और SSL प्रमाणपत्र त्रुटियों को अनदेखा करें। चेतावनी: इनपुट को स्थानीय नेटवर्क पर गुप्त रूप से उजागर करता है।</string>
+    <string name="ai_allow_insecure_connections_summary_v2">केवल आपके वर्तमान कस्टम एंडपॉइंट होस्ट (%1$s) के लिए HTTP की अनुमति दें और प्रमाणपत्र त्रुटियों को अनदेखा करें। बिल्ट-इन प्रदाताओं की हमेशा जाँच होती है। एंडपॉइंट बदलने पर नए होस्ट के लिए यह बंद हो जाएगा।</string>
+    <string name="ai_allow_insecure_connections_builtin_summary">आपका एंडपॉइंट एक बिल्ट-इन प्रदाता है, इसलिए उसके प्रमाणपत्र की हमेशा जाँच होती है। यह केवल कस्टम एंडपॉइंट होस्ट पर लागू होता है।</string>
+    <string name="automation_broadcasts_title">ऑटोमेशन ब्रॉडकास्ट की अनुमति दें</string>
+    <string name="automation_broadcasts_summary">दूसरे ऐप्स (जैसे Tasker) को ब्रॉडकास्ट द्वारा कीबोर्ड भाषा या लेआउट बदलने दें। डिफ़ॉल्ट रूप से बंद। इस तरह क्लिपबोर्ड पैनल कभी नहीं खोला जा सकता।</string>
+    <string name="secure_storage_unavailable">सुरक्षित स्टोरेज उपलब्ध नहीं है, इसलिए सहेजी गई API कुंजियाँ पढ़ी नहीं जा सकतीं और नई कुंजियाँ सहेजी नहीं जाएंगी। एन्क्रिप्शन के बिना कुछ भी संग्रहीत नहीं किया गया। ऐप या डिवाइस पुनरारंभ करके फिर प्रयास करें।</string>
     <string name="backup_category_layouts">लेआउट</string>
     <string name="backup_category_theme">थीम और कस्टम पृष्ठभूमि</string>
     <string name="backup_category_clipboard">क्लिपबोर्ड इतिहास</string>
@@ -1569,7 +1574,9 @@
     <string name="backspace_repeat_deletes_words">डिलीट को दबाए रखने से पूरे शब्द हट जाते हैं</string>
     <string name="backspace_repeat_deletes_words_summary">कुछ देर के लिए डिलीट कुंजी दबाए रखने के बाद, बढ़ती गति के साथ शब्द दर शब्द डिलीट करें</string>
     <string name="clipboard_skip_sensitive">पासवर्ड और कोड न रखें</string>
-    <string name="clipboard_skip_sensitive_summary">गोपनीय के रूप में चिह्नित प्रविष्टियाँ (उदाहरण के लिए पासवर्ड प्रबंधकों से) और 4 से 8 अंकों वाले एक-बार कोड को इतिहास में नहीं जोड़ा जाता है। चिपकाना अभी भी काम करता है</string>
+    <string name="clipboard_skip_sensitive_summary">गोपनीय के रूप में चिह्नित प्रविष्टियाँ (उदाहरण के लिए पासवर्ड प्रबंधकों से, छवियों सहित) और 4 से 8 अंकों वाले एक-बार कोड — \"आपका कोड 123456 है\" जैसे वाक्य के अंदर हों तब भी — इतिहास में नहीं जोड़े जाते हैं। चिपकाना अभी भी काम करता है</string>
+    <string name="secret_show">दिखाएँ</string>
+    <string name="secret_hide">छिपाएँ</string>
     <string name="prefs_secondary_font_scale">द्वितीयक वर्ण फ़ॉन्ट स्केल</string>
     <string name="clipboard_font_scale">क्लिपबोर्ड इतिहास फ़ॉन्ट स्केल</string>
     <string name="openai_omit_temperature_title">तापमान छोड़ें</string>
