@@ -61,7 +61,7 @@ class KeySettingsActivity : Activity() {
                 minHeight = dp(48)
                 setText(prefs.getString("key_$provider", ""))
             }
-            label.labelFor = field.id
+            label.setLabelFor(field.id)
             root.addView(field)
             root.addView(Button(this).apply {
                 text = "Save $provider key"
