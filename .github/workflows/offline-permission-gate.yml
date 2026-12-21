@@ -1,0 +1,66 @@
+# TypeMova Offline permission gate — PROPOSED new workflow
+# .github/workflows/offline-permission-gate.yml
+#
+# Staged under docs/release/ because the GitHub connector cannot push
+# workflow files (App token lacks the Workflows permission). The owner
+# applies this via the GitHub web UI: create
+# .github/workflows/offline-permission-gate.yml with this file's contents,
+# commit. Then delete this staged copy.
+#
+# Why (security audit 2026-12-21, M1 / queue 7): the Offline flavour
+# strips INTERNET + ACCESS_NETWORK_STATE in
+# app/src/offline/AndroidManifest.xml (tools:node="remove"), but nothing
+# checked the BUILT APK's merged manifest — a dependency update could
+# re-add INTERNET and void the "Android itself prevents it going online"
+# claim silently. This gate builds the Offline debug APK on every
+# relevant push/PR and fails if aapt2 finds a forbidden permission.
+# The release workflow (build-release-apk.yml.proposed) runs the same
+# check on the signed Offline release APK. No secrets are needed here.
+
+name: Offline permission gate
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "app/**"
+      - "tools/check_offline_permissions.py"
+      - "docs/security/tests/mirror_test_queue7.py"
+      - ".github/workflows/offline-permission-gate.yml"
+  pull_request:
+    paths:
+      - "app/**"
+      - "tools/check_offline_permissions.py"
+      - "docs/security/tests/mirror_test_queue7.py"
+      - ".github/workflows/offline-permission-gate.yml"
+  workflow_dispatch:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Queue 7 mirror tests (signing parity, gate logic, workflows)
+        run: python3 docs/security/tests/mirror_test_queue7.py
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Offline debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleOfflineDebug
+
+      - name: Gate merged manifest (no INTERNET / ACCESS_NETWORK_STATE)
+        run: |
+          build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          apk=$(ls app/build/outputs/apk/offline/debug/*.apk)
+          [ "$(echo "$apk" | wc -l)" -eq 1 ] || { echo "::error::expected exactly one offline debug APK, got: $apk"; exit 1; }
+          "$build_tools/aapt2" dump permissions "$apk"
+          python3 tools/check_offline_permissions.py --aapt2 "$build_tools/aapt2" "$apk"
