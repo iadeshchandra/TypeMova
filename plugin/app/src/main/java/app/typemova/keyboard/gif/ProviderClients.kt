@@ -16,6 +16,11 @@ import java.net.URLEncoder
  * only to the provider the user configured. Family-safe rating by default.
  * NOTE: endpoints/params follow public API docs from knowledge; live behaviour
  * is unverified until a user key exists — errors surface honestly via GifException.
+ * Queue 6 (M10) honest limit: GIPHY requires the key as the api_key query
+ * parameter and KLIPY requires it as a URL path segment; neither offers
+ * header auth, so the key cannot leave the URL. It is therefore never
+ * logged, never put in an error message, redirects are not followed, and
+ * the keyboard's log scrubber redacts both shapes if one ever appears.
  */
 object JsonBridge {
     // Depth-capped: a hostile/broken provider payload must not stack-overflow
@@ -39,6 +44,9 @@ object Http {
     fun getJson(url: String): Map<*, *> {
         val conn = URL(url).openConnection() as HttpURLConnection
         conn.connectTimeout = 10_000; conn.readTimeout = 15_000
+        // Queue 6 (M10/M12): never auto-follow; the key-bearing URL must
+        // not be replayed to a redirect target.
+        conn.instanceFollowRedirects = false
         conn.setRequestProperty("User-Agent", "TypeMova-GIF-Plugin/0.1")
         try {
             when (conn.responseCode) {
@@ -64,7 +72,8 @@ object Http {
             return JsonBridge.toGeneric(JSONObject(text)) as? Map<*, *>
                 ?: throw GifException(Contract.ERR_NETWORK, "Provider response not an object")
         } catch (e: GifException) { throw e }
-        catch (e: IOException) { throw GifException(Contract.ERR_NETWORK, e.message ?: "network") }
+        // IOException messages can embed the key-bearing URL; never surface them raw.
+        catch (e: IOException) { throw GifException(Contract.ERR_NETWORK, "network error") }
         finally { conn.disconnect() }
     }
     fun q(s: String): String = URLEncoder.encode(s.take(512), "UTF-8")

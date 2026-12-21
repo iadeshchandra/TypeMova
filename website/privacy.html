@@ -42,7 +42,7 @@ This website follows the same rule: no analytics, no trackers, no cookies.</p>
 <li>Your typing, suggestions and personal dictionary (words you add or the keyboard learns from your typing, where learning is enabled).</li>
 <li>Clipboard history, folders and Snippets you save.</li>
 <li>Your settings, themes and layouts.</li>
-<li>API keys you paste for optional AI/GIF features. Keys are stored on the device (in encrypted storage in the Standard flavour) and are sent only to the provider they belong to, as part of your own request.</li>
+<li>API keys you paste for optional AI/GIF features. Keys are stored on the device in encrypted storage (cloud-AI keys in the Standard flavour, GIF keys inside the GIF plugin) and are sent only to the provider they belong to, as part of your own request. If encrypted storage ever becomes unavailable, keys are treated as not saved and you are told — never quietly stored without encryption.</li>
 </ul>
 <p>We cannot see any of this. There is no account to log into and no sync to our servers — we do not run servers for TypeMova.</p>
 
@@ -59,6 +59,8 @@ This website follows the same rule: no analytics, no trackers, no cookies.</p>
 <li><strong>GIF search (separate plugin app, your own key).</strong> GIFs live in a separate app, <em>TypeMova GIF Plugin</em> (<code>app.typemova.keyboard.gif</code>), which holds its own internet permission so the core keyboard does not need one for GIFs. When you search, your search words go to KLIPY or GIPHY (whichever key you provided) under their policies. The plugin is optional; without it, there is no GIF feature and no GIF network traffic.</li>
 </ol>
 <p><strong>Hard blocks, in every flavour:</strong> password fields, one-time codes (OTPs), and incognito/private typing are never sent to any AI or GIF service, and are not learned from.</p>
+
+<p><strong>Downloads</strong> (dictionaries, plugins, packs, models) are HTTPS-only with size limits; a publisher checksum is verified whenever the manifest provides one, and redirects to insecure or local-network addresses are refused. <strong>Custom AI endpoints:</strong> "Allow insecure connections" applies only to the one server host you approved, never to built-in providers. <strong>Automation broadcasts</strong> from other apps are off by default, and the clipboard panel can never be opened that way. Logs you save or share from About are scrubbed of keys and tokens first.</p>
 
 <h2>Clipboard and OTP handling</h2>
 <ul>

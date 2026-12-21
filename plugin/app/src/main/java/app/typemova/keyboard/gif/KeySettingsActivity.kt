@@ -2,11 +2,11 @@
 package app.typemova.keyboard.gif
 
 import android.app.Activity
-import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
+import android.view.WindowManager
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -24,11 +24,20 @@ import java.io.File
  * px) padding, a visible label per key field (hint alone disappears and is
  * not a reliable TalkBack label), password-style key fields, 48dp targets,
  * and cache walk/delete off the main thread.
+ *
+ * Queue 5 (audit M6): the whole window is FLAG_SECURE, so screenshots,
+ * screen recording and recents thumbnails cannot capture the key fields.
  */
 class KeySettingsActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val prefs = getSharedPreferences("gif_plugin", Context.MODE_PRIVATE)
+        window.setFlags(
+            WindowManager.LayoutParams.FLAG_SECURE,
+            WindowManager.LayoutParams.FLAG_SECURE
+        )
+        // Queue 6 (M5): keys in encrypted storage; if it is unavailable
+        // the fields stay empty and saving reports failure, never plaintext.
+        val secureAvailable = GifKeyStore.prefs(this) != null
         val density = resources.displayMetrics.density
         fun dp(value: Int) = (value * density).toInt()
 
@@ -37,7 +46,10 @@ class KeySettingsActivity : Activity() {
             setPadding(dp(24), dp(24), dp(24), dp(24))
         }
         root.addView(TextView(this).apply {
-            text = "TypeMova GIF Plugin\n\nThis plugin fetches GIFs and stickers from the provider " +
+            text = (if (secureAvailable) "" else
+                "Secure storage is unavailable, so API keys cannot be read or saved. " +
+                "Nothing was stored without encryption. Restart the device and try again.\n\n") +
+                "TypeMova GIF Plugin\n\nThis plugin fetches GIFs and stickers from the provider " +
                 "you choose (KLIPY or GIPHY) using your own free API key. Your search words go to " +
                 "that provider. Nothing else is sent anywhere. The keyboard itself stays offline-capable."
             textSize = 16f
@@ -59,7 +71,7 @@ class KeySettingsActivity : Activity() {
                     setAutofillHints(View.AUTOFILL_HINT_PASSWORD)
                 }
                 minHeight = dp(48)
-                setText(prefs.getString("key_$provider", ""))
+                setText(GifKeyStore.key(this@KeySettingsActivity, provider) ?: "")
             }
             label.setLabelFor(field.id)
             root.addView(field)
@@ -67,8 +79,14 @@ class KeySettingsActivity : Activity() {
                 text = "Save $provider key"
                 minHeight = dp(48)
                 setOnClickListener {
-                    prefs.edit().putString("key_$provider", field.text.toString().trim()).apply()
-                    Toast.makeText(this@KeySettingsActivity, "$provider key saved", Toast.LENGTH_SHORT).show()
+                    val saved = GifKeyStore.setKey(
+                        this@KeySettingsActivity, provider, field.text.toString())
+                    Toast.makeText(
+                        this@KeySettingsActivity,
+                        if (saved) "$provider key saved"
+                        else "Secure storage unavailable — key not saved",
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             })
         }

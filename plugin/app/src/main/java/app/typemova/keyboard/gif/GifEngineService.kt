@@ -2,7 +2,6 @@
 package app.typemova.keyboard.gif
 
 import android.app.Service
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -27,11 +26,10 @@ import java.util.concurrent.Executors
  */
 class GifEngineService : Service() {
     private val io = Executors.newFixedThreadPool(3) { r -> Thread(r, "gif-plugin").apply { isDaemon = true } }
-    private val prefs by lazy { getSharedPreferences("gif_plugin", Context.MODE_PRIVATE) }
     private val cachePolicy = CachePolicy()
 
-    private fun key(provider: String): String? =
-        prefs.getString("key_$provider", null)?.takeIf { it.isNotBlank() }
+    // Queue 6 (M5): encrypted key storage, fail-closed (GifKeyStore).
+    private fun key(provider: String): String? = GifKeyStore.key(this, provider)
 
     /**
      * The service is exported so the keyboard (a different app) can bind.
@@ -102,10 +100,10 @@ class GifEngineService : Service() {
             callerAllowed() && key(provider) != null
         override fun setCredential(provider: String, field: String, value: String): Boolean {
             if (!callerAllowed() || field != "api_key") return false
-            prefs.edit().putString("key_$provider", value.trim().take(512)).apply(); return true
+            return GifKeyStore.setKey(this@GifEngineService, provider, value)
         }
         override fun clearCredential(provider: String) {
-            if (callerAllowed()) prefs.edit().remove("key_$provider").apply()
+            if (callerAllowed()) GifKeyStore.clearKey(this@GifEngineService, provider)
         }
         override fun getCredential(provider: String, field: String): String? =
             if (callerAllowed() && field == "api_key") key(provider) else null
