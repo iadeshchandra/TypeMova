@@ -56,10 +56,10 @@ fun LoadOcrPluginPreference(
     var showDialog by rememberSaveable { mutableStateOf(false) }
     var isDownloading by remember { mutableStateOf(false) }
     var downloadProgress by remember { mutableFloatStateOf(0f) }
-    var remoteVersion by remember { mutableStateOf<String?>(null) }
+    val ctx = LocalContext.current
+    var remoteVersion by remember { mutableStateOf(PluginUpdateHelper.cachedLatestVersion(ctx, "ocr")) }
     var isCheckingUpdate by remember { mutableStateOf(false) }
 
-    val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
 
     val hasInternet = remember {
@@ -80,8 +80,10 @@ fun LoadOcrPluginPreference(
         }
     }
 
-    LaunchedEffect(hasPlugin) {
-        if (!hasInternet) return@LaunchedEffect
+    // H6: no network on screen open unless auto-check opt-in is on;
+    // otherwise this runs only from the Check for updates tap.
+    fun checkForUpdates() {
+        if (!hasInternet || isCheckingUpdate) return
         isCheckingUpdate = true
         scope.launch(Dispatchers.IO) {
             PluginUpdateHelper.fetchLatestReleaseTag("LeanBitLab/LeanType-OCR-Plugin")?.let {
@@ -89,6 +91,10 @@ fun LoadOcrPluginPreference(
             }
             isCheckingUpdate = false
         }
+    }
+
+    LaunchedEffect(hasPlugin) {
+        if (PluginUpdateHelper.autoCheckEnabled(ctx)) checkForUpdates()
     }
 
     val launcher = filePicker { uri ->
@@ -282,7 +288,16 @@ fun LoadOcrPluginPreference(
                 remoteVersion != null -> stringResource(R.string.ocr_plugin_download_dialog_version_msg, remoteVersion ?: "")
                 else -> stringResource(R.string.ocr_plugin_download_dialog_msg)
             }
-            Text(message, style = MaterialTheme.typography.bodyMedium)
+            Column {
+                Text(message, style = MaterialTheme.typography.bodyMedium)
+                if (hasInternet && !isDownloading) {
+                    CheckForUpdatesButton(
+                        checking = isCheckingUpdate,
+                        onClick = { checkForUpdates() },
+                        modifier = Modifier.padding(top = 12.dp)
+                    )
+                }
+            }
         }
     }
 }

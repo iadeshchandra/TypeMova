@@ -2,6 +2,7 @@
 package helium314.keyboard.settings.preferences
 
 import android.content.Intent
+import android.net.Uri
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.Build
@@ -20,6 +21,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.MutableState
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -29,11 +36,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.Checkbox
+import app.typemova.keyboard.backup.BackupCrypto
 import app.typemova.keyboard.phonetic.LearnedWordsFileStore
 import helium314.keyboard.dictionarypack.DictionaryPackConstants
 import helium314.keyboard.keyboard.KeyboardSwitcher
 import helium314.keyboard.keyboard.emoji.SupportedEmojis
 import helium314.keyboard.latin.AppUpgrade
+import helium314.keyboard.latin.PlaintextKeyMigration
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.common.FileUtils
 import helium314.keyboard.latin.database.Database
@@ -53,9 +62,11 @@ import helium314.keyboard.settings.Setting
 import helium314.keyboard.settings.SettingsActivity
 import helium314.keyboard.settings.dialogs.ConfirmationDialog
 import helium314.keyboard.settings.dialogs.InfoDialog
+import helium314.keyboard.settings.dialogs.ThreeButtonAlertDialog
 import helium314.keyboard.settings.filePicker
 import kotlinx.serialization.json.Json
 import java.io.File
+import java.io.FilterInputStream
 import java.io.InputStream
 import java.io.FileInputStream
 import java.io.OutputStream
@@ -71,6 +82,22 @@ import helium314.keyboard.settings.FeedbackManager
 fun BackupRestorePreference(setting: Setting) {
     var showDialog by rememberSaveable { mutableStateOf(false) }
     var showApiKeyWarningDialog by rememberSaveable { mutableStateOf(false) }
+    // Security audit 2026-12-21 H3: encryption is the recommended default;
+    // turning it off goes through an explicit unencrypted-backup warning.
+    var encryptBackup by rememberSaveable { mutableStateOf(true) }
+    var showUnencryptedWarningDialog by rememberSaveable { mutableStateOf(false) }
+    var showCreatePassphraseDialog by rememberSaveable { mutableStateOf(false) }
+    var showRestorePassphraseDialog by rememberSaveable { mutableStateOf(false) }
+    var showWrongPassphraseDialog by rememberSaveable { mutableStateOf(false) }
+    // The passphrase itself is NEVER saveable/persisted: plain remember,
+    // wiped after use. It must not survive process death or be written
+    // to saved-instance state, preferences, or logs.
+    val pendingPassphrase = remember { mutableStateOf<CharArray?>(null) }
+    val pendingRestoreUri = remember { mutableStateOf<Uri?>(null) }
+    fun clearPendingPassphrase() {
+        pendingPassphrase.value?.fill('\u0000')
+        pendingPassphrase.value = null
+    }
     val ctx = LocalContext.current
     var error: String? by rememberSaveable { mutableStateOf(null) }
     var selectedCategories by remember {
@@ -87,9 +114,29 @@ fun BackupRestorePreference(setting: Setting) {
             )
         )
     }
-    val backupLauncher = backupLauncher(selectedCategories) { error = it }
-    val restoreLauncher = restoreLauncher(selectedCategories) { error = it }
-    Preference(name = setting.title, onClick = { showDialog = true })
+    val backupLauncher = backupLauncher(selectedCategories, pendingPassphrase) { error = it }
+    val restoreLauncher = restoreLauncher(
+        selectedCategories,
+        onNeedPassphrase = { uri ->
+            pendingRestoreUri.value = uri
+            showRestorePassphraseDialog = true
+        },
+        onWrongPassphrase = { showWrongPassphraseDialog = true }
+    ) { error = it }
+    fun launchBackupFilePicker(encrypted: Boolean) {
+        val currentDate = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Calendar.getInstance().time)
+        val baseName = ctx.getString(R.string.english_ime_name).replace(" ", "_") +
+            "_backup_$currentDate"
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .putExtra(
+                Intent.EXTRA_TITLE,
+                if (encrypted) "$baseName.${BackupCrypto.FILE_EXTENSION}" else "$baseName.zip"
+            )
+            .setType(if (encrypted) BackupCrypto.MIME_TYPE else "application/zip")
+        backupLauncher.launch(intent)
+    }
+    Preference(name = setting.title, onClick = { clearPendingPassphrase(); showDialog = true })
     if (showDialog) {
         ConfirmationDialog(
             onDismissRequest = { showDialog = false },
@@ -142,6 +189,28 @@ fun BackupRestorePreference(setting: Setting) {
                         }
                     }
                     Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .toggleable(
+                                value = encryptBackup,
+                                onValueChange = { encryptBackup = it }
+                            )
+                            .padding(vertical = 4.dp)
+                    ) {
+                        Checkbox(checked = encryptBackup, onCheckedChange = null)
+                        Text(
+                            text = stringResource(R.string.backup_encrypt_option),
+                            modifier = Modifier.padding(start = 8.dp)
+                        )
+                    }
+                    Text(
+                        text = stringResource(
+                            if (encryptBackup) R.string.backup_encrypt_note
+                            else R.string.backup_unencrypted_note
+                        ),
+                        modifier = Modifier.padding(bottom = 8.dp)
+                    )
                     Text(text = stringResource(R.string.backup_restore_message))
                 }
             },
@@ -153,9 +222,15 @@ fun BackupRestorePreference(setting: Setting) {
                     return@ConfirmationDialog
                 }
                 showDialog = false
+                // Plain .zip backups and encrypted .tmbackup files; the
+                // restore flow sniffs the file header to tell them apart.
                 val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
                     .addCategory(Intent.CATEGORY_OPENABLE)
-                    .setType("application/zip")
+                    .setType("*/*")
+                    .putExtra(
+                        Intent.EXTRA_MIME_TYPES,
+                        arrayOf("application/zip", BackupCrypto.MIME_TYPE)
+                    )
                 restoreLauncher.launch(intent)
             },
             onConfirmed = {
@@ -163,16 +238,12 @@ fun BackupRestorePreference(setting: Setting) {
                     Toast.makeText(ctx, "Please select at least one category", Toast.LENGTH_SHORT).show()
                     return@ConfirmationDialog
                 }
-                val currentDate = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Calendar.getInstance().time)
-                val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
-                    .addCategory(Intent.CATEGORY_OPENABLE)
-                    .putExtra(
-                        Intent.EXTRA_TITLE,
-                        ctx.getString(R.string.english_ime_name)
-                            .replace(" ", "_") + "_backup_$currentDate.zip"
-                    )
-                    .setType("application/zip")
-                backupLauncher.launch(intent)
+                if (encryptBackup) {
+                    showCreatePassphraseDialog = true
+                } else {
+                    // Never silently write a readable backup (audit H3).
+                    showUnencryptedWarningDialog = true
+                }
             }
         )
     }
@@ -190,6 +261,77 @@ fun BackupRestorePreference(setting: Setting) {
             }
         )
     }
+    if (showUnencryptedWarningDialog) {
+        ConfirmationDialog(
+            onDismissRequest = { showUnencryptedWarningDialog = false },
+            title = { Text(stringResource(R.string.backup_warning_title)) },
+            content = {
+                Column {
+                    Text(text = stringResource(R.string.backup_warning_message))
+                    if (selectedCategories.contains(BackupCategory.API_KEYS)) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(text = stringResource(R.string.backup_warning_keys_message))
+                    }
+                }
+            },
+            confirmButtonText = stringResource(R.string.backup_warning_save_anyway),
+            cancelButtonText = stringResource(android.R.string.cancel),
+            onConfirmed = {
+                showUnencryptedWarningDialog = false
+                showDialog = false
+                clearPendingPassphrase()
+                launchBackupFilePicker(encrypted = false)
+            }
+        )
+    }
+    if (showCreatePassphraseDialog) {
+        PassphraseDialog(
+            title = stringResource(R.string.backup_passphrase_title),
+            message = stringResource(R.string.backup_passphrase_message),
+            confirmButtonText = stringResource(R.string.backup_passphrase_create),
+            requireConfirmation = true,
+            onDismissRequest = { showCreatePassphraseDialog = false },
+            onConfirmed = { passphrase ->
+                showCreatePassphraseDialog = false
+                showDialog = false
+                clearPendingPassphrase()
+                pendingPassphrase.value = passphrase
+                launchBackupFilePicker(encrypted = true)
+            }
+        )
+    }
+    if (showRestorePassphraseDialog) {
+        PassphraseDialog(
+            title = stringResource(R.string.backup_restore_passphrase_title),
+            message = stringResource(R.string.backup_restore_passphrase_message),
+            confirmButtonText = stringResource(R.string.backup_restore_passphrase_button),
+            requireConfirmation = false,
+            onDismissRequest = {
+                showRestorePassphraseDialog = false
+                pendingRestoreUri.value = null
+            },
+            onConfirmed = { passphrase ->
+                showRestorePassphraseDialog = false
+                val uri = pendingRestoreUri.value
+                pendingRestoreUri.value = null
+                if (uri != null) {
+                    startRestore(
+                        ctx, uri, passphrase, selectedCategories,
+                        onError = { error = it },
+                        onWrongPassphrase = { showWrongPassphraseDialog = true }
+                    )
+                } else {
+                    passphrase.fill('\u0000')
+                }
+            }
+        )
+    }
+    if (showWrongPassphraseDialog) {
+        InfoDialog(
+            stringResource(R.string.backup_wrong_passphrase),
+            stringResource(R.string.backup_restore_passphrase_title)
+        ) { showWrongPassphraseDialog = false }
+    }
     val currentError = error
     if (currentError != null) {
         InfoDialog(
@@ -200,14 +342,93 @@ fun BackupRestorePreference(setting: Setting) {
     }
 }
 
+/**
+ * Masked passphrase entry. State is plain [remember], never saveable, so
+ * the passphrase cannot land in saved-instance state. The confirmed value
+ * is handed over as a [CharArray] the caller wipes after use.
+ */
+@Composable
+private fun PassphraseDialog(
+    title: String,
+    message: String,
+    confirmButtonText: String,
+    requireConfirmation: Boolean,
+    onDismissRequest: () -> Unit,
+    onConfirmed: (CharArray) -> Unit
+) {
+    var passphrase by remember { mutableStateOf("") }
+    var confirmation by remember { mutableStateOf("") }
+    val tooShort = requireConfirmation &&
+        passphrase.length < BackupCrypto.MIN_PASSPHRASE_LENGTH
+    val mismatch = requireConfirmation && confirmation.isNotEmpty() &&
+        passphrase != confirmation
+    ThreeButtonAlertDialog(
+        onDismissRequest = onDismissRequest,
+        onConfirmed = { onConfirmed(passphrase.toCharArray()) },
+        checkOk = {
+            passphrase.isNotEmpty() && !tooShort &&
+                (!requireConfirmation || passphrase == confirmation)
+        },
+        confirmButtonText = confirmButtonText,
+        cancelButtonText = stringResource(android.R.string.cancel),
+        title = { Text(title) },
+        content = {
+            Column {
+                Text(text = message)
+                Spacer(modifier = Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = passphrase,
+                    onValueChange = { passphrase = it },
+                    label = { Text(stringResource(R.string.backup_passphrase_label)) },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                if (requireConfirmation) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = confirmation,
+                        onValueChange = { confirmation = it },
+                        label = {
+                            Text(stringResource(R.string.backup_passphrase_confirm_label))
+                        },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Password
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                if (passphrase.isNotEmpty() && tooShort) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(text = stringResource(R.string.backup_passphrase_too_short))
+                } else if (mismatch) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(text = stringResource(R.string.backup_passphrase_mismatch))
+                }
+            }
+        }
+    )
+}
+
 @Composable
 private fun backupLauncher(
     selectedCategories: Set<BackupCategory>,
+    pendingPassphrase: MutableState<CharArray?>,
     onError: (String) -> Unit
 ): ManagedActivityResultLauncher<Intent, ActivityResult> {
     val ctx = LocalContext.current
     return filePicker { uri ->
-        val filesDir = ctx.filesDir ?: return@filePicker
+        // Take ownership of the passphrase; wiped in the finally below.
+        // Null means the user explicitly chose an unencrypted backup.
+        val passphrase = pendingPassphrase.value
+        pendingPassphrase.value = null
+        val filesDir = ctx.filesDir ?: run {
+            passphrase?.fill('\u0000')
+            return@filePicker
+        }
         val filesPath = filesDir.path + File.separator
         val files = mutableListOf<File>()
         filesDir.walk().forEach { file ->
@@ -236,7 +457,13 @@ private fun backupLauncher(
         ExecutorUtils.getBackgroundExecutor(ExecutorUtils.KEYBOARD).execute {
             try {
                 ctx.getActivity()?.contentResolver?.openOutputStream(uri)?.use { os ->
-                    val zipStream = ZipOutputStream(os)
+                    // Encrypted: header + AES-256-GCM stream under the ZIP.
+                    // Closing the ZIP closes the cipher stream, which
+                    // writes the GCM tag. Plain: ZIP exactly as before.
+                    val sink = if (passphrase != null) {
+                        BackupCrypto.encryptingStream(os, passphrase)
+                    } else os
+                    val zipStream = ZipOutputStream(sink)
                     files.forEach {
                         FileInputStream(it).buffered().use { fileStream ->
                             zipStream.putNextEntry(ZipEntry(it.path.replace(filesPath, "")))
@@ -312,6 +539,8 @@ private fun backupLauncher(
                     onError("b" + t.message)
                 }
                 Log.w("AdvancedScreen", "error during backup", t)
+            } finally {
+                passphrase?.fill('\u0000')
             }
         }
     }
@@ -320,20 +549,86 @@ private fun backupLauncher(
 @Composable
 private fun restoreLauncher(
     selectedCategories: Set<BackupCategory>,
+    onNeedPassphrase: (Uri) -> Unit,
+    onWrongPassphrase: () -> Unit,
     onError: (String) -> Unit
 ): ManagedActivityResultLauncher<Intent, ActivityResult> {
     val ctx = LocalContext.current
     return filePicker { uri ->
+        ExecutorUtils.getBackgroundExecutor(ExecutorUtils.KEYBOARD).execute {
+            try {
+                // Sniff the header: encrypted backups ask for the
+                // passphrase first, plain ZIP backups restore as before.
+                val prefix = ByteArray(7)
+                var read = 0
+                ctx.getActivity()?.contentResolver?.openInputStream(uri)?.use { input ->
+                    while (read < prefix.size) {
+                        val n = input.read(prefix, read, prefix.size - read)
+                        if (n < 0) break
+                        read += n
+                    }
+                }
+                if (BackupCrypto.isEncrypted(prefix.copyOf(read))) {
+                    Handler(Looper.getMainLooper()).post { onNeedPassphrase(uri) }
+                } else {
+                    startRestore(ctx, uri, null, selectedCategories, onError, onWrongPassphrase)
+                }
+            } catch (t: Throwable) {
+                Handler(Looper.getMainLooper()).post { onError("r" + t.message) }
+                Log.w("AdvancedScreen", "error opening backup", t)
+            }
+        }
+    }
+}
+
+/**
+ * Restores [uri]. With a [passphrase], the file is decrypted as a stream
+ * (twice: the first pass drains and authenticates the whole file via the
+ * GCM tag before anything is deleted, so a wrong passphrase changes
+ * nothing; no decrypted temp file ever touches storage). The passphrase
+ * is wiped when this returns from its background work.
+ */
+private fun startRestore(
+    ctx: Context,
+    uri: Uri,
+    passphrase: CharArray?,
+    selectedCategories: Set<BackupCategory>,
+    onError: (String) -> Unit,
+    onWrongPassphrase: () -> Unit
+) {
         val restoredDb = ctx.getDatabasePath(Database.NAME + "_restored")
+        fun openBackupStream(): InputStream? {
+            val raw = ctx.getActivity()?.contentResolver?.openInputStream(uri) ?: return null
+            return if (passphrase != null) BackupCrypto.decryptingStream(raw, passphrase)
+            else raw
+        }
+        // ZipInputStream stops at the ZIP central directory and closes its
+        // input, which would leave the GCM tag unverified. Shield the
+        // decrypted stream from that close and drain it to the end, which
+        // forces tag verification (and surfaces a wrong passphrase even
+        // when the decrypted garbage is not a ZIP at all).
+        fun nonClosing(stream: InputStream): InputStream =
+            object : FilterInputStream(stream) {
+                override fun close() { /* drained and closed by the caller */ }
+            }
+        fun drain(stream: InputStream) {
+            val buffer = ByteArray(8192)
+            while (stream.read(buffer) >= 0) { /* verify GCM tag at EOF */ }
+        }
         ExecutorUtils.getBackgroundExecutor(ExecutorUtils.KEYBOARD).execute {
             try {
                 // read the whole file before anything is deleted, and only replace what it contains
-                val contained = ctx.getActivity()?.contentResolver?.openInputStream(uri)?.use { categoriesInBackup(it) }
-                    ?: return@execute
+                val contained = openBackupStream()?.use { stream ->
+                    try {
+                        categoriesInBackup(nonClosing(stream))
+                    } finally {
+                        if (passphrase != null) drain(stream)
+                    }
+                } ?: return@execute
                 val replaced = selectedCategories.intersect(contained)
                 restoredDb.delete() // from an earlier restore that failed
-                ctx.getActivity()?.contentResolver?.openInputStream(uri)?.use { inputStream ->
-                    ZipInputStream(inputStream).use { zip ->
+                openBackupStream()?.use { inputStream ->
+                    ZipInputStream(nonClosing(inputStream)).use { zip ->
                         var entry: ZipEntry? = zip.nextEntry
                         val filesDir = ctx.filesDir ?: return@execute
                         val deviceProtectedFilesDir = DeviceProtectedUtils.getFilesDir(ctx)
@@ -435,6 +730,7 @@ private fun restoreLauncher(
                             zip.closeEntry()
                             entry = zip.nextEntry
                         }
+                        if (passphrase != null) drain(inputStream)
                         restoreMainPreferences(
                             ctx, preferenceLines, protectedPreferenceLines, selectedCategories
                         )
@@ -448,6 +744,9 @@ private fun restoreLauncher(
                     // so the next learn-save cannot clobber the restored data
                     LearnedWordsFileStore.get(ctx).reloadFromDisk()
                     FeedbackManager.message(ctx, R.string.backup_restored)
+                    // A restore may have removed the migration flag (old backup);
+                    // re-run so any plaintext key residue is wiped again.
+                    PlaintextKeyMigration.run(ctx)
                     AppUpgrade.checkVersionUpgrade(ctx)
                     AppUpgrade.transferOldPinnedClips(ctx)
                     Settings.getInstance().startListener()
@@ -461,14 +760,25 @@ private fun restoreLauncher(
                     KeyboardSwitcher.getInstance().setThemeNeedsReload()
                 }
             } catch (t: Throwable) {
-                Handler(Looper.getMainLooper()).post {
-                    Settings.getInstance().startListener() // stopped while restoring
-                    onError("r" + t.message)
+                if (passphrase != null && BackupCrypto.isAuthFailure(t)) {
+                    // Wrong passphrase (or changed/damaged file). The
+                    // authenticating first pass runs before any deletion,
+                    // so nothing was restored or removed.
+                    Handler(Looper.getMainLooper()).post {
+                        Settings.getInstance().startListener()
+                        onWrongPassphrase()
+                    }
+                } else {
+                    Handler(Looper.getMainLooper()).post {
+                        Settings.getInstance().startListener() // stopped while restoring
+                        onError("r" + t.message)
+                    }
+                    Log.w("AdvancedScreen", "error during restore", t)
                 }
-                Log.w("AdvancedScreen", "error during restore", t)
+            } finally {
+                passphrase?.fill('\u0000')
             }
         }
-    }
 }
 
 internal fun restoreMainPreferences(
@@ -529,9 +839,18 @@ private fun settingsToJsonStream(settings: Map<*, Any?>, out: OutputStream) {
  */
 private val neverRestoredKeys = setOf(Settings.PREF_LIBRARY_CHECKSUM)
 
-/** Whether the preference [key] is written to backups and replaced by a restore of [categories] */
+/**
+ * Whether the preference [key] is written to backups and replaced by a restore of [categories].
+ * Plaintext key copies (audit H1/H2) are never exported or restored, even when the
+ * API_KEYS category is selected: cloud-AI keys travel only via the encrypted store's
+ * api_keys.json entry, and GIF keys live only in the GIF plugin. This keeps an old
+ * backup from re-importing the plaintext copies PlaintextKeyMigration wiped.
+ * Category assignment itself (getCategoryForPrefKey) is unchanged.
+ */
 private fun isInBackup(key: String, categories: Set<BackupCategory>) =
-    key !in neverRestoredKeys && getCategoryForPrefKey(key) in categories
+    key !in neverRestoredKeys &&
+        !PlaintextKeyMigration.isPlaintextKeyPref(key) &&
+        getCategoryForPrefKey(key) in categories
 
 private fun readJsonLinesToSettings(list: List<String>, prefs: SharedPreferences, selectedCategories: Set<BackupCategory>): Boolean {
     val i = list.iterator()

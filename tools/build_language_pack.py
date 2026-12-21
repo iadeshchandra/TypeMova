@@ -8,6 +8,13 @@ tagged <versionName>-<crc>, which the script prints.
 
 Usage:
   tools/build_language_pack.py --apk app.apk --locale de [--locale pt-rBR ...] [--out-dir DIR]
+      [--keystore release.jks --ks-key-alias typemova]
+
+Without --keystore the pack is unsigned (the historical behaviour): the app
+shows its strong trust warning for it. Official packs should be signed with
+the TypeMova release key so the app can recognise the pinned certificate
+(docs/security/LANGUAGE-PACK-TRUST.md). apksigner prompts for the keystore
+password itself; no password is read or stored by this script.
 """
 import argparse
 import os
@@ -87,6 +94,8 @@ def main() -> None:
     parser.add_argument("--locale", action="append", required=True, help="values-<locale> folder suffix, e.g. de or pt-rBR")
     parser.add_argument("--res", default=str(ROOT / "app/src/main/res"), help="res folder with the strings")
     parser.add_argument("--out-dir", default=".", help="where to write <locale>.apk")
+    parser.add_argument("--keystore", help="sign packs with this keystore via apksigner (official releases)")
+    parser.add_argument("--ks-key-alias", help="key alias inside --keystore")
     args = parser.parse_args()
 
     sdk = sdk_dir()
@@ -99,10 +108,20 @@ def main() -> None:
     try:
         ids_file = work / "stable-ids.txt"
         ids_file.write_text("\n".join(ids) + "\n")
+        apksigner = str(latest(sdk / "build-tools") / "apksigner") if args.keystore else None
         for locale in args.locale:
             out = out_dir / f"{locale}.apk"
             build_pack(aapt2, android_jar, Path(args.res), locale, package, version_code, version_name, crc, ids_file, out, work)
-            print(f"{out} ({out.stat().st_size // 1024} KB) for {package} {version_name} ({version_code})")
+            if apksigner:
+                sign = [apksigner, "sign", "--ks", args.keystore]
+                if args.ks_key_alias:
+                    sign += ["--ks-key-alias", args.ks_key_alias]
+                sign.append(str(out))
+                # inherit stdio so apksigner can prompt for the password
+                if subprocess.run(sign).returncode != 0:
+                    sys.exit(f"apksigner failed for {out}")
+            print(f"{out} ({out.stat().st_size // 1024} KB) for {package} {version_name} ({version_code})"
+                  + (" [signed]" if apksigner else " [unsigned: app will show the strong trust warning]"))
         print(f"release tag: {version_name}-{crc}")
     finally:
         shutil.rmtree(work)

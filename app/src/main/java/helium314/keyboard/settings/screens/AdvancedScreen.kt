@@ -283,9 +283,13 @@ private fun createAdvancedSettings(context: Context) = listOfNotNull(
         var items by remember { mutableStateOf(helium314.keyboard.latin.utils.ProofreadService.AVAILABLE_MODELS.map { it to it }) }
         var selectedModel by remember { mutableStateOf(service.getModelName()) }
 
-        var isLoading by remember { mutableStateOf(true) }
+        var isLoading by remember { mutableStateOf(false) } // H6: static list first, no fetch on open
 
+        // H6: model-list fetch only under the auto-check opt-in;
+        // the built-in list above stays usable without it.
         LaunchedEffect(Unit) {
+            if (!helium314.keyboard.settings.preferences.PluginUpdateHelper.autoCheckEnabled(ctx)) return@LaunchedEffect
+            isLoading = true
             val models = service.fetchAvailableModels(helium314.keyboard.latin.utils.ProofreadService.AIProvider.GEMINI)
             items = withSavedModel(models.map { it to it }, selectedModel)
             isLoading = false
@@ -415,9 +419,13 @@ private fun createAdvancedSettings(context: Context) = listOfNotNull(
         var items by remember { mutableStateOf(helium314.keyboard.latin.utils.GroqModels.AVAILABLE_MODELS.map { it to it }) }
         var selectedModel by remember { mutableStateOf(service.getGroqModel()) }
 
-        var isLoading by remember { mutableStateOf(true) }
+        var isLoading by remember { mutableStateOf(false) } // H6: static list first, no fetch on open
 
+        // H6: model-list fetch only under the auto-check opt-in;
+        // the built-in list above stays usable without it.
         LaunchedEffect(Unit) {
+            if (!helium314.keyboard.settings.preferences.PluginUpdateHelper.autoCheckEnabled(ctx)) return@LaunchedEffect
+            isLoading = true
             val models = service.fetchAvailableModels(helium314.keyboard.latin.utils.ProofreadService.AIProvider.GROQ)
             items = withSavedModel(models.map { it to it }, selectedModel)
             isLoading = false
@@ -865,9 +873,13 @@ private fun createAdvancedSettings(context: Context) = listOfNotNull(
         var items by remember { mutableStateOf(listOf(ctx.getString(R.string.default_proofreading) to "") + helium314.keyboard.latin.utils.ProofreadService.AVAILABLE_MODELS.map { it to it }) }
         var selectedModel by remember { mutableStateOf(service.getTranslateModelName()) }
 
-        var isLoading by remember { mutableStateOf(true) }
+        var isLoading by remember { mutableStateOf(false) } // H6: static list first, no fetch on open
 
+        // H6: model-list fetch only under the auto-check opt-in;
+        // the built-in list above stays usable without it.
         LaunchedEffect(Unit) {
+            if (!helium314.keyboard.settings.preferences.PluginUpdateHelper.autoCheckEnabled(ctx)) return@LaunchedEffect
+            isLoading = true
             val models = service.fetchAvailableModels(helium314.keyboard.latin.utils.ProofreadService.AIProvider.GEMINI)
             items = withSavedModel(listOf(ctx.getString(R.string.default_proofreading) to "") + models.map { it to it }, selectedModel)
             isLoading = false
@@ -890,9 +902,13 @@ private fun createAdvancedSettings(context: Context) = listOfNotNull(
         var items by remember { mutableStateOf(listOf(ctx.getString(R.string.default_proofreading) to "") + helium314.keyboard.latin.utils.GroqModels.AVAILABLE_MODELS.map { it to it }) }
         var selectedModel by remember { mutableStateOf(service.getTranslateGroqModel()) }
 
-        var isLoading by remember { mutableStateOf(true) }
+        var isLoading by remember { mutableStateOf(false) } // H6: static list first, no fetch on open
 
+        // H6: model-list fetch only under the auto-check opt-in;
+        // the built-in list above stays usable without it.
         LaunchedEffect(Unit) {
+            if (!helium314.keyboard.settings.preferences.PluginUpdateHelper.autoCheckEnabled(ctx)) return@LaunchedEffect
+            isLoading = true
             val models = service.fetchAvailableModels(helium314.keyboard.latin.utils.ProofreadService.AIProvider.GROQ)
             items = withSavedModel(listOf(ctx.getString(R.string.default_proofreading) to "") + models.map { it to it }, selectedModel)
             isLoading = false
@@ -936,9 +952,13 @@ private fun createAdvancedSettings(context: Context) = listOfNotNull(
         var items by remember { mutableStateOf(listOf(defaultGeminiLabel to "") + listOf("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest").map { it to it }) }
         var selectedModel by remember { mutableStateOf(service.getVoiceGeminiModel()) }
 
-        var isLoading by remember { mutableStateOf(true) }
+        var isLoading by remember { mutableStateOf(false) } // H6: static list first, no fetch on open
 
+        // H6: model-list fetch only under the auto-check opt-in;
+        // the built-in list above stays usable without it.
         LaunchedEffect(Unit) {
+            if (!helium314.keyboard.settings.preferences.PluginUpdateHelper.autoCheckEnabled(ctx)) return@LaunchedEffect
+            isLoading = true
             val models = service.fetchAvailableVoiceModels(helium314.keyboard.latin.utils.ProofreadService.AIProvider.GEMINI)
             items = withSavedModel(listOf(defaultGeminiLabel to "") + models.map { it to it }, selectedModel)
             isLoading = false
@@ -962,9 +982,13 @@ private fun createAdvancedSettings(context: Context) = listOfNotNull(
         var items by remember { mutableStateOf(listOf(defaultGroqVoiceLabel to "") + helium314.keyboard.latin.utils.GroqModels.VOICE_MODELS.map { it to it }) }
         var selectedModel by remember { mutableStateOf(service.getVoiceGroqModel()) }
 
-        var isLoading by remember { mutableStateOf(true) }
+        var isLoading by remember { mutableStateOf(false) } // H6: static list first, no fetch on open
 
+        // H6: model-list fetch only under the auto-check opt-in;
+        // the built-in list above stays usable without it.
         LaunchedEffect(Unit) {
+            if (!helium314.keyboard.settings.preferences.PluginUpdateHelper.autoCheckEnabled(ctx)) return@LaunchedEffect
+            isLoading = true
             val models = service.fetchAvailableVoiceModels(helium314.keyboard.latin.utils.ProofreadService.AIProvider.GROQ)
             items = withSavedModel(listOf(defaultGroqVoiceLabel to "") + models.map { it to it }, selectedModel)
             isLoading = false

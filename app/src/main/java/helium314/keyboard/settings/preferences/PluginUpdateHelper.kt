@@ -1,11 +1,30 @@
 package helium314.keyboard.settings.preferences
 
+import android.content.Context
+import helium314.keyboard.latin.utils.prefs
+import helium314.keyboard.settings.updates.AppUpdatesManager
+
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
 
 object PluginUpdateHelper {
+    /**
+     * H6 gate: opening a settings screen must not touch the network by
+     * default. A version fetch on screen open is allowed only when the
+     * user turned on the existing auto-check opt-in (Updates settings,
+     * default off); otherwise the fetch waits for an explicit
+     * "Check for updates" tap. Cached results from an earlier check are
+     * shown without any fetch.
+     */
+    fun autoCheckEnabled(context: Context): Boolean =
+        context.prefs().getBoolean(AppUpdatesManager.PREF_AUTO_CHECK, false)
+
+    /** Latest version from the last check, if any. Reads prefs only, never the network. */
+    fun cachedLatestVersion(context: Context, pluginId: String): String? =
+        AppUpdatesManager.getPluginLatestVersion(context, pluginId)
+
     private val tagNameRegex = "\"tag_name\"\\s*:\\s*\"([^\"]+)\"".toRegex()
 
     fun isUpdateAvailable(local: String, remote: String): Boolean {

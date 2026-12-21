@@ -52,6 +52,8 @@ import helium314.keyboard.latin.BuildConfig
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.settings.keyCornerShape
+import helium314.keyboard.settings.preferences.CheckForUpdatesButton
+import helium314.keyboard.settings.preferences.PluginUpdateHelper
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.sound.CustomSoundManager
 import helium314.keyboard.latin.sound.RemoteSoundPack
@@ -87,17 +89,21 @@ fun SoundPackDownloadDialog(
         customPacks = SoundPackImporter.getInstalledCustomPacks(context)
     }
 
-    LaunchedEffect(Unit) {
-        if (!isOffline) {
-            isLoadingRemote = true
-            withContext(Dispatchers.IO) {
-                val fetched = SoundPackUrls.fetchRemoteIndex()
-                withContext(Dispatchers.Main) {
-                    remotePacks = fetched
-                    isLoadingRemote = false
-                }
-            }
+    // H6: opening this dialog shows the built-in catalog only. The
+    // online index fetch waits for the tap below, unless auto-check is on.
+    var remoteChecked by remember { mutableStateOf(false) }
+    fun loadOnlinePacks() {
+        if (isOffline || isLoadingRemote) return
+        isLoadingRemote = true
+        scope.launch {
+            val fetched = withContext(Dispatchers.IO) { SoundPackUrls.fetchRemoteIndex() }
+            remotePacks = fetched
+            isLoadingRemote = false
+            remoteChecked = true
         }
+    }
+    LaunchedEffect(Unit) {
+        if (!isOffline && PluginUpdateHelper.autoCheckEnabled(context)) loadOnlinePacks()
     }
 
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
@@ -147,6 +153,15 @@ fun SoundPackDownloadDialog(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
+
+                if (!isOffline && !remoteChecked) {
+                    CheckForUpdatesButton(
+                        checking = isLoadingRemote,
+                        onClick = { loadOnlinePacks() },
+                        labelRes = R.string.sound_pack_load_online,
+                        modifier = Modifier.padding(bottom = 8.dp)
+                    )
+                }
 
                 OutlinedTextField(
                     shape = keyCornerShape(),

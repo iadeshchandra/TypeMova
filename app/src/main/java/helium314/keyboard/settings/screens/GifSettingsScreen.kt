@@ -307,9 +307,11 @@ fun GifSettingsScreen(
 
     selectedProviderForConfig?.let { provider ->
         val targetField = provider.credentialFields.firstOrNull() ?: "api_key"
-        val prefKey = "gif_cred_${provider.id}_${targetField}"
+        // Security queue 2 (audit H2): the key lives only in the GIF plugin.
+        // The keyboard keeps no copy in its own prefs (no mirror read/write);
+        // the field is filled from the plugin via getCredential below.
         var credentialInput by remember(provider.id) {
-            mutableStateOf(prefs.getString(prefKey, "") ?: "")
+            mutableStateOf("")
         }
 
         LaunchedEffect(provider.id) {
@@ -317,7 +319,6 @@ fun GifSettingsScreen(
             result.onSuccess { savedKey ->
                 if (!savedKey.isNullOrEmpty()) {
                     credentialInput = savedKey
-                    prefs.edit().putString(prefKey, savedKey).apply()
                 }
             }
         }
@@ -355,7 +356,6 @@ fun GifSettingsScreen(
                                         engine.clearCredential(provider.id)
                                     }
                                     result.onSuccess {
-                                        prefs.edit().remove(prefKey).apply()
                                         Settings.setGifProviderEnabled(prefs, provider.id, false)
                                         if (activeProviderId == provider.id) {
                                             val fallback = providers.firstOrNull { it.id != provider.id && it.configured && Settings.isGifProviderEnabled(prefs, it.id) }?.id ?: "disabled"
@@ -411,7 +411,6 @@ fun GifSettingsScreen(
                                         result.onSuccess {
                                             Settings.setGifProviderEnabled(prefs, provider.id, true)
                                             prefs.edit()
-                                                .putString(prefKey, trimmed)
                                                 .putString(Settings.PREF_GIF_PROVIDER, provider.id)
                                                 .apply()
                                             activeProviderId = provider.id
@@ -484,6 +483,12 @@ fun GifSettingsScreen(
                         label = { Text(stringResource(R.string.gif_enter_api_key)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.gif_api_key_plugin_only_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
                     val uriHandler = LocalUriHandler.current

@@ -139,13 +139,15 @@ fun VoiceSettingsScreen(
     var showModelDownloadDialog by remember { mutableStateOf(false) }
     var showVoicePluginDialog by rememberSaveable { mutableStateOf(false) }
 
-    var remoteVersion by remember { mutableStateOf<String?>(null) }
+    var remoteVersion by remember { mutableStateOf(helium314.keyboard.settings.preferences.PluginUpdateHelper.cachedLatestVersion(context, "voice")) }
     val hasInternet = remember { VoiceDownloadDispatcher.hasInternetPermission(context) }
     var updateAvailable by remember { mutableStateOf(false) }
     var isCheckingUpdate by remember { mutableStateOf(false) }
 
-    LaunchedEffect(isPluginInstalled) {
-        if (!hasInternet) return@LaunchedEffect
+    // H6: no network on screen open unless auto-check opt-in is on;
+    // otherwise this runs only from the Check for updates tap.
+    fun checkForUpdates() {
+        if (!hasInternet || isCheckingUpdate) return
         isCheckingUpdate = true
         scope.launch(Dispatchers.IO) {
             try {
@@ -172,6 +174,14 @@ fun VoiceSettingsScreen(
                 isCheckingUpdate = false
             }
         }
+    }
+
+    LaunchedEffect(isPluginInstalled) {
+        val cached = remoteVersion
+        if (isPluginInstalled && pluginVersion != null && cached != null) {
+            updateAvailable = isUpdateAvailable(pluginVersion, cached)
+        }
+        if (helium314.keyboard.settings.preferences.PluginUpdateHelper.autoCheckEnabled(context)) checkForUpdates()
     }
 
     val updatePluginStatus = {
@@ -626,7 +636,16 @@ fun VoiceSettingsScreen(
                 remoteVersion != null -> stringResource(R.string.voice_plugin_download_latest_msg, remoteVersion.orEmpty())
                 else -> stringResource(R.string.voice_plugin_download_required_msg)
             }
-            Text(message)
+            Column {
+                Text(message)
+                if (hasInternet) {
+                    helium314.keyboard.settings.preferences.CheckForUpdatesButton(
+                        checking = isCheckingUpdate,
+                        onClick = { checkForUpdates() },
+                        modifier = Modifier.padding(top = 12.dp)
+                    )
+                }
+            }
         }
     }
 

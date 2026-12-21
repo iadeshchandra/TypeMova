@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.os.Build
 import androidx.test.core.app.ApplicationProvider
+import helium314.keyboard.latin.PlaintextKeyMigration
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.TextExpanderUtils
 import helium314.keyboard.latin.utils.DeviceProtectedUtils
@@ -186,6 +187,27 @@ class BackupPreferencesTest {
         assertEquals(BackupCategory.TEXT_EXPANDER, getCategoryForFilePath("text_expander_images/img_1700000000_abcd1234.png"))
         assertTrue(backupFilePatterns.any { it.matches(samplePath) })
         assertFalse(backupFilePatterns.any { it.matches(tempPath) })
+    }
+
+    @Test
+    fun plaintextKeyCopiesAreNeverRestoredEvenWithAllCategories() {
+        // Security queue 2 (audit H1/H2): an old backup may carry plaintext
+        // wizard/GIF key copies. Even with every category selected they must
+        // not come back; ordinary settings still restore.
+        val backup = mapOf(
+            SettingsWithoutKey.GEMINI_API_KEY to "plain-gemini",
+            SettingsWithoutKey.GROQ_TOKEN to "plain-groq",
+            SettingsWithoutKey.HUGGINGFACE_TOKEN to "plain-hf",
+            "gif_cred_klipy_api_key" to "plain-gif",
+            "theme_style" to "restored"
+        )
+        restoreMainPreferences(context, lines(backup), lines(backup), allCategories)
+        for (key in backup.keys - "theme_style") {
+            assertFalse("plaintext key pref restored: $key", prefs.contains(key))
+            assertTrue(PlaintextKeyMigration.isPlaintextKeyPref(key))
+        }
+        assertEquals("restored", prefs.getString("theme_style", null))
+        assertFalse(PlaintextKeyMigration.isPlaintextKeyPref("theme_style"))
     }
 
     private fun lines(strings: Map<String, String>) = listOf("string settings", Json.encodeToString(strings))

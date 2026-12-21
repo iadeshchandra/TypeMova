@@ -44,6 +44,9 @@ class App : Application(), Configuration.Provider {
         SubtypeSettings.init(this)
         RichInputMethodManager.init(this)
 
+        // Security queue 2 (audit H1/H2): wipe plaintext key copies left by
+        // older versions before anything can read or back them up.
+        PlaintextKeyMigration.run(this)
         AppUpgrade.checkVersionUpgrade(this)
         AppUpgrade.transferOldPinnedClips(this) // todo: remove in a few months, maybe mid 2026
         app = this

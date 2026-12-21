@@ -32,6 +32,7 @@ import helium314.keyboard.latin.utils.getActivity
 import helium314.keyboard.settings.FeedbackManager
 import helium314.keyboard.settings.dialogs.PreferenceDialog
 import helium314.keyboard.settings.filePicker
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -50,21 +51,32 @@ fun LanguagePackPreference() {
         ctx.packageManager.checkPermission("android.permission.INTERNET", ctx.packageName) == PackageManager.PERMISSION_GRANTED
     }
 
+    // H4: a staged pack waiting on the trust warning. Nothing installs
+    // until the user confirms there; cancelling deletes the staged file.
+    var staged by remember { mutableStateOf<Pair<LanguagePacks.Inspection, File>?>(null) }
+
     fun finish(result: LanguagePacks.Result) {
         progress = null
         showDialog = false
+        staged = null
         when (result) {
             LanguagePacks.Result.OK -> ctx.getActivity()?.recreate() // show the new strings
             LanguagePacks.Result.INVALID -> FeedbackManager.message(ctx, R.string.language_pack_invalid)
             LanguagePacks.Result.WRONG_BUILD -> FeedbackManager.message(ctx, R.string.language_pack_wrong_build)
             LanguagePacks.Result.DOWNLOAD_FAILED -> FeedbackManager.message(ctx, R.string.language_pack_download_failed)
+            LanguagePacks.Result.TOO_LARGE -> FeedbackManager.message(ctx, R.string.language_pack_too_large)
         }
+    }
+
+    fun onStaged(inspection: LanguagePacks.Inspection, file: File?) {
+        progress = null
+        if (file == null) finish(inspection.result) else staged = inspection to file
     }
 
     val launcher = filePicker { uri ->
         scope.launch {
-            val result = withContext(Dispatchers.IO) { LanguagePacks.importFromUri(ctx, uri) }
-            finish(result)
+            val (inspection, file) = withContext(Dispatchers.IO) { LanguagePacks.stageImport(ctx, uri) }
+            onStaged(inspection, file)
         }
     }
 
@@ -97,10 +109,10 @@ fun LanguagePackPreference() {
                         }
                         progress = 0f
                         scope.launch {
-                            val result = withContext(Dispatchers.IO) {
-                                LanguagePacks.download(ctx) { p -> scope.launch { progress = p } }
+                            val (inspection, file) = withContext(Dispatchers.IO) {
+                                LanguagePacks.stageDownload(ctx) { p -> scope.launch { progress = p } }
                             }
-                            finish(result)
+                            onStaged(inspection, file)
                         }
                     }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.download)) }
                     OutlinedButton(onClick = {
@@ -118,5 +130,92 @@ fun LanguagePackPreference() {
         }
     ) {
         Text(stringResource(R.string.language_pack_dialog_message, language), style = MaterialTheme.typography.bodyMedium)
+    }
+    staged?.let { (inspection, file) ->
+        LanguagePackTrustDialog(
+            inspection = inspection,
+            onConfirm = {
+                scope.launch {
+                    val result = withContext(Dispatchers.IO) { LanguagePacks.confirmInstall(ctx, file) }
+                    finish(result)
+                }
+            },
+            onCancel = {
+                LanguagePacks.discardStaged(file)
+                staged = null
+            }
+        )
+    }
+}
+
+/**
+ * H4 trust warning, shown before any pack installs (import or download).
+ * The text is hard-coded EN/BN/HI, never a string resource: a pack
+ * overlays resources, so a resource-based warning could itself be
+ * reworded by a pack that is already installed. Other app languages
+ * get the English text (named limit in docs/security/LANGUAGE-PACK-TRUST.md).
+ */
+@Composable
+private fun LanguagePackTrustDialog(
+    inspection: LanguagePacks.Inspection,
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    val ctx = LocalContext.current
+    val lang = ctx.resources.configuration.locales[0].language
+    val protected = inspection.protectedOverrides
+    val (title, message, confirm, cancel) = when (lang) {
+        "bn" -> listOf(
+            "এই অনুবাদ ফাইলটিকে বিশ্বাস করবেন?",
+            (if (inspection.officiallySigned)
+                "এই ফাইলটিতে অফিসিয়াল TypeMova স্বাক্ষর আছে। তবুও জেনে রাখুন: " else
+                "এই ফাইলটিতে কোনো অফিসিয়াল স্বাক্ষর নেই — যে কেউ এটি বানাতে পারে। ") +
+                "একটি অনুবাদ প্যাক অ্যাপের প্রায় সব লেখা বদলে দিতে পারে, যার মধ্যে সম্মতির বার্তা, " +
+                "API-কী দেওয়ার নির্দেশনা এবং মুছে ফেলার সতর্কবার্তাও আছে" +
+                (if (protected > 0) " — এই ফাইলটি এমন $protectedটি নিরাপত্তা-সংবেদনশীল লেখা বদলায়" else "") +
+                "। শুধুমাত্র তখনই ইনস্টল করুন যখন আপনি জানেন ফাইলটি কোথা থেকে এসেছে এবং উৎসটিকে বিশ্বাস করেন।",
+            "আমি বিশ্বাস করি — ইনস্টল করুন",
+            "বাতিল করুন"
+        )
+        "hi" -> listOf(
+            "क्या इस अनुवाद फ़ाइल पर भरोसा करें?",
+            (if (inspection.officiallySigned)
+                "इस फ़ाइल पर आधिकारिक TypeMova हस्ताक्षर है। फिर भी जान लें: " else
+                "इस फ़ाइल पर कोई आधिकारिक हस्ताक्षर नहीं है — इसे कोई भी बना सकता है। ") +
+                "एक अनुवाद पैक ऐप का लगभग सारा पाठ बदल सकता है, जिसमें सहमति संदेश, " +
+                "API-कुंजी डालने के निर्देश और हटाने की चेतावनियाँ भी शामिल हैं" +
+                (if (protected > 0) " — यह फ़ाइल ऐसे $protected सुरक्षा-संवेदनशील पाठ बदलती है" else "") +
+                "। केवल तभी इंस्टॉल करें जब आप जानते हों कि फ़ाइल कहाँ से आई है और आप उस स्रोत पर भरोसा करते हों।",
+            "मुझे भरोसा है — इंस्टॉल करें",
+            "रद्द करें"
+        )
+        else -> listOf(
+            "Trust this translation file?",
+            (if (inspection.officiallySigned)
+                "This file carries an official TypeMova signature. Still, know this: " else
+                "This file has no official signature — anyone could have made it. ") +
+                "A translation pack can reword almost every text in the app, including " +
+                "consent messages, API-key instructions and delete warnings" +
+                (if (protected > 0) " — this file replaces $protected such security-sensitive texts" else "") +
+                ". Only install it if you know where the file came from and trust that source.",
+            "I trust it — install",
+            "Cancel"
+        )
+    }
+    PreferenceDialog(
+        onDismissRequest = onCancel,
+        title = title,
+        showCloseButton = true,
+        buttons = {
+            Column(
+                Modifier.fillMaxWidth().padding(top = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(onClick = onConfirm, modifier = Modifier.fillMaxWidth()) { Text(confirm) }
+                OutlinedButton(onClick = onCancel, modifier = Modifier.fillMaxWidth()) { Text(cancel) }
+            }
+        }
+    ) {
+        Text(message, style = MaterialTheme.typography.bodyMedium)
     }
 }

@@ -64,11 +64,11 @@ fun LoadTranslationPluginPreference(
     var showDialog by rememberSaveable { mutableStateOf(false) }
     var isDownloading by remember { mutableStateOf(false) }
     var downloadProgress by remember { mutableFloatStateOf(0f) }
-    var remoteVersion by remember { mutableStateOf<String?>(null) }
+    val ctx = LocalContext.current
+    var remoteVersion by remember { mutableStateOf(PluginUpdateHelper.cachedLatestVersion(ctx, "translation")) }
     var updateAvailable by remember { mutableStateOf(false) }
     var isCheckingUpdate by remember { mutableStateOf(false) }
 
-    val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
 
     val hasInternet = remember {
@@ -80,9 +80,18 @@ fun LoadTranslationPluginPreference(
 
     val hasPlugin = TranslationLoader.hasPlugin(ctx)
     val localVersion = remember(hasPlugin) { TranslationLoader.getPluginVersion(ctx) }
-
+    // cached tag from an earlier check: show update state without fetching
     LaunchedEffect(hasPlugin) {
-        if (!hasInternet) return@LaunchedEffect
+        val cached = remoteVersion
+        if (hasPlugin && localVersion != null && cached != null) {
+            updateAvailable = PluginUpdateHelper.isUpdateAvailable(localVersion, cached)
+        }
+    }
+
+    // H6: no network on screen open unless auto-check opt-in is on;
+    // otherwise this runs only from the Check for updates tap.
+    fun checkForUpdates() {
+        if (!hasInternet || isCheckingUpdate) return
         isCheckingUpdate = true
         scope.launch(Dispatchers.IO) {
             PluginUpdateHelper.fetchLatestReleaseTag("LeanBitLab/LeanType-Translation-Plugin")?.let { tag ->
@@ -93,6 +102,10 @@ fun LoadTranslationPluginPreference(
             }
             isCheckingUpdate = false
         }
+    }
+
+    LaunchedEffect(hasPlugin) {
+        if (PluginUpdateHelper.autoCheckEnabled(ctx)) checkForUpdates()
     }
 
     val launcher = filePicker { uri ->
@@ -281,7 +294,16 @@ fun LoadTranslationPluginPreference(
                 hasPlugin -> stringResource(R.string.translation_plugin_active_warning, localVersion.orEmpty())
                 else -> stringResource(R.string.translation_plugin_download_dialog_msg)
             }
-            Text(message)
+            Column {
+                Text(message)
+                if (hasInternet && !isDownloading) {
+                    CheckForUpdatesButton(
+                        checking = isCheckingUpdate,
+                        onClick = { checkForUpdates() },
+                        modifier = Modifier.padding(top = 12.dp)
+                    )
+                }
+            }
         }
     }
 }
