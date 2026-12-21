@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TypeMova design-law strings (docs/DESIGN-LAW.md). -->
+<resources>
+    <string name="theme_name_typemova_emerald">TypeMova Emerald</string>
+</resources>

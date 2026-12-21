@@ -52,7 +52,7 @@
     <color name="emoji_tab_page_indicator_background_lxx_base_border">@android:color/white</color>
 
     <!-- Color resources for setup wizard, tutorial and settings -->
-    <color name="accent">@color/highlight_color_lxx_light</color>
+    <color name="accent">#047857</color> <!-- TypeMova emerald-deep (docs/DESIGN-LAW.md); was Google-blue alias -->
     <color name="setup_background">#FFFAFAFA</color>
     <color name="action_bar_color">#FFF5F5F5</color>
     <color name="navigation_bar_color">#B3888888</color>

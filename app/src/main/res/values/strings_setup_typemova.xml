@@ -20,5 +20,5 @@
     <string name="typemova_setup_demo_alternates">Also possible: %s</string>
     <string name="typemova_setup_demo_note">Space commits exactly what the preview shows — never a surprise rewrite. If TypeMova is already your keyboard, typing here converts as you go; that is the feature working.</string>
 
-    <string name="typemova_setup_finish_summary">Almost done — %d phonetic language(s) switched on. You can change everything later in Settings, and rerun this setup any time.</string>
+    <string name="typemova_setup_finish_summary">Almost done — phonetic languages switched on: %d. You can change everything later in Settings, and rerun this setup any time.</string>
 </resources>

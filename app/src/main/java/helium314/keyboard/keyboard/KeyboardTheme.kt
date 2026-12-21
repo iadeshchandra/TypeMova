@@ -82,13 +82,16 @@ private constructor(val themeId: Int, val mStyleId: Int) {
         const val THEME_PURE_BLACK = "pure_black"
         const val THEME_DEEP_SEA = "deep_sea"
         const val THEME_PASTEL = "pastel"
+        const val THEME_TYPEMOVA_EMERALD = "typemova_emerald"
         /** built-in names added after users could already have saved themes under them */
         val NEWER_THEMES = setOf(
             THEME_DYNAMIC_VIVID, THEME_WARM_NIGHT, THEME_HIGH_CONTRAST_LIGHT, THEME_HIGH_CONTRAST_DARK,
             THEME_ARCTIC, THEME_SOLAR_LIGHT, THEME_SOLAR_DARK, THEME_OCEAN, THEME_DYNAMIC_SUBTLE,
             THEME_CLEAN_LIGHT, THEME_CLEAN_DARK, THEME_GRAPHITE, THEME_PURE_BLACK, THEME_DEEP_SEA, THEME_PASTEL,
+            THEME_TYPEMOVA_EMERALD,
         )
         fun getAvailableDefaultColors(prefs: SharedPreferences, isNight: Boolean) = listOfNotNull(
+            THEME_TYPEMOVA_EMERALD,
             if (!isNight) THEME_LIGHT else null,
             if (!isNight) THEME_LEANBITLAB_LIGHT else null,
             THEME_LEANBITLAB_DARK,
@@ -229,6 +232,8 @@ private constructor(val themeId: Int, val mStyleId: Int) {
                 THEME_PURE_BLACK -> simple("#8AB4F8", "#000000", "#141414", "#222222", "#D6D6D6", "#8A8A8A", "#8AB4F8", "#F28AB8")
                 THEME_DEEP_SEA -> simple("#4FC3F7", "#0A1A26", "#12283A", "#1A3549", "#E1F2FB", "#8BA9BC", "#4FC3F7", "#FF8A80")
                 THEME_PASTEL -> simple("#9E63CC", "#F3ECF7", "#FFFFFF", "#E3D3EE", "#3A2A45", "#7D6A8A", "#7B3BB0", "#C2185B")
+                // TypeMova Emerald: the signature theme (docs/DESIGN-LAW.md) — emerald on deep navy.
+                THEME_TYPEMOVA_EMERALD -> simple("#34D399", "#020617", "#0B1530", "#162257", "#E8EEF7", "#9FB0C9", "#34D399", "#F0B429", "#E8EEF7")
                 THEME_LEANBITLAB_LIGHT -> DefaultColors(
                     themeStyle,
                     hasBorders,

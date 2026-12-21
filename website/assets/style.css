@@ -6,6 +6,10 @@
   --navy:#020617; --navy-2:#0a1128; --card:#0b1530; --line:#1c2a4a;
   --emerald:#34d399; --emerald-dim:#10b981; --ink:#e8eef7; --muted:#9fb0c9;
   --radius:16px; --max:1120px;
+  /* Type + spacing scale (docs/DESIGN-LAW.md): one scale, used everywhere. */
+  --text-sm:.92rem; --text-base:1.0625rem; --text-lg:1.25rem;
+  --space-1:.5rem; --space-2:1rem; --space-3:1.5rem; --space-4:2.5rem; --space-5:4rem;
+  --measure:46rem;
   --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
@@ -13,7 +17,7 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{margin:0;background:var(--navy);color:var(--ink);font-family:var(--font);
-  line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+  line-height:1.65;font-size:var(--text-base);-webkit-font-smoothing:antialiased}
 a{color:var(--emerald);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--emerald);outline-offset:3px;border-radius:4px}
@@ -27,13 +31,12 @@ header.site{border-bottom:1px solid var(--line);background:rgba(2,6,23,.92);
 .logo{display:flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none;
   font-weight:800;font-size:1.25rem;letter-spacing:-.02em;margin-right:auto}
 .logo .key{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;
-  background:var(--emerald);color:#022c22;font-family:var(--mono);font-weight:800;
-  box-shadow:0 3px 0 var(--emerald-dim)}
+  background:var(--navy-2);color:var(--emerald);font-family:var(--mono);font-weight:800;
+  border:1px solid var(--line);box-shadow:0 3px 0 #000}
 .nav nav{display:flex;gap:1.15rem;flex-wrap:wrap}
 .nav nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.98rem}
 .nav nav a:hover,.nav nav a[aria-current="page"]{color:var(--emerald)}
-.hero{padding:4.5rem 0 3rem;text-align:center;
-  background:radial-gradient(720px 340px at 50% -60px,rgba(52,211,153,.20),transparent 70%)}
+.hero{padding:var(--space-5) 0 var(--space-4);text-align:center}
 .eyebrow{font-family:var(--mono);color:var(--emerald);font-size:.85rem;letter-spacing:.14em;
   text-transform:uppercase;margin:0 0 1rem}
 h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 1rem}
@@ -46,7 +49,7 @@ h1 .accent{color:var(--emerald)}
 .btn.primary{background:var(--emerald);color:#022c22}
 .btn.ghost{color:var(--emerald);background:transparent}
 .hero-note{color:var(--muted);font-size:.92rem;margin-top:1.1rem}
-.demo{max-width:640px;margin:2.6rem auto 0;background:var(--card);border:1px solid var(--line);
+.demo{max-width:640px;margin:var(--space-4) auto 0;border-left:3px solid var(--emerald);background:var(--card);border:1px solid var(--line);
   border-radius:var(--radius);padding:1.4rem;text-align:left}
 .demo .row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   padding:.55rem 0;border-bottom:1px dashed var(--line)}
@@ -54,7 +57,7 @@ h1 .accent{color:var(--emerald)}
 .demo code{font-family:var(--mono);color:var(--muted);font-size:1rem}
 .demo .out{font-size:1.25rem;font-weight:700}
 .demo .arrow{color:var(--emerald);font-family:var(--mono)}
-section{padding:3.2rem 0}
+section{padding:var(--space-5) 0}
 h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.02em;margin:0 0 .6rem}
 .sub{color:var(--muted);max-width:46rem;margin:0 0 2rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
@@ -62,7 +65,8 @@ h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.02em;margin:0 0 .6rem}
 .card h3{margin:.2rem 0 .5rem;font-size:1.12rem}
 .card p{color:var(--muted);margin:0;font-size:.98rem}
 .card .icon{font-family:var(--mono);color:var(--emerald);font-size:1.3rem}
-.lang .native{font-size:1.55rem;font-weight:700;line-height:1.35;margin:.3rem 0}
+.lang .native{font-size:1.55rem;font-weight:700;line-height:1.55;margin:.3rem 0;
+  font-family:"Noto Sans Bengali","Noto Sans Devanagari","Noto Nastaliq Urdu","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Malayalam","Noto Sans Kannada","Noto Sans Oriya","Noto Sans Gurmukhi","Noto Sans Gujarati",var(--font)}
 .lang .typed{font-family:var(--mono);color:var(--muted);font-size:.92rem}
 .lang .meta{color:var(--muted);font-size:.85rem;margin-top:.6rem}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;
@@ -79,7 +83,7 @@ summary{cursor:pointer;font-weight:700;font-size:1.05rem}
 details p{color:var(--muted)}
 .callout{border:1px solid var(--emerald-dim);border-radius:var(--radius);
   padding:1.3rem;background:rgba(52,211,153,.07)}
-.prose{max-width:46rem}
+.prose{max-width:var(--measure)}
 .prose h2{margin-top:2.4rem;font-size:1.5rem}
 .prose p,.prose li{color:#cdd9ea}
 footer.site{border-top:1px solid var(--line);padding:2.4rem 0;color:var(--muted);font-size:.94rem}
@@ -93,3 +97,9 @@ footer li{margin:.3rem 0}
   .nav{gap:.7rem}.nav nav{gap:.85rem}
   .demo .row{flex-direction:column;gap:.1rem}
 }
+
+/* Design-law finishing touches */
+::selection{background:var(--emerald);color:#022c22}
+.meta,.hero-note,td,th{font-variant-numeric:tabular-nums}
+[dir="rtl"]{text-align:right}
+@media print{header.site,footer.site,.cta{display:none}body{background:#fff;color:#111}}
