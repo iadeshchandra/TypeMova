@@ -56,7 +56,7 @@ class KeySettingsActivity : Activity() {
                 inputType = InputType.TYPE_CLASS_TEXT or
                     InputType.TYPE_TEXT_VARIATION_PASSWORD
                 if (Build.VERSION.SDK_INT >= 26) {
-                    autofillHints = arrayOf(View.AUTOFILL_HINT_PASSWORD)
+                    setAutofillHints(View.AUTOFILL_HINT_PASSWORD)
                 }
                 minHeight = dp(48)
                 setText(prefs.getString("key_$provider", ""))
