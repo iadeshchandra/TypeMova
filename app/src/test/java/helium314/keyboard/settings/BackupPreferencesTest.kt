@@ -203,7 +203,7 @@ class BackupPreferencesTest {
         )
         restoreMainPreferences(context, lines(backup), lines(backup), allCategories)
         for (key in backup.keys - "theme_style") {
-            assertFalse("plaintext key pref restored: $key", prefs.contains(key))
+            assertFalse(prefs.contains(key), "plaintext key pref restored: $key")
             assertTrue(PlaintextKeyMigration.isPlaintextKeyPref(key))
         }
         assertEquals("restored", prefs.getString("theme_style", null))
