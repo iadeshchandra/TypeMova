@@ -20,8 +20,7 @@ object Log {
     }
 
     fun e(tag: String?, message: String, e: Throwable?) {
-        val scrubbed = LogScrubber.scrub(message + "
-" + (e?.stackTraceToString() ?: ""))
+        val scrubbed = LogScrubber.scrub(message + "\n" + (e?.stackTraceToString() ?: ""))
         log(LogLine('E', tag, scrubbed))
         android.util.Log.e(tag, scrubbed)
     }
@@ -33,8 +32,7 @@ object Log {
     }
 
     fun w(tag: String?, message: String, e: Throwable?) {
-        val scrubbed = LogScrubber.scrub(message + "
-" + (e?.stackTraceToString() ?: ""))
+        val scrubbed = LogScrubber.scrub(message + "\n" + (e?.stackTraceToString() ?: ""))
         log(LogLine('W', tag, scrubbed))
         android.util.Log.w(tag, scrubbed)
     }
@@ -46,8 +44,7 @@ object Log {
     }
 
     fun i(tag: String?, message: String, e: Throwable?) {
-        val scrubbed = LogScrubber.scrub(message + "
-" + (e?.stackTraceToString() ?: ""))
+        val scrubbed = LogScrubber.scrub(message + "\n" + (e?.stackTraceToString() ?: ""))
         log(LogLine('I', tag, scrubbed))
         android.util.Log.i(tag, scrubbed)
     }
@@ -59,8 +56,7 @@ object Log {
     }
 
     fun d(tag: String?, message: String, e: Throwable?) {
-        val scrubbed = LogScrubber.scrub(message + "
-" + (e?.stackTraceToString() ?: ""))
+        val scrubbed = LogScrubber.scrub(message + "\n" + (e?.stackTraceToString() ?: ""))
         log(LogLine('D', tag, scrubbed))
         android.util.Log.d(tag, scrubbed)
     }
