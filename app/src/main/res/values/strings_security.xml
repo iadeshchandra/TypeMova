@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Security queue 4 (H4 language-pack trust, H6 screen-open network gating).
+     Kept in its own file so the change stays reviewable; Android merges it
+     with strings.xml. The language-pack trust warning itself is NOT here:
+     it is hard-coded in LanguagePackPreference.kt so an installed pack
+     cannot reword it. -->
+<resources>
+    <string name="update_check_manual_hint">Nothing is checked online until you tap Check for updates, unless auto-check is on in Updates settings.</string>
+    <string name="sound_pack_load_online">Load online sound packs</string>
+    <string name="language_pack_too_large">This translation file is too large to be a real translation pack, so it was not installed.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_check_manual_hint">जब तक आप \"अपडेट जाँचें\" पर टैप नहीं करते, ऑनलाइन कुछ भी नहीं जाँचा जाता, जब तक कि अपडेट सेटिंग्स में ऑटो-चेक चालू न हो।</string>
+    <string name="sound_pack_load_online">ऑनलाइन साउंड पैक लोड करें</string>
+    <string name="language_pack_too_large">यह अनुवाद फ़ाइल असली अनुवाद पैक होने के लिए बहुत बड़ी है, इसलिए इसे इंस्टॉल नहीं किया गया।</string>
+</resources>

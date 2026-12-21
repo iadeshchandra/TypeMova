@@ -12,16 +12,28 @@ unless marked inferred/unknown.
   FIX STAGED: persistToPrefs=false + showValue=false for key fields.
   Residual: existing installs may already hold plaintext copies — needs a
   one-time migration wipe of gemini/groq/huggingface pref keys (proposal).
+  QUEUE 2 STAGED: PlaintextKeyMigration (versioned flag, both pref stores,
+  encrypted store untouched, idempotent, tests) + backup restore/export
+  never carries plaintext key copies, so old backups cannot re-import them.
 - H2 GIF keys mirrored plaintext in keyboard prefs, exported in default
   backup as GENERAL_SETTINGS (GifSettingsScreen.kt:310-320,415-418;
   BackupRestorePreference.kt:702-704). FIX STAGED (partial): secret-shaped
   keys categorised API_KEYS (opt-in+warning). Residual: stop mirroring keys
   into keyboard prefs at all (proposal — UI reads via plugin instead).
+  QUEUE 2 STAGED: mirror read/writes removed from GifSettingsScreen (field
+  filled via plugin getCredential only), existing gif_cred_* mirrors wiped
+  by the same migration; backup categorisation unchanged.
 - H3 Default one-file backup = unencrypted ZIP with clipboard DB/images,
   history, personal dictionary, snippets, no sensitivity warning
   (BackupRestorePreference.kt:77-88,239-295). FIX STAGED (partial):
   privacy policy now states it plainly. Proposal: warning dialog +
   optional passphrase encryption; consider default-off clipboard/history.
+  QUEUE 3 STAGED 2026-12-21: passphrase encryption is now the default
+  (AES-256-GCM, PBKDF2-HMAC-SHA256 600k, .tmbackup; see
+  docs/security/BACKUP-ENCRYPTION.md), unencrypted save requires an
+  explicit warning dialog (EN/BN/HI), restore auto-detects encrypted
+  vs plain ZIP. Default-off clipboard/history NOT done (product call).
+  Device restore unverified until owner phone test.
 - H4 Language packs overlay all UI strings, no signature check
   (LanguagePacks.kt:193-211) — consent UI can be reworded by a shared pack
   file. Proposal: PluginTrust-style cert pinning or explicit trust warning
@@ -103,9 +115,20 @@ skip-sensitive default on; OTP masked + expiry even pinned.
 ## Fix queue order
 1. Staged set (this folder) — push + CI.
 2. Migration wipe of plaintext key prefs on existing installs; stop GIF
-   key mirroring.
-3. Backup warning + optional encryption.
 4. Language-pack trust; screen-open network gating.
+||||||| base/docs/security/SECURITY-AUDIT-2026-12-21.md
+4. Language-pack trust; screen-open network gating.
+=======
+4. Language-pack trust; screen-open network gating. STAGED 2026-12-21
+   (queue 4, base bd56e39): pack size/entry/string caps, staged
+   inspect + hard-coded EN/BN/HI trust warning naming consent/API-key/
+   delete rewording with protected-override count, signer pinning
+   check against PluginTrust certs (warn-not-reject while official
+   packs are unsigned — see LANGUAGE-PACK-TRUST.md); plugin (CJK/
+   handwriting/OCR/offline-AI/translation/voice), dictionary and
+   sound-pack fetches behind auto-check opt-in or explicit
+   "Check for updates" tap, AI model-list fetches behind the opt-in,
+   cached versions shown without fetching.
 5. Clipboard capture wiring (M7/M8/M9) + FLAG_SECURE/masking.
 6. Download hardening (M11/M12), insecure-endpoint scoping (M2),
    automation receiver opt-in (M3), encrypted-prefs fail-closed (M4/M5).

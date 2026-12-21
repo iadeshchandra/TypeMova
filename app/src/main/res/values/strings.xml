@@ -747,6 +747,24 @@
     <string name="backup_api_keys_warning_title">Security Warning</string>
     <string name="backup_api_keys_warning_message">API keys are sensitive credentials. Including them will store them as unencrypted plain text in the backup file. Anyone with access to this file will have access to your API keys.</string>
     <string name="backup_api_keys_warning_confirm">Include API Keys</string>
+    <string name="backup_encrypt_option">Protect backup with a passphrase (recommended)</string>
+    <string name="backup_encrypt_note">The backup file will be encrypted. Only someone with your passphrase can open it. If you forget the passphrase, nobody can recover the backup — not even us.</string>
+    <string name="backup_unencrypted_note">Without a passphrase, the backup file is NOT encrypted: anyone who gets the file can read everything in it.</string>
+    <string name="backup_warning_title">This backup will not be encrypted</string>
+    <string name="backup_warning_message">Anyone who gets this file can open it and read what is inside: your clipboard history, typing history, personal dictionary, snippets and settings, for the items you selected.</string>
+    <string name="backup_warning_keys_message">You also selected API keys. They will be readable in this file too — anyone with the file can use your keys.</string>
+    <string name="backup_warning_save_anyway">Save without passphrase</string>
+    <string name="backup_passphrase_title">Set a backup passphrase</string>
+    <string name="backup_passphrase_message">You will need this passphrase to restore this backup. If you forget it, the backup cannot be opened by anyone — there is no reset and we cannot recover it. Use at least 8 characters; a short sentence you remember works well.</string>
+    <string name="backup_passphrase_label">Passphrase</string>
+    <string name="backup_passphrase_confirm_label">Type the passphrase again</string>
+    <string name="backup_passphrase_too_short">Use at least 8 characters.</string>
+    <string name="backup_passphrase_mismatch">The two passphrases do not match.</string>
+    <string name="backup_passphrase_create">Encrypt and save</string>
+    <string name="backup_restore_passphrase_title">Enter backup passphrase</string>
+    <string name="backup_restore_passphrase_message">This backup is encrypted. Enter the passphrase you set when you created it.</string>
+    <string name="backup_restore_passphrase_button">Restore</string>
+    <string name="backup_wrong_passphrase">That passphrase did not open the backup. Either the passphrase is wrong, or the file was changed or damaged. Nothing was restored.</string>
 
     <string name="config_gemini_models_endpoint" translatable="false">https://generativelanguage.googleapis.com/v1beta/models?key=%1$s</string>
     <string name="config_groq_models_endpoint" translatable="false">https://api.groq.com/openai/v1/models</string>
@@ -2471,6 +2489,7 @@ New dictionary:
     <string name="gif_connecting">Connecting…</string>
     <string name="gif_api_key_saved">API key saved</string>
     <string name="gif_api_key_cleared">API key cleared</string>
+    <string name="gif_api_key_plugin_only_hint">Stored only in the GIF plugin app — the keyboard keeps no copy.</string>
     <string name="gif_search_clear">Clear search</string>
     <string name="gif_retry">Retry</string>
     <string name="gif_open_settings">Open Settings</string>

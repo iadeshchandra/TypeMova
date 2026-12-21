@@ -21,13 +21,27 @@ app's private storage:
 - Your settings, themes and layouts.
 - API keys you paste for optional AI/GIF features. Cloud-AI keys are
   stored in encrypted storage in the Standard flavour; GIF keys are
-  stored in the GIF plugin app's private storage. Keys are sent only to
+  stored only in the GIF plugin app's private storage — the keyboard
+  itself keeps no copy of a GIF key. (Older versions could leave a plain
+  copy of a key in the keyboard's settings; updating removes any such
+  copy automatically, once, without touching the real key, and restoring
+  an old backup cannot bring a plain copy back.) Keys are sent only to
   the provider they belong to, as part of your own request. If you
-  export a backup and explicitly include API keys, they are written
-  into that backup file in readable form — treat such a backup like
-  the keys themselves. The one-file backup is not encrypted and can
-  contain your clipboard history, snippets, personal dictionary and
-  learned words for the categories you select.
+  export a backup and explicitly include API keys, your cloud-AI keys
+  are written into that backup file — treat such a backup like the keys
+  themselves, and delete old backups you no longer need (a backup made
+  by an older version may also contain a GIF key; GIF keys are not
+  included in new backups, so after restoring on a new phone you paste
+  the GIF key into the plugin again). The one-file backup can contain
+  your clipboard history, snippets, personal dictionary and learned
+  words for the categories you select. By default the backup is
+  protected with a passphrase you set (AES-256-GCM encryption; the
+  passphrase is never stored by the app, and if you forget it nobody —
+  including us — can open the backup). You can turn passphrase
+  protection off, but then the backup file is not encrypted and anyone
+  who gets the file can read everything in it, including API keys if
+  you included them. The app warns you before saving an unencrypted
+  backup.
 
 We cannot see any of this. There is no account to log into and no sync
 to our servers — we do not run servers for TypeMova.
@@ -41,12 +55,14 @@ to our servers — we do not run servers for TypeMova.
 - **Standard flavour** (`app.typemova.keyboard`) has internet permission
   for optional features **you** switch on: checking for updates,
   downloading dictionaries, plugins, language/sound/emoji packs and
-  models, and cloud AI using **your own** API key. Opening some
-  settings screens in the Standard flavour also checks for available
-  plugin/dictionary/model versions online (this sends your IP address
-  and app version to GitHub/Codeberg, never your typed text). Automatic
-  update checking itself is opt-in. If you want a guarantee instead of
-  a promise, use the Offline flavour.
+  models, and cloud AI using **your own** API key. Opening a settings
+  screen does not check anything online by itself: plugin, dictionary,
+  sound-pack and model version checks wait until you tap
+  "Check for updates" on that screen, or until you turn on automatic
+  update checking (opt-in, off by default) in Updates settings. When a
+  check does run, it sends your IP address and app version to
+  GitHub/Codeberg, never your typed text. If you want a guarantee
+  instead of a promise, use the Offline flavour.
 
 ## When text can leave your device (only by your explicit action)
 
@@ -76,6 +92,14 @@ device only in these cases, each started by you tapping an action:
 **Hard blocks, in every flavour:** password fields, one-time codes
 (OTPs), and incognito/private typing are never sent to any AI or GIF
 service, and are not learned from.
+
+**Translation packs.** A downloaded or imported translation pack can
+reword almost every text in the app, including consent messages and
+delete warnings — that is how translations work, and also why the app
+shows a trust warning naming that risk before any pack installs, and
+refuses oversized pack files. Only install packs from sources you
+trust. A pack never gets your typed text; it only changes words the
+app shows you.
 
 ## Clipboard and OTP handling
 

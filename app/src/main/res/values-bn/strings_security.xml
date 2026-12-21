@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_check_manual_hint">আপনি \"আপডেট আছে কি না দেখুন\"-এ ট্যাপ না করা পর্যন্ত অনলাইনে কিছুই দেখা হয় না, যদি না আপডেট সেটিংসে অটো-চেক চালু থাকে।</string>
+    <string name="sound_pack_load_online">অনলাইন সাউন্ড প্যাক লোড করুন</string>
+    <string name="language_pack_too_large">এই অনুবাদ ফাইলটি আসল অনুবাদ প্যাক হওয়ার পক্ষে অতিরিক্ত বড়, তাই এটি ইনস্টল করা হয়নি।</string>
+</resources>
