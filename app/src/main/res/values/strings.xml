@@ -734,6 +734,11 @@
     <string name="insecure_connection_blocked">Insecure HTTP connection blocked. Enable \'Allow Insecure Connections\' in AI settings.</string>
     <string name="ai_allow_insecure_connections_title">Allow insecure connections</string>
     <string name="ai_allow_insecure_connections_summary">Allow HTTP connections and ignore SSL certificate errors. Warning: exposes input to local network eavesdropping.</string>
+    <string name="ai_allow_insecure_connections_summary_v2">Allow HTTP and ignore certificate errors ONLY for your current custom endpoint host (%1$s). Built-in providers are always checked. Changing the endpoint turns this off for the new host.</string>
+    <string name="ai_allow_insecure_connections_builtin_summary">Your endpoint is a built-in provider, so its certificate is always checked. This only applies to a custom endpoint host.</string>
+    <string name="automation_broadcasts_title">Allow automation broadcasts</string>
+    <string name="automation_broadcasts_summary">Let other apps (for example Tasker) switch keyboard language or layout by broadcast. Off by default. The clipboard panel can never be opened this way.</string>
+    <string name="secure_storage_unavailable">Secure storage is unavailable, so saved API keys cannot be read and new keys will not be saved. Nothing was stored without encryption. Restart the app or device and try again.</string>
     <string name="backup_category_layouts">Layouts</string>
     <string name="backup_category_theme">Theme &amp; Custom Backgrounds</string>
     <string name="backup_category_dictionaries">Dictionaries</string>
@@ -766,7 +771,7 @@
     <string name="backup_restore_passphrase_button">Restore</string>
     <string name="backup_wrong_passphrase">That passphrase did not open the backup. Either the passphrase is wrong, or the file was changed or damaged. Nothing was restored.</string>
 
-    <string name="config_gemini_models_endpoint" translatable="false">https://generativelanguage.googleapis.com/v1beta/models?key=%1$s</string>
+    <string name="config_gemini_models_endpoint" translatable="false">https://generativelanguage.googleapis.com/v1beta/models</string>
     <string name="config_groq_models_endpoint" translatable="false">https://api.groq.com/openai/v1/models</string>
     <string name="config_default_hf_endpoint" translatable="false">https://api.openai.com/v1/chat/completions</string>
     <string name="config_groq_chat_endpoint" translatable="false">https://api.groq.com/openai/v1/chat/completions</string>
@@ -2514,7 +2519,9 @@ New dictionary:
     <string name="offline_system_instruction_title" tools:ignore="MissingTranslation">System Instruction</string>
     <string name="offline_translate_system_instruction_title" tools:ignore="MissingTranslation">Translate System Instruction</string>
     <string name="clipboard_skip_sensitive">Don\'t keep passwords and codes</string>
-    <string name="clipboard_skip_sensitive_summary">Entries marked as confidential (e.g. from password managers) and one-time codes with 4 to 8 digits are not added to the history. Pasting still works</string>
+    <string name="clipboard_skip_sensitive_summary">Entries marked as confidential (e.g. from password managers, including images), and one-time codes with 4 to 8 digits — even inside a sentence like \"Your code is 123456\" — are not added to the history. Pasting still works</string>
+    <string name="secret_show">Show</string>
+    <string name="secret_hide">Hide</string>
     <!-- CJK Candidate Strip -->
     <string name="cjk_candidate_prev_page" tools:ignore="MissingTranslation">Previous candidates</string>
     <string name="cjk_candidate_next_page" tools:ignore="MissingTranslation">Next candidates</string>
