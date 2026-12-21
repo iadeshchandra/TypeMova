@@ -154,7 +154,7 @@ object HandwritingLoader {
                 )
                 if (tempFile.length() > 0) return true
             } catch (e: Exception) {
-                Log.w(TAG, "Download attempt failed", e)
+                Log.w("HandwritingLoader", "Download attempt failed", e)
             }
         }
         return false
