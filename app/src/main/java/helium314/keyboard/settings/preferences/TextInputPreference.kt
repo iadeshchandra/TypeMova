@@ -23,6 +23,8 @@ fun TextInputPreference(
     checkTextValid: (String) -> Boolean = { true },
     singleLine: Boolean = true,
     showValue: Boolean = true,
+    // Secrets (API keys) must not be copied into plain prefs (audit H1).
+    persistToPrefs: Boolean = true,
     neutralButtonText: String? = null,
     onNeutral: () -> Unit = { },
     onConfirmed: (String) -> Unit = { }
@@ -39,11 +41,11 @@ fun TextInputPreference(
         TextInputDialog(
             onDismissRequest = { showDialog = false },
             onConfirmed = {
-                prefs.edit { putString(setting.key, it) }
+                if (persistToPrefs) prefs.edit { putString(setting.key, it) }
                 onConfirmed(it)
                 KeyboardSwitcher.getInstance().setThemeNeedsReload()
             },
-            initialText = prefs.getString(setting.key, default) ?: "",
+            initialText = if (persistToPrefs) prefs.getString(setting.key, default) ?: "" else default,
             title = { Text(setting.title) },
             checkTextValid = checkTextValid,
             singleLine = singleLine,

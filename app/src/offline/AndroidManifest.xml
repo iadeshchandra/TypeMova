@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Offline flavour guarantee (security audit 2026-12-21, M1): explicitly
+     strip INTERNET / network-state even if a library manifest merges them
+     in, so the "Android itself prevents it going online" claim cannot be
+     silently voided by a dependency update. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+</manifest>

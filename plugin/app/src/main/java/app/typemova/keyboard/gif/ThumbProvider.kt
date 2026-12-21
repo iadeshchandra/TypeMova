@@ -32,7 +32,10 @@ class ThumbProvider : ContentProvider() {
         // Exported provider: only the same-signer keyboard may ask it to
         // fetch arbitrary URLs (SSRF / key-adjacent abuse otherwise).
         val calling = callingPackage
-        if (calling != null && calling != ctx.packageName) {
+        // Fail closed: a null calling package is not proof of same-app
+        // origin (security audit 2026-12-21).
+        if (calling == null) return null
+        if (calling != ctx.packageName) {
             val allowed = try {
                 ctx.packageManager.checkSignatures(calling, ctx.packageName) ==
                     PackageManager.SIGNATURE_MATCH

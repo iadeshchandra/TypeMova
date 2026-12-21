@@ -108,3 +108,11 @@ __pycache__/
 # local auto-correction benchmark for Waydroid and devices (debug receiver and host scripts)
 tools/autocorrect_bench/
 app/src/debug/java/helium314/keyboard/latin/bench/
+
+# Security audit 2026-12-21: credential files never enter the repo
+google-services.json
+*.pem
+*.p12
+*.key
+.env.*
+!.env.example

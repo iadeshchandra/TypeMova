@@ -123,7 +123,7 @@ fun UpdatesScreen(
         ) {
             SwitchPreference(
                 setting = it,
-                default = true,
+                default = false, // matches AppUpdatesManager opt-in default (audit L6)
                 onCheckedChange = { isAutoCheckEnabled = it }
             )
         }

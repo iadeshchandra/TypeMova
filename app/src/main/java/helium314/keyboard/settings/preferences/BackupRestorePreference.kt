@@ -663,6 +663,20 @@ enum class BackupCategory {
 }
 
 internal fun getCategoryForPrefKey(key: String): BackupCategory {
+    // Secret-shaped keys must never fall through to the default-selected
+    // GENERAL_SETTINGS category (security audit 2026-12-21, H2): GIF
+    // credential mirrors and any api-key/token/secret pref belong to the
+    // opt-in, warned API_KEYS category.
+    val lower = key.lowercase()
+    if (lower.startsWith("gif_cred_") || lower.contains("api_key") ||
+        lower.contains("_token") || lower.contains("secret") ||
+        lower.contains("password")
+    ) return BackupCategory.API_KEYS
+    // Dismissed-clip residue is clipboard content, not a general setting.
+    if (key == "last_dismissed_clipboard_text" ||
+        key == "last_dismissed_screenshot_uri" ||
+        key == "deleted_screenshot_uris"
+    ) return BackupCategory.CLIPBOARD
     if (key.startsWith("layout_")) return BackupCategory.LAYOUTS
     
     val themeKeys = setOf(

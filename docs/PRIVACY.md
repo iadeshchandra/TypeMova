@@ -1,6 +1,6 @@
 # TypeMova Privacy Policy
 
-*Plain words, no fine print tricks. Last updated: 19 December 2026.
+*Plain words, no fine print tricks. Last updated: 21 December 2026.
 Applies to TypeMova version 0.1.0 (early release).*
 
 TypeMova is a free, open-source keyboard. The short version: **we do not
@@ -19,9 +19,15 @@ app's private storage:
   keyboard learns from your typing, where learning is enabled).
 - Clipboard history, folders and Snippets you save.
 - Your settings, themes and layouts.
-- API keys you paste for optional AI/GIF features. Keys are stored on
-  the device (in encrypted storage in the Standard flavour) and are sent
-  only to the provider they belong to, as part of your own request.
+- API keys you paste for optional AI/GIF features. Cloud-AI keys are
+  stored in encrypted storage in the Standard flavour; GIF keys are
+  stored in the GIF plugin app's private storage. Keys are sent only to
+  the provider they belong to, as part of your own request. If you
+  export a backup and explicitly include API keys, they are written
+  into that backup file in readable form — treat such a backup like
+  the keys themselves. The one-file backup is not encrypted and can
+  contain your clipboard history, snippets, personal dictionary and
+  learned words for the categories you select.
 
 We cannot see any of this. There is no account to log into and no sync
 to our servers — we do not run servers for TypeMova.
@@ -34,9 +40,13 @@ to our servers — we do not run servers for TypeMova.
   rule-based fixes, on-device AI models — works without a network.
 - **Standard flavour** (`app.typemova.keyboard`) has internet permission
   for optional features **you** switch on: checking for updates,
-  downloading dictionaries, and cloud AI using **your own** API key. If
-  you never enable those, the permission goes unused. If you want a
-  guarantee instead of a promise, use the Offline flavour.
+  downloading dictionaries, plugins, language/sound/emoji packs and
+  models, and cloud AI using **your own** API key. Opening some
+  settings screens in the Standard flavour also checks for available
+  plugin/dictionary/model versions online (this sends your IP address
+  and app version to GitHub/Codeberg, never your typed text). Automatic
+  update checking itself is opt-in. If you want a guarantee instead of
+  a promise, use the Offline flavour.
 
 ## When text can leave your device (only by your explicit action)
 
@@ -50,7 +60,12 @@ device only in these cases, each started by you tapping an action:
    privacy policy and your account with them. TypeMova always shows a
    preview before applying any change. If you use an on-device model
    (GGUF) or the rule-based fixes instead, nothing is sent anywhere.
-2. **GIF search (separate plugin app, your own key).** GIFs live in a
+2. **Cloud voice transcription (Standard flavour, your own key).** If
+   you use cloud voice typing, the audio you record is sent to the
+   provider whose key you provided (Gemini, Groq, or an
+   OpenAI-compatible endpoint) to be turned into text, under that
+   provider's policy. On-device voice models send nothing.
+3. **GIF search (separate plugin app, your own key).** GIFs live in a
    separate app, *TypeMova GIF Plugin* (`app.typemova.keyboard.gif`),
    which holds its own internet permission so the core keyboard does
    not need one for GIFs. When you search, your search words go to KLIPY
