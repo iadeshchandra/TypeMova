@@ -2709,17 +2709,26 @@ class LatinIME : InputMethodService(),
             val action = intent.action ?: return
             if (action != ACTION_SWITCH_SUBTYPE && action != ACTION_SWITCH_LAYOUT && action != ACTION_SWITCH_MODE) return
 
+            // Queue 6 (M3): exported receiver is opt-in, default off,
+            // checked on every broadcast so the toggle is live. Any app
+            // could otherwise switch language/layout uninvited.
+            val automationOptedIn = this@LatinIME.prefs().getBoolean(
+                Settings.PREF_AUTOMATION_BROADCASTS, Defaults.PREF_AUTOMATION_BROADCASTS)
+            if (!helium314.keyboard.latin.utils.AutomationPolicy.receiverEnabled(automationOptedIn)) return
+
             val editorInfo = currentInputEditorInfo
             if (isDeviceLocked(this@LatinIME) || InputTypeUtils.isAnyPasswordInputType(editorInfo?.inputType ?: 0)) return
 
             val mode = intent.getStringExtra(EXTRA_KEYBOARD_MODE) ?: intent.getStringExtra("keyboard_mode")
-            if (mode != null) {
+            // Clipboard panel is never opened by broadcast (M3): it can
+            // surface copied secrets on another app's say-so.
+            if (mode != null &&
+                helium314.keyboard.latin.utils.AutomationPolicy.modeAllowed(automationOptedIn, mode)) {
                 when (mode.lowercase()) {
                     "alpha", "text", "letters" -> onCodeInput(KeyCode.ALPHA, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false)
                     "symbols", "symbol", "sym" -> onCodeInput(KeyCode.SYMBOL, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false)
                     "numpad", "num", "numbers", "number" -> onCodeInput(KeyCode.NUMPAD, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false)
                     "emoji" -> onCodeInput(KeyCode.EMOJI, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false)
-                    "clipboard", "clip" -> onCodeInput(KeyCode.CLIPBOARD, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false)
                     "text_edit", "edit" -> onCodeInput(KeyCode.TOGGLE_TEXT_EDIT_MODE, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false)
                     "one_handed", "onehanded" -> keyboardSwitcher.switchOneHandedMode()
                 }
