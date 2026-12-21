@@ -641,6 +641,11 @@
     <string name="insecure_connection_blocked">অনিরাপদ HTTP সংযোগ ব্লক করা হয়েছে। AI সেটিংসে \'অনিরাপদ সংযোগের অনুমতি দিন\' সক্রিয় করুন।</string>
     <string name="ai_allow_insecure_connections_title">অনিরাপদ সংযোগের অনুমতি দিন</string>
     <string name="ai_allow_insecure_connections_summary">HTTP সংযোগের অনুমতি দিন এবং SSL সার্টিফিকেট ত্রুটি উপেক্ষা করুন। সতর্কতা: স্থানীয় নেটওয়ার্কে ইনপুট আড়ি পাতার ঝুঁকি বাড়ায়।</string>
+    <string name="ai_allow_insecure_connections_summary_v2">শুধুমাত্র আপনার বর্তমান কাস্টম এন্ডপয়েন্ট হোস্টের (%1$s) জন্য HTTP অনুমতি দিন এবং সার্টিফিকেট ত্রুটি উপেক্ষা করুন। বিল্ট-ইন প্রদানকারীদের সবসময় যাচাই করা হয়। এন্ডপয়েন্ট বদলালে নতুন হোস্টের জন্য এটি বন্ধ হয়ে যাবে।</string>
+    <string name="ai_allow_insecure_connections_builtin_summary">আপনার এন্ডপয়েন্ট একটি বিল্ট-ইন প্রদানকারী, তাই এর সার্টিফিকেট সবসময় যাচাই করা হয়। এটি শুধু কাস্টম এন্ডপয়েন্ট হোস্টের জন্য প্রযোজ্য।</string>
+    <string name="automation_broadcasts_title">অটোমেশন ব্রডকাস্টের অনুমতি দিন</string>
+    <string name="automation_broadcasts_summary">অন্য অ্যাপকে (যেমন Tasker) ব্রডকাস্ট দিয়ে কীবোর্ডের ভাষা বা লেআউট বদলাতে দিন। ডিফল্টভাবে বন্ধ। এইভাবে ক্লিপবোর্ড প্যানেল কখনোই খোলা যাবে না।</string>
+    <string name="secure_storage_unavailable">নিরাপদ স্টোরেজ পাওয়া যাচ্ছে না, তাই সংরক্ষিত API কী পড়া যাচ্ছে না এবং নতুন কী সংরক্ষণ করা হবে না। এনক্রিপশন ছাড়া কিছুই সংরক্ষণ করা হয়নি। অ্যাপ বা ডিভাইস রিস্টার্ট করে আবার চেষ্টা করুন।</string>
     <string name="backup_category_layouts">লেআউট</string>
     <string name="backup_category_theme">থিম ও কাস্টম পটভূমি</string>
     <string name="backup_category_dictionaries">অভিধান</string>
@@ -1533,7 +1538,9 @@
     <string name="offline_system_instruction_title">সিস্টেমের নির্দেশনা</string>
     <string name="offline_translate_system_instruction_title">অনুবাদ সিস্টেমের নির্দেশনা</string>
     <string name="clipboard_skip_sensitive">পাসওয়ার্ড ও কোড সংরক্ষণ করবেন না</string>
-    <string name="clipboard_skip_sensitive_summary">গোপনীয় হিসেবে চিহ্নিত এন্ট্রি (যেমন পাসওয়ার্ড ম্যানেজার থেকে) এবং ৪ থেকে ৮ সংখ্যার ওয়ান-টাইম কোড হিস্ট্রিতে যোগ হয় না। পেস্ট করা আগের মতোই কাজ করবে</string>
+    <string name="clipboard_skip_sensitive_summary">গোপনীয় হিসেবে চিহ্নিত এন্ট্রি (যেমন পাসওয়ার্ড ম্যানেজার থেকে, ছবিসহ) এবং ৪ থেকে ৮ সংখ্যার ওয়ান-টাইম কোড — \"আপনার কোড 123456\" ধরনের বাক্যের ভেতরে থাকলেও — হিস্ট্রিতে যোগ হয় না। পেস্ট করা আগের মতোই কাজ করবে</string>
+    <string name="secret_show">দেখান</string>
+    <string name="secret_hide">লুকান</string>
     <string name="cjk_candidate_prev_page">পূর্ববর্তী সম্ভাব্য শব্দ</string>
     <string name="cjk_candidate_next_page">পরবর্তী সম্ভাব্য শব্দ</string>
     <string name="font_style">ফন্ট শৈলী</string>
