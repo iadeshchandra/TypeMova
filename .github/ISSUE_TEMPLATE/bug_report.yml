@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug, crash, or unexpected behavior to help improve LeanType
+description: Report a bug, crash, or unexpected behavior to help improve TypeMova
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -11,7 +11,7 @@ body:
 
         **Troubleshooting steps to try first:**
         1. **Check version**: Ensure you are using the latest release or beta.
-        2. **Restart / Clear Cache**: Go to device Settings > Apps > LeanType > Force Stop, and test again.
+        2. **Restart / Clear Cache**: Go to device Settings > Apps > TypeMova > Force Stop, and test again.
         3. **Test with default theme**: Custom themes or outdated user styling can cause visual glitches.
         4. **Check permissions**: Features like voice typing require microphone permission; screenshot suggestions require media / storage permissions.
         5. **Check plugin version**: If the issue is related to an external plugin (e.g. Voice Plugin, OCR, CJK, Handwriting, Offline AI), ensure you are on the latest version of that plugin.
@@ -68,7 +68,7 @@ body:
       label: Logs / Crash Report
       description: |
         **How to retrieve logs:**
-        - **In-App**: Open LeanType Settings > About > "Save log", or copy crash details if a crash prompt appeared.
+        - **In-App**: Open TypeMova Settings > About > "Save log", or copy crash details if a crash prompt appeared.
         - **ADB Logcat**: Run `adb logcat -d -s LatinIME:* InputLogic:* Keyboard:* > logcat.txt` and attach or paste the relevant snippet.
       placeholder: Paste crash log or logcat output here...
     validations:
@@ -78,7 +78,7 @@ body:
     id: flavor
     attributes:
       label: Build Flavor
-      description: Which build flavor of LeanType are you using?
+      description: Which build flavor of TypeMova are you using?
       options:
         - Standard (with local AI, voice, and OCR support)
         - Offline (zero network permissions, privacy focused)
@@ -91,7 +91,7 @@ body:
     id: version
     attributes:
       label: App Version
-      description: Version number from LeanType Settings > About (e.g. v4.3.2-beta2).
+      description: Version number from TypeMova Settings > About (e.g. v4.3.2-beta2).
       placeholder: v4.3.2-beta2
     validations:
       required: true

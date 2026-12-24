@@ -155,7 +155,7 @@ fun DictionaryDialog(
                 )
                 val hasLeanType = LeanTypeDictionarySection(locale, refreshTrigger) { refreshTrigger++ }
                 if (hasLeanType && (knownDicts.isNotEmpty() || !dictString.isNullOrEmpty()))
-                    DictionarySourceName("HeliBoard")
+                    DictionarySourceName("Classic")
                 knownDicts.forEach { (desc, link) ->
                     DownloadableDictionaryRow(locale, desc, link, refreshTrigger) {
                         refreshTrigger++
@@ -182,8 +182,8 @@ private fun DictionaryDetails(
     var showDetails by remember { mutableStateOf(false) }
     val title = when (type) {
         DictionaryInfoUtils.DEFAULT_MAIN_DICT -> when (dict.name) {
-            MainDictChoice.LEANTYPE -> "LeanType"
-            DictionaryInfoUtils.MAIN_DICT_FILE_NAME -> "HeliBoard"
+            MainDictChoice.LEANTYPE -> "TypeMova"
+            DictionaryInfoUtils.MAIN_DICT_FILE_NAME -> "Classic"
             else -> stringResource(R.string.main_dictionary)
         }
         Dictionary.TYPE_EMOJI -> stringResource(R.string.subtype_emoji)

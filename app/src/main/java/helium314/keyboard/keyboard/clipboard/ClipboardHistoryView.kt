@@ -1719,7 +1719,7 @@ class ClipboardHistoryView @JvmOverloads constructor(
                         editText.toString()
                     }
                     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                    cm?.setPrimaryClip(ClipData.newPlainText("LeanType", textToCopy))
+                    cm?.setPrimaryClip(ClipData.newPlainText("TypeMova", textToCopy))
                 }
                 KeyCode.CLIPBOARD_CUT -> {
                     val textToCopy = if (hasSelection) {
@@ -1736,7 +1736,7 @@ class ClipboardHistoryView @JvmOverloads constructor(
                         all
                     }
                     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                    cm?.setPrimaryClip(ClipData.newPlainText("LeanType", textToCopy))
+                    cm?.setPrimaryClip(ClipData.newPlainText("TypeMova", textToCopy))
                 }
                 KeyCode.CLIPBOARD_PASTE -> {
                     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager

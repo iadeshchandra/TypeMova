@@ -104,7 +104,7 @@ fun ColorThemePickerDialog(
         it in KeyboardTheme.NEWER_THEMES || it == KeyboardTheme.THEME_LEANBITLAB_LIGHT || it == KeyboardTheme.THEME_LEANBITLAB_DARK
     }
     // headers are list entries too, so the scroll position below counts them
-    val colors = userColors.toList() + (HEADER + "LeanType") + leanType + (HEADER + "HeliBoard") + heliBoard
+    val colors = userColors.toList() + (HEADER + "TypeMova") + leanType + (HEADER + "Classic") + heliBoard
     val state = rememberLazyListState()
     LaunchedEffect(selectedColor) {
         val index = colors.indexOf(selectedColor)

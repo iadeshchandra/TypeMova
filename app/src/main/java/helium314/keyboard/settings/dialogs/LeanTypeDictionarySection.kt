@@ -36,7 +36,6 @@ import helium314.keyboard.latin.dictionary.LeanTypeDictionaries
 import helium314.keyboard.latin.dictionary.MainDictChoice
 import helium314.keyboard.latin.utils.DictionaryInfoUtils
 import helium314.keyboard.latin.utils.prefs
-import helium314.keyboard.settings.preferences.PluginUpdateHelper
 import java.io.File
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
@@ -57,27 +56,15 @@ fun LeanTypeDictionarySection(locale: Locale, refreshTrigger: Int, onRefresh: ()
     // the offline flavor can't read the manifest, it sends the browser to the release page
     val isOffline = BuildConfig.FLAVOR == "offline"
     var language by remember { mutableStateOf(if (isOffline) null else LeanTypeDictionaries.cached(ctx, locale)) }
-    // H6: opening this screen shows the cached list only. The manifest
-    // fetch waits for the Check for updates tap, unless the auto-check
-    // opt-in is on. `checked` remembers a fetch already happened, so a
-    // locale with no dictionary hides its row after checking, as before.
-    var loading by remember { mutableStateOf(false) }
-    var checked by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
-    fun checkForUpdates() {
-        if (isOffline || loading) return
-        loading = true
-        scope.launch {
-            language = withContext(Dispatchers.IO) { LeanTypeDictionaries.fetch(ctx.applicationContext, locale) }
-            loading = false
-            checked = true
-        }
-    }
+    // only without a saved list there is nothing to show yet
+    var loading by remember { mutableStateOf(!isOffline && !LeanTypeDictionaries.hasCache(ctx)) }
     LaunchedEffect(locale) {
-        if (!isOffline && PluginUpdateHelper.autoCheckEnabled(ctx)) checkForUpdates()
+        if (isOffline) return@LaunchedEffect
+        language = withContext(Dispatchers.IO) { LeanTypeDictionaries.fetch(ctx.applicationContext, locale) }
+        loading = false
     }
     val published = language
-    if (published == null && !isOffline && checked && !loading) return false
+    if (published == null && !isOffline && !loading) return false
 
     val dir = remember { DictionaryInfoUtils.getCacheDirectoryForLocale(locale, ctx)?.let { File(it) } } ?: return false
     val installed = remember(refreshTrigger) {
@@ -88,6 +75,7 @@ fun LeanTypeDictionarySection(locale: Locale, refreshTrigger: Int, onRefresh: ()
     val hasUpdate = published != null && installedVersion != null && published.version > installedVersion
     var choosing by remember { mutableStateOf(false) }
     var progress by remember { mutableStateOf<Float?>(null) }
+    val scope = rememberCoroutineScope()
 
     fun install(tier: String) {
         val chosen = published ?: return
@@ -107,7 +95,7 @@ fun LeanTypeDictionarySection(locale: Locale, refreshTrigger: Int, onRefresh: ()
         }
     }
 
-    DictionarySourceName("LeanType")
+    DictionarySourceName("TypeMova")
     Row(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
@@ -125,7 +113,6 @@ fun LeanTypeDictionarySection(locale: Locale, refreshTrigger: Int, onRefresh: ()
                     progress != null -> R.string.downloading
                     hasUpdate -> R.string.dictionary_update_available
                     installed != null -> R.string.installed
-                    published == null && !isOffline -> R.string.update_check_manual_hint
                     else -> R.string.dictionary_available_in_repo
                 }),
                 style = MaterialTheme.typography.bodySmall,
@@ -133,14 +120,7 @@ fun LeanTypeDictionarySection(locale: Locale, refreshTrigger: Int, onRefresh: ()
             )
             progress?.let { LinearProgressIndicator(progress = { it }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) }
         }
-        if (progress == null && !loading && published == null && !isOffline)
-            androidx.compose.material3.OutlinedButton(
-                modifier = Modifier.height(32.dp),
-                onClick = { checkForUpdates() }
-            ) {
-                Text(stringResource(R.string.updates_check_title), style = MaterialTheme.typography.labelMedium)
-            }
-        else if (progress == null && !loading)
+        if (progress == null && !loading)
             Button(
                 modifier = Modifier.height(32.dp),
                 onClick = {
@@ -159,11 +139,6 @@ fun LeanTypeDictionarySection(locale: Locale, refreshTrigger: Int, onRefresh: ()
                     style = MaterialTheme.typography.labelMedium)
             }
     }
-    if (!isOffline && published != null && !checked)
-        androidx.compose.material3.TextButton(onClick = { checkForUpdates() }, enabled = !loading) {
-            Text(stringResource(if (loading) R.string.updates_checking else R.string.updates_check_title),
-                style = MaterialTheme.typography.labelMedium)
-        }
     if (choosing && published != null)
         ThreeButtonAlertDialog(
             onDismissRequest = { choosing = false },

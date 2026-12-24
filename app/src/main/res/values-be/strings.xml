@@ -721,8 +721,8 @@
     <string name="key_preview_height_scale">Вышыня выплыўнога акна клавішы</string>
     <string name="key_preview_radius">Радыус скруглення выплыўнога акна клавішы</string>
     <string name="theme_name_mint_and_pink">Мятны і ружовы</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Light</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Dark</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Light</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Dark</string>
     <string name="sponsor_dialog_title">Падтрымаць гэты праект</string>
     <string name="sponsor_dialog_message">Гэты праект цалкам кіруецца супольнасцю і залежыць ад ахвяраванняў для падтрымання распрацоўкі. Калі вам падабаецца гэтая клавіятура, калі ласка, падумайце аб падтрымцы!</string>
     <string name="sponsor_dialog_never_show_again">Больш не паказваць</string>
@@ -1109,7 +1109,7 @@
     <string name="translation_plugin_active_warning">Плагін перакладу актыўны (версія %s).
 
 Папярэджанне: загрузка вонкавага коду можа ўяўляць пагрозу бяспецы. Выкарыстоўвайце плагіны толькі з надзейных крыніц.</string>
-    <string name="translation_plugin_download_dialog_msg">Спампуйце або загрузіце афіцыйны плагін перакладу LeanType (APK), каб уключыць аўтаномны нейронавы машынны пераклад на базе ML Kit.
+    <string name="translation_plugin_download_dialog_msg">Спампуйце або загрузіце афіцыйны плагін перакладу TypeMova (APK), каб уключыць аўтаномны нейронавы машынны пераклад на базе ML Kit.
 
 Папярэджанне: загрузка вонкавага коду можа ўяўляць пагрозу бяспецы. Выкарыстоўвайце плагіны толькі з надзейных крыніц.</string>
     <string name="translation_plugin_loaded_restarting">Плагін перакладу загружаны. Перазапуск...</string>
@@ -1375,10 +1375,10 @@
     <string name="voice_plugin_connect">Злучыцца</string>
     <string name="voice_plugin_uninstall">Выдаліць</string>
     <string name="voice_plugin_update_available_msg">Даступна абнаўленне для галасавога плагіна!\nУсталяваная версія:%1$s\nАпошняя версія:%2$s\n\nНаведайце старонку выпуску GitHub, каб спампаваць і абнавіць.</string>
-    <string name="voice_plugin_active_msg">Галасавы плагін актыўны (версія%1$s).\n\nГаласавы плагін LeanType апрацоўвае высокапрадукцыйны вывад маўлення ў тэкст Whisper на прыладзе.</string>
+    <string name="voice_plugin_active_msg">Галасавы плагін актыўны (версія%1$s).\n\nГаласавы плагін TypeMova апрацоўвае высокапрадукцыйны вывад маўлення ў тэкст Whisper на прыладзе.</string>
     <string name="voice_plugin_disconnected_msg">Галасавы плагін усталяваны на гэтай прыладзе, але зараз адключаны.\n\nНацісніце \"Падключыць\", каб усталяваць злучэнне.</string>
     <string name="voice_plugin_download_latest_msg">Спампуйце апошнюю версію галасавога плагіна (версія%1$s) з GitHub, каб уключыць прыватны, хуткі галасавы ўвод у аўтаномным рэжыме.</string>
-    <string name="voice_plugin_download_required_msg">Для галасавога ўводу ў аўтаномным рэжыме патрабуецца галасавы плагін LeanType (com.leanbitlab.leantype.voice.offline).\n\nСпампуйце галасавы плагін з GitHub, каб уключыць прыватны, хуткі галасавы ўвод у аўтаномным рэжыме.</string>
+    <string name="voice_plugin_download_required_msg">Для галасавога ўводу ў аўтаномным рэжыме патрабуецца галасавы плагін TypeMova (com.leanbitlab.leantype.voice.offline).\n\nСпампуйце галасавы плагін з GitHub, каб уключыць прыватны, хуткі галасавы ўвод у аўтаномным рэжыме.</string>
     <string name="voice_plugin_status_update_available">Даступна абнаўленне (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Актыўны (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Усталяваны (адключаны)</string>
@@ -1524,8 +1524,8 @@
     <string name="cjk_plugin_downloading">Спампоўка плагіна CJK…</string>
     <string name="cjk_plugin_update_available_dialog">Даступна абнаўленне для плагіна CJK!\nЛакальная версія:%1$s\nАпошняя версія:%2$s\n\nВы хочаце спампаваць і абнавіць?</string>
     <string name="cjk_plugin_active_warning">Дапаможны плагін CJK актыўны (версія%s).\n\nПапярэджанне: загрузка вонкавага кода можа пагражаць бяспецы. Выкарыстоўвайце толькі плагін з крыніцы, якой давяраеце.</string>
-    <string name="cjk_plugin_download_dialog_msg">Спампуйце або загрузіце афіцыйны спадарожны плагін LeanType CJK (APK), каб уключыць кітайскі піньінь і японскі ўвод Romaji-Kana-Kanji.\n\nПапярэджанне: загрузка знешняга кода можа пагражаць бяспецы. Выкарыстоўвайце толькі плагін з крыніцы, якой давяраеце.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Спампуйце або загрузіце плагін LeanType CJK (%s), каб уключыць кітайскі піньінь і японскі ўвод Romaji-Kana-Kanji.\n\nПапярэджанне: загрузка знешняга кода можа пагражаць бяспецы. Выкарыстоўвайце толькі плагін з крыніцы, якой давяраеце.</string>
+    <string name="cjk_plugin_download_dialog_msg">Спампуйце або загрузіце афіцыйны спадарожны плагін TypeMova CJK (APK), каб уключыць кітайскі піньінь і японскі ўвод Romaji-Kana-Kanji.\n\nПапярэджанне: загрузка знешняга кода можа пагражаць бяспецы. Выкарыстоўвайце толькі плагін з крыніцы, якой давяраеце.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Спампуйце або загрузіце плагін TypeMova CJK (%s), каб уключыць кітайскі піньінь і японскі ўвод Romaji-Kana-Kanji.\n\nПапярэджанне: загрузка знешняга кода можа пагражаць бяспецы. Выкарыстоўвайце толькі плагін з крыніцы, якой давяраеце.</string>
     <string name="cjk_plugin_button_download_version">Спампаваць і ўсталяваць (%s)</string>
     <string name="cjk_plugin_button_update_version">Абнавіць да%s</string>
     <string name="cjk_plugin_loaded_restarting">Убудова CJK загружана. Перазапуск...</string>

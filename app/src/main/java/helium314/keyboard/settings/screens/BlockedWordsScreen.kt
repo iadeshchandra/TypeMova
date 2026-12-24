@@ -132,7 +132,7 @@ private suspend fun exportBlockedWords(context: Context, uri: Uri): Int {
     withContext(Dispatchers.IO) {
         context.contentResolver.openOutputStream(uri)?.use { outputStream ->
             outputStream.bufferedWriter().use { writer ->
-                writer.write("# LeanType Blocked Words Export\n")
+                writer.write("# TypeMova Blocked Words Export\n")
                 writer.write("# Format: word,language_tag\n")
                 for (item in blockedWords) {
                     writer.write("${item.word},${item.locale.toLanguageTag()}\n")
@@ -304,7 +304,7 @@ fun BlockedWordsScreen(
             return
         }
         val dateStr = SimpleDateFormat("yyyyMMdd", Locale.US).format(Date())
-        exportLauncher.launch("leantype_blocked_words_$dateStr.txt")
+        exportLauncher.launch("typemova_blocked_words_$dateStr.txt")
     }
 
     Box(Modifier.fillMaxSize()) {

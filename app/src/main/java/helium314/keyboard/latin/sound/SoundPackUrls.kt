@@ -27,7 +27,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.thock",
             name = "Deep Thock",
             summary = "Deep lubricated switch clack.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/thock.zip",
             sizeBytes = 29856
@@ -36,7 +36,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.clicky",
             name = "Crisp Click",
             summary = "High-pitched sharp click.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/clicky.zip",
             sizeBytes = 30437
@@ -45,7 +45,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.tactile",
             name = "Tactile Pop",
             summary = "Snappy tactile bump and pop.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/tactile.zip",
             sizeBytes = 30394
@@ -54,7 +54,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.mechanical",
             name = "Mechanical Click",
             summary = "Retro mechanical spring click.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/mechanical.zip",
             sizeBytes = 31909
@@ -63,7 +63,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.typewriter",
             name = "Typewriter",
             summary = "Vintage carriage and chime.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/typewriter.zip",
             sizeBytes = 30870
@@ -72,7 +72,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.creamy",
             name = "Creamy Linear",
             summary = "Soft dampened linear tap.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/creamy.zip",
             sizeBytes = 27676
@@ -81,7 +81,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.chiptune",
             name = "8-Bit Chiptune",
             summary = "Retro square-wave arcade blips.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/chiptune.zip",
             sizeBytes = 31549
@@ -90,7 +90,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.glass",
             name = "Glass Marble",
             summary = "Polished mineral tap.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/glass.zip",
             sizeBytes = 28859
@@ -99,7 +99,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.bubble",
             name = "Bubble Pop",
             summary = "Soft liquid droplet burst.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/bubble.zip",
             sizeBytes = 28296
@@ -108,7 +108,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.woodblock",
             name = "Woodblock",
             summary = "Acoustic wooden mallet tap.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/woodblock.zip",
             sizeBytes = 30088
@@ -117,7 +117,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.piano",
             name = "Piano",
             summary = "Warm harmonic key strike.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/piano.zip",
             sizeBytes = 30014
@@ -126,7 +126,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.acoustic-pluck",
             name = "Acoustic Pluck",
             summary = "Plucked nylon string tone.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/acoustic-pluck.zip",
             sizeBytes = 31686
@@ -135,7 +135,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.folk-drum",
             name = "Folk Drum",
             summary = "High-tension rim and drum hit.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/folk-drum.zip",
             sizeBytes = 29959
@@ -144,7 +144,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.resonant-drum",
             name = "Resonant Drum",
             summary = "Deep pitch-bending drum tap.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/resonant-drum.zip",
             sizeBytes = 29543
@@ -153,7 +153,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.kalimba",
             name = "Kalimba",
             summary = "Plucked metal tines.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/kalimba.zip",
             sizeBytes = 30265
@@ -162,7 +162,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.pizzicato",
             name = "Pizzicato",
             summary = "Short finger-plucked string.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/pizzicato.zip",
             sizeBytes = 30498
@@ -171,7 +171,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.soft-pudding-synth",
             name = "Soft Pudding (Synth)",
             summary = "Procedurally recreated soft dampened tap from v4.1.8.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/soft-pudding-synth.zip",
             sizeBytes = 17024
@@ -180,7 +180,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.muted-marshmallow",
             name = "Muted Marshmallow",
             summary = "Ultra-dead, heavy sub-bass thud. Extremely soft.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/muted-marshmallow.zip",
             sizeBytes = 16888
@@ -189,7 +189,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.felted-thock",
             name = "Felted Thock",
             summary = "Classic dampened enthusiast keyboard sound.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/felted-thock.zip",
             sizeBytes = 18027
@@ -198,7 +198,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.membrane-squish",
             name = "Membrane Squish",
             summary = "Retro rubber dome office keyboard feel.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/membrane-squish.zip",
             sizeBytes = 17122
@@ -207,7 +207,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.cork-tap",
             name = "Cork Tap",
             summary = "Earthy, dry tap on soft wood or cork.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/cork-tap.zip",
             sizeBytes = 17767
@@ -216,7 +216,7 @@ object SoundPackUrls {
             id = "dev.leantype.sounds.velvet-whisper",
             name = "Velvet Whisper",
             summary = "Airy, ASMR-style quiet tap with smooth release.",
-            author = "LeanType Sound Lab",
+            author = "TypeMova Sound Lab",
             versionName = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/dist/velvet-whisper.zip",
             sizeBytes = 17924

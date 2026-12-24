@@ -618,8 +618,8 @@
     <string name="prefs_keypress_vibration_amplitude_settings">قوة اهتزاز ضغط المفاتيح</string>
     <string name="user_dict_clear_all_confirmation">هل أنت متأكد أنك تريد مسح جميع الكلمات من هذا القاموس؟</string>
     <string name="theme_name_mint_and_pink">نعناع وزهري</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab فاتح</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab داكن</string>
+    <string name="theme_name_leanbitlab_light">TypeMova فاتح</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova داكن</string>
     <string name="sponsor_dialog_title">رعاية هذا المشروع</string>
     <string name="sponsor_dialog_message">هذا المشروع مجتمعي بالكامل ويعتمد على التبرعات لاستمرار التطوير. إذا وجدت لوحة المفاتيح هذه مفيدة، يرجى التفكير في الرعاية!</string>
     <string name="sponsor_dialog_never_show_again">عدم الإظهار مرة أخرى</string>
@@ -1142,7 +1142,7 @@
     <string name="translation_custom_lang_code_hint">رمز اللغة (مثل sa)</string>
     <string name="translation_plugin_update_available_dialog">يتوفر تحديث لإضافة الترجمة!\nالإصدار المحلي: %1$s\nأحدث إصدار: %2$s\n\nهل تريد التنزيل والتحديث؟</string>
     <string name="translation_plugin_active_warning">إضافة الترجمة نشطة (الإصدار %s).\n\nتحذير: قد يمثل تحميل تعليمات برمجية خارجية خطرًا أمنيًا. لا تستخدم إلا إضافة من مصدر تثق به.</string>
-    <string name="translation_plugin_download_dialog_msg">قم بتنزيل أو تحميل إضافة الترجمة الرسمية لـ LeanType (ملف APK) لتمكين الترجمة الآلية العصبية دون اتصال والمدعومة بـ ML Kit.\n\nتحذير: قد يمثل تحميل تعليمات برمجية خارجية خطرًا أمنيًا. لا تستخدم إلا إضافة من مصدر تثق به.</string>
+    <string name="translation_plugin_download_dialog_msg">قم بتنزيل أو تحميل إضافة الترجمة الرسمية لـ TypeMova (ملف APK) لتمكين الترجمة الآلية العصبية دون اتصال والمدعومة بـ ML Kit.\n\nتحذير: قد يمثل تحميل تعليمات برمجية خارجية خطرًا أمنيًا. لا تستخدم إلا إضافة من مصدر تثق به.</string>
     <string name="translation_plugin_loaded_restarting">تم تحميل إضافة الترجمة. جارٍ إعادة التشغيل...</string>
     <string name="translation_plugin_removed_restarting">تمت إزالة إضافة الترجمة. جارٍ إعادة التشغيل...</string>
     <string name="translation_plugin_open_browser_toast">جارٍ فتح إصدارات GitHub في المتصفح… قم بتنزيل ملف APK واستخدم \'تحميل من ملف\'</string>
@@ -1399,10 +1399,10 @@
     <string name="voice_plugin_connect">يتصل</string>
     <string name="voice_plugin_uninstall">إلغاء التثبيت</string>
     <string name="voice_plugin_update_available_msg">يتوفر تحديث للمكون الإضافي الصوتي!\nالإصدار المثبت:%1$s\nأحدث إصدار:%2$s\n\nتفضل بزيارة صفحة إصدار GitHub للتنزيل والتحديث.</string>
-    <string name="voice_plugin_active_msg">المكون الإضافي الصوتي نشط (الإصدار%1$s).\n\nيتعامل المكون الإضافي الصوتي LeanType مع استنتاج Whisper عالي الأداء لتحويل الكلام إلى نص على الجهاز.</string>
+    <string name="voice_plugin_active_msg">المكون الإضافي الصوتي نشط (الإصدار%1$s).\n\nيتعامل المكون الإضافي الصوتي TypeMova مع استنتاج Whisper عالي الأداء لتحويل الكلام إلى نص على الجهاز.</string>
     <string name="voice_plugin_disconnected_msg">تم تثبيت المكون الإضافي الصوتي على هذا الجهاز، ولكنه غير متصل حاليًا.\n\nانقر فوق \"اتصال\" لإنشاء الاتصال.</string>
     <string name="voice_plugin_download_latest_msg">قم بتنزيل أحدث مكون إضافي صوتي (الإصدار%1$s) من GitHub لتمكين الكتابة الصوتية الخاصة والسريعة دون الاتصال بالإنترنت.</string>
-    <string name="voice_plugin_download_required_msg">يتطلب الإدخال الصوتي دون اتصال المكون الإضافي LeanType Voice Plugin (com.leanbitlab.leantype.voice.offline).\n\nقم بتنزيل المكون الإضافي الصوتي من GitHub لتمكين الكتابة الصوتية الخاصة والسريعة دون اتصال بالإنترنت.</string>
+    <string name="voice_plugin_download_required_msg">يتطلب الإدخال الصوتي دون اتصال المكون الإضافي TypeMova Voice Plugin (com.leanbitlab.leantype.voice.offline).\n\nقم بتنزيل المكون الإضافي الصوتي من GitHub لتمكين الكتابة الصوتية الخاصة والسريعة دون اتصال بالإنترنت.</string>
     <string name="voice_plugin_status_update_available">التحديث متاح (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">نشط (%1$s)</string>
     <string name="voice_plugin_status_disconnected">مثبت (غير متصل)</string>
@@ -1548,8 +1548,8 @@
     <string name="cjk_plugin_downloading">جارٍ تنزيل البرنامج الإضافي CJK...</string>
     <string name="cjk_plugin_update_available_dialog">يتوفر تحديث للمكون الإضافي CJK!\nالإصدار المحلي:%1$s\nأحدث إصدار:%2$s\n\nهل تريد التنزيل والتحديث؟</string>
     <string name="cjk_plugin_active_warning">المكون الإضافي المرافق لـ CJK نشط (الإصدار%s).\n\nتحذير: يمكن أن يشكل تحميل التعليمات البرمجية الخارجية خطرًا أمنيًا. استخدم فقط مكونًا إضافيًا من مصدر تثق به.</string>
-    <string name="cjk_plugin_download_dialog_msg">قم بتنزيل أو تحميل البرنامج المساعد الرسمي المرافق لـ LeanType CJK (APK) لتمكين إدخال لغة Pinyin الصينية وRomaji-Kana-Kanji اليابانية.\n\nتحذير: يمكن أن يشكل تحميل التعليمات البرمجية الخارجية خطرًا أمنيًا. استخدم فقط مكونًا إضافيًا من مصدر تثق به.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">قم بتنزيل أو تحميل المكون الإضافي LeanType CJK (%s) لتمكين إدخال لغة Pinyin الصينية وRomaji-Kana-Kanji اليابانية.\n\nتحذير: يمكن أن يشكل تحميل التعليمات البرمجية الخارجية خطرًا أمنيًا. استخدم فقط مكونًا إضافيًا من مصدر تثق به.</string>
+    <string name="cjk_plugin_download_dialog_msg">قم بتنزيل أو تحميل البرنامج المساعد الرسمي المرافق لـ TypeMova CJK (APK) لتمكين إدخال لغة Pinyin الصينية وRomaji-Kana-Kanji اليابانية.\n\nتحذير: يمكن أن يشكل تحميل التعليمات البرمجية الخارجية خطرًا أمنيًا. استخدم فقط مكونًا إضافيًا من مصدر تثق به.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">قم بتنزيل أو تحميل المكون الإضافي TypeMova CJK (%s) لتمكين إدخال لغة Pinyin الصينية وRomaji-Kana-Kanji اليابانية.\n\nتحذير: يمكن أن يشكل تحميل التعليمات البرمجية الخارجية خطرًا أمنيًا. استخدم فقط مكونًا إضافيًا من مصدر تثق به.</string>
     <string name="cjk_plugin_button_download_version">التنزيل والتثبيت (%s)</string>
     <string name="cjk_plugin_button_update_version">التحديث إلى%s</string>
     <string name="cjk_plugin_loaded_restarting">تم تحميل البرنامج المساعد CJK. جارٍ إعادة التشغيل...</string>

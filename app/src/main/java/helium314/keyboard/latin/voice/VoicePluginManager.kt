@@ -147,7 +147,7 @@ class VoicePluginManager(private val context: Context) : IBinder.DeathRecipient 
             val certificates = SigningCerts.sha256Digests(context.packageManager, component.packageName)
             if (VOICE_PLUGIN_CERTIFICATE !in certificates) {
                 if (certificates.isNotEmpty())
-                    PluginTrust.showRejected(context, component.packageName, "voice plugin not signed by LeanBitLab")
+                    PluginTrust.showRejected(context, component.packageName, "voice plugin not signed by a trusted TypeMova key")
                 return false
             }
         }

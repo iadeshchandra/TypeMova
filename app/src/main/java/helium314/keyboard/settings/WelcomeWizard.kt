@@ -789,7 +789,7 @@ private fun SetupMainDictionaries(subtypes: List<InputMethodSubtype>) {
             key(locale) {
                 val hasLeanType = LeanTypeDictionarySection(locale, refreshTrigger) { refreshTrigger++ }
                 val rows = dictionaries.filter { it.first == locale }
-                if (hasLeanType && rows.isNotEmpty()) DictionarySourceName("HeliBoard")
+                if (hasLeanType && rows.isNotEmpty()) DictionarySourceName("Classic")
                 rows.forEach { (_, description, link) ->
                     DownloadableDictionaryRow(locale, description, link, refreshTrigger) { refreshTrigger++ }
                 }

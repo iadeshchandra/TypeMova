@@ -1,13 +1,13 @@
 name: Feature Request
-description: Propose an idea, capability, or improvement for LeanType
+description: Propose an idea, capability, or improvement for TypeMova
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        ### LeanType Feature Policy & Anti-Bloat Screening
-        LeanType is engineered for **speed, privacy, stability, and zero typing latency**.
+        ### TypeMova Feature Policy & Anti-Bloat Screening
+        TypeMova is engineered for **speed, privacy, stability, and zero typing latency**.
 
         To maintain a responsive and clean keyboard:
         - Features must benefit general typing efficiency, precision, privacy, or stability for a broad user base.
@@ -18,7 +18,7 @@ body:
     id: gatekeeper_checklist
     attributes:
       label: Feature Screening Checklist
-      description: Please verify that your proposal satisfies LeanType design principles before submitting.
+      description: Please verify that your proposal satisfies TypeMova design principles before submitting.
       options:
         - label: I have verified this is not a personal niche workflow and benefits a wide user base.
           required: true

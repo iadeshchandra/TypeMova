@@ -28,7 +28,7 @@ class MockPinyinEngine : ICjkEngine {
         "shi" to listOf("是", "时", "事", "十", "市"),
         "de" to listOf("的", "得", "地"),
         "xian" to listOf("先", "现", "线", "西安"),
-        "leantype" to listOf("LeanType")
+        "typemova" to listOf("TypeMova")
     )
 
     override fun init(context: Context, sharedDir: String, userDir: String): Boolean {
