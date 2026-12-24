@@ -34,6 +34,8 @@ fastlane/Appfile
 # Keys & Secrets
 *.jks
 *.keystore
+# Exception: pinned public DEBUG keystore for test APKs only (docs/TESTING.md)
+!debug.keystore
 keystore.properties
 signing.properties
 

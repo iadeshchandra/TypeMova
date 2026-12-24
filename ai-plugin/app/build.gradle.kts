@@ -49,6 +49,20 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
     signingConfigs {
+
+        // Pinned DEBUG signing (easy-test system): committed debug.keystore
+        // (password "android", alias androiddebugkey) so every CI test APK
+        // has the SAME signature and updates in place on a tester's phone.
+        // SECURITY: this key is public by design -- anyone can sign a
+        // "debug" APK with it. It must NEVER sign a release build; release
+        // signing stays secret-only (above). Test APKs are labelled test.
+        getByName("debug") {
+            storeFile = rootProject.file("../debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+            storeType = "PKCS12"
+        }
         if (hasReleaseSigning) {
             create("release") {
                 storeFile = rootProject.file(releaseStoreFile!!)
