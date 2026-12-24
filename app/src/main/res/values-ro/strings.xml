@@ -723,8 +723,8 @@
     <string name="key_preview_height_scale">Înălțimea ferestrei pop-up a tastei</string>
     <string name="key_preview_radius">Raza colțului ferestrei pop-up a tastei</string>
     <string name="theme_name_mint_and_pink">Mentă și Roz</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Light</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Dark</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Light</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Dark</string>
     <string name="sponsor_dialog_title">Sponsorizează acest proiect</string>
     <string name="sponsor_dialog_message">Acest proiect este complet condus de comunitate și se bazează pe donații pentru a menține dezvoltarea activă. Dacă găsești această tastatură utilă, te rugăm să iei în considerare sponsorizarea!</string>
     <string name="sponsor_dialog_never_show_again">Nu mai afișa niciodată</string>
@@ -1109,7 +1109,7 @@ Doriți să descărcați și să actualizați?</string>
     <string name="translation_plugin_active_warning">Modulul de traducere este activ (versiunea %s).
 
 Avertisment: încărcarea de cod extern poate reprezenta un risc de securitate. Folosiți doar module dintr-o sursă de încredere.</string>
-    <string name="translation_plugin_download_dialog_msg">Descărcați sau încărcați modulul oficial de traducere LeanType (APK) pentru a activa traducerea automată neuronală offline bazată pe ML Kit.
+    <string name="translation_plugin_download_dialog_msg">Descărcați sau încărcați modulul oficial de traducere TypeMova (APK) pentru a activa traducerea automată neuronală offline bazată pe ML Kit.
 
 Avertisment: încărcarea de cod extern poate reprezenta un risc de securitate. Folosiți doar module dintr-o sursă de încredere.</string>
     <string name="translation_plugin_loaded_restarting">Modul de traducere încărcat. Se repornește...</string>
@@ -1375,10 +1375,10 @@ Activează inferența GGUF / llama.cpp pe dispozitiv pentru corectură și refor
     <string name="voice_plugin_connect">Conectați-vă</string>
     <string name="voice_plugin_uninstall">Dezinstalează</string>
     <string name="voice_plugin_update_available_msg">Este disponibilă o actualizare pentru pluginul vocal!\nVersiunea instalată:%1$s\nUltima versiune:%2$s\n\nVizitați pagina de lansare GitHub pentru a descărca și actualiza.</string>
-    <string name="voice_plugin_active_msg">Pluginul de voce este activ (versiunea%1$s).\n\nLeanType Voice Plugin gestionează inferența Whisper din vorbire în text de înaltă performanță pe dispozitiv.</string>
+    <string name="voice_plugin_active_msg">Pluginul de voce este activ (versiunea%1$s).\n\nTypeMova Voice Plugin gestionează inferența Whisper din vorbire în text de înaltă performanță pe dispozitiv.</string>
     <string name="voice_plugin_disconnected_msg">Pluginul de voce este instalat pe acest dispozitiv, dar este deconectat în prezent.\n\nAtinge Conectare pentru a stabili conexiunea.</string>
     <string name="voice_plugin_download_latest_msg">Descărcați cel mai recent plugin de voce (versiunea%1$s) de pe GitHub pentru a activa tastarea vocală offline privată și rapidă.</string>
-    <string name="voice_plugin_download_required_msg">Intrarea vocală offline necesită pluginul LeanType Voice (com.leanbitlab.leantype.voice.offline).\n\nDescărcați pluginul vocal din GitHub pentru a activa tastarea vocală offline privată și rapidă.</string>
+    <string name="voice_plugin_download_required_msg">Intrarea vocală offline necesită pluginul TypeMova Voice (com.leanbitlab.leantype.voice.offline).\n\nDescărcați pluginul vocal din GitHub pentru a activa tastarea vocală offline privată și rapidă.</string>
     <string name="voice_plugin_status_update_available">Actualizare disponibilă (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Activ (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Instalat (Deconectat)</string>
@@ -1524,8 +1524,8 @@ Activează inferența GGUF / llama.cpp pe dispozitiv pentru corectură și refor
     <string name="cjk_plugin_downloading">Se descarcă pluginul CJK...</string>
     <string name="cjk_plugin_update_available_dialog">Este disponibilă o actualizare pentru pluginul CJK!\nVersiune locală:%1$s\nUltima versiune:%2$s\n\nDoriți să descărcați și să actualizați?</string>
     <string name="cjk_plugin_active_warning">Pluginul însoțitor CJK este activ (versiunea%s).\n\nAtenție: încărcarea codului extern poate reprezenta un risc de securitate. Folosiți doar un plugin dintr-o sursă în care aveți încredere.</string>
-    <string name="cjk_plugin_download_dialog_msg">Descărcați sau încărcați pluginul însoțitor LeanType CJK (APK) oficial pentru a activa pinyinul chinezesc și japonezul Romaji-Kana-Kanji.\n\nAvertisment: încărcarea codului extern poate reprezenta un risc de securitate. Folosiți doar un plugin dintr-o sursă în care aveți încredere.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Descărcați sau încărcați pluginul LeanType CJK (%s) pentru a activa pinyinul chinezesc și japonezul Romaji-Kana-Kanji.\n\nAvertisment: încărcarea codului extern poate reprezenta un risc de securitate. Folosiți doar un plugin dintr-o sursă în care aveți încredere.</string>
+    <string name="cjk_plugin_download_dialog_msg">Descărcați sau încărcați pluginul însoțitor TypeMova CJK (APK) oficial pentru a activa pinyinul chinezesc și japonezul Romaji-Kana-Kanji.\n\nAvertisment: încărcarea codului extern poate reprezenta un risc de securitate. Folosiți doar un plugin dintr-o sursă în care aveți încredere.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Descărcați sau încărcați pluginul TypeMova CJK (%s) pentru a activa pinyinul chinezesc și japonezul Romaji-Kana-Kanji.\n\nAvertisment: încărcarea codului extern poate reprezenta un risc de securitate. Folosiți doar un plugin dintr-o sursă în care aveți încredere.</string>
     <string name="cjk_plugin_button_download_version">Descărcați și instalați (%s)</string>
     <string name="cjk_plugin_button_update_version">Actualizați la%s</string>
     <string name="cjk_plugin_loaded_restarting">S-a încărcat pluginul CJK. Se repornește...</string>

@@ -634,8 +634,8 @@
     <string name="prefs_keypress_vibration_amplitude_settings">Сила вибрации при нажатии</string>
     <string name="user_dict_clear_all_confirmation">Вы уверены, что хотите удалить все слова из этого словаря?</string>
     <string name="theme_name_mint_and_pink">Мятный и розовый</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Светлая</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Темная</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Светлая</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Темная</string>
     <string name="about_features_link">Перейти к FEATURES.md</string>
     <string name="about_features_link_description">Список основных функций и руководство по клавиатуре</string>
     <string name="libraries_hub_handwriting_title">Плагин рукописного ввода</string>
@@ -1142,7 +1142,7 @@
     <string name="translation_plugin_active_warning">Плагин перевода активен (версия %s).
 
 Предупреждение: загрузка стороннего кода может представлять угрозу безопасности. Используйте плагины только из доверенных источников.</string>
-    <string name="translation_plugin_download_dialog_msg">Скачайте или загрузите официальный плагин перевода LeanType (APK) для включения офлайн-перевода на нейросетях на базе ML Kit.
+    <string name="translation_plugin_download_dialog_msg">Скачайте или загрузите официальный плагин перевода TypeMova (APK) для включения офлайн-перевода на нейросетях на базе ML Kit.
 
 Предупреждение: загрузка стороннего кода может представлять угрозу безопасности. Используйте плагины только из доверенных источников.</string>
     <string name="translation_plugin_loaded_restarting">Плагин перевода загружен. Перезапуск...</string>
@@ -1401,10 +1401,10 @@
     <string name="voice_plugin_connect">Соединять</string>
     <string name="voice_plugin_uninstall">Удалить</string>
     <string name="voice_plugin_update_available_msg">Доступно обновление для голосового плагина!\nУстановленная версия:%1$s\nПоследняя версия:%2$s\n\nПосетите страницу выпуска GitHub, чтобы загрузить и обновить.</string>
-    <string name="voice_plugin_active_msg">Голосовой плагин активен (версия%1$s).\n\nГолосовой плагин LeanType обеспечивает высокопроизводительный преобразование речи в текст на устройстве.</string>
+    <string name="voice_plugin_active_msg">Голосовой плагин активен (версия%1$s).\n\nГолосовой плагин TypeMova обеспечивает высокопроизводительный преобразование речи в текст на устройстве.</string>
     <string name="voice_plugin_disconnected_msg">Голосовой плагин установлен на этом устройстве, но в настоящее время отключен.\n\nНажмите «Подключиться», чтобы установить соединение.</string>
     <string name="voice_plugin_download_latest_msg">Загрузите последний голосовой плагин (версия%1$s) с GitHub, чтобы обеспечить конфиденциальный и быстрый голосовой ввод в автономном режиме.</string>
-    <string name="voice_plugin_download_required_msg">Для голосового ввода в автономном режиме требуется голосовой плагин LeanType (com.leanbitlab.leantype.voice.offline).\n\nЗагрузите голосовой плагин с GitHub, чтобы включить конфиденциальный и быстрый голосовой ввод в автономном режиме.</string>
+    <string name="voice_plugin_download_required_msg">Для голосового ввода в автономном режиме требуется голосовой плагин TypeMova (com.leanbitlab.leantype.voice.offline).\n\nЗагрузите голосовой плагин с GitHub, чтобы включить конфиденциальный и быстрый голосовой ввод в автономном режиме.</string>
     <string name="voice_plugin_status_update_available">Доступно обновление (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Активный (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Установлено (отключено)</string>
@@ -1550,8 +1550,8 @@
     <string name="cjk_plugin_downloading">Загрузка плагина CJK…</string>
     <string name="cjk_plugin_update_available_dialog">Доступно обновление для плагина CJK!\nЛокальная версия:%1$s\nПоследняя версия:%2$s\n\nХотите загрузить и обновить?</string>
     <string name="cjk_plugin_active_warning">Плагин-компаньон CJK активен (версия%s).\n\nВнимание: загрузка внешнего кода может представлять угрозу безопасности. Используйте плагин только из источника, которому вы доверяете.</string>
-    <string name="cjk_plugin_download_dialog_msg">Загрузите или загрузите официальный сопутствующий плагин LeanType CJK (APK), чтобы включить ввод китайского пиньинь и японского ромадзи-кана-канджи.\n\nВнимание: загрузка внешнего кода может представлять угрозу безопасности. Используйте плагин только из источника, которому вы доверяете.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Загрузите или загрузите плагин LeanType CJK (%s), чтобы включить ввод китайского пиньинь и японского ромадзи-кана-канджи.\n\nВнимание: загрузка внешнего кода может представлять угрозу безопасности. Используйте плагин только из источника, которому вы доверяете.</string>
+    <string name="cjk_plugin_download_dialog_msg">Загрузите или загрузите официальный сопутствующий плагин TypeMova CJK (APK), чтобы включить ввод китайского пиньинь и японского ромадзи-кана-канджи.\n\nВнимание: загрузка внешнего кода может представлять угрозу безопасности. Используйте плагин только из источника, которому вы доверяете.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Загрузите или загрузите плагин TypeMova CJK (%s), чтобы включить ввод китайского пиньинь и японского ромадзи-кана-канджи.\n\nВнимание: загрузка внешнего кода может представлять угрозу безопасности. Используйте плагин только из источника, которому вы доверяете.</string>
     <string name="cjk_plugin_button_download_version">Скачать и установить (%s)</string>
     <string name="cjk_plugin_button_update_version">Обновление до%s</string>
     <string name="cjk_plugin_loaded_restarting">Плагин CJK загружен. Перезапуск...</string>
