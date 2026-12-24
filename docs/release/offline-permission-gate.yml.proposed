@@ -1,3 +1,7 @@
+# QUOTA FIX (2026-12-24): artifact storage quota full. Every upload-artifact
+# step now has retention-days: 7 + continue-on-error: true so a full quota
+# can never fail the build. BROWSER-APPLY: replace .github/workflows/offline-permission-gate.yml
+# with this file via GitHub web UI (connector cannot push workflows).
 # TypeMova Offline permission gate — PROPOSED new workflow
 # .github/workflows/offline-permission-gate.yml
 #
@@ -59,8 +63,12 @@ jobs:
 
       - name: Gate merged manifest (no INTERNET / ACCESS_NETWORK_STATE)
         run: |
+          set -x
           build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          apk=$(ls app/build/outputs/apk/offline/debug/*.apk)
-          [ "$(echo "$apk" | wc -l)" -eq 1 ] || { echo "::error::expected exactly one offline debug APK, got: $apk"; exit 1; }
-          "$build_tools/aapt2" dump permissions "$apk"
+          find app/build/outputs/apk -name '*.apk' | sort
+          apk=$(find app/build/outputs/apk/offline/debug -name '*.apk' | sort)
+          count=$(printf '%s\n' "$apk" | grep -c . || true)
+          [ "$count" -eq 1 ] || { echo "::error::expected exactly one offline debug APK, got $count: $apk"; exit 1; }
+          "$build_tools/aapt2" dump permissions "$apk" | tee /tmp/offline-permissions.txt
+          cat /tmp/offline-permissions.txt >> "$GITHUB_STEP_SUMMARY"
           python3 tools/check_offline_permissions.py --aapt2 "$build_tools/aapt2" "$apk"

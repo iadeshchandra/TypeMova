@@ -1,3 +1,7 @@
+# QUOTA FIX (2026-12-24): artifact storage quota full. Every upload-artifact
+# step now has retention-days: 7 + continue-on-error: true so a full quota
+# can never fail the build. BROWSER-APPLY: replace .github/workflows/build-release-apk.yml
+# with this file via GitHub web UI (connector cannot push workflows).
 # TypeMova release workflow — PROPOSED replacement for
 # .github/workflows/build-release-apk.yml
 #
@@ -122,7 +126,9 @@ jobs:
 
       - name: Upload APKs and Release Notes
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
+          retention-days: 7
           name: TypeMova-Release-APKs
           path: |
             dist/*.apk

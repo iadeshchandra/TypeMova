@@ -57,6 +57,36 @@ jobs:
           cp "$(find plugin/app/build/outputs/apk/debug -name '*.apk' | head -1)" dist/TypeMova-GIF-plugin-test.apk
           cd dist && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt
 
+      # Appetize FIRST (before any artifact/release step): quota-full
+      # artifact storage must never block the browser test link.
+      # Needs repo secret APPETIZE_API_TOKEN; skipped cleanly without it.
+      - name: Upload test APK to Appetize (browser test link)
+        continue-on-error: true
+        env:
+          APPETIZE_API_TOKEN: ${{ secrets.APPETIZE_API_TOKEN }}
+        run: |
+          if [ -z "$APPETIZE_API_TOKEN" ]; then
+            echo "APPETIZE_API_TOKEN secret not set — skipping Appetize upload."
+            echo "### Appetize: skipped (no APPETIZE_API_TOKEN secret)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          resp=$(curl -sS --fail-with-body -X POST "https://api.appetize.io/v1/apps" \
+            -H "X-API-KEY: $APPETIZE_API_TOKEN" \
+            -F "file=@dist/TypeMova-test.apk" \
+            -F "platform=android" \
+            -F "note=TypeMova test ${{ github.sha }}")
+          # privateKey is a credential: mask it, never print the raw response.
+          private_key=$(printf '%s' "$resp" | python3 -c "import sys,json; print(json.load(sys.stdin).get('privateKey',''))")
+          [ -n "$private_key" ] && echo "::add-mask::$private_key"
+          public_key=$(printf '%s' "$resp" | python3 -c "import sys,json; print(json.load(sys.stdin).get('publicKey',''))")
+          if [ -z "$public_key" ]; then echo "::error::Appetize upload returned no publicKey"; exit 1; fi
+          echo "Appetize publicKey: $public_key"
+          {
+            echo "### Test in browser (Appetize)"
+            echo "https://appetize.io/app/$public_key"
+            echo "publicKey: \`$public_key\` · commit ${{ github.sha }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Replace test-latest prerelease
         env:
           GH_TOKEN: ${{ github.token }}

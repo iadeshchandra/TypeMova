@@ -1,0 +1,51 @@
+# QUOTA FIX (2026-12-24): artifact storage quota full. Every upload-artifact
+# step now has retention-days: 7 + continue-on-error: true so a full quota
+# can never fail the build. BROWSER-APPLY: replace .github/workflows/build-debug-apk.yml
+# with this file via GitHub web UI (connector cannot push workflows).
+name: Build debug APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run unit tests
+        run: ./gradlew testStandardDebugUnitTest --tests "app.typemova.keyboard.*"
+      - name: Build Standard and Offline debug APKs
+        run: ./gradlew assembleStandardDebug assembleOfflineDebug
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          retention-days: 7
+          name: TypeMova-debug
+          path: app/build/outputs/apk/**/*.apk
+
+      - name: Archive reports for failed job
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          retention-days: 7
+          name: reports
+          path: '*/build/reports'
+        if: ${{ failure() }}

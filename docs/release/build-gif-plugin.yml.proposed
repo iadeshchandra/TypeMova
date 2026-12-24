@@ -1,0 +1,31 @@
+# QUOTA FIX (2026-12-24): artifact storage quota full. Every upload-artifact
+# step now has retention-days: 7 + continue-on-error: true so a full quota
+# can never fail the build. BROWSER-APPLY: replace .github/workflows/build-gif-plugin.yml
+# with this file via GitHub web UI (connector cannot push workflows).
+name: Build GIF plugin APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugin/**"
+      - ".github/workflows/build-gif-plugin.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Test and build plugin debug APK
+        run: ./gradlew -p plugin testDebugUnitTest assembleDebug
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          retention-days: 7
+          name: TypeMova-Gif-Plugin-debug
+          path: plugin/app/build/outputs/apk/debug/*.apk
