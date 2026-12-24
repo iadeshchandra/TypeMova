@@ -523,7 +523,7 @@
     <string name="translation_plugin_active_warning">अनुवाद प्लगइन सक्रिय है (संस्करण %s)।
 
 चेतावनी: बाहरी कोड लोड करना सुरक्षा जोखिम हो सकता है। केवल विश्वसनीय स्रोत के प्लगइन का उपयोग करें।</string>
-    <string name="translation_plugin_download_dialog_msg">ML Kit द्वारा संचालित ऑफ़लाइन न्यूरल मशीन अनुवाद सक्षम करने के लिए आधिकारिक LeanType अनुवाद प्लगइन (APK) डाउनलोड या लोड करें।
+    <string name="translation_plugin_download_dialog_msg">ML Kit द्वारा संचालित ऑफ़लाइन न्यूरल मशीन अनुवाद सक्षम करने के लिए आधिकारिक TypeMova अनुवाद प्लगइन (APK) डाउनलोड या लोड करें।
 
 चेतावनी: बाहरी कोड लोड करना सुरक्षा जोखिम हो सकता है। केवल विश्वसनीय स्रोत के प्लगइन का उपयोग करें।</string>
     <string name="translation_plugin_loaded_restarting">अनुवाद प्लगइन लोड हुआ। पुनरारंभ हो रहा है...</string>
@@ -755,9 +755,9 @@
         <item>सटीक (64 टोकन)</item>
         <item>गहरा (128 टोकन)</item>
     </string-array>
-    <string name="spell_checker_service_name">लीनटाइप वर्तनी परीक्षक</string>
+    <string name="spell_checker_service_name">TypeMova वर्तनी परीक्षक</string>
     <string name="ime_settings">TypeMova</string>
-    <string name="android_spell_checker_settings">लीनटाइप वर्तनी परीक्षक सेटिंग्स</string>
+    <string name="android_spell_checker_settings">TypeMova वर्तनी परीक्षक सेटिंग्स</string>
     <string name="vibrate_in_dnd_mode">परेशान न करें मोड में कंपन करें</string>
     <string name="suggest_emojis">इमोजी सुझाएं</string>
     <string name="suggest_emojis_summary">सामान्य सुझावों में इमोजी डिक्शनरी का उपयोग करें</string>
@@ -1156,8 +1156,8 @@
     <string name="theme_name_sand">रेत</string>
     <string name="theme_name_violette">बैंगनी</string>
     <string name="theme_name_user">उपयोगकर्ता परिभाषित</string>
-    <string name="theme_name_leanbitlab_light">लीनबिटलैब लाइट</string>
-    <string name="theme_name_leanbitlab_dark">लीनबिटलैब डार्क</string>
+    <string name="theme_name_leanbitlab_light">TypeMova लाइट</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova डार्क</string>
     <string name="auto_user_color">रंग स्वचालित रूप से चुनें</string>
     <string name="main_colors">केवल मुख्य रंग दिखाएँ</string>
     <string name="more_colors">और अधिक रंग दिखाएँ</string>
@@ -1383,10 +1383,10 @@
     <string name="voice_plugin_connect">जोड़ना</string>
     <string name="voice_plugin_uninstall">अनइंस्टॉल करें</string>
     <string name="voice_plugin_update_available_msg">वॉयस प्लगइन के लिए एक अपडेट उपलब्ध है!\nइंस्टॉल किया गया संस्करण:%1$s\nनवीनतम संस्करण:%2$s\n\nडाउनलोड और अपडेट करने के लिए GitHub रिलीज पेज पर जाएं।</string>
-    <string name="voice_plugin_active_msg">वॉयस प्लगइन सक्रिय है (संस्करण%1$s)।\n\nलीनटाइप वॉयस प्लगइन डिवाइस पर उच्च प्रदर्शन वाले व्हिस्पर स्पीच-टू-टेक्स्ट अनुमान को संभालता है।</string>
+    <string name="voice_plugin_active_msg">वॉयस प्लगइन सक्रिय है (संस्करण%1$s)।\n\nTypeMova वॉयस प्लगइन डिवाइस पर उच्च प्रदर्शन वाले व्हिस्पर स्पीच-टू-टेक्स्ट अनुमान को संभालता है।</string>
     <string name="voice_plugin_disconnected_msg">इस डिवाइस पर वॉयस प्लगइन स्थापित है, लेकिन वर्तमान में डिस्कनेक्ट हो गया है।\n\nकनेक्शन स्थापित करने के लिए कनेक्ट पर टैप करें।</string>
     <string name="voice_plugin_download_latest_msg">निजी, तेज़ ऑफ़लाइन वॉयस टाइपिंग सक्षम करने के लिए GitHub से नवीनतम वॉयस प्लगइन (संस्करण%1$s) डाउनलोड करें।</string>
-    <string name="voice_plugin_download_required_msg">ऑफ़लाइन वॉयस इनपुट के लिए लीनटाइप वॉयस प्लगइन (com.leanbitlab.leantype.voice.offline) की आवश्यकता होती है।\n\nनिजी, तेज़ ऑफ़लाइन वॉयस टाइपिंग को सक्षम करने के लिए GitHub से वॉयस प्लगइन डाउनलोड करें।</string>
+    <string name="voice_plugin_download_required_msg">ऑफ़लाइन वॉयस इनपुट के लिए TypeMova वॉयस प्लगइन (com.leanbitlab.leantype.voice.offline) की आवश्यकता होती है।\n\nनिजी, तेज़ ऑफ़लाइन वॉयस टाइपिंग को सक्षम करने के लिए GitHub से वॉयस प्लगइन डाउनलोड करें।</string>
     <string name="voice_plugin_status_update_available">अपडेट उपलब्ध है (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">सक्रिय (%1$s)</string>
     <string name="voice_plugin_status_disconnected">स्थापित (डिस्कनेक्ट)</string>
@@ -1551,8 +1551,8 @@
     <string name="cjk_plugin_downloading">सीजेके प्लगइन डाउनलोड हो रहा है...</string>
     <string name="cjk_plugin_update_available_dialog">CJK प्लगइन के लिए एक अपडेट उपलब्ध है!\nस्थानीय संस्करण:%1$s\nनवीनतम संस्करण:%2$s\n\nक्या आप डाउनलोड और अपडेट करना चाहते हैं?</string>
     <string name="cjk_plugin_active_warning">CJK कंपेनियन प्लगइन सक्रिय है (संस्करण%s)।\n\nचेतावनी: बाहरी कोड लोड करना एक सुरक्षा जोखिम हो सकता है। केवल उस स्रोत से प्लगइन का उपयोग करें जिस पर आपको भरोसा है।</string>
-    <string name="cjk_plugin_download_dialog_msg">चीनी पिनयिन और जापानी रोमाजी-काना-कांजी इनपुट को सक्षम करने के लिए आधिकारिक लीनटाइप सीजेके साथी प्लगइन (एपीके) डाउनलोड या लोड करें।\n\nचेतावनी: बाहरी कोड लोड करना एक सुरक्षा जोखिम हो सकता है। केवल उस स्रोत से प्लगइन का उपयोग करें जिस पर आपको भरोसा है।</string>
-    <string name="cjk_plugin_download_dialog_version_msg">चीनी पिनयिन और जापानी रोमाजी-काना-कांजी इनपुट को सक्षम करने के लिए लीनटाइप सीजेके प्लगइन (%s) डाउनलोड या लोड करें।\n\nचेतावनी: बाहरी कोड लोड करना एक सुरक्षा जोखिम हो सकता है। केवल उस स्रोत से प्लगइन का उपयोग करें जिस पर आपको भरोसा है।</string>
+    <string name="cjk_plugin_download_dialog_msg">चीनी पिनयिन और जापानी रोमाजी-काना-कांजी इनपुट को सक्षम करने के लिए आधिकारिक TypeMova सीजेके साथी प्लगइन (एपीके) डाउनलोड या लोड करें।\n\nचेतावनी: बाहरी कोड लोड करना एक सुरक्षा जोखिम हो सकता है। केवल उस स्रोत से प्लगइन का उपयोग करें जिस पर आपको भरोसा है।</string>
+    <string name="cjk_plugin_download_dialog_version_msg">चीनी पिनयिन और जापानी रोमाजी-काना-कांजी इनपुट को सक्षम करने के लिए TypeMova सीजेके प्लगइन (%s) डाउनलोड या लोड करें।\n\nचेतावनी: बाहरी कोड लोड करना एक सुरक्षा जोखिम हो सकता है। केवल उस स्रोत से प्लगइन का उपयोग करें जिस पर आपको भरोसा है।</string>
     <string name="cjk_plugin_button_download_version">डाउनलोड और इंस्टॉल करें (%s)</string>
     <string name="cjk_plugin_button_update_version">%sपर अपडेट करें</string>
     <string name="cjk_plugin_loaded_restarting">सीजेके प्लगइन लोड किया गया। पुनः प्रारंभ हो रहा है...</string>
