@@ -1,0 +1,68 @@
+# Easy-test APK publisher — BROWSER-APPLY: copy this file to
+# .github/workflows/build-test-apk.yml via the GitHub web UI
+# (the connector cannot push workflow files).
+#
+# Every push to main rebuilds the TEST APKs and replaces the
+# "test-latest" prerelease, so testers always have one stable link:
+#   https://github.com/iadeshchandra/TypeMova/releases/download/test-latest/TypeMova-test.apk
+# Test APKs are signed with the committed public debug keystore
+# (docs/TESTING.md) so they update in place. NEVER a release build.
+name: Build test APKs
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'website/**'
+      - 'extension/**'
+      - 'docs/**'
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: test-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build Standard + Offline test APKs
+        run: ./gradlew assembleStandardDebug assembleOfflineDebug
+
+      - name: Build GIF plugin test APK
+        run: ./gradlew -p plugin assembleDebug
+
+      - name: Stage stable filenames + checksums
+        run: |
+          mkdir -p dist
+          cp "$(find app/build/outputs/apk/standard/debug -name '*.apk' | head -1)" dist/TypeMova-test.apk
+          cp "$(find app/build/outputs/apk/offline/debug -name '*.apk' | head -1)" dist/TypeMova-offline-test.apk
+          cp "$(find plugin/app/build/outputs/apk/debug -name '*.apk' | head -1)" dist/TypeMova-GIF-plugin-test.apk
+          cd dist && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - name: Replace test-latest prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete test-latest --yes --cleanup-tag || true
+          gh release create test-latest dist/* \
+            --prerelease \
+            --title "TypeMova test build (latest main)" \
+            --notes "TEST BUILD from commit ${{ github.sha }} — not a release. Signed with the public debug key so it updates in place (docs/TESTING.md). Standard: TypeMova-test.apk · Offline: TypeMova-offline-test.apk · GIF plugin: TypeMova-GIF-plugin-test.apk. Verify SHA256SUMS.txt."
