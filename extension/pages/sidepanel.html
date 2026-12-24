@@ -17,7 +17,7 @@ History stays in this browser only.</p>
 <div class="card">
   <div class="tag">Editor</div>
   <label class="stack" for="editor"><span>Text to improve</span></label>
-  <textarea class="editor" id="editor" placeholder="Paste or type here, or pull the selection from the page…"></textarea>
+  <textarea class="editor" id="editor" aria-label="Editor" placeholder="Paste or type here, or pull the selection from the page…"></textarea>
   <div class="status" id="charCount" aria-live="polite">0 characters</div>
   <div class="row">
     <button class="ghost" id="fromPage" type="button">Get selection from page</button>
@@ -68,7 +68,7 @@ History stays in this browser only.</p>
 <div class="card">
   <div class="tag">History (this browser only)</div>
   <ul class="history" id="history"></ul>
-  <p class="sub" id="historyEmpty">Nothing yet. Finished actions appear here so you can reuse them.</p>
+  <p class="sub empty" id="historyEmpty">Nothing yet. Finished actions appear here so you can reuse them.</p>
   <button class="danger" id="eraseHistory" type="button">Erase history</button>
 </div>
 
@@ -82,7 +82,7 @@ History stays in this browser only.</p>
   offline. No detector can prove who wrote a text — never use this alone to
   accuse anyone. Signals are tuned on English and weaker for Bangla/Hindi.</p>
   <label class="stack" for="detectText"><span>Text to check (100+ words works best)</span></label>
-  <textarea class="editor" id="detectText" placeholder="Paste the text here…"></textarea>
+  <textarea class="editor" id="detectText" aria-label="Text to check" placeholder="Paste the text here…"></textarea>
   <div class="status" id="detectCount" aria-live="polite">0 words</div>
   <div class="row">
     <button id="detectRun" type="button">Check on-device</button>

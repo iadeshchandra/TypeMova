@@ -67,7 +67,10 @@ function getSettings() {
 }
 
 // --- E1: activation + dynamic content-script registration (preserved) ---
-chrome.runtime.onInstalled.addListener(function () {
+chrome.runtime.onInstalled.addListener(function (details) {
+  if (details && details.reason === "install") {
+    chrome.tabs.create({ url: chrome.runtime.getURL("pages/onboarding.html") });
+  }
   chrome.storage.local.get(["settings"], function (d) {
     if (!d.settings) chrome.storage.local.set({ settings: DEFAULTS });
   });
@@ -445,3 +448,19 @@ chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
       return false;
   }
 });
+
+// --- Keyboard shortcuts (Alt+T check selection, Alt+W panel) ---------
+if (chrome.commands && chrome.commands.onCommand) {
+  chrome.commands.onCommand.addListener(function (command, tab) {
+    if (command === "open-panel") { openSidePanel({ tab: tab }); return; }
+    if (command !== "check-selection" || !tab || tab.id == null) return;
+    chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: function () { return String(window.getSelection() || ""); }
+    }).then(function (res) {
+      var text = res && res[0] && res[0].result;
+      if (text && text.trim()) stashDetectText(text, tab);
+      else openSidePanel({ tab: tab }); // no selection: Detect tab paste
+    }).catch(function () { openSidePanel({ tab: tab }); });
+  });
+}

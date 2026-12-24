@@ -59,3 +59,35 @@ summary{cursor:pointer;color:var(--emerald)}
 .signals{list-style:none;margin:8px 0;padding:0}
 .signals li{border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin:0 0 6px;font-size:13px;word-break:break-word}
 .signals li.warn{color:var(--amber);border-color:var(--amber)}
+
+/* --- v0.3.1 polish: hierarchy, contrast, motion, states --- */
+:root{--muted:#b7e4cd;--line:#2a3f6e;--radius:14px}
+body{font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em}
+h1{font-size:19px;letter-spacing:-.01em}
+.card{border-radius:var(--radius);padding:16px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.tag{color:var(--emerald);font-weight:700;margin-bottom:6px}
+button{transition:filter .15s ease,transform .15s ease;border-radius:10px}
+button:hover:not(:disabled){filter:brightness(1.08)}
+button:active:not(:disabled){transform:translateY(1px)}
+select,textarea,input[type=text],input[type=password],input[type=url]{border-radius:10px;padding:10px 12px}
+select:hover,textarea:hover,input:hover{border-color:#3b548c}
+kbd{background:#162257;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;
+  padding:1px 7px;font:600 12px ui-monospace,monospace;color:var(--ink)}
+code{font-family:ui-monospace,monospace;color:var(--emerald)}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:14px;text-align:center;color:var(--muted)}
+.loading{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.loading::before{content:"";width:14px;height:14px;border-radius:50%;flex:none;
+  border:2px solid var(--line);border-top-color:var(--emerald);animation:tmw-spin .8s linear infinite}
+@keyframes tmw-spin{to{transform:rotate(360deg)}}
+@keyframes tmw-in{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.card,.tabs{animation:tmw-in .18s ease-out}
+[data-tip]{position:relative}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;
+  left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:#162257;color:var(--ink);
+  border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:400;
+  white-space:nowrap;z-index:10;pointer-events:none}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#2a3f6e;border-radius:6px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .loading::before{animation:none!important;border-top-color:var(--line)}
+}

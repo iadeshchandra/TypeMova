@@ -355,5 +355,8 @@ Declare honestly; do not under-declare BYOK traffic.
 Also prepare: 128×128 store icon (have `icons/icon-128.png`), small promo
 tile 440×280 (Keycap-T on navy, name + one line), optional marquee
 1400×560 reusing shot 1 composition. Screenshots must come from the real
-0.3.0 build in a clean profile — no fabricated UI, no competitor logos,
+0.3.1 build in a clean profile — no fabricated UI, no competitor logos,
 no real personal text/keys visible (use a dummy masked key).
+
+
+Shortcuts (v0.3.1): Alt+T checks selected text; Alt+W opens the side panel. First install opens a welcome page.

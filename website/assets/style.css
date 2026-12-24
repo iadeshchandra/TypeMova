@@ -232,3 +232,18 @@ footer li a{display:inline-block;padding:.35rem 0}
 /* v8 TypeMova Writing page */
 .writing-mark{width:72px;height:72px;margin:0 auto 1.1rem;display:grid;place-items:center}
 .writing-mark svg{width:68px;height:68px;border-radius:17px;display:block}
+
+/* writing demo mock (honest illustration) */
+.demo-mock{background:#0b1530;border:1px solid #2a3f6e;border-radius:16px;padding:18px;max-width:640px;margin:14px auto;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.demo-bar{display:flex;gap:7px;align-items:center;margin-bottom:14px}
+.demo-bar span{width:11px;height:11px;border-radius:50%;background:#2a3f6e}
+.demo-bar em{color:#b7e4cd;font-size:.85rem;margin-left:8px;font-style:normal}
+.demo-text{font-size:1.1rem;color:#e6f4ec}
+.demo-u{text-decoration:underline wavy #f0b429 2px;text-underline-offset:4px}
+.demo-chip{display:inline-block;border:1px solid #34d399;border-radius:999px;padding:3px 12px;color:#e6f4ec;font-size:.95rem}
+.demo-card{background:#020617;border:1px solid #34d399;border-radius:14px;padding:14px 16px;max-width:320px;margin-top:14px;color:#e6f4ec}
+.demo-tag{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#b7e4cd}
+.demo-card b{color:#34d399}.demo-card s{opacity:.7}
+.demo-btns{display:flex;gap:8px}.demo-accept{background:#34d399;color:#020617;border-radius:9px;padding:7px 14px;font-weight:600}
+.demo-dismiss{border:1px solid #34d399;color:#34d399;border-radius:9px;padding:7px 14px}
+@media (prefers-reduced-motion:reduce){.demo-mock *{animation:none!important;transition:none!important}}

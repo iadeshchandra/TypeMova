@@ -28,7 +28,7 @@
     "48": "icons/icon-48.png"
   },
   "manifest_version": 3,
-  "name": "TypeMova Writing — Grammar, Tone & Phonetic Typing",
+  "name": "TypeMova Writing \u2014 Grammar, Tone & Phonetic Typing",
   "optional_host_permissions": [
     "<all_urls>"
   ],
@@ -44,7 +44,7 @@
   "side_panel": {
     "default_path": "pages/sidepanel.html"
   },
-  "version": "0.3.0",
+  "version": "0.3.1",
   "web_accessible_resources": [
     {
       "matches": [
@@ -54,5 +54,19 @@
         "packs/*.json"
       ]
     }
-  ]
+  ],
+  "commands": {
+    "check-selection": {
+      "suggested_key": {
+        "default": "Alt+T"
+      },
+      "description": "Check selected text (AI-text estimate)"
+    },
+    "open-panel": {
+      "suggested_key": {
+        "default": "Alt+W"
+      },
+      "description": "Open TypeMova Writing side panel"
+    }
+  }
 }

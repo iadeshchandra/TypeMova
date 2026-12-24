@@ -1,4 +1,4 @@
-# TypeMova Writing — browser extension (0.3.0: BYOK AI + 13 packs + AI-text check)
+# TypeMova Writing — browser extension (0.3.1: BYOK AI + 13 packs + AI-text check)
 
 Free, open-source writing help in any web text field, by SyncOps Studio.
 The browser surface of the [TypeMova keyboard](https://typemova.web.app).
@@ -103,3 +103,6 @@ to that provider, after disclosure. Full policy:
 https://typemova.web.app/privacy
 
 Licence: GPL-3.0, same as the keyboard.
+
+
+Shortcuts (v0.3.1): Alt+T checks selected text; Alt+W opens the side panel. First install opens a welcome page.

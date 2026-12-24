@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="style.css"></head>
 <body class="popup">
 <h1><img src="../icons/icon-48.png" alt="">Type<span class="mova">Mova</span> Writing</h1>
-<p class="sub">Free writing help · your AI key, preview before apply · no account, no tracking</p>
+<p class="sub">Free writing help · preview before apply · no account, no tracking</p>
 
 <div class="card">
   <div class="tag">AI quick actions</div>
@@ -13,7 +13,7 @@
   <div class="actions" id="actions" role="group" aria-label="AI quick actions"></div>
   <div class="status" id="aiStatus" role="status" aria-live="polite"></div>
   <div class="row">
-    <button class="ghost" id="sidePanel">Open side panel</button>
+    <button class="ghost" id="sidePanel" data-tip="Alt+W">Open side panel</button>
     <button class="ghost" id="options">All settings</button>
   </div>
 </div>
@@ -22,7 +22,7 @@
   <div class="tag">AI-text check (estimate, not proof)</div>
   <p class="sub">Select text on the page (or click into a field), then check.
   On-device signals only — nothing is sent. No detector can prove authorship.</p>
-  <button id="detectCheck" type="button">Check selected / field text</button>
+  <button id="detectCheck" type="button" data-tip="Alt+T on a selection">Check selected / field text</button>
   <div id="detectResult" hidden>
     <div class="gauge" role="img" aria-label="AI-leaning estimate gauge">
       <div class="gauge-fill" id="detectGaugeFill"></div>
