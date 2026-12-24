@@ -23,7 +23,12 @@
 <link rel="icon" href="/assets/logo.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/logo.png">
-<link rel="stylesheet" href="/assets/style.css?v=6">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TypeMova">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "TypeMova", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android 6.0+", "url": "https://typemova.web.app/", "downloadUrl": "https://github.com/iadeshchandra/TypeMova/releases", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "description": "Free, open-source, privacy-first Android keyboard with phonetic typing in 13 languages. No ads, no account, no tracking.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "SyncOps Studio", "url": "https://syncopsstudio.web.app", "slogan": "Work that proves itself."}, "publisher": {"@type": "Organization", "name": "SyncOps Studio", "url": "https://syncopsstudio.web.app", "slogan": "Work that proves itself."}, "inLanguage": ["en", "bn", "hi", "as", "ne", "mr", "ur", "pa", "gu", "ta", "te", "ml", "kn", "or"]}</script>
 </head>
 <body>
@@ -66,5 +71,6 @@
 <div class="row"><button class="accept" id="consent-accept" type="button">Accept analytics</button><button class="decline" id="consent-decline" type="button">Decline</button></div>
 </div>
 <script src="/assets/analytics.js?v=1" defer></script>
+<script src="/assets/pwa.js?v=1" defer></script>
 </body>
 </html>
