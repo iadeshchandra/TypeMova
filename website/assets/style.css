@@ -97,3 +97,26 @@ footer li{margin:.3rem 0}
 .studio-grid{margin:1.2rem 0}
 .studio-note{color:var(--muted);margin:0}
 .studio-card{margin:2rem 0}
+
+/* v2 design tokens (Design Law: one type scale, one spacing scale) */
+:root{
+  --text-sm:.92rem; --text-base:1.0625rem; --text-lg:1.25rem;
+  --text-xl:clamp(1.6rem,4vw,2.2rem); --text-hero:clamp(2.2rem,6vw,3.6rem);
+  --space-1:.5rem; --space-2:1rem; --space-3:1.5rem; --space-4:2.5rem; --space-5:4rem;
+  --key-navy:#162257; --amber:#f0b429;
+}
+.hero-sub{padding:3.2rem 0 2rem}
+.hero-sub h1{font-size:clamp(2rem,5.4vw,3.1rem)}
+.lang h3 a{color:var(--ink);text-decoration:none}
+.lang h3 a:hover{color:var(--emerald);text-decoration:underline}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--emerald)}
+.card{transition:border-color .15s}
+.card:hover{border-color:var(--emerald-dim)}
+.prose .btn{margin:.5rem 0}
+[lang]{line-height:1.55}
+.native,.out{line-height:1.55}
+.eyebrow a{color:var(--emerald)}
+img{max-width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+@media (max-width:640px){.nav nav{font-size:.95rem}section{padding:2.2rem 0}}

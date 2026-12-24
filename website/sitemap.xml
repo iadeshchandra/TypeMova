@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://typemova.web.app/</loc></url>
+  <url><loc>https://typemova.web.app/languages/</loc></url>
+  <url><loc>https://typemova.web.app/languages/bangla</loc></url>
+  <url><loc>https://typemova.web.app/languages/hindi</loc></url>
+  <url><loc>https://typemova.web.app/languages/assamese</loc></url>
+  <url><loc>https://typemova.web.app/languages/nepali</loc></url>
+  <url><loc>https://typemova.web.app/languages/marathi</loc></url>
+  <url><loc>https://typemova.web.app/languages/urdu</loc></url>
+  <url><loc>https://typemova.web.app/languages/punjabi</loc></url>
+  <url><loc>https://typemova.web.app/languages/gujarati</loc></url>
+  <url><loc>https://typemova.web.app/languages/tamil</loc></url>
+  <url><loc>https://typemova.web.app/languages/telugu</loc></url>
+  <url><loc>https://typemova.web.app/languages/malayalam</loc></url>
+  <url><loc>https://typemova.web.app/languages/kannada</loc></url>
+  <url><loc>https://typemova.web.app/languages/odia</loc></url>
+  <url><loc>https://typemova.web.app/guides/</loc></url>
+  <url><loc>https://typemova.web.app/guides/bangla-typing</loc></url>
   <url><loc>https://typemova.web.app/download</loc></url>
   <url><loc>https://typemova.web.app/privacy</loc></url>
   <url><loc>https://typemova.web.app/faq</loc></url>
