@@ -728,8 +728,8 @@
     <string name="key_preview_height_scale">Tinggi pop-up tombol</string>
     <string name="key_preview_radius">Radius sudut pop-up tombol</string>
     <string name="theme_name_mint_and_pink">Mint dan Merah Muda</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Light</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Dark</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Light</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Dark</string>
     <string name="sponsor_dialog_title">Sponsori proyek ini</string>
     <string name="sponsor_dialog_message">Proyek ini sepenuhnya digerakkan oleh komunitas dan mengandalkan donasi untuk menjaga pengembangan tetap berjalan. Jika Anda merasa keyboard ini berguna, harap pertimbangkan untuk mensponsori!</string>
     <string name="sponsor_dialog_never_show_again">Jangan tampilkan lagi</string>
@@ -1074,7 +1074,7 @@
     <string name="translation_custom_lang_code_hint">Kode Bahasa (mis. sa)</string>
     <string name="translation_plugin_update_available_dialog">Pembaruan tersedia untuk plugin terjemahan!\nVersi lokal: %1$s\nVersi terbaru: %2$s\n\nApakah Anda ingin mengunduh dan memperbarui?</string>
     <string name="translation_plugin_active_warning">Plugin terjemahan aktif (versi %s).\n\nPeringatan: memuat kode eksternal dapat menimbulkan risiko keamanan. Hanya gunakan plugin dari sumber tepercaya.</string>
-    <string name="translation_plugin_download_dialog_msg">Unduh atau muat Plugin Terjemahan LeanType resmi (APK) untuk mengaktifkan terjemahan mesin saraf offline yang didukung oleh ML Kit.\n\nPeringatan: memuat kode eksternal dapat menimbulkan risiko keamanan. Hanya gunakan plugin dari sumber tepercaya.</string>
+    <string name="translation_plugin_download_dialog_msg">Unduh atau muat Plugin Terjemahan TypeMova resmi (APK) untuk mengaktifkan terjemahan mesin saraf offline yang didukung oleh ML Kit.\n\nPeringatan: memuat kode eksternal dapat menimbulkan risiko keamanan. Hanya gunakan plugin dari sumber tepercaya.</string>
     <string name="translation_plugin_loaded_restarting">Plugin terjemahan dimuat. Memulai ulang...</string>
     <string name="translation_plugin_removed_restarting">Plugin terjemahan dihapus. Memulai ulang...</string>
     <string name="translation_plugin_open_browser_toast">Membuka rilis GitHub di peramban… unduh APK dan gunakan \'Muat dari berkas\'</string>
@@ -1338,10 +1338,10 @@ Memungkinkan inferensi GGUF / llama.cpp di perangkat untuk koreksi teks dan penu
     <string name="voice_plugin_connect">Menghubungkan</string>
     <string name="voice_plugin_uninstall">Copot pemasangan</string>
     <string name="voice_plugin_update_available_msg">Pembaruan tersedia untuk plugin suara!\nVersi terinstal:%1$s\nVersi terbaru:%2$s\n\nKunjungi halaman rilis GitHub untuk mengunduh dan memperbarui.</string>
-    <string name="voice_plugin_active_msg">Plugin Voice aktif (versi%1$s).\n\nLeanType Voice Plugin menangani inferensi ucapan-ke-teks Whisper berperforma tinggi di perangkat.</string>
+    <string name="voice_plugin_active_msg">Plugin Voice aktif (versi%1$s).\n\nTypeMova Voice Plugin menangani inferensi ucapan-ke-teks Whisper berperforma tinggi di perangkat.</string>
     <string name="voice_plugin_disconnected_msg">Plugin suara diinstal pada perangkat ini, namun saat ini terputus.\n\nKetuk Sambungkan untuk membuat sambungan.</string>
     <string name="voice_plugin_download_latest_msg">Unduh plugin suara terbaru (versi%1$s) dari GitHub untuk mengaktifkan pengetikan suara offline cepat dan pribadi.</string>
-    <string name="voice_plugin_download_required_msg">Masukan suara offline memerlukan LeanType Voice Plugin (com.leanbitlab.leantype.voice.offline).\n\nUnduh plugin suara dari GitHub untuk mengaktifkan dikte offline cepat dan pribadi.</string>
+    <string name="voice_plugin_download_required_msg">Masukan suara offline memerlukan TypeMova Voice Plugin (com.leanbitlab.leantype.voice.offline).\n\nUnduh plugin suara dari GitHub untuk mengaktifkan dikte offline cepat dan pribadi.</string>
     <string name="voice_plugin_status_update_available">Pembaruan tersedia (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Aktif (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Terpasang (Terputus)</string>
@@ -1487,8 +1487,8 @@ Memungkinkan inferensi GGUF / llama.cpp di perangkat untuk koreksi teks dan penu
     <string name="cjk_plugin_downloading">Mengunduh plugin CJK…</string>
     <string name="cjk_plugin_update_available_dialog">Pembaruan tersedia untuk plugin CJK!\nVersi lokal:%1$s\nVersi terbaru:%2$s\n\nApakah Anda ingin mengunduh dan memperbarui?</string>
     <string name="cjk_plugin_active_warning">Plugin pendamping CJK aktif (versi%s).\n\nPeringatan: memuat kode eksternal dapat menimbulkan risiko keamanan. Hanya gunakan plugin dari sumber yang Anda percayai.</string>
-    <string name="cjk_plugin_download_dialog_msg">Unduh atau muat plugin pendamping LeanType CJK (APK) resmi untuk mengaktifkan masukan Pinyin Cina dan Romaji-Kana-Kanji Jepang.\n\nPeringatan: memuat kode eksternal dapat menimbulkan risiko keamanan. Hanya gunakan plugin dari sumber yang Anda percayai.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Unduh atau muat plugin LeanType CJK (%s) untuk mengaktifkan masukan Pinyin China dan input Romaji-Kana-Kanji Jepang.\n\nPeringatan: memuat kode eksternal dapat menimbulkan risiko keamanan. Hanya gunakan plugin dari sumber yang Anda percayai.</string>
+    <string name="cjk_plugin_download_dialog_msg">Unduh atau muat plugin pendamping TypeMova CJK (APK) resmi untuk mengaktifkan masukan Pinyin Cina dan Romaji-Kana-Kanji Jepang.\n\nPeringatan: memuat kode eksternal dapat menimbulkan risiko keamanan. Hanya gunakan plugin dari sumber yang Anda percayai.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Unduh atau muat plugin TypeMova CJK (%s) untuk mengaktifkan masukan Pinyin China dan input Romaji-Kana-Kanji Jepang.\n\nPeringatan: memuat kode eksternal dapat menimbulkan risiko keamanan. Hanya gunakan plugin dari sumber yang Anda percayai.</string>
     <string name="cjk_plugin_button_download_version">Unduh &amp; Pasang (%s)</string>
     <string name="cjk_plugin_button_update_version">Perbarui ke%s</string>
     <string name="cjk_plugin_loaded_restarting">Plugin CJK dimuat. Memulai ulang...</string>

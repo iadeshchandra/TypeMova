@@ -773,8 +773,8 @@
     <string name="theme_name_sand">サンド</string>
     <string name="theme_name_violette">バイオレット</string>
     <string name="theme_name_user">ユーザー定義</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab ライト</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab ダーク</string>
+    <string name="theme_name_leanbitlab_light">TypeMova ライト</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova ダーク</string>
     <string name="auto_user_color">色を自動で選択</string>
     <string name="main_colors">主要な色のみ表示</string>
     <string name="more_colors">さらに多くの色を表示</string>
@@ -1272,8 +1272,8 @@
     <string name="cjk_plugin_downloading">CJKプラグインをダウンロード中…</string>
     <string name="cjk_plugin_update_available_dialog">CJKプラグインの更新があります。\nローカルのバージョン: %1$s\n最新バージョン: %2$s\n\nダウンロードして更新しますか？</string>
     <string name="cjk_plugin_active_warning">CJKコンパニオンプラグインが有効です (バージョン %s)。\n\n警告: 外部コードの読み込みはセキュリティ上のリスクとなる場合があります。信頼できる提供元のプラグインのみ使用してください。</string>
-    <string name="cjk_plugin_download_dialog_msg">LeanType公式のCJKコンパニオンプラグイン (APK) をダウンロードまたは読み込むと、中国語のピンイン入力と日本語のローマ字・かな・漢字入力を利用できます。\n\n警告: 外部コードの読み込みはセキュリティ上のリスクとなる場合があります。信頼できる提供元のプラグインのみ使用してください。</string>
-    <string name="cjk_plugin_download_dialog_version_msg">LeanType CJKプラグイン (%s) をダウンロードまたは読み込むと、中国語のピンイン入力と日本語のローマ字・かな・漢字入力を利用できます。\n\n警告: 外部コードの読み込みはセキュリティ上のリスクとなる場合があります。信頼できる提供元のプラグインのみ使用してください。</string>
+    <string name="cjk_plugin_download_dialog_msg">TypeMova公式のCJKコンパニオンプラグイン (APK) をダウンロードまたは読み込むと、中国語のピンイン入力と日本語のローマ字・かな・漢字入力を利用できます。\n\n警告: 外部コードの読み込みはセキュリティ上のリスクとなる場合があります。信頼できる提供元のプラグインのみ使用してください。</string>
+    <string name="cjk_plugin_download_dialog_version_msg">TypeMova CJKプラグイン (%s) をダウンロードまたは読み込むと、中国語のピンイン入力と日本語のローマ字・かな・漢字入力を利用できます。\n\n警告: 外部コードの読み込みはセキュリティ上のリスクとなる場合があります。信頼できる提供元のプラグインのみ使用してください。</string>
     <string name="cjk_plugin_button_download_version">ダウンロードしてインストール (%s)</string>
     <string name="cjk_plugin_button_update_version">%sに更新</string>
     <string name="cjk_plugin_loaded_restarting">CJKプラグインを読み込みました。再起動します...</string>
@@ -1303,7 +1303,7 @@
     <string name="translation_custom_lang_code_hint">言語コード (例: sa)</string>
     <string name="translation_plugin_update_available_dialog">翻訳プラグインの更新があります。\nローカルのバージョン: %1$s\n最新バージョン: %2$s\n\nダウンロードして更新しますか？</string>
     <string name="translation_plugin_active_warning">翻訳プラグインが有効です (バージョン %s)。\n\n警告: 外部コードの読み込みはセキュリティ上のリスクとなる場合があります。信頼できる提供元のプラグインのみ使用してください。</string>
-    <string name="translation_plugin_download_dialog_msg">LeanType公式の翻訳プラグイン (APK) をダウンロードまたは読み込むと、ML Kitによるオフラインのニューラル機械翻訳を利用できます。\n\n警告: 外部コードの読み込みはセキュリティ上のリスクとなる場合があります。信頼できる提供元のプラグインのみ使用してください。</string>
+    <string name="translation_plugin_download_dialog_msg">TypeMova公式の翻訳プラグイン (APK) をダウンロードまたは読み込むと、ML Kitによるオフラインのニューラル機械翻訳を利用できます。\n\n警告: 外部コードの読み込みはセキュリティ上のリスクとなる場合があります。信頼できる提供元のプラグインのみ使用してください。</string>
     <string name="translation_plugin_loaded_restarting">翻訳プラグインを読み込みました。再起動しています…</string>
     <string name="translation_plugin_removed_restarting">翻訳プラグインを削除しました。再起動しています…</string>
     <string name="translation_plugin_open_browser_toast">ブラウザで GitHub のリリースページを開きます… APK をダウンロードして「ファイルから読み込む」を使用してください</string>
@@ -1513,10 +1513,10 @@
     <string name="voice_plugin_connect">接続</string>
     <string name="voice_plugin_uninstall">アンインストール</string>
     <string name="voice_plugin_update_available_msg">音声プラグインのアップデートがあります。\nインストール済みのバージョン: %1$s\n最新バージョン: %2$s\n\nGitHubのリリースページからダウンロードして更新してください。</string>
-    <string name="voice_plugin_active_msg">音声プラグインは有効です（バージョン %1$s）。\n\nLeanType音声プラグインは、端末上で動作する高性能なWhisper音声文字変換を処理します。</string>
+    <string name="voice_plugin_active_msg">音声プラグインは有効です（バージョン %1$s）。\n\nTypeMova音声プラグインは、端末上で動作する高性能なWhisper音声文字変換を処理します。</string>
     <string name="voice_plugin_disconnected_msg">音声プラグインはこの端末にインストールされていますが、現在接続されていません。\n\n［接続］をタップして接続してください。</string>
     <string name="voice_plugin_download_latest_msg">最新の音声プラグイン（バージョン %1$s）をGitHubからダウンロードすると、プライバシーを守りながら高速なオフライン音声入力を利用できます。</string>
-    <string name="voice_plugin_download_required_msg">オフライン音声入力にはLeanType音声プラグイン（com.leanbitlab.leantype.voice.offline）が必要です。\n\nGitHubから音声プラグインをダウンロードすると、プライバシーを守りながら高速なオフライン音声入力を利用できます。</string>
+    <string name="voice_plugin_download_required_msg">オフライン音声入力にはTypeMova音声プラグイン（com.leanbitlab.leantype.voice.offline）が必要です。\n\nGitHubから音声プラグインをダウンロードすると、プライバシーを守りながら高速なオフライン音声入力を利用できます。</string>
     <string name="voice_plugin_status_update_available">アップデートあり（%1$s → %2$s）</string>
     <string name="voice_plugin_status_active">有効（%1$s）</string>
     <string name="voice_plugin_status_disconnected">インストール済み（未接続）</string>

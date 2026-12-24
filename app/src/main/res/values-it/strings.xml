@@ -618,8 +618,8 @@
     <string name="prefs_keypress_vibration_amplitude_settings">Intensità vibrazione alla pressione dei tasti</string>
     <string name="user_dict_clear_all_confirmation">Sei sicuro di voler cancellare tutte le parole da questo dizionario?</string>
     <string name="theme_name_mint_and_pink">Menta e rosa</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Chiaro</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Scuro</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Chiaro</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Scuro</string>
     <string name="sponsor_dialog_title">Sponsorizza questo progetto</string>
     <string name="sponsor_dialog_message">Questo progetto è completamente guidato dalla comunità e si basa sulle donazioni per mantenere vivo lo sviluppo. Se trovi utile questa tastiera, per favore considera di sponsorizzarlo!</string>
     <string name="sponsor_dialog_never_show_again">Non mostrare più</string>
@@ -1149,7 +1149,7 @@ Vuoi scaricare e aggiornare?</string>
     <string name="translation_plugin_active_warning">Il plugin di traduzione è attivo (versione %s).
 
 Attenzione: il caricamento di codice esterno può essere un rischio per la sicurezza. Usa solo plugin da fonti affidabili.</string>
-    <string name="translation_plugin_download_dialog_msg">Scarica o carica il plugin ufficiale di traduzione LeanType (APK) per abilitare la traduzione automatica neurale offline basata su ML Kit.
+    <string name="translation_plugin_download_dialog_msg">Scarica o carica il plugin ufficiale di traduzione TypeMova (APK) per abilitare la traduzione automatica neurale offline basata su ML Kit.
 
 Attenzione: il caricamento di codice esterno può essere un rischio per la sicurezza. Usa solo plugin da fonti affidabili.</string>
     <string name="translation_plugin_loaded_restarting">Plugin di traduzione caricato. Riavvio in corso...</string>
@@ -1408,10 +1408,10 @@ Abilita l\'inferenza GGUF / llama.cpp sul dispositivo per correzione e riscrittu
     <string name="voice_plugin_connect">Collegare</string>
     <string name="voice_plugin_uninstall">Disinstallare</string>
     <string name="voice_plugin_update_available_msg">È disponibile un aggiornamento per il plug-in vocale!\nVersione installata:%1$s\nVersione più recente:%2$s\n\nVisita la pagina di rilascio di GitHub per scaricare e aggiornare.</string>
-    <string name="voice_plugin_active_msg">Il plug-in vocale è attivo (versione%1$s).\n\nIl plug-in vocale LeanType gestisce l\'inferenza da voce a testo Whisper ad alte prestazioni sul dispositivo.</string>
+    <string name="voice_plugin_active_msg">Il plug-in vocale è attivo (versione%1$s).\n\nIl plug-in vocale TypeMova gestisce l\'inferenza da voce a testo Whisper ad alte prestazioni sul dispositivo.</string>
     <string name="voice_plugin_disconnected_msg">Il plug-in vocale è installato su questo dispositivo, ma al momento è disconnesso.\n\nTocca Connetti per stabilire la connessione.</string>
     <string name="voice_plugin_download_latest_msg">Scarica l\'ultimo plug-in vocale (versione%1$s) da GitHub per abilitare la digitazione vocale offline veloce e privata.</string>
-    <string name="voice_plugin_download_required_msg">L\'input vocale offline richiede il plug-in vocale LeanType (com.leanbitlab.leantype.voice.offline).\n\nScarica il plug-in vocale da GitHub per abilitare la digitazione vocale offline privata e veloce.</string>
+    <string name="voice_plugin_download_required_msg">L\'input vocale offline richiede il plug-in vocale TypeMova (com.leanbitlab.leantype.voice.offline).\n\nScarica il plug-in vocale da GitHub per abilitare la digitazione vocale offline privata e veloce.</string>
     <string name="voice_plugin_status_update_available">Aggiornamento disponibile (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Attivo (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Installato (disconnesso)</string>
@@ -1557,8 +1557,8 @@ Abilita l\'inferenza GGUF / llama.cpp sul dispositivo per correzione e riscrittu
     <string name="cjk_plugin_downloading">Download del plugin CJK…</string>
     <string name="cjk_plugin_update_available_dialog">È disponibile un aggiornamento per il plugin CJK!\nVersione locale:%1$s\nUltima versione:%2$s\n\nVuoi scaricare e aggiornare?</string>
     <string name="cjk_plugin_active_warning">Il plugin complementare CJK è attivo (versione%s).\n\nAttenzione: il caricamento di codice esterno può rappresentare un rischio per la sicurezza. Utilizza solo un plugin proveniente da una fonte di cui ti fidi.</string>
-    <string name="cjk_plugin_download_dialog_msg">Scarica o carica il plug-in complementare LeanType CJK (APK) ufficiale per abilitare l\'input Pinyin cinese e Romaji-Kana-Kanji giapponese.\n\nAvvertenza: il caricamento di codice esterno può rappresentare un rischio per la sicurezza. Utilizza solo un plugin proveniente da una fonte di cui ti fidi.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Scarica o carica il plug-in LeanType CJK (%s) per abilitare l\'input Pinyin cinese e Romaji-Kana-Kanji giapponese.\n\nAvvertenza: il caricamento di codice esterno può rappresentare un rischio per la sicurezza. Utilizza solo un plugin proveniente da una fonte di cui ti fidi.</string>
+    <string name="cjk_plugin_download_dialog_msg">Scarica o carica il plug-in complementare TypeMova CJK (APK) ufficiale per abilitare l\'input Pinyin cinese e Romaji-Kana-Kanji giapponese.\n\nAvvertenza: il caricamento di codice esterno può rappresentare un rischio per la sicurezza. Utilizza solo un plugin proveniente da una fonte di cui ti fidi.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Scarica o carica il plug-in TypeMova CJK (%s) per abilitare l\'input Pinyin cinese e Romaji-Kana-Kanji giapponese.\n\nAvvertenza: il caricamento di codice esterno può rappresentare un rischio per la sicurezza. Utilizza solo un plugin proveniente da una fonte di cui ti fidi.</string>
     <string name="cjk_plugin_button_download_version">Scarica e installa (%s)</string>
     <string name="cjk_plugin_button_update_version">Aggiorna a%s</string>
     <string name="cjk_plugin_loaded_restarting">Plugin CJK caricato. Riavvio...</string>
