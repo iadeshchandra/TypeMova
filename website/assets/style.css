@@ -120,3 +120,18 @@ footer li{margin:.3rem 0}
 img{max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
 @media (max-width:640px){.nav nav{font-size:.95rem}section{padding:2.2rem 0}}
+
+/* fix2: whole-card links, equal product cards, footer/prose/table polish */
+.card{position:relative;display:flex;flex-direction:column;gap:.45rem;height:100%}
+.grid{align-items:stretch}
+.card-link::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.card .pill{align-self:flex-start;margin-top:auto}
+footer.site{color:#b8c6dc}
+footer a{color:#c3d2e8}
+footer .cols{gap:2rem;justify-content:space-between}
+footer .cols>div{min-width:180px;flex:1}
+.prose{margin:0}
+.prose ul,.prose ol{padding-left:1.25rem}
+th,td{overflow-wrap:anywhere}
+td:first-child{white-space:nowrap}
+@media(max-width:640px){td:first-child{white-space:normal}}
