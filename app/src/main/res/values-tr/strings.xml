@@ -598,8 +598,8 @@
     <string name="prefs_keypress_vibration_amplitude_settings">Tuşa basma titreşim gücü</string>
     <string name="user_dict_clear_all_confirmation">Bu sözlükteki tüm kelimeleri silmek istediğinizden emin misiniz?</string>
     <string name="theme_name_mint_and_pink">Nane ve Pembe</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Açık</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Koyu</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Açık</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Koyu</string>
     <string name="sponsor_dialog_title">Bu projeye sponsor olun</string>
     <string name="sponsor_dialog_message">Bu proje tamamen topluluk tarafından yürütülmektedir ve geliştirmeyi sürdürebilmek için bağışlara dayanmaktadır. Bu klavyeyi yararlı buluyorsanız lütfen sponsor olmayı düşünün!</string>
     <string name="sponsor_dialog_never_show_again">Bir daha gösterme</string>
@@ -1108,7 +1108,7 @@ En son sürüm: %2$s
     <string name="translation_plugin_active_warning">Çeviri eklentisi aktif (sürüm %s).
 
 Uyarı: harici kod yüklemek bir güvenlik riski olabilir. Yalnızca güvendiğiniz bir kaynaktan gelen eklentileri kullanın.</string>
-    <string name="translation_plugin_download_dialog_msg">ML Kit destekli çevrimdışı sinirsel makine çevirisini etkinleştirmek için resmi LeanType Çeviri Eklentisini (APK) indirin veya yükleyin.
+    <string name="translation_plugin_download_dialog_msg">ML Kit destekli çevrimdışı sinirsel makine çevirisini etkinleştirmek için resmi TypeMova Çeviri Eklentisini (APK) indirin veya yükleyin.
 
 Uyarı: harici kod yüklemek bir güvenlik riski olabilir. Yalnızca güvendiğiniz bir kaynaktan gelen eklentileri kullanın.</string>
     <string name="translation_plugin_loaded_restarting">Çeviri eklentisi yüklendi. Yeniden başlatılıyor...</string>
@@ -1367,10 +1367,10 @@ Metin düzeltme ve yeniden yazma için cihaz üzerinde GGUF / llama.cpp çıkar�
     <string name="voice_plugin_connect">Bağlamak</string>
     <string name="voice_plugin_uninstall">Kaldır</string>
     <string name="voice_plugin_update_available_msg">Ses eklentisi için bir güncelleme mevcut!\nYüklü sürüm:%1$s\nEn son sürüm:%2$s\n\nİndirmek ve güncellemek için GitHub sürüm sayfasını ziyaret edin.</string>
-    <string name="voice_plugin_active_msg">Ses eklentisi etkin (sürüm%1$s).\n\nLeanType Ses Eklentisi, cihazdaki yüksek performanslı Whisper konuşmadan metne çıkarımı gerçekleştirir.</string>
+    <string name="voice_plugin_active_msg">Ses eklentisi etkin (sürüm%1$s).\n\nTypeMova Ses Eklentisi, cihazdaki yüksek performanslı Whisper konuşmadan metne çıkarımı gerçekleştirir.</string>
     <string name="voice_plugin_disconnected_msg">Bu cihazda ses eklentisi yüklü ancak şu anda bağlantı kesik.\n\nBağlantı kurmak için Bağlan\'a dokunun.</string>
     <string name="voice_plugin_download_latest_msg">Özel, hızlı çevrimdışı sesle yazmayı etkinleştirmek için en son ses eklentisini (sürüm%1$s) GitHub\'dan indirin.</string>
-    <string name="voice_plugin_download_required_msg">Çevrimdışı ses girişi, LeanType Ses Eklentisini (com.leanbitlab.leantype.voice.offline) gerektirir.\n\nÖzel, hızlı çevrimdışı sesle yazmayı etkinleştirmek için ses eklentisini GitHub\'dan indirin.</string>
+    <string name="voice_plugin_download_required_msg">Çevrimdışı ses girişi, TypeMova Ses Eklentisini (com.leanbitlab.leantype.voice.offline) gerektirir.\n\nÖzel, hızlı çevrimdışı sesle yazmayı etkinleştirmek için ses eklentisini GitHub\'dan indirin.</string>
     <string name="voice_plugin_status_update_available">Güncelleme mevcut (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Aktif (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Kurulu (Bağlantı Kesildi)</string>
@@ -1516,8 +1516,8 @@ Metin düzeltme ve yeniden yazma için cihaz üzerinde GGUF / llama.cpp çıkar�
     <string name="cjk_plugin_downloading">CJK eklentisi indiriliyor…</string>
     <string name="cjk_plugin_update_available_dialog">CJK eklentisi için bir güncelleme mevcut!\nYerel sürüm:%1$s\nEn son sürüm:%2$s\n\nİndirmek ve güncellemek istiyor musunuz?</string>
     <string name="cjk_plugin_active_warning">CJK yardımcı eklentisi etkin (sürüm%s).\n\nUyarı: harici kod yüklemek güvenlik riski oluşturabilir. Yalnızca güvendiğiniz bir kaynaktan gelen eklentiyi kullanın.</string>
-    <string name="cjk_plugin_download_dialog_msg">Çince Pinyin ve Japonca Romaji-Kana-Kanji girişini etkinleştirmek için resmi LeanType CJK yardımcı eklentisini (APK) indirin veya yükleyin.\n\nUyarı: harici kod yüklemek güvenlik riski oluşturabilir. Yalnızca güvendiğiniz bir kaynaktan gelen eklentiyi kullanın.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Download or load LeanType CJK plugin (%s) to enable Chinese Pinyin and Japanese Romaji-Kana-Kanji input.\n\nWarning: loading external code can be a security risk. Yalnızca güvendiğiniz bir kaynaktan gelen eklentiyi kullanın.</string>
+    <string name="cjk_plugin_download_dialog_msg">Çince Pinyin ve Japonca Romaji-Kana-Kanji girişini etkinleştirmek için resmi TypeMova CJK yardımcı eklentisini (APK) indirin veya yükleyin.\n\nUyarı: harici kod yüklemek güvenlik riski oluşturabilir. Yalnızca güvendiğiniz bir kaynaktan gelen eklentiyi kullanın.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Download or load TypeMova CJK plugin (%s) to enable Chinese Pinyin and Japanese Romaji-Kana-Kanji input.\n\nWarning: loading external code can be a security risk. Yalnızca güvendiğiniz bir kaynaktan gelen eklentiyi kullanın.</string>
     <string name="cjk_plugin_button_download_version">İndirin ve Yükleyin (%s)</string>
     <string name="cjk_plugin_button_update_version">%s\'a güncelle</string>
     <string name="cjk_plugin_loaded_restarting">CJK eklentisi yüklendi. Yeniden başlatılıyor...</string>

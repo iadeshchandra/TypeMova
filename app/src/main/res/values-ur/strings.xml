@@ -544,8 +544,8 @@
     <string name="theme_name_sand">ریت</string>
     <string name="theme_name_violette">بنفشی</string>
     <string name="theme_name_user">صارف-وضاحت کردہ</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab روشن</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab گہرا</string>
+    <string name="theme_name_leanbitlab_light">TypeMova روشن</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova گہرا</string>
     <string name="auto_user_color">خود بخود رنگ منتخب کریں</string>
     <string name="main_colors">صرف مرکزی رنگ دکھائیں</string>
     <string name="more_colors">مزید رنگ دکھائیں</string>
@@ -1173,7 +1173,7 @@
     <string name="translation_custom_lang_code_hint">زبان کا کوڈ (مثلاً sa)</string>
     <string name="translation_plugin_update_available_dialog">ترجمہ پلگ ان کے لیے اپ ڈیٹ دستیاب ہے!\nمقامی ورژن: %1$s\nتازہ ترین ورژن: %2$s\n\nکیا آپ ڈاؤن لوڈ اور اپ ڈیٹ کرنا چاہتے ہیں؟</string>
     <string name="translation_plugin_active_warning">ترجمہ پلگ ان فعال ہے (ورژن %s)۔\n\nانتباہ: بیرونی کوڈ لوڈ کرنا حفاظتی خطرہ ہو سکتا ہے۔ صرف قابل اعتماد ذرائع سے پلگ ان استعمال کریں۔</string>
-    <string name="translation_plugin_download_dialog_msg">ML Kit سے تقویت یافتہ آف لائن نیورل مشین ٹرانسلیشن فعال کرنے کے لیے آفیشل LeanType Translation Plugin (APK) ڈاؤن لوڈ یا لوڈ کریں۔\n\nانتباہ: بیرونی کوڈ لوڈ کرنا حفاظتی خطرہ ہو سکتا ہے۔ صرف قابل اعتماد ذرائع سے پلگ ان استعمال کریں۔</string>
+    <string name="translation_plugin_download_dialog_msg">ML Kit سے تقویت یافتہ آف لائن نیورل مشین ٹرانسلیشن فعال کرنے کے لیے آفیشل TypeMova Translation Plugin (APK) ڈاؤن لوڈ یا لوڈ کریں۔\n\nانتباہ: بیرونی کوڈ لوڈ کرنا حفاظتی خطرہ ہو سکتا ہے۔ صرف قابل اعتماد ذرائع سے پلگ ان استعمال کریں۔</string>
     <string name="translation_plugin_loaded_restarting">ترجمہ پلگ ان لوڈ ہو گیا۔ دوبارہ شروع ہو رہا ہے...</string>
     <string name="translation_plugin_removed_restarting">ترجمہ پلگ ان ہٹا دیا گیا۔ دوبارہ شروع ہو رہا ہے...</string>
     <string name="translation_plugin_open_browser_toast">براؤزر میں GitHub ریلیز کھل رہی ہیں… APK ڈاؤن لوڈ کریں اور \'فائل سے لوڈ کریں\' استعمال کریں</string>
@@ -1430,10 +1430,10 @@
     <string name="voice_plugin_connect">جڑیں۔</string>
     <string name="voice_plugin_uninstall">ان انسٹال کریں۔</string>
     <string name="voice_plugin_update_available_msg">وائس پلگ ان کے لیے ایک اپ ڈیٹ دستیاب ہے!\nانسٹال شدہ ورژن:%1$s\nتازہ ترین ورژن:%2$s\n\nڈاؤن لوڈ اور اپ ڈیٹ کرنے کے لیے GitHub ریلیز صفحہ دیکھیں۔</string>
-    <string name="voice_plugin_active_msg">صوتی پلگ ان فعال ہے (ورژن%1$s)۔\n\nLeanType Voice Plugin اعلی کارکردگی کو آلہ پر Whisper اسپیچ ٹو ٹیکسٹ انفرنس کو ہینڈل کرتا ہے۔</string>
+    <string name="voice_plugin_active_msg">صوتی پلگ ان فعال ہے (ورژن%1$s)۔\n\nTypeMova Voice Plugin اعلی کارکردگی کو آلہ پر Whisper اسپیچ ٹو ٹیکسٹ انفرنس کو ہینڈل کرتا ہے۔</string>
     <string name="voice_plugin_disconnected_msg">اس ڈیوائس پر وائس پلگ ان انسٹال ہے، لیکن فی الحال منقطع ہے۔\n\nکنکشن قائم کرنے کے لیے کنیکٹ پر تھپتھپائیں۔</string>
     <string name="voice_plugin_download_latest_msg">نجی، تیز آف لائن وائس ٹائپنگ کو فعال کرنے کے لیے GitHub سے تازہ ترین وائس پلگ ان (ورژن%1$s) ڈاؤن لوڈ کریں۔</string>
-    <string name="voice_plugin_download_required_msg">آف لائن صوتی ان پٹ کے لیے LeanType وائس پلگ ان (com.leanbitlab.leantype.voice.offline) کی ضرورت ہوتی ہے۔\n\nنجی، تیز آف لائن صوتی ٹائپنگ کو فعال کرنے کے لیے GitHub سے صوتی پلگ ان ڈاؤن لوڈ کریں۔</string>
+    <string name="voice_plugin_download_required_msg">آف لائن صوتی ان پٹ کے لیے TypeMova وائس پلگ ان (com.leanbitlab.leantype.voice.offline) کی ضرورت ہوتی ہے۔\n\nنجی، تیز آف لائن صوتی ٹائپنگ کو فعال کرنے کے لیے GitHub سے صوتی پلگ ان ڈاؤن لوڈ کریں۔</string>
     <string name="voice_plugin_status_update_available">اپ ڈیٹ دستیاب ہے (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">فعال (%1$s)</string>
     <string name="voice_plugin_status_disconnected">انسٹال (منقطع)</string>
@@ -1579,8 +1579,8 @@
     <string name="cjk_plugin_downloading">CJK پلگ ان ڈاؤن لوڈ ہو رہا ہے…</string>
     <string name="cjk_plugin_update_available_dialog">CJK پلگ ان کے لیے ایک اپ ڈیٹ دستیاب ہے!\nمقامی ورژن:%1$s\nتازہ ترین ورژن:%2$s\n\nکیا آپ ڈاؤن لوڈ اور اپ ڈیٹ کرنا چاہتے ہیں؟</string>
     <string name="cjk_plugin_active_warning">CJK ساتھی پلگ ان فعال ہے (ورژن%s)۔\n\nانتباہ: بیرونی کوڈ لوڈ کرنا سیکیورٹی کے لیے خطرہ ہو سکتا ہے۔ صرف اس ذریعہ سے پلگ ان استعمال کریں جس پر آپ بھروسہ کریں۔</string>
-    <string name="cjk_plugin_download_dialog_msg">چینی پنین اور جاپانی روماجی-کانا-کانجی ان پٹ کو فعال کرنے کے لیے آفیشل LeanType CJK کمپینئن پلگ ان (APK) کو ڈاؤن لوڈ یا لوڈ کریں۔\n\nانتباہ: بیرونی کوڈ لوڈ کرنا سیکیورٹی کا خطرہ ہو سکتا ہے۔ صرف اس ذریعہ سے پلگ ان استعمال کریں جس پر آپ بھروسہ کریں۔</string>
-    <string name="cjk_plugin_download_dialog_version_msg">چینی پنین اور جاپانی روماجی-کانا-کانجی ان پٹ کو فعال کرنے کے لیے LeanType CJK پلگ ان (%s) کو ڈاؤن لوڈ یا لوڈ کریں۔\n\nانتباہ: بیرونی کوڈ لوڈ کرنا سیکیورٹی کا خطرہ ہو سکتا ہے۔ صرف اس ذریعہ سے پلگ ان استعمال کریں جس پر آپ بھروسہ کریں۔</string>
+    <string name="cjk_plugin_download_dialog_msg">چینی پنین اور جاپانی روماجی-کانا-کانجی ان پٹ کو فعال کرنے کے لیے آفیشل TypeMova CJK کمپینئن پلگ ان (APK) کو ڈاؤن لوڈ یا لوڈ کریں۔\n\nانتباہ: بیرونی کوڈ لوڈ کرنا سیکیورٹی کا خطرہ ہو سکتا ہے۔ صرف اس ذریعہ سے پلگ ان استعمال کریں جس پر آپ بھروسہ کریں۔</string>
+    <string name="cjk_plugin_download_dialog_version_msg">چینی پنین اور جاپانی روماجی-کانا-کانجی ان پٹ کو فعال کرنے کے لیے TypeMova CJK پلگ ان (%s) کو ڈاؤن لوڈ یا لوڈ کریں۔\n\nانتباہ: بیرونی کوڈ لوڈ کرنا سیکیورٹی کا خطرہ ہو سکتا ہے۔ صرف اس ذریعہ سے پلگ ان استعمال کریں جس پر آپ بھروسہ کریں۔</string>
     <string name="cjk_plugin_button_download_version">ڈاؤن لوڈ اور انسٹال کریں (%s)</string>
     <string name="cjk_plugin_button_update_version">%sمیں اپ ڈیٹ کریں</string>
     <string name="cjk_plugin_loaded_restarting">CJK پلگ ان لوڈ ہو گیا۔ دوبارہ شروع ہو رہا ہے...</string>
