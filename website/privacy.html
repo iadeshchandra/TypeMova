@@ -23,7 +23,7 @@
 <link rel="icon" href="/assets/logo.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/logo.png">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,14 +35,16 @@
 
 <section><div class="wrap prose">
 <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Privacy policy</h1>
-<p><em>Plain words, no fine print tricks. Last updated: 19 December 2026.
+<p><em>Plain words, no fine print tricks. Last updated: 24 December 2026.
 Applies to TypeMova version 0.1.0 (early release).</em></p>
 <p>TypeMova is a free, open-source keyboard. The short version: <strong>we do not
 collect your data, because there is no “we” server to collect it on.</strong>
 There is no TypeMova account, no sign-up, no advertising, and no telemetry
 (no usage tracking, no analytics, no crash reporting sent to us). The source
 code is public under the GNU GPL v3.0, so anyone can check these claims.
-This website follows the same rule: no analytics, no trackers, no cookies.</p>
+The keyboard follows that rule completely. This website is different in one
+narrow way: it uses Google Analytics (GA4) <strong>only if you accept</strong>
+in the consent banner — see “Website analytics” below.</p>
 
 <h2>What stays on your device</h2>
 <p>Everything the keyboard learns or stores stays on your phone, in the app's private storage:</p>
@@ -98,6 +100,28 @@ The GIF plugin: internet only.</p>
 Data you sent to an AI/GIF provider with your own key is governed by that provider;
 delete it through your account with them.</p>
 
+<h2 id="website-analytics">Website analytics (GA4, consent only)</h2>
+<p>This website (typemova.web.app) uses Google Analytics 4 to understand which
+pages and languages help visitors, so we can improve the site and promote the
+free keyboard. The keyboard app itself contains no analytics at all.</p>
+<ul>
+<li><strong>Consent first:</strong> analytics storage is denied by default
+(Google Consent Mode v2, ads storage always denied). The GA4 script loads
+only after you tap “Accept analytics”. If you decline, no GA4 script loads
+and no analytics cookies are set. Your choice is remembered in your
+browser's local storage.</li>
+<li><strong>What GA4 collects if you accept:</strong> pages visited, approximate
+location (country/city level), device/browser type, and how you arrived
+(e.g. search or a shared link). IP anonymisation is enabled, Google Signals
+and ad personalisation are disabled, and we run no ads.</li>
+<li><strong>Opt out any time:</strong> clear this site's data in your browser
+settings and choose “Decline” when the banner returns, or use Google's
+<a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Analytics opt-out add-on</a>.</li>
+<li>Google processes this data under the
+<a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>
+and <a href="https://support.google.com/analytics/answer/6004245" rel="noopener">Google Analytics data practices</a>.</li>
+</ul>
+
 <h2>Children</h2>
 <p>TypeMova is a general-purpose keyboard, not directed at children, and collects no data from anyone, children included.</p>
 
@@ -146,7 +170,12 @@ or open an issue at <a href="https://github.com/iadeshchandra/TypeMova/issues" r
 <li><a href="https://syncopsstudio.web.app" rel="noopener">Pixel Lens &amp; studio tools</a></li>
 <li><a href="https://github.com/iadeshchandra/TypeMova" rel="noopener">TypeMova on GitHub</a></li></ul></nav>
 </div>
-<div class="foot-bar"><span>© 2026 SyncOps Studio · TypeMova — GPL-3.0</span><span>100% free &amp; open source, forever. No ads. No account. No tracking — this website included.</span></div>
+<div class="foot-bar"><span>© 2026 SyncOps Studio · TypeMova — GPL-3.0</span><span>100% free &amp; open source, forever. Keyboard: no ads, no account, no tracking. Website uses GA4 only with your consent.</span></div>
 </div></footer>
+<div class="consent" id="consent-banner" role="region" aria-label="Analytics consent" hidden>
+<p>We use Google Analytics (GA4) on this website only if you accept — to see which pages help people. The TypeMova keyboard itself has no ads, no account and no tracking. <a href="/privacy#website-analytics">Privacy details</a></p>
+<div class="row"><button class="accept" id="consent-accept" type="button">Accept analytics</button><button class="decline" id="consent-decline" type="button">Decline</button></div>
+</div>
+<script src="/assets/analytics.js?v=1" defer></script>
 </body>
 </html>

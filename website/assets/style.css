@@ -161,3 +161,11 @@ footer li{margin:.45rem 0}
   font-size:.9rem;color:#b8c6dc;text-align:left}
 @media(max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){footer .cols{grid-template-columns:1fr}.foot-bar{flex-direction:column;text-align:center;align-items:center}}
+
+/* GA4 consent banner */
+.consent{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:50;max-width:640px;margin:0 auto;background:#0b1530;border:1px solid var(--emerald,#34d399);border-radius:14px;padding:1rem 1.1rem;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.consent p{margin:0 0 .7rem;font-size:.92rem}
+.consent .row{display:flex;gap:.6rem;flex-wrap:wrap}
+.consent button{cursor:pointer;border-radius:999px;padding:.5rem 1.1rem;font:inherit;font-weight:600}
+.consent .accept{background:var(--emerald,#34d399);color:#020617;border:0}
+.consent .decline{background:transparent;color:inherit;border:1px solid currentColor}
