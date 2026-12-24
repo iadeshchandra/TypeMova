@@ -4,34 +4,95 @@
 <link rel="stylesheet" href="style.css"></head>
 <body class="options">
 <h1><img src="../icons/icon-48.png" alt="">Type<span class="mova">Mova</span> Writing</h1>
-<p class="sub">Free and open source, by SyncOps Studio. E1 runs 100% on-device rules — no AI,
-no account, no tracking, nothing you type leaves this browser. Cloud AI with your own key
-arrives in E2, always preview-before-apply with a disclosure first.</p>
+<p class="sub">Free and open source, by SyncOps Studio. On-device rules always work offline.
+Cloud AI is optional and uses <b>your own key</b> (BYOK) — TypeMova has no server, no account,
+no tracking, and keeps no copy of your text. Every AI send is preview-before-apply,
+with a disclosure first unless you turn it off below.</p>
+
+<div class="card">
+  <div class="tag">AI provider (your key)</div>
+  <label class="stack" for="provider"><span>Provider</span></label>
+  <select id="provider">
+    <option value="gemini">Google Gemini</option>
+    <option value="groq">Groq</option>
+    <option value="openai-compatible">OpenAI-compatible (custom base URL, e.g. OpenAI)</option>
+    <option value="none">None — on-device rules only</option>
+  </select>
+  <label class="stack" for="model"><span>Model (leave empty for the provider default)</span></label>
+  <input type="text" id="model" autocomplete="off" placeholder="Provider default">
+  <label class="stack" for="baseUrl"><span>Base URL (only for OpenAI-compatible)</span></label>
+  <input type="url" id="baseUrl" autocomplete="off" placeholder="https://…/v1">
+  <label class="stack" for="apiKey"><span>API key <span id="keyState" class="site"></span></span></label>
+  <input type="password" id="apiKey" autocomplete="off" placeholder="Paste your key — it is never shown again">
+  <p class="sub">Honest note: browser extension storage is not encrypted like a phone keystore.
+  Choose how the key is kept:</p>
+  <label><span>Session only — key dies when the browser closes (safest)</span>
+    <input type="radio" name="keyStorage" value="session" id="keyStorageSession"></label>
+  <label><span>Passphrase-wrapped — encrypted with your passphrase, unlock each session</span>
+    <input type="radio" name="keyStorage" value="wrapped" id="keyStorageWrapped"></label>
+  <div id="passphraseBlock" hidden>
+    <label class="stack" for="passphrase"><span>Passphrase</span></label>
+    <input type="password" id="passphrase" autocomplete="new-password">
+    <label class="stack" for="passphraseConfirm"><span>Passphrase again (only when saving a new key)</span></label>
+    <input type="password" id="passphraseConfirm" autocomplete="new-password">
+    <p class="sub">If you forget the passphrase, the wrapped key cannot be recovered — paste the key again to reset it.</p>
+  </div>
+  <label><span>Show a disclosure before every AI send (provider, characters, exact text)</span>
+    <input type="checkbox" id="disclosure"></label>
+  <div class="row">
+    <button class="ghost" id="unlockKey" type="button">Unlock wrapped key for this session</button>
+    <button class="danger" id="clearKey" type="button">Remove saved key</button>
+  </div>
+  <div class="status" id="keyStatus" role="status" aria-live="polite"></div>
+</div>
 
 <div class="card">
   <div class="tag">Writing help</div>
   <label><span>Enabled everywhere (unless denied below)</span><input type="checkbox" id="enabled"></label>
   <label><span>Phonetic suggestions (roman → native script)</span><input type="checkbox" id="phonetic"></label>
-  <label for="language"><span>Phonetic language</span></label>
+  <label class="stack" for="language"><span>Phonetic language</span></label>
   <select id="language">
-    <option value="bangla">Bangla (Kothon) — kemon acho → কেমন আছো</option>
-    <option value="hindi">Hindi — kaise ho → कैसे हो</option>
+    <option value="bangla">Bangla বাংলা — kemon acho → কেমন আছো</option>
+    <option value="hindi">Hindi हिन्दी — kaise ho → कैसे हो</option>
+    <option value="assamese">Assamese অসমীয়া</option>
+    <option value="nepali">Nepali नेपाली</option>
+    <option value="marathi">Marathi मराठी</option>
+    <option value="urdu">Urdu اردو</option>
+    <option value="punjabi">Punjabi ਪੰਜਾਬੀ</option>
+    <option value="gujarati">Gujarati ગુજરાતી</option>
+    <option value="tamil">Tamil தமிழ்</option>
+    <option value="telugu">Telugu తెలుగు</option>
+    <option value="malayalam">Malayalam മലയാളം</option>
+    <option value="kannada">Kannada ಕನ್ನಡ</option>
+    <option value="odia">Odia ଓଡ଼ିଆ</option>
     <option value="off">Off</option>
   </select>
-  <p class="sub">More of the keyboard's 13 phonetic languages arrive in later phases.
-  English words in the guard list (please, online…) always stay English.</p>
+  <p class="sub">English words in the guard list (please, online…) always stay English —
+  unless you teach a word by accepting it three times; then it is marked ★ Learned.</p>
 </div>
 
 <div class="card">
   <div class="tag">Sites</div>
-  <label for="allow"><span>Allow list — if filled, only these sites work (one domain per line)</span></label>
+  <label class="stack" for="allow"><span>Allow list — if filled, only these sites work (one domain per line)</span></label>
   <textarea id="allow" placeholder="example.com"></textarea>
-  <label for="deny"><span>Deny list — never run on these sites (one domain per line)</span></label>
+  <label class="stack" for="deny"><span>Deny list — never run on these sites (one domain per line)</span></label>
   <textarea id="deny" placeholder="yourbank.example"></textarea>
-  <p class="sub">Password, one-time-code and payment fields are never read, on any site.</p>
-  <button id="save">Save settings</button>
-  <div id="status" role="status" aria-live="polite"></div>
+  <p class="sub">Password, one-time-code and payment fields are never read, on any site.
+  Text that looks like a key, password or card number is blocked before any AI send.</p>
 </div>
+
+<div class="card">
+  <div class="tag">Your local data</div>
+  <p class="sub" id="localCounts">Learned words and side-panel history live only in this browser.</p>
+  <div class="row">
+    <button class="danger" id="eraseLearned" type="button">Erase learned words</button>
+    <button class="danger" id="eraseHistory" type="button">Erase history</button>
+  </div>
+  <div class="status" id="eraseStatus" role="status" aria-live="polite"></div>
+</div>
+
+<button id="save">Save settings</button>
+<div class="status" id="status" role="status" aria-live="polite"></div>
 
 <div class="card">
   <div class="tag">Work everywhere</div>
@@ -40,7 +101,7 @@ arrives in E2, always preview-before-apply with a disclosure first.</p>
   automatically on every page, like other writing assistants. You can revoke this
   any time in the browser's extension settings.</p>
   <button class="ghost" id="grant">Grant all-sites access</button>
-  <div id="grantStatus" role="status" aria-live="polite"></div>
+  <div class="status" id="grantStatus" role="status" aria-live="polite"></div>
 </div>
 
 <div class="card">
@@ -48,11 +109,16 @@ arrives in E2, always preview-before-apply with a disclosure first.</p>
   <p class="sub">TypeMova Writing is the browser surface of the free, open-source
   <a href="https://typemova.web.app" target="_blank" rel="noopener">TypeMova keyboard</a>
   by <a href="https://syncopsstudio.web.app" target="_blank" rel="noopener">SyncOps Studio</a>.
-  Settings and site lists are stored only in this browser (chrome.storage.local).
-  No telemetry, no analytics, no ads — ever.
+  Settings, site lists, learned words and history are stored only in this browser.
+  When you use AI, the exact text shown in the disclosure goes to the provider you chose,
+  with your key — nowhere else. No telemetry, no analytics, no ads — ever.
   <a href="https://typemova.web.app/privacy" target="_blank" rel="noopener">Privacy policy</a> ·
   <a href="https://github.com/iadeshchandra/TypeMova" target="_blank" rel="noopener">Source code (GPL-3.0)</a></p>
 </div>
+
+<script src="../src/ai.js"></script>
+<script src="../src/keystore.js"></script>
+<script src="../src/privacy.js"></script>
 <script src="options.js"></script>
 </body>
 </html>

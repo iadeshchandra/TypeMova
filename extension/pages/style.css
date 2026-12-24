@@ -1,23 +1,52 @@
-:root{--navy:#020617;--panel:#0b1530;--emerald:#34d399;--ink:#e6f4ec;--muted:#9fd8bd;--amber:#f0b429}
+:root{--navy:#020617;--panel:#0b1530;--emerald:#34d399;--ink:#e6f4ec;--muted:#9fd8bd;--amber:#f0b429;--line:#1c2c52}
 *{box-sizing:border-box}
 body{margin:0;background:var(--navy);color:var(--ink);font:14px/1.5 system-ui,sans-serif}
-body.popup{width:320px;padding:16px}
+body.popup{width:340px;padding:16px}
 body.options{max-width:640px;margin:0 auto;padding:28px 20px 48px}
+body.sidepanel{padding:16px}
 h1{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
 h1 img{width:32px;height:32px;border-radius:8px}
 h1 .mova{color:var(--emerald)}
 .sub{color:var(--muted);margin:0 0 16px;font-size:13px}
-.card{background:var(--panel);border:1px solid #1c2c52;border-radius:12px;padding:14px;margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
 label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;cursor:pointer}
-select,textarea,input[type=text]{background:var(--navy);color:var(--ink);border:1px solid #1c2c52;
-  border-radius:8px;padding:9px 10px;font:inherit;width:100%}
+label.stack{display:block;cursor:default}
+label.stack span{display:block;margin-bottom:6px}
+select,textarea,input[type=text],input[type=password],input[type=url]{background:var(--navy);color:var(--ink);
+  border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;width:100%}
 textarea{min-height:76px;resize:vertical}
+textarea.editor{min-height:150px}
 button{background:var(--emerald);color:var(--navy);border:0;border-radius:9px;padding:10px 16px;
   font:inherit;font-weight:600;cursor:pointer;min-height:42px;width:100%}
 button.ghost{background:transparent;color:var(--emerald);border:1px solid var(--emerald)}
-button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--emerald)}
+button.danger{background:transparent;color:var(--amber);border:1px solid var(--amber)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible,
+summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--emerald);flex:none}
 a{color:var(--emerald)}
 .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-#status{min-height:20px;color:var(--muted);font-size:13px;margin-top:8px}
+.status{min-height:20px;color:var(--muted);font-size:13px;margin-top:8px}
+.status.warn{color:var(--amber)}
 .site{word-break:break-all;color:var(--muted);font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.actions button{width:auto;min-height:36px;padding:7px 12px;font-size:13px;
+  background:transparent;color:var(--emerald);border:1px solid var(--emerald)}
+.actions button:hover{background:#0b2e22}
+.actions button[aria-pressed=true]{background:var(--emerald);color:var(--navy)}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1}
+.diff{white-space:pre-wrap;word-break:break-word;background:var(--navy);border:1px solid var(--line);
+  border-radius:8px;padding:10px;margin-top:8px}
+.diff .del{text-decoration:line-through;opacity:.65;color:var(--amber)}
+.diff .add{color:var(--emerald);font-weight:600}
+.exact{white-space:pre-wrap;word-break:break-word;background:var(--navy);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;max-height:160px;overflow:auto;font-size:13px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--emerald)}
+.history{list-style:none;margin:8px 0 0;padding:0}
+.history li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px}
+.history .when{color:var(--muted);font-size:12px}
+.history .text{white-space:pre-wrap;word-break:break-word;font-size:13px;margin-top:4px}
+.history button{width:auto;min-height:32px;padding:4px 10px;font-size:12px;margin-top:6px}
+[hidden]{display:none!important}

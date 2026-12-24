@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>TypeMova Writing — Side panel</title>
+<link rel="stylesheet" href="style.css"></head>
+<body class="sidepanel">
+<h1><img src="../icons/icon-48.png" alt="">Type<span class="mova">Mova</span> Writing</h1>
+<p class="sub">Long-text workspace. Your key, disclosure before send, preview before apply.
+History stays in this browser only.</p>
+
+<div class="card">
+  <div class="tag">Editor</div>
+  <label class="stack" for="editor"><span>Text to improve</span></label>
+  <textarea class="editor" id="editor" placeholder="Paste or type here, or pull the selection from the page…"></textarea>
+  <div class="status" id="charCount" aria-live="polite">0 characters</div>
+  <div class="row">
+    <button class="ghost" id="fromPage" type="button">Get selection from page</button>
+    <button class="ghost" id="clearEditor" type="button">Clear</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag">Tone &amp; actions</div>
+  <label class="stack" for="tone"><span>Preferred tone</span></label>
+  <select id="tone">
+    <option value="formal">Formal</option>
+    <option value="friendly">Friendly</option>
+    <option value="short">Short</option>
+    <option value="confident">Confident</option>
+  </select>
+  <div class="actions" id="actions" role="group" aria-label="AI actions"></div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+</div>
+
+<div class="card" id="disclosureCard" hidden>
+  <div class="tag">Before anything is sent</div>
+  <p id="disclosureText"></p>
+  <details>
+    <summary>Show the exact text that will be sent</summary>
+    <div class="exact" id="disclosureExact"></div>
+  </details>
+  <div class="row">
+    <button id="sendOnce" type="button">Send once</button>
+    <button class="ghost" id="cancelDisclosure" type="button">Cancel</button>
+  </div>
+</div>
+
+<div class="card" id="resultCard" hidden>
+  <div class="tag" id="resultTag">Preview</div>
+  <div class="diff" id="diff" aria-label="Preview of changes"></div>
+  <div class="row">
+    <button id="applyToPage" type="button">Apply to page</button>
+    <button class="ghost" id="copyResult" type="button">Copy</button>
+  </div>
+  <div class="row">
+    <button class="ghost" id="useInEditor" type="button">Put in editor</button>
+    <button class="ghost" id="dismissResult" type="button">Dismiss</button>
+  </div>
+  <div class="status" id="resultStatus" role="status" aria-live="polite"></div>
+</div>
+
+<div class="card">
+  <div class="tag">History (this browser only)</div>
+  <ul class="history" id="history"></ul>
+  <p class="sub" id="historyEmpty">Nothing yet. Finished actions appear here so you can reuse them.</p>
+  <button class="danger" id="eraseHistory" type="button">Erase history</button>
+</div>
+
+<script src="../src/ai.js"></script>
+<script src="../src/keystore.js"></script>
+<script src="../src/privacy.js"></script>
+<script src="../src/rules.js"></script>
+<script src="sidepanel.js"></script>
+</body>
+</html>
