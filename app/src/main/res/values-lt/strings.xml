@@ -718,8 +718,8 @@
     <string name="key_preview_height_scale">Klavišo iškylančiojo lango aukštis</string>
     <string name="key_preview_radius">Klavišo iškylančiojo lango kampo spindulys</string>
     <string name="theme_name_mint_and_pink">Mėtų ir rožinė</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab šviesi</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab tamsi</string>
+    <string name="theme_name_leanbitlab_light">TypeMova šviesi</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova tamsi</string>
     <string name="sponsor_dialog_title">Remti šį projektą</string>
     <string name="sponsor_dialog_message">Šis projektas yra visiškai bendruomenės valdomas ir priklauso nuo aukų, kad kūrimas išliktų gyvas. Jei ši klaviatūra jums naudinga, apsvarstykite galimybę paremti!</string>
     <string name="sponsor_dialog_never_show_again">Daugiau nerodyti</string>
@@ -1110,7 +1110,7 @@ Ar norite atsisiųsti ir atnaujinti?</string>
     <string name="translation_plugin_active_warning">Vertimo papildinys aktyvus (%s versija).
 
 Įspėjimas: išorinio kodo įkėlimas gali kelti saugumo riziką. Naudokite papildinį tik iš patikimo šaltinio.</string>
-    <string name="translation_plugin_download_dialog_msg">Atsisiųskite arba įkelkite oficialų LeanType vertimo papildinį (APK), kad įgalintumėte neuroninį mašininį vertimą neprisijungus su ML Kit.
+    <string name="translation_plugin_download_dialog_msg">Atsisiųskite arba įkelkite oficialų TypeMova vertimo papildinį (APK), kad įgalintumėte neuroninį mašininį vertimą neprisijungus su ML Kit.
 
 Įspėjimas: išorinio kodo įkėlimas gali kelti saugumo riziką. Naudokite papildinį tik iš patikimo šaltinio.</string>
     <string name="translation_plugin_loaded_restarting">Vertimo papildinys įkeltas. Paleidžiama iš naujo…</string>
@@ -1376,10 +1376,10 @@ Ar norite atnaujinti?</string>
     <string name="voice_plugin_connect">Prisijunkite</string>
     <string name="voice_plugin_uninstall">Pašalinkite</string>
     <string name="voice_plugin_update_available_msg">Galimas balso papildinio naujinys!\nĮdiegta versija:%1$s\nNaujausia versija:%2$s\n\nApsilankykite „GitHub“ leidimo puslapyje, kad atsisiųstumėte ir atnaujintumėte.</string>
-    <string name="voice_plugin_active_msg">Balso įskiepis aktyvus (versija%1$s).\n\nLeanType Voice Plugin tvarko didelio našumo įrenginyje Whisper kalbos į tekstą išvadą.</string>
+    <string name="voice_plugin_active_msg">Balso įskiepis aktyvus (versija%1$s).\n\nTypeMova Voice Plugin tvarko didelio našumo įrenginyje Whisper kalbos į tekstą išvadą.</string>
     <string name="voice_plugin_disconnected_msg">Balso papildinys įdiegtas šiame įrenginyje, bet šiuo metu atjungtas.\n\nPalieskite Prisijungti, kad užmegztumėte ryšį.</string>
     <string name="voice_plugin_download_latest_msg">Atsisiųskite naujausią balso papildinį (versija%1$s) iš „GitHub“, kad įgalintumėte privatų, greitą rašymą balsu neprisijungus.</string>
-    <string name="voice_plugin_download_required_msg">Balso įvestis neprisijungus reikalingas „LeanType Voice Plugin“ (com.leanbitlab.leantype.voice.offline).\n\nAtsisiųskite balso papildinį iš „GitHub“, kad įgalintumėte privatų, greitą rašymą balsu neprisijungus.</string>
+    <string name="voice_plugin_download_required_msg">Balso įvestis neprisijungus reikalingas „TypeMova Voice Plugin“ (com.leanbitlab.leantype.voice.offline).\n\nAtsisiųskite balso papildinį iš „GitHub“, kad įgalintumėte privatų, greitą rašymą balsu neprisijungus.</string>
     <string name="voice_plugin_status_update_available">Galimas naujinys (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Aktyvus (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Įdiegta (atjungta)</string>
@@ -1525,8 +1525,8 @@ Ar norite atnaujinti?</string>
     <string name="cjk_plugin_downloading">Atsisiunčiamas CJK papildinys…</string>
     <string name="cjk_plugin_update_available_dialog">Yra CJK papildinio naujinimas!\nVietinė versija:%1$s\nNaujausia versija:%2$s\n\nAr norite atsisiųsti ir atnaujinti?</string>
     <string name="cjk_plugin_active_warning">CJK papildomas įskiepis aktyvus (versija%s).\n\nĮspėjimas: išorinio kodo įkėlimas gali kelti pavojų saugumui. Naudokite tik papildinį iš šaltinio, kuriuo pasitikite.</string>
-    <string name="cjk_plugin_download_dialog_msg">Atsisiųskite arba įkelkite oficialų LeanType CJK papildinį (APK), kad įgalintumėte kinų Pinyin ir japonų Romaji-Kana-Kanji įvestį.\n\nĮspėjimas: išorinio kodo įkėlimas gali kelti pavojų saugumui. Naudokite tik papildinį iš šaltinio, kuriuo pasitikite.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Atsisiųskite arba įkelkite LeanType CJK papildinį (%s), kad įgalintumėte kinų Pinyin ir japonų Romaji-Kana-Kanji įvestį.\n\nĮspėjimas: išorinio kodo įkėlimas gali kelti pavojų saugumui. Naudokite tik papildinį iš šaltinio, kuriuo pasitikite.</string>
+    <string name="cjk_plugin_download_dialog_msg">Atsisiųskite arba įkelkite oficialų TypeMova CJK papildinį (APK), kad įgalintumėte kinų Pinyin ir japonų Romaji-Kana-Kanji įvestį.\n\nĮspėjimas: išorinio kodo įkėlimas gali kelti pavojų saugumui. Naudokite tik papildinį iš šaltinio, kuriuo pasitikite.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Atsisiųskite arba įkelkite TypeMova CJK papildinį (%s), kad įgalintumėte kinų Pinyin ir japonų Romaji-Kana-Kanji įvestį.\n\nĮspėjimas: išorinio kodo įkėlimas gali kelti pavojų saugumui. Naudokite tik papildinį iš šaltinio, kuriuo pasitikite.</string>
     <string name="cjk_plugin_button_download_version">Atsisiųskite ir įdiekite (%s)</string>
     <string name="cjk_plugin_button_update_version">Atnaujinti į%s</string>
     <string name="cjk_plugin_loaded_restarting">CJK įskiepis įkeltas. Paleidžiama iš naujo...</string>

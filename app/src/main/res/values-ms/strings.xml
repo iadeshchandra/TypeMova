@@ -772,8 +772,8 @@ Kamus baharu:
     <string name="theme_name_sand">Pasir</string>
     <string name="theme_name_violette">Violet</string>
     <string name="theme_name_user">Ditakrifkan Pengguna</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Cerah</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Gelap</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Cerah</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Gelap</string>
     <string name="auto_user_color">Pilih warna secara automatik</string>
     <string name="main_colors">Tunjukkan warna utama sahaja</string>
     <string name="more_colors">Tunjukkan lebih banyak warna</string>
@@ -1271,8 +1271,8 @@ Kamus baharu:
     <string name="cjk_plugin_downloading">Memuat turun pemalam CJK…</string>
     <string name="cjk_plugin_update_available_dialog">Kemas kini tersedia untuk pemalam CJK!\nVersi setempat: %1$s\nVersi terkini: %2$s\n\nAdakah anda mahu memuat turun dan mengemas kini?</string>
     <string name="cjk_plugin_active_warning">Pemalam pendamping CJK aktif (versi %s).\n\nAmaran: memuatkan kod luaran boleh mendatangkan risiko keselamatan. Hanya gunakan pemalam daripada sumber yang anda percayai.</string>
-    <string name="cjk_plugin_download_dialog_msg">Muat turun atau muatkan pemalam pendamping CJK rasmi LeanType (APK) untuk mendayakan input Pinyin Cina dan Romaji-Kana-Kanji Jepun.\n\nAmaran: memuatkan kod luaran boleh mendatangkan risiko keselamatan. Hanya gunakan pemalam daripada sumber yang anda percayai.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Muat turun atau muatkan pemalam CJK LeanType (%s) untuk mendayakan input Pinyin Cina dan Romaji-Kana-Kanji Jepun.\n\nAmaran: memuatkan kod luaran boleh mendatangkan risiko keselamatan. Hanya gunakan pemalam daripada sumber yang anda percayai.</string>
+    <string name="cjk_plugin_download_dialog_msg">Muat turun atau muatkan pemalam pendamping CJK rasmi TypeMova (APK) untuk mendayakan input Pinyin Cina dan Romaji-Kana-Kanji Jepun.\n\nAmaran: memuatkan kod luaran boleh mendatangkan risiko keselamatan. Hanya gunakan pemalam daripada sumber yang anda percayai.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Muat turun atau muatkan pemalam CJK TypeMova (%s) untuk mendayakan input Pinyin Cina dan Romaji-Kana-Kanji Jepun.\n\nAmaran: memuatkan kod luaran boleh mendatangkan risiko keselamatan. Hanya gunakan pemalam daripada sumber yang anda percayai.</string>
     <string name="cjk_plugin_button_download_version">Muat Turun &amp; Pasang (%s)</string>
     <string name="cjk_plugin_button_update_version">Kemas kini kepada %s</string>
     <string name="cjk_plugin_loaded_restarting">Pemalam CJK dimuatkan. Memulakan semula...</string>
@@ -1302,7 +1302,7 @@ Kamus baharu:
     <string name="translation_custom_lang_code_hint">Kod Bahasa (cth. sa)</string>
     <string name="translation_plugin_update_available_dialog">Kemas kini tersedia untuk pemalam terjemahan!\nVersi setempat: %1$s\nVersi terkini: %2$s\n\nAdakah anda mahu memuat turun dan mengemas kini?</string>
     <string name="translation_plugin_active_warning">Pemalam terjemahan aktif (versi %s).\n\nAmaran: memuatkan kod luaran boleh mendatangkan risiko keselamatan. Hanya gunakan pemalam daripada sumber yang anda percayai.</string>
-    <string name="translation_plugin_download_dialog_msg">Muat turun atau muatkan Pemalam Terjemahan LeanType rasmi (APK) untuk mendayakan terjemahan mesin neural luar talian yang dikuasakan oleh ML Kit.\n\nAmaran: memuatkan kod luaran boleh mendatangkan risiko keselamatan. Hanya gunakan pemalam daripada sumber yang anda percayai.</string>
+    <string name="translation_plugin_download_dialog_msg">Muat turun atau muatkan Pemalam Terjemahan TypeMova rasmi (APK) untuk mendayakan terjemahan mesin neural luar talian yang dikuasakan oleh ML Kit.\n\nAmaran: memuatkan kod luaran boleh mendatangkan risiko keselamatan. Hanya gunakan pemalam daripada sumber yang anda percayai.</string>
     <string name="translation_plugin_loaded_restarting">Pemalam terjemahan dimuatkan. Memulakan semula...</string>
     <string name="translation_plugin_removed_restarting">Pemalam terjemahan dialih keluar. Memulakan semula...</string>
     <string name="translation_plugin_open_browser_toast">Membuka keluaran GitHub dalam penyemak imbas… muat turun APK dan gunakan \'Muatkan daripada fail\'</string>
@@ -1512,10 +1512,10 @@ Kamus baharu:
     <string name="voice_plugin_connect">Sambung</string>
     <string name="voice_plugin_uninstall">Nyahpasang</string>
     <string name="voice_plugin_update_available_msg">Kemas kini tersedia untuk pemalam suara!\nVersi dipasang: %1$s\nVersi terkini: %2$s\n\nLawati halaman keluaran GitHub untuk memuat turun dan mengemas kini.</string>
-    <string name="voice_plugin_active_msg">Pemalam suara aktif (versi %1$s).\n\nPemalam Suara LeanType mengendalikan inferens pertuturan ke teks Whisper berprestasi tinggi pada peranti.</string>
+    <string name="voice_plugin_active_msg">Pemalam suara aktif (versi %1$s).\n\nPemalam Suara TypeMova mengendalikan inferens pertuturan ke teks Whisper berprestasi tinggi pada peranti.</string>
     <string name="voice_plugin_disconnected_msg">Pemalam suara dipasang pada peranti ini, tetapi kini terputus sambungan.\n\nKetik Sambung untuk mewujudkan sambungan.</string>
     <string name="voice_plugin_download_latest_msg">Muat turun pemalam suara terkini (versi %1$s) dari GitHub untuk mendayakan penaipan suara luar talian yang pantas dan peribadi.</string>
-    <string name="voice_plugin_download_required_msg">Input suara luar talian memerlukan Pemalam Suara LeanType (com.leanbitlab.leantype.voice.offline).\n\nMuat turun pemalam suara dari GitHub untuk mendayakan penaipan suara luar talian yang pantas dan peribadi.</string>
+    <string name="voice_plugin_download_required_msg">Input suara luar talian memerlukan Pemalam Suara TypeMova (com.leanbitlab.leantype.voice.offline).\n\nMuat turun pemalam suara dari GitHub untuk mendayakan penaipan suara luar talian yang pantas dan peribadi.</string>
     <string name="voice_plugin_status_update_available">Kemas kini tersedia (%1$s → %2$s)</string>
     <string name="voice_plugin_status_active">Aktif (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Dipasang (Terputus sambungan)</string>

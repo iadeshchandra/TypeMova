@@ -758,8 +758,8 @@
     <string name="key_preview_height_scale">Wysokość okna podręcznego klawisza</string>
     <string name="key_preview_radius">Promień zaokrąglenia okna podręcznego klawisza</string>
     <string name="theme_name_mint_and_pink">Miętowy i różowy</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Light</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Dark</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Light</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Dark</string>
     <string name="sponsor_dialog_title">Wesprzyj ten projekt</string>
     <string name="sponsor_dialog_message">Ten projekt jest w całości napędzany przez społeczność i opiera się na darowiznach, aby utrzymać rozwój. Jeśli uważasz tę klawiaturę za przydatną, rozważ wsparcie!</string>
     <string name="sponsor_dialog_never_show_again">Nie pokazuj ponownie</string>
@@ -1119,7 +1119,7 @@ Czy chcesz pobrać i zaktualizować?</string>
     <string name="translation_plugin_active_warning">Wtyczka tłumaczeń jest aktywna (wersja %s).
 
 Ostrzeżenie: ładowanie zewnętrznego kodu może stanowić zagrożenie bezpieczeństwa. Używaj wyłącznie wtyczek z zaufanego źródła.</string>
-    <string name="translation_plugin_download_dialog_msg">Pobierz lub załaduj oficjalną wtyczkę tłumaczeń LeanType (APK), aby włączyć neuronowe tłumaczenie maszynowe offline obsługiwane przez ML Kit.
+    <string name="translation_plugin_download_dialog_msg">Pobierz lub załaduj oficjalną wtyczkę tłumaczeń TypeMova (APK), aby włączyć neuronowe tłumaczenie maszynowe offline obsługiwane przez ML Kit.
 
 Ostrzeżenie: ładowanie zewnętrznego kodu może stanowić zagrożenie bezpieczeństwa. Używaj wyłącznie wtyczek z zaufanego źródła.</string>
     <string name="translation_plugin_loaded_restarting">Wtyczka tłumaczeń załadowana. Ponowne uruchamianie...</string>
@@ -1385,10 +1385,10 @@ Umożliwia lokalne wnioskowanie GGUF / llama.cpp na urządzeniu w celu korekty i
     <string name="voice_plugin_connect">Łączyć</string>
     <string name="voice_plugin_uninstall">Odinstaluj</string>
     <string name="voice_plugin_update_available_msg">Dostępna jest aktualizacja wtyczki głosowej!\nZainstalowana wersja:%1$s\nNajnowsza wersja:%2$s\n\nOdwiedź stronę wydania GitHub, aby pobrać i zaktualizować.</string>
-    <string name="voice_plugin_active_msg">Wtyczka głosowa jest aktywna (wersja%1$s).\n\nWtyczka głosowa LeanType obsługuje wysoce wydajne wnioskowanie mowy na tekst w urządzeniu Whisper.</string>
+    <string name="voice_plugin_active_msg">Wtyczka głosowa jest aktywna (wersja%1$s).\n\nWtyczka głosowa TypeMova obsługuje wysoce wydajne wnioskowanie mowy na tekst w urządzeniu Whisper.</string>
     <string name="voice_plugin_disconnected_msg">Wtyczka głosowa jest zainstalowana na tym urządzeniu, ale obecnie jest rozłączona.\n\nKliknij Połącz, aby nawiązać połączenie.</string>
     <string name="voice_plugin_download_latest_msg">Pobierz najnowszą wtyczkę głosową (wersja%1$s) z GitHub, aby umożliwić prywatne, szybkie pisanie głosowe w trybie offline.</string>
-    <string name="voice_plugin_download_required_msg">Wprowadzanie głosowe w trybie offline wymaga wtyczki głosowej LeanType (com.leanbitlab.leantype.voice.offline).\n\nPobierz wtyczkę głosową z GitHub, aby umożliwić prywatne, szybkie pisanie głosowe w trybie offline.</string>
+    <string name="voice_plugin_download_required_msg">Wprowadzanie głosowe w trybie offline wymaga wtyczki głosowej TypeMova (com.leanbitlab.leantype.voice.offline).\n\nPobierz wtyczkę głosową z GitHub, aby umożliwić prywatne, szybkie pisanie głosowe w trybie offline.</string>
     <string name="voice_plugin_status_update_available">Dostępna aktualizacja (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Aktywny (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Zainstalowany (odłączony)</string>
@@ -1534,8 +1534,8 @@ Umożliwia lokalne wnioskowanie GGUF / llama.cpp na urządzeniu w celu korekty i
     <string name="cjk_plugin_downloading">Pobieram wtyczkę CJK…</string>
     <string name="cjk_plugin_update_available_dialog">Dostępna jest aktualizacja wtyczki CJK!\nWersja lokalna:%1$s\nNajnowsza wersja:%2$s\n\nCzy chcesz pobrać i zaktualizować?</string>
     <string name="cjk_plugin_active_warning">Wtyczka towarzysząca CJK jest aktywna (wersja%s).\n\nOstrzeżenie: ładowanie kodu zewnętrznego może stanowić zagrożenie bezpieczeństwa. Używaj wyłącznie wtyczek pochodzących z zaufanego źródła.</string>
-    <string name="cjk_plugin_download_dialog_msg">Pobierz lub załaduj oficjalną wtyczkę towarzyszącą LeanType CJK (APK), aby umożliwić wprowadzanie danych w języku chińskim Pinyin i japońskim Romaji-Kana-Kanji.\n\nOstrzeżenie: ładowanie kodu zewnętrznego może stanowić zagrożenie bezpieczeństwa. Używaj wyłącznie wtyczek pochodzących z zaufanego źródła.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Pobierz lub załaduj wtyczkę LeanType CJK (%s), aby umożliwić wprowadzanie danych w języku chińskim Pinyin i japońskim Romaji-Kana-Kanji.\n\nOstrzeżenie: ładowanie kodu zewnętrznego może stanowić zagrożenie bezpieczeństwa. Używaj wyłącznie wtyczek pochodzących z zaufanego źródła.</string>
+    <string name="cjk_plugin_download_dialog_msg">Pobierz lub załaduj oficjalną wtyczkę towarzyszącą TypeMova CJK (APK), aby umożliwić wprowadzanie danych w języku chińskim Pinyin i japońskim Romaji-Kana-Kanji.\n\nOstrzeżenie: ładowanie kodu zewnętrznego może stanowić zagrożenie bezpieczeństwa. Używaj wyłącznie wtyczek pochodzących z zaufanego źródła.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Pobierz lub załaduj wtyczkę TypeMova CJK (%s), aby umożliwić wprowadzanie danych w języku chińskim Pinyin i japońskim Romaji-Kana-Kanji.\n\nOstrzeżenie: ładowanie kodu zewnętrznego może stanowić zagrożenie bezpieczeństwa. Używaj wyłącznie wtyczek pochodzących z zaufanego źródła.</string>
     <string name="cjk_plugin_button_download_version">Pobierz i zainstaluj (%s)</string>
     <string name="cjk_plugin_button_update_version">Zaktualizuj do%s</string>
     <string name="cjk_plugin_loaded_restarting">Załadowano wtyczkę CJK. Ponowne uruchamianie...</string>

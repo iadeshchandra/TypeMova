@@ -763,8 +763,8 @@
     <string name="about_features_link">Ga naar FEATURES.md</string>
     <string name="about_features_link_description">Lijst met belangrijkste functies en toetsenbordhandleiding</string>
     <string name="theme_name_mint_and_pink">Mint &amp; Roze</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Licht</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Donker</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Licht</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Donker</string>
     <string name="libraries_hub_title">Bibliotheken</string>
     <string name="libraries_hub_emoji_title">Emoji-bibliotheken</string>
     <string name="libraries_hub_handwriting_title">Plugin voor handschriftinvoer</string>
@@ -1122,7 +1122,7 @@ Wil je downloaden en bijwerken?</string>
     <string name="translation_plugin_active_warning">Vertaalplug-in is actief (versie %s).
 
 Waarschuwing: het laden van externe code kan een beveiligingsrisico vormen. Gebruik alleen een plug-in van een bron die je vertrouwt.</string>
-    <string name="translation_plugin_download_dialog_msg">Download of laad de officiële LeanType-vertaalplug-in (APK) om offline neurale machinevertaling mogelijk te maken via ML Kit.
+    <string name="translation_plugin_download_dialog_msg">Download of laad de officiële TypeMova-vertaalplug-in (APK) om offline neurale machinevertaling mogelijk te maken via ML Kit.
 
 Waarschuwing: het laden van externe code kan een beveiligingsrisico vormen. Gebruik alleen een plug-in van een bron die je vertrouwt.</string>
     <string name="translation_plugin_loaded_restarting">Vertaalplug-in geladen. Herstarten...</string>
@@ -1388,10 +1388,10 @@ Maakt GGUF / llama.cpp-inferentie op het apparaat mogelijk voor proeflezen en he
     <string name="voice_plugin_connect">Verbinden</string>
     <string name="voice_plugin_uninstall">Verwijderen</string>
     <string name="voice_plugin_update_available_msg">Er is een update beschikbaar voor de stemplug-in!\nGeïnstalleerde versie:%1$s\nNieuwste versie:%2$s\n\nGa naar de GitHub-releasepagina om te downloaden en bij te werken.</string>
-    <string name="voice_plugin_active_msg">Spraakplug-in is actief (versie%1$s).\n\nLeanType Voice Plugin verwerkt hoogwaardige Whisper-spraak-naar-tekst-inferentie op het apparaat.</string>
+    <string name="voice_plugin_active_msg">Spraakplug-in is actief (versie%1$s).\n\nTypeMova Voice Plugin verwerkt hoogwaardige Whisper-spraak-naar-tekst-inferentie op het apparaat.</string>
     <string name="voice_plugin_disconnected_msg">De spraakplug-in is op dit apparaat geïnstalleerd, maar momenteel niet verbonden.\n\nTik op Verbinden om verbinding te maken.</string>
     <string name="voice_plugin_download_latest_msg">Download de nieuwste stemplug-in (versie%1$s) van GitHub om privé, snel offline spraaktypen mogelijk te maken.</string>
-    <string name="voice_plugin_download_required_msg">Voor offline spraakinvoer is de LeanType Voice Plugin vereist (com.leanbitlab.leantype.voice.offline).\n\nDownload de spraakplug-in van GitHub om privé, snel offline spraaktypen mogelijk te maken.</string>
+    <string name="voice_plugin_download_required_msg">Voor offline spraakinvoer is de TypeMova Voice Plugin vereist (com.leanbitlab.leantype.voice.offline).\n\nDownload de spraakplug-in van GitHub om privé, snel offline spraaktypen mogelijk te maken.</string>
     <string name="voice_plugin_status_update_available">Update beschikbaar (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Actief (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Geïnstalleerd (niet verbonden)</string>
@@ -1537,8 +1537,8 @@ Maakt GGUF / llama.cpp-inferentie op het apparaat mogelijk voor proeflezen en he
     <string name="cjk_plugin_downloading">CJK-plug-in downloaden…</string>
     <string name="cjk_plugin_update_available_dialog">Er is een update beschikbaar voor de CJK-plug-in!\nLokale versie:%1$s\nNieuwste versie:%2$s\n\nWil je downloaden en updaten?</string>
     <string name="cjk_plugin_active_warning">CJK begeleidende plug-in is actief (versie%s).\n\nWaarschuwing: het laden van externe code kan een veiligheidsrisico vormen. Gebruik alleen een plug-in van een bron die u vertrouwt.</string>
-    <string name="cjk_plugin_download_dialog_msg">Download of laad de officiële LeanType CJK Companion Plugin (APK) om Chinese Pinyin- en Japanse Romaji-Kana-Kanji-invoer mogelijk te maken.\n\nWaarschuwing: het laden van externe code kan een veiligheidsrisico vormen. Gebruik alleen een plug-in van een bron die u vertrouwt.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Download of laad de LeanType CJK-plug-in (%s) om Chinese Pinyin- en Japanse Romaji-Kana-Kanji-invoer mogelijk te maken.\n\nWaarschuwing: het laden van externe code kan een veiligheidsrisico vormen. Gebruik alleen een plug-in van een bron die u vertrouwt.</string>
+    <string name="cjk_plugin_download_dialog_msg">Download of laad de officiële TypeMova CJK Companion Plugin (APK) om Chinese Pinyin- en Japanse Romaji-Kana-Kanji-invoer mogelijk te maken.\n\nWaarschuwing: het laden van externe code kan een veiligheidsrisico vormen. Gebruik alleen een plug-in van een bron die u vertrouwt.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Download of laad de TypeMova CJK-plug-in (%s) om Chinese Pinyin- en Japanse Romaji-Kana-Kanji-invoer mogelijk te maken.\n\nWaarschuwing: het laden van externe code kan een veiligheidsrisico vormen. Gebruik alleen een plug-in van een bron die u vertrouwt.</string>
     <string name="cjk_plugin_button_download_version">Downloaden en installeren (%s)</string>
     <string name="cjk_plugin_button_update_version">Update naar%s</string>
     <string name="cjk_plugin_loaded_restarting">CJK-plug-in geladen. Opnieuw opstarten...</string>
