@@ -1390,9 +1390,9 @@ New dictionary:
     <!-- Theme name for user-defined theme -->
     <string name="theme_name_user" tools:keep="@string/theme_name_user">User-Defined</string>
     <!-- Theme name for LeanBitLab Light theme -->
-    <string name="theme_name_leanbitlab_light" tools:keep="@string/theme_name_leanbitlab_light">LeanBitLab Light</string>
+    <string name="theme_name_leanbitlab_light" tools:keep="@string/theme_name_leanbitlab_light">TypeMova Light</string>
     <!-- Theme name for LeanBitLab Dark theme -->
-    <string name="theme_name_leanbitlab_dark" tools:keep="@string/theme_name_leanbitlab_dark">LeanBitLab Dark</string>
+    <string name="theme_name_leanbitlab_dark" tools:keep="@string/theme_name_leanbitlab_dark">TypeMova Dark</string>
     <string name="theme_name_dynamic_vivid" tools:keep="@string/theme_name_dynamic_vivid">Dynamic colors (vivid)</string>
     <string name="theme_name_warm_night" tools:keep="@string/theme_name_warm_night">Warm Night</string>
     <string name="theme_name_high_contrast_light" tools:keep="@string/theme_name_high_contrast_light">High Contrast Light</string>
@@ -2103,8 +2103,8 @@ New dictionary:
     <string name="cjk_plugin_downloading">Downloading CJK plugin…</string>
     <string name="cjk_plugin_update_available_dialog">An update is available for the CJK plugin!\nLocal version: %1$s\nLatest version: %2$s\n\nDo you want to download and update?</string>
     <string name="cjk_plugin_active_warning">CJK companion plugin is active (version %s).\n\nWarning: loading external code can be a security risk. Only use a plugin from a source you trust.</string>
-    <string name="cjk_plugin_download_dialog_msg">Download or load the official LeanType CJK companion plugin (APK) to enable Chinese Pinyin and Japanese Romaji-Kana-Kanji input.\n\nWarning: loading external code can be a security risk. Only use a plugin from a source you trust.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Download or load LeanType CJK plugin (%s) to enable Chinese Pinyin and Japanese Romaji-Kana-Kanji input.\n\nWarning: loading external code can be a security risk. Only use a plugin from a source you trust.</string>
+    <string name="cjk_plugin_download_dialog_msg">Download or load the official TypeMova CJK companion plugin (APK) to enable Chinese Pinyin and Japanese Romaji-Kana-Kanji input.\n\nWarning: loading external code can be a security risk. Only use a plugin from a source you trust.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Download or load TypeMova CJK plugin (%s) to enable Chinese Pinyin and Japanese Romaji-Kana-Kanji input.\n\nWarning: loading external code can be a security risk. Only use a plugin from a source you trust.</string>
     <string name="cjk_plugin_button_download_version">Download &amp; Install (%s)</string>
     <string name="cjk_plugin_button_update_version">Update to %s</string>
     <string name="cjk_plugin_loaded_restarting">CJK plugin loaded. Restarting...</string>
@@ -2136,7 +2136,7 @@ New dictionary:
     <string name="translation_custom_lang_code_hint">Language Code (e.g. sa)</string>
     <string name="translation_plugin_update_available_dialog">An update is available for the translation plugin!\nLocal version: %1$s\nLatest version: %2$s\n\nDo you want to download and update?</string>
     <string name="translation_plugin_active_warning">Translation plugin is active (version %s).\n\nWarning: loading external code can be a security risk. Only use a plugin from a source you trust.</string>
-    <string name="translation_plugin_download_dialog_msg">Download or load the official LeanType Translation Plugin (APK) to enable offline neural machine translation powered by ML Kit.\n\nWarning: loading external code can be a security risk. Only use a plugin from a source you trust.</string>
+    <string name="translation_plugin_download_dialog_msg">Download or load the official TypeMova Translation Plugin (APK) to enable offline neural machine translation powered by ML Kit.\n\nWarning: loading external code can be a security risk. Only use a plugin from a source you trust.</string>
     <string name="translation_plugin_loaded_restarting">Translation plugin loaded. Restarting...</string>
     <string name="translation_plugin_removed_restarting">Translation plugin removed. Restarting...</string>
     <string name="translation_plugin_open_browser_toast">Opening GitHub releases in browser… download the APK and use \'Load from file\'</string>
@@ -2387,10 +2387,10 @@ New dictionary:
     <string name="voice_plugin_connect">Connect</string>
     <string name="voice_plugin_uninstall">Uninstall</string>
     <string name="voice_plugin_update_available_msg">An update is available for the voice plugin!\nInstalled version: %1$s\nLatest version: %2$s\n\nVisit the GitHub release page to download and update.</string>
-    <string name="voice_plugin_active_msg">Voice plugin is active (version %1$s).\n\nLeanType Voice Plugin handles high-performance on-device Whisper speech-to-text inference.</string>
+    <string name="voice_plugin_active_msg">Voice plugin is active (version %1$s).\n\nTypeMova Voice Plugin handles high-performance on-device Whisper speech-to-text inference.</string>
     <string name="voice_plugin_disconnected_msg">Voice plugin is installed on this device, but currently disconnected.\n\nTap Connect to establish connection.</string>
     <string name="voice_plugin_download_latest_msg">Download the latest voice plugin (version %1$s) from GitHub to enable private, fast offline voice typing.</string>
-    <string name="voice_plugin_download_required_msg">Offline voice input requires the LeanType Voice Plugin (com.leanbitlab.leantype.voice.offline).\n\nDownload the voice plugin from GitHub to enable private, fast offline voice typing.</string>
+    <string name="voice_plugin_download_required_msg">Offline voice input requires the TypeMova Voice Plugin (com.leanbitlab.leantype.voice.offline).\n\nDownload the voice plugin from GitHub to enable private, fast offline voice typing.</string>
     <string name="voice_plugin_status_update_available">Update available (%1$s → %2$s)</string>
     <string name="voice_plugin_status_active">Active (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Installed (Disconnected)</string>
