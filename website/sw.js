@@ -1,11 +1,12 @@
 // TypeMova website service worker — offline shell, no analytics caching.
 'use strict';
-var VERSION = 'typemova-v7';
+var VERSION = 'typemova-v8';
 var STATIC_CACHE = VERSION + '-static';
 var PAGE_CACHE = VERSION + '-pages';
 var PRECACHE = [
   '/',
-  '/assets/style.css?v=7',
+  '/assets/style.css?v=8',
+  '/writing',
   '/assets/analytics.js?v=1',
   '/assets/pwa.js?v=1',
   '/assets/logo.png',

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeMova Writing — free browser writing assistant | TypeMova</title>
+<meta name="description" content="TypeMova Writing is a free, open-source browser extension: on-device rule underlines with preview-before-apply, Bangla and Hindi phonetic chips (kmon → কেমন), per-site control, and password fields never read. E1 for testers; AI with your own key coming in E2.">
+<link rel="canonical" href="https://typemova.web.app/writing">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#020617">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TypeMova">
+<meta property="og:title" content="TypeMova Writing — free browser writing assistant | TypeMova">
+<meta property="og:description" content="TypeMova Writing is a free, open-source browser extension: on-device rule underlines with preview-before-apply, Bangla and Hindi phonetic chips (kmon → কেমন), per-site control, and password fields never read. E1 for testers; AI with your own key coming in E2.">
+<meta property="og:url" content="https://typemova.web.app/writing">
+<meta property="og:image" content="https://typemova.web.app/assets/og.png">
+<meta property="og:image:alt" content="TypeMova — type in your language, free open-source Android keyboard by SyncOps Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TypeMova Writing — free browser writing assistant | TypeMova">
+<meta name="twitter:description" content="TypeMova Writing is a free, open-source browser extension: on-device rule underlines with preview-before-apply, Bangla and Hindi phonetic chips (kmon → কেমন), per-site control, and password fields never read. E1 for testers; AI with your own key coming in E2.">
+<meta name="twitter:image" content="https://typemova.web.app/assets/og.png">
+<meta name="author" content="SyncOps Studio">
+<link rel="icon" href="/assets/logo.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TypeMova">
+<link rel="stylesheet" href="/assets/style.css?v=8">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "TypeMova Writing", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome, Chromium browsers", "url": "https://typemova.web.app/writing", "downloadUrl": "https://github.com/iadeshchandra/TypeMova/tree/main/extension", "description": "TypeMova Writing is a free, open-source browser extension: on-device rule underlines with preview-before-apply, Bangla and Hindi phonetic chips (kmon → কেমন), per-site control, and password fields never read. E1 for testers; AI with your own key coming in E2.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "SyncOps Studio", "url": "https://syncopsstudio.web.app"}, "license": "https://github.com/iadeshchandra/TypeMova/blob/main/LICENSE", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is TypeMova Writing free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Like the keyboard, TypeMova Writing is free and open source (GPL-3.0) — no paywall, no premium tier, no ads and no account. Development is supported by voluntary donations and by SyncOps Studio's expert services."}}, {"@type": "Question", "name": "Does it send my writing to a server?", "acceptedAnswer": {"@type": "Answer", "text": "Not in E1. The current build is on-device rules only: no AI, no cloud calls, no TypeMova server. When AI arrives in E2 it will be bring-your-own-key, with a clear disclosure before anything is sent, and nothing will change in your text without your tap."}}, {"@type": "Question", "name": "Which languages work today?", "acceptedAnswer": {"@type": "Answer", "text": "English rule checks, plus phonetic suggestion chips for Bangla and Hindi — type kmon and tap the chip to get কেমন. The other 11 keyboard languages are planned for later phases; we will say so plainly when each one lands."}}, {"@type": "Question", "name": "How do I install it?", "acceptedAnswer": {"@type": "Answer", "text": "The Chrome Web Store listing is coming (E3). Today, testers can load it unpacked from the extension folder in our GitHub repository: download or clone the repo, open chrome://extensions, turn on Developer mode, choose Load unpacked and select the extension folder."}}, {"@type": "Question", "name": "Does it read passwords or payment fields?", "acceptedAnswer": {"@type": "Answer", "text": "No. Password, one-time-code and payment fields are hard-skipped — the extension does not read, underline or suggest in them. You can also turn it off for any site, or keep an allow/deny list."}}, {"@type": "Question", "name": "Will it change my text by itself?", "acceptedAnswer": {"@type": "Answer", "text": "Never. Issues are underlined, you click to preview the fix, and nothing changes until you accept. Dismiss anything you do not want."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/"><img class="logo-img" src="/assets/logo.png" alt="TypeMova Keycap-T logo" width="38" height="38">TypeMova</a>
+<nav aria-label="Main"><a href="/">Home</a><a href="/languages/">Languages</a><a href="/guides/">Guides</a><a href="/products">Products</a><a href="/download">Download</a><a href="/privacy">Privacy</a><a href="/faq">FAQ</a><a href="/donate">Donate</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div class="mark writing-mark" role="img" aria-label="TypeMova Writing mark"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="11" fill="#162257"/><path d="M14 15h20M24 15v18M17 33h14" stroke="#34d399" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M31 30l4-4 3 3-4 4-4 1z" fill="#f0b429"/></svg></div>
+<p class="eyebrow">TypeMova Writing · Browser extension · E1 built</p>
+<h1>Write in the browser.<br><span class="accent">Stay in control.</span></h1>
+<p class="lede">A free, open-source writing assistant for Chrome — honest underlines,
+preview-before-apply, and Bangla &amp; Hindi phonetic typing in web fields.
+No account, no ads, and in this first build, no cloud at all.</p>
+<div class="cta"><a class="btn primary" href="https://github.com/iadeshchandra/TypeMova/tree/main/extension" rel="noopener">Get E1 on GitHub (testers)</a>
+<a class="btn ghost" href="/products">All products</a></div>
+<p class="hero-note">Chrome Web Store listing coming in E3 · E1 loads unpacked for testers today · GPL-3.0</p>
+<div class="demo" aria-label="Example">
+<div class="row"><code>kmon acho?</code><span class="arrow">→</span><span class="out" lang="bn">কেমন আছো?</span></div>
+<div class="row"><code>kaise ho?</code><span class="arrow">→</span><span class="out" lang="hi">कैसे हो?</span></div>
+<div class="row"><code>I recieve the the file</code><span class="arrow">→</span><span class="out">I receive the file</span></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<p class="eyebrow">What it does</p>
+<h2>Everyday writing help, done properly</h2>
+<p class="sub">E1 is the on-device core: fast, private, and deliberately honest about
+what it is. AI help arrives next, with your own key — never behind your back.</p>
+<div class="grid">
+<article class="card feature"><div class="icon" aria-hidden="true">✎</div><h3>Rule underlines</h3><p>Typos, double words, capitalisation, spacing and punctuation are underlined as you type in inputs, text areas and rich-text editors — drawn as an overlay, so the page itself is never rewritten behind you.</p></article>
+<article class="card feature"><div class="icon" aria-hidden="true">✓</div><h3>Preview before apply</h3><p>Click an underline to see the fix first. Accept it or dismiss it — nothing in your text changes without your tap. Ever.</p></article>
+<article class="card feature"><div class="icon" aria-hidden="true">ক</div><h3>Bangla phonetic chip</h3><p>Type chat spelling and tap the chip: <code>kmon</code> → <span lang="bn">কেমন</span>, with the full Kothon dictionary from the keyboard. English words like <code>please</code> stay English.</p></article>
+<article class="card feature"><div class="icon" aria-hidden="true">ह</div><h3>Hindi phonetic chip</h3><p>The same idea for Hindi: <code>kaise ho</code> → <span lang="hi">कैसे हो</span>. The other 11 keyboard languages follow in later phases.</p></article>
+<article class="card feature"><div class="icon" aria-hidden="true">▣</div><h3>Per-site control</h3><p>Turn Writing on or off for any site from the popup, keep allow/deny lists in settings, and grant all-sites access only if you choose to. It starts with active-tab permission, not your whole browser.</p></article>
+<article class="card feature"><div class="icon" aria-hidden="true">⛨</div><h3>Sensitive fields untouched</h3><p>Password, one-time-code and payment fields are hard-skipped. The extension does not read, underline or suggest in them.</p></article>
+<article class="card feature"><div class="icon" aria-hidden="true">⚿</div><h3>On-device in E1</h3><p>No AI, no cloud, no account, no telemetry in this build — the rules run in your browser and your writing stays there. Labelled honestly in the interface as “On-device rules”.</p></article>
+<article class="card feature"><div class="icon" aria-hidden="true">✦</div><h3>AI next, your key (E2)</h3><p>Grammar, tone and rewrite help is coming as bring-your-own-key AI, with a clear pre-send disclosure and the same preview-before-apply rule. No key, no cloud — the rules keep working.</p></article>
+</div>
+</div></section>
+
+<section><div class="wrap prose">
+<p class="eyebrow">Install</p>
+<h2>How to get it</h2>
+<p><strong>Chrome Web Store — coming (E3).</strong> That will be the one-click install for
+everyone, after the AI phase and store review. There is no store listing yet —
+anything claiming to be TypeMova Writing on a store today is not us.</p>
+<p><strong>Testers — load unpacked today.</strong> E1 is built and in the open-source
+repository. If you are comfortable with developer mode:</p>
+<ol class="steps">
+<li>Download or clone <a href="https://github.com/iadeshchandra/TypeMova" rel="noopener">github.com/iadeshchandra/TypeMova</a>.</li>
+<li>Open <code>chrome://extensions</code> in Chrome and turn on <strong>Developer mode</strong>.</li>
+<li>Choose <strong>Load unpacked</strong> and select the <code>extension</code> folder.</li>
+<li>Pin TypeMova Writing, open any page with a text field, and click the icon to activate it on that tab.</li>
+<li>Try it: type <code>I recieve the the file</code> for underlines, or <code>kmon</code> for the Bangla chip.</li>
+</ol>
+<p>Found a bug or a wrong underline? Tell us in
+<a href="https://github.com/iadeshchandra/TypeMova/issues" rel="noopener">GitHub Issues</a> —
+real tester reports shape E2.</p>
+</div></section>
+
+<section><div class="wrap prose">
+<p class="eyebrow">Privacy</p>
+<h2>Your writing is yours</h2>
+<ul class="tight">
+<li><strong>E1 makes no network calls.</strong> Rules and phonetic packs run locally; there is no TypeMova server to send text to.</li>
+<li><strong>Sensitive fields are never read</strong> — passwords, one-time codes and payment fields are skipped by design.</li>
+<li><strong>Permissions start small:</strong> active-tab access first; all-sites access is optional and only if you grant it.</li>
+<li><strong>Settings stay in your browser</strong> — per-site choices and allow/deny lists are stored locally, never synced by us.</li>
+<li><strong>E2 AI will ask first:</strong> bring your own key, see exactly what would be sent, and approve before anything leaves the browser.</li>
+</ul>
+<p>Full detail in the <a href="/privacy">privacy policy</a> and the
+<a href="https://github.com/iadeshchandra/TypeMova/tree/main/extension" rel="noopener">extension source</a> — read it yourself, that is the point of open source.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="eyebrow">Roadmap</p>
+<h2>Built in honest phases</h2>
+<div class="grid">
+<article class="card"><p><span class="pill">E1 · Built — testers</span></p><h3>On-device core</h3><p>Rule underlines with preview-before-apply, Bangla &amp; Hindi phonetic chips, per-site control, sensitive-field protection. Zero network.</p></article>
+<article class="card"><p><span class="pill">E2 · Next</span></p><h3>AI with your key</h3><p>Grammar, tone, rewrite and synonyms via your own AI key, pre-send disclosure, side-panel workspace — and more phonetic languages.</p></article>
+<article class="card"><p><span class="pill">E3 · Then</span></p><h3>Chrome Web Store</h3><p>One-click install, store listing with honest screenshots, and updates through the store. Free, like everything we make.</p></article>
+</div>
+</div></section>
+
+<section><div class="wrap prose">
+<p class="eyebrow">FAQ</p>
+<h2>TypeMova Writing questions</h2>
+<details><summary>Is TypeMova Writing free?</summary><p>Yes. Like the keyboard, TypeMova Writing is free and open source (GPL-3.0) — no paywall, no premium tier, no ads and no account. Development is supported by voluntary donations and by SyncOps Studio's expert services.</p></details>
+<details><summary>Does it send my writing to a server?</summary><p>Not in E1. The current build is on-device rules only: no AI, no cloud calls, no TypeMova server. When AI arrives in E2 it will be bring-your-own-key, with a clear disclosure before anything is sent, and nothing will change in your text without your tap.</p></details>
+<details><summary>Which languages work today?</summary><p>English rule checks, plus phonetic suggestion chips for Bangla and Hindi — type kmon and tap the chip to get কেমন. The other 11 keyboard languages are planned for later phases; we will say so plainly when each one lands.</p></details>
+<details><summary>How do I install it?</summary><p>The Chrome Web Store listing is coming (E3). Today, testers can load it unpacked from the extension folder in our GitHub repository: download or clone the repo, open chrome://extensions, turn on Developer mode, choose Load unpacked and select the extension folder.</p></details>
+<details><summary>Does it read passwords or payment fields?</summary><p>No. Password, one-time-code and payment fields are hard-skipped — the extension does not read, underline or suggest in them. You can also turn it off for any site, or keep an allow/deny list.</p></details>
+<details><summary>Will it change my text by itself?</summary><p>Never. Issues are underlined, you click to preview the fix, and nothing changes until you accept. Dismiss anything you do not want.</p></details>
+</div></section>
+
+<section><div class="wrap"><div class="callout">
+<h2>Free keyboard, free writing help</h2>
+<p>TypeMova Writing is the browser companion to the
+<a href="/download">TypeMova keyboard</a> — same promise: free and open source forever,
+funded by <a href="https://syncopsstudio.web.app" rel="noopener">SyncOps Studio</a> expert work,
+never by ads in your typing or your data.</p>
+<div class="cta" style="justify-content:flex-start"><a class="btn primary" href="https://github.com/iadeshchandra/TypeMova/tree/main/extension" rel="noopener">Extension on GitHub</a>
+<a class="btn ghost" href="/products">Explore all products</a></div>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div class="foot-brand"><a class="logo" href="/"><img class="logo-img" src="/assets/logo.png" alt="TypeMova Keycap-T logo" width="38" height="38">TypeMova</a>
+<p>Type in your language.<br>Built by <a href="https://syncopsstudio.web.app" rel="noopener">SyncOps Studio</a> — <em>Work that proves itself.</em></p></div>
+<nav aria-label="Site"><strong>Site</strong><ul>
+<li><a href="/languages/">13 languages</a></li><li><a href="/guides/">Guides</a></li><li><a href="/products">Products</a></li>
+<li><a href="/download">Download</a></li><li><a href="/privacy">Privacy</a></li>
+<li><a href="/faq">FAQ</a></li><li><a href="/donate">Donate</a></li></ul></nav>
+<nav aria-label="Project"><strong>Project</strong><ul>
+<li><a href="/writing">TypeMova Writing extension</a></li>
+<li><a href="https://github.com/iadeshchandra/TypeMova" rel="noopener">GitHub repository</a></li>
+<li><a href="https://github.com/iadeshchandra/TypeMova/releases" rel="noopener">Releases</a></li>
+<li><a href="https://github.com/iadeshchandra/TypeMova/issues" rel="noopener">Report a bug</a></li>
+<li><a href="https://github.com/iadeshchandra/TypeMova/blob/main/LICENSE" rel="noopener">GPL-3.0 licence</a></li></ul></nav>
+<nav aria-label="SyncOps ecosystem"><strong>SyncOps ecosystem</strong><ul>
+<li><a href="/products">All products</a></li>
+<li><a href="https://syncopsstudio.web.app" rel="noopener">SyncOps Studio — tracking services</a></li>
+<li><a href="https://syncopsstudio.web.app" rel="noopener">Pixel Lens &amp; studio tools</a></li>
+<li><a href="https://github.com/iadeshchandra/TypeMova" rel="noopener">TypeMova on GitHub</a></li></ul></nav>
+</div>
+<div class="foot-bar"><span>© 2026 SyncOps Studio · TypeMova — GPL-3.0</span><span>100% free &amp; open source, forever. Keyboard: no ads, no account, no tracking. Website uses GA4 only with your consent.</span></div>
+</div></footer>
+<div class="consent" id="consent-banner" role="region" aria-label="Analytics consent" hidden>
+<p>We use Google Analytics (GA4) on this website only if you accept — to see which pages help people. The TypeMova keyboard itself has no ads, no account and no tracking. <a href="/privacy#website-analytics">Privacy details</a></p>
+<div class="row"><button class="accept" id="consent-accept" type="button">Accept analytics</button><button class="decline" id="consent-decline" type="button">Decline</button></div>
+</div>
+<script src="/assets/analytics.js?v=1" defer></script>
+<script src="/assets/pwa.js?v=1" defer></script>
+</body>

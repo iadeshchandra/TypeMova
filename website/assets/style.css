@@ -228,3 +228,7 @@ footer li a{display:inline-block;padding:.35rem 0}
 }
 @media(min-width:1280px){.wrap{padding:0 24px}}
 @media(display-mode:standalone){header.site{padding-top:env(safe-area-inset-top)}body{padding-bottom:env(safe-area-inset-bottom)}}
+
+/* v8 TypeMova Writing page */
+.writing-mark{width:72px;height:72px;margin:0 auto 1.1rem;display:grid;place-items:center}
+.writing-mark svg{width:68px;height:68px;border-radius:17px;display:block}
