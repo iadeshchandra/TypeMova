@@ -722,8 +722,8 @@
     <string name="key_preview_height_scale">Visina skočnog prozora tipke</string>
     <string name="key_preview_radius">Radijus kuta skočnog prozora tipke</string>
     <string name="theme_name_mint_and_pink">Menta i roza</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Light</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Dark</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Light</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Dark</string>
     <string name="sponsor_dialog_title">Sponzorirajte ovaj projekt</string>
     <string name="sponsor_dialog_message">Ovaj projekt u potpunosti vodi zajednica i oslanja se na donacije kako bi razvoj ostao živ. Ako vam je ova tipkovnica korisna, molimo razmislite o sponzoriranju!</string>
     <string name="sponsor_dialog_never_show_again">Nikada više ne prikazuj</string>
@@ -1072,7 +1072,7 @@ Najnovija verzija: %2$s
     <string name="translation_plugin_active_warning">Priključak prevođenja je aktivan (verzija %s).
 
 Upozorenje: učitavanje vanjskog koda može biti sigurnosni rizik. Koristite samo priključak iz izvora kojem vjerujete.</string>
-    <string name="translation_plugin_download_dialog_msg">Preuzmite ili učitajte službeni LeanType priključak za prevođenje (APK) kako biste omogućili offline neuronsko strojno prevođenje koje pokreće ML Kit.
+    <string name="translation_plugin_download_dialog_msg">Preuzmite ili učitajte službeni TypeMova priključak za prevođenje (APK) kako biste omogućili offline neuronsko strojno prevođenje koje pokreće ML Kit.
 
 Upozorenje: učitavanje vanjskog koda može biti sigurnosni rizik. Koristite samo priključak iz izvora kojem vjerujete.</string>
     <string name="translation_plugin_loaded_restarting">Priključak prevođenja učitan. Ponovno pokretanje...</string>
@@ -1338,10 +1338,10 @@ Omogućuje lokalno GGUF / llama.cpp zaključivanje na uređaju za lekturu i prep
     <string name="voice_plugin_connect">Poveži se</string>
     <string name="voice_plugin_uninstall">Deinstaliraj</string>
     <string name="voice_plugin_update_available_msg">Dostupno je ažuriranje za glasovni dodatak!\nInstalirana verzija:%1$s\nNajnovija verzija:%2$s\n\nPosjetite stranicu izdanja GitHuba za preuzimanje i ažuriranje.</string>
-    <string name="voice_plugin_active_msg">Glasovni dodatak je aktivan (verzija%1$s).\n\nLeanType Voice Plugin rukuje visokoučinkovitim Whisper zaključivanjem govora u tekst na uređaju.</string>
+    <string name="voice_plugin_active_msg">Glasovni dodatak je aktivan (verzija%1$s).\n\nTypeMova Voice Plugin rukuje visokoučinkovitim Whisper zaključivanjem govora u tekst na uređaju.</string>
     <string name="voice_plugin_disconnected_msg">Glasovni dodatak instaliran je na ovom uređaju, ali trenutačno nije povezan.\n\nDodirnite Poveži za uspostavljanje veze.</string>
     <string name="voice_plugin_download_latest_msg">Preuzmite najnoviji glasovni dodatak (verzija%1$s) s GitHuba kako biste omogućili privatno, brzo offline glasovno tipkanje.</string>
-    <string name="voice_plugin_download_required_msg">Izvanmrežni glasovni unos zahtijeva LeanType Voice Plugin (com.leanbitlab.leantype.voice.offline).\n\nPreuzmite glasovni dodatak s GitHuba kako biste omogućili privatno, brzo offline glasovno tipkanje.</string>
+    <string name="voice_plugin_download_required_msg">Izvanmrežni glasovni unos zahtijeva TypeMova Voice Plugin (com.leanbitlab.leantype.voice.offline).\n\nPreuzmite glasovni dodatak s GitHuba kako biste omogućili privatno, brzo offline glasovno tipkanje.</string>
     <string name="voice_plugin_status_update_available">Dostupno ažuriranje (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Aktivan (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Instalirano (odspojeno)</string>
@@ -1487,8 +1487,8 @@ Omogućuje lokalno GGUF / llama.cpp zaključivanje na uređaju za lekturu i prep
     <string name="cjk_plugin_downloading">Preuzimanje CJK dodatka…</string>
     <string name="cjk_plugin_update_available_dialog">Dostupno je ažuriranje za CJK dodatak!\nLokalna verzija:%1$s\nNajnovija verzija:%2$s\n\nŽelite li preuzeti i ažurirati?</string>
     <string name="cjk_plugin_active_warning">CJK popratni dodatak je aktivan (verzija%s).\n\nUpozorenje: učitavanje vanjskog koda može predstavljati sigurnosni rizik. Koristite samo dodatak iz izvora kojem vjerujete.</string>
-    <string name="cjk_plugin_download_dialog_msg">Preuzmite ili učitajte službeni prateći dodatak LeanType CJK (APK) kako biste omogućili kineski Pinyin i japanski Romaji-Kana-Kanji unos.\n\nUpozorenje: učitavanje vanjskog koda može biti sigurnosni rizik. Koristite samo dodatak iz izvora kojem vjerujete.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Preuzmite ili učitajte LeanType CJK dodatak (%s) kako biste omogućili kineski Pinyin i japanski Romaji-Kana-Kanji unos.\n\nUpozorenje: učitavanje vanjskog koda može biti sigurnosni rizik. Koristite samo dodatak iz izvora kojem vjerujete.</string>
+    <string name="cjk_plugin_download_dialog_msg">Preuzmite ili učitajte službeni prateći dodatak TypeMova CJK (APK) kako biste omogućili kineski Pinyin i japanski Romaji-Kana-Kanji unos.\n\nUpozorenje: učitavanje vanjskog koda može biti sigurnosni rizik. Koristite samo dodatak iz izvora kojem vjerujete.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Preuzmite ili učitajte TypeMova CJK dodatak (%s) kako biste omogućili kineski Pinyin i japanski Romaji-Kana-Kanji unos.\n\nUpozorenje: učitavanje vanjskog koda može biti sigurnosni rizik. Koristite samo dodatak iz izvora kojem vjerujete.</string>
     <string name="cjk_plugin_button_download_version">Preuzmi i instaliraj (%s)</string>
     <string name="cjk_plugin_button_update_version">Ažuriraj na%s</string>
     <string name="cjk_plugin_loaded_restarting">CJK dodatak je učitan. Ponovno pokretanje...</string>

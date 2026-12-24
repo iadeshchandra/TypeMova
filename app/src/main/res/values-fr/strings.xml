@@ -616,8 +616,8 @@ Nouveau dictionnaire:
     <string name="prefs_keypress_vibration_amplitude_settings">Force de vibration à la frappe</string>
     <string name="user_dict_clear_all_confirmation">Êtes-vous sûr de vouloir effacer tous les mots de ce dictionnaire ?</string>
     <string name="theme_name_mint_and_pink">Menthe et rose</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Light</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Dark</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Light</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Dark</string>
     <string name="sponsor_dialog_title">Sponsoriser ce projet</string>
     <string name="sponsor_dialog_message">Ce projet est entièrement piloté par la communauté et repose sur des dons pour maintenir le développement. Si vous trouvez ce clavier utile, merci d\'envisager de le sponsoriser !</string>
     <string name="sponsor_dialog_never_show_again">Ne plus montrer</string>
@@ -1140,7 +1140,7 @@ Nouveau dictionnaire:
     <string name="translation_custom_lang_code_hint">Code de langue (ex. sa)</string>
     <string name="translation_plugin_update_available_dialog">Une mise à jour est disponible pour le plugin de traduction !\nVersion locale : %1$s\nDernière version : %2$s\n\nVoulez-vous la télécharger et la mettre à jour ?</string>
     <string name="translation_plugin_active_warning">Le plugin de traduction est actif (version %s).\n\nAvertissement : le chargement de code externe peut présenter un risque de sécurité. Utilisez uniquement un plugin provenant d\'une source fiable.</string>
-    <string name="translation_plugin_download_dialog_msg">Téléchargez ou chargez le plugin de traduction officiel LeanType (APK) pour activer la traduction automatique neuronale hors ligne basée sur ML Kit.\n\nAvertissement : le chargement de code externe peut présenter un risque de sécurité. Utilisez uniquement un plugin provenant d\'une source fiable.</string>
+    <string name="translation_plugin_download_dialog_msg">Téléchargez ou chargez le plugin de traduction officiel TypeMova (APK) pour activer la traduction automatique neuronale hors ligne basée sur ML Kit.\n\nAvertissement : le chargement de code externe peut présenter un risque de sécurité. Utilisez uniquement un plugin provenant d\'une source fiable.</string>
     <string name="translation_plugin_loaded_restarting">Plugin de traduction chargé. Redémarrage en cours...</string>
     <string name="translation_plugin_removed_restarting">Plugin de traduction supprimé. Redémarrage en cours...</string>
     <string name="translation_plugin_open_browser_toast">Ouverture des versions GitHub dans le navigateur… téléchargez l\'APK et utilisez \'Charger depuis un fichier\'</string>
@@ -1397,10 +1397,10 @@ Permet l\'inférence GGUF / llama.cpp sur l\'appareil pour la correction et la r
     <string name="voice_plugin_connect">Connecter</string>
     <string name="voice_plugin_uninstall">Désinstaller</string>
     <string name="voice_plugin_update_available_msg">Une mise à jour est disponible pour le plugin vocal !\nVersion installée :%1$s\nDernière version :%2$s\n\nVisitez la page de version de GitHub pour télécharger et mettre à jour.</string>
-    <string name="voice_plugin_active_msg">Le plugin vocal est actif (version%1$s).\n\nLeanType Voice Plugin gère l\'inférence parole-texte Whisper hautes performances sur l\'appareil.</string>
+    <string name="voice_plugin_active_msg">Le plugin vocal est actif (version%1$s).\n\nTypeMova Voice Plugin gère l\'inférence parole-texte Whisper hautes performances sur l\'appareil.</string>
     <string name="voice_plugin_disconnected_msg">Le plug-in vocal est installé sur cet appareil, mais actuellement déconnecté.\n\nAppuyez sur Connecter pour établir la connexion.</string>
     <string name="voice_plugin_download_latest_msg">Téléchargez le dernier plugin vocal (version%1$s) depuis GitHub pour activer la saisie vocale hors ligne privée et rapide.</string>
-    <string name="voice_plugin_download_required_msg">La saisie vocale hors ligne nécessite le plug-in vocal LeanType (com.leanbitlab.leantype.voice.offline).\n\nTéléchargez le plug-in vocal depuis GitHub pour activer la saisie vocale hors ligne privée et rapide.</string>
+    <string name="voice_plugin_download_required_msg">La saisie vocale hors ligne nécessite le plug-in vocal TypeMova (com.leanbitlab.leantype.voice.offline).\n\nTéléchargez le plug-in vocal depuis GitHub pour activer la saisie vocale hors ligne privée et rapide.</string>
     <string name="voice_plugin_status_update_available">Mise à jour disponible (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Actif (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Installé (déconnecté)</string>
@@ -1546,8 +1546,8 @@ Permet l\'inférence GGUF / llama.cpp sur l\'appareil pour la correction et la r
     <string name="cjk_plugin_downloading">Téléchargement du plugin CJK…</string>
     <string name="cjk_plugin_update_available_dialog">Une mise à jour est disponible pour le plugin CJK !\nVersion locale :%1$s\nDernière version :%2$s\n\nVoulez-vous télécharger et mettre à jour ?</string>
     <string name="cjk_plugin_active_warning">Le plugin compagnon CJK est actif (version%s).\n\nAttention : le chargement de code externe peut constituer un risque pour la sécurité. Utilisez uniquement un plugin provenant d’une source de confiance.</string>
-    <string name="cjk_plugin_download_dialog_msg">Téléchargez ou chargez le plugin compagnon officiel LeanType CJK (APK) pour activer la saisie du Pinyin chinois et du Romaji-Kana-Kanji japonais.\n\nAttention : le chargement de code externe peut constituer un risque de sécurité. Utilisez uniquement un plugin provenant d’une source de confiance.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Téléchargez ou chargez le plug-in LeanType CJK (%s) pour activer la saisie du Pinyin chinois et du Romaji-Kana-Kanji japonais.\n\nAttention : le chargement de code externe peut constituer un risque pour la sécurité. Utilisez uniquement un plugin provenant d’une source de confiance.</string>
+    <string name="cjk_plugin_download_dialog_msg">Téléchargez ou chargez le plugin compagnon officiel TypeMova CJK (APK) pour activer la saisie du Pinyin chinois et du Romaji-Kana-Kanji japonais.\n\nAttention : le chargement de code externe peut constituer un risque de sécurité. Utilisez uniquement un plugin provenant d’une source de confiance.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Téléchargez ou chargez le plug-in TypeMova CJK (%s) pour activer la saisie du Pinyin chinois et du Romaji-Kana-Kanji japonais.\n\nAttention : le chargement de code externe peut constituer un risque pour la sécurité. Utilisez uniquement un plugin provenant d’une source de confiance.</string>
     <string name="cjk_plugin_button_download_version">Télécharger et installer (%s)</string>
     <string name="cjk_plugin_button_update_version">Mettre à jour vers%s</string>
     <string name="cjk_plugin_loaded_restarting">Plugin CJK chargé. Redémarrage...</string>

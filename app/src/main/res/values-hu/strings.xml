@@ -722,8 +722,8 @@
     <string name="key_preview_height_scale">Billentyű felugró ablakának magassága</string>
     <string name="key_preview_radius">Billentyű felugró ablakának saroksugara</string>
     <string name="theme_name_mint_and_pink">Menta és rózsaszín</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Light</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Dark</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Light</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Dark</string>
     <string name="sponsor_dialog_title">Szponzorálja ezt a projektet</string>
     <string name="sponsor_dialog_message">Ezt a projektet teljes mértékben a közösség vezeti, és adományokból tartja fenn a fejlesztést. Ha hasznosnak találja ezt a billentyűzetet, kérjük, fontolja meg a szponzorálást!</string>
     <string name="sponsor_dialog_never_show_again">Soha többé ne jelenjen meg</string>
@@ -1072,7 +1072,7 @@ Szeretné letölteni és frissíteni?</string>
     <string name="translation_plugin_active_warning">A fordítási bővítmény aktív (%s verzió).
 
 Figyelem: külső kód betöltése biztonsági kockázatot jelenthet. Csak megbízható forrásból származó bővítményt használjon.</string>
-    <string name="translation_plugin_download_dialog_msg">Töltse le vagy nyissa meg a hivatalos LeanType fordítási bővítményt (APK) az ML Kit által támogatott offline neurális gépi fordítás engedélyezéséhez.
+    <string name="translation_plugin_download_dialog_msg">Töltse le vagy nyissa meg a hivatalos TypeMova fordítási bővítményt (APK) az ML Kit által támogatott offline neurális gépi fordítás engedélyezéséhez.
 
 Figyelem: külső kód betöltése biztonsági kockázatot jelenthet. Csak megbízható forrásból származó bővítményt használjon.</string>
     <string name="translation_plugin_loaded_restarting">Fordítási bővítmény betöltve. Újraindítás…</string>
@@ -1338,10 +1338,10 @@ Lehetővé teszi az eszközön futó GGUF / llama.cpp következtetést a javít�
     <string name="voice_plugin_connect">Csatlakozás</string>
     <string name="voice_plugin_uninstall">Eltávolítás</string>
     <string name="voice_plugin_update_available_msg">Frissítés érhető el a hangbővítményhez!\nTelepített verzió:%1$s\nLegújabb verzió:%2$s\n\nA letöltéshez és frissítéshez keresse fel a GitHub kiadási oldalát.</string>
-    <string name="voice_plugin_active_msg">A Voice beépülő modul aktív (verzió:%1$s).\n\nA LeanType Voice Plugin kezeli a nagy teljesítményű, az eszközön található Whisper beszéd-szöveg következtetést.</string>
+    <string name="voice_plugin_active_msg">A Voice beépülő modul aktív (verzió:%1$s).\n\nA TypeMova Voice Plugin kezeli a nagy teljesítményű, az eszközön található Whisper beszéd-szöveg következtetést.</string>
     <string name="voice_plugin_disconnected_msg">A Voice beépülő modul telepítve van ezen az eszközön, de jelenleg nincs csatlakoztatva.\n\nA kapcsolat létrehozásához koppintson a Csatlakozás elemre.</string>
     <string name="voice_plugin_download_latest_msg">Töltse le a legújabb hangbeépülő modult (%1$sverzió) a GitHubról, hogy engedélyezze a privát, gyors offline hangalapú gépelést.</string>
-    <string name="voice_plugin_download_required_msg">Az offline hangbevitelhez a LeanType Voice Plugin (com.leanbitlab.leantype.voice.offline) szükséges.\n\nTöltse le a hangbeépülő modult a GitHubról a privát, gyors offline hangalapú gépelés engedélyezéséhez.</string>
+    <string name="voice_plugin_download_required_msg">Az offline hangbevitelhez a TypeMova Voice Plugin (com.leanbitlab.leantype.voice.offline) szükséges.\n\nTöltse le a hangbeépülő modult a GitHubról a privát, gyors offline hangalapú gépelés engedélyezéséhez.</string>
     <string name="voice_plugin_status_update_available">Frissítés elérhető (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Aktív (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Telepítve (leválasztva)</string>
@@ -1487,8 +1487,8 @@ Lehetővé teszi az eszközön futó GGUF / llama.cpp következtetést a javít�
     <string name="cjk_plugin_downloading">CJK bővítmény letöltése…</string>
     <string name="cjk_plugin_update_available_dialog">Frissítés érhető el a CJK bővítményhez!\nHelyi verzió:%1$s\nLegújabb verzió:%2$s\n\nSzeretné letölteni és frissíteni?</string>
     <string name="cjk_plugin_active_warning">A CJK kiegészítő beépülő modul aktív (verzió:%s).\n\nFigyelem: a külső kód betöltése biztonsági kockázatot jelenthet. Csak megbízható forrásból származó beépülő modult használjon.</string>
-    <string name="cjk_plugin_download_dialog_msg">Töltse le vagy töltse be a hivatalos LeanType CJK kiegészítő bővítményt (APK) a kínai pinjin és a japán Romaji-Kana-Kanji bevitel engedélyezéséhez.\n\nFigyelem: a külső kód betöltése biztonsági kockázatot jelenthet. Csak megbízható forrásból származó beépülő modult használjon.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Töltse le vagy töltse be a LeanType CJK bővítményt (%s) a kínai pinjin és a japán Romaji-Kana-Kanji bevitel engedélyezéséhez.\n\nFigyelem: a külső kód betöltése biztonsági kockázatot jelenthet. Csak megbízható forrásból származó beépülő modult használjon.</string>
+    <string name="cjk_plugin_download_dialog_msg">Töltse le vagy töltse be a hivatalos TypeMova CJK kiegészítő bővítményt (APK) a kínai pinjin és a japán Romaji-Kana-Kanji bevitel engedélyezéséhez.\n\nFigyelem: a külső kód betöltése biztonsági kockázatot jelenthet. Csak megbízható forrásból származó beépülő modult használjon.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Töltse le vagy töltse be a TypeMova CJK bővítményt (%s) a kínai pinjin és a japán Romaji-Kana-Kanji bevitel engedélyezéséhez.\n\nFigyelem: a külső kód betöltése biztonsági kockázatot jelenthet. Csak megbízható forrásból származó beépülő modult használjon.</string>
     <string name="cjk_plugin_button_download_version">Letöltés és telepítés (%s)</string>
     <string name="cjk_plugin_button_update_version">Frissítés erre:%s</string>
     <string name="cjk_plugin_loaded_restarting">CJK bővítmény betöltve. Újraindítás...</string>

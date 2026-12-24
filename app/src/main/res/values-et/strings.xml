@@ -759,8 +759,8 @@
     <string name="key_preview_height_scale">Klahvi hüpikakna kõrgus</string>
     <string name="key_preview_radius">Klahvi hüpikakna nurgaraadius</string>
     <string name="theme_name_mint_and_pink">Mint ja roosa</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Light</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Dark</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Light</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Dark</string>
     <string name="sponsor_dialog_title">Toeta seda projekti</string>
     <string name="sponsor_dialog_message">See projekt on täielikult kogukonna juhitud ja sõltub arenduse elushoidmiseks annetustest. Kui leiate, et see klaviatuur on kasulik, kaaluge toetamist!</string>
     <string name="sponsor_dialog_never_show_again">Ära enam kunagi näita</string>
@@ -1109,7 +1109,7 @@ Kas soovite alla laadida ja värskendada?</string>
     <string name="translation_plugin_active_warning">Tõlkeplugin on aktiivne (versioon %s).
 
 Hoiatus: välise koodi laadimine võib olla turvarisk. Kasutage ainult usaldusväärsest allikast pärit pluginat.</string>
-    <string name="translation_plugin_download_dialog_msg">Laadige alla või avage ametlik LeanType tõlkeplugin (APK), et lubada ML Kit toega närvivõrgupõhine masintõlge offlainis.
+    <string name="translation_plugin_download_dialog_msg">Laadige alla või avage ametlik TypeMova tõlkeplugin (APK), et lubada ML Kit toega närvivõrgupõhine masintõlge offlainis.
 
 Hoiatus: välise koodi laadimine võib olla turvarisk. Kasutage ainult usaldusväärsest allikast pärit pluginat.</string>
     <string name="translation_plugin_loaded_restarting">Tõlkeplugin laaditud. Taaskäivitamine…</string>
@@ -1375,10 +1375,10 @@ Võimaldab seadmesisese GGUF / llama.cpp järelduse korrektuuri ja ümbersõnast
     <string name="voice_plugin_connect">Ühendage</string>
     <string name="voice_plugin_uninstall">Desinstalli</string>
     <string name="voice_plugin_update_available_msg">Häälpistikprogrammi jaoks on saadaval värskendus!\nInstallitud versioon:%1$s\nUusim versioon:%2$s\n\nLaadimiseks ja värskendamiseks külastage GitHubi väljalaskelehte.</string>
-    <string name="voice_plugin_active_msg">Voice plugin on aktiivne (versioon%1$s).\n\nLeanType Voice Plugin käsitleb suure jõudlusega seadmes sosistavat kõnest tekstiks järeldamist.</string>
+    <string name="voice_plugin_active_msg">Voice plugin on aktiivne (versioon%1$s).\n\nTypeMova Voice Plugin käsitleb suure jõudlusega seadmes sosistavat kõnest tekstiks järeldamist.</string>
     <string name="voice_plugin_disconnected_msg">Sellesse seadmesse on installitud hääle pistikprogramm, kuid ühendus on praegu katkestatud.\n\nPuudutage Ühenduse loomiseks Ühenda.</string>
     <string name="voice_plugin_download_latest_msg">Laadige GitHubist alla uusim häälpistikprogramm (versioon%1$s), et lubada privaatne ja kiire võrguühenduseta häälsisestus.</string>
-    <string name="voice_plugin_download_required_msg">Võrguühenduseta häälsisendiks on vaja LeanType\'i häälepluginat (com.leanbitlab.leantype.voice.offline).\n\nLaadige GitHubist alla häälpistikprogramm, et lubada privaatne ja kiire võrguühenduseta häälsisestus.</string>
+    <string name="voice_plugin_download_required_msg">Võrguühenduseta häälsisendiks on vaja TypeMova\'i häälepluginat (com.leanbitlab.leantype.voice.offline).\n\nLaadige GitHubist alla häälpistikprogramm, et lubada privaatne ja kiire võrguühenduseta häälsisestus.</string>
     <string name="voice_plugin_status_update_available">Värskendus on saadaval (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Aktiivne (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Installitud (lahti ühendatud)</string>
@@ -1524,8 +1524,8 @@ Võimaldab seadmesisese GGUF / llama.cpp järelduse korrektuuri ja ümbersõnast
     <string name="cjk_plugin_downloading">CJK pistikprogrammi allalaadimine…</string>
     <string name="cjk_plugin_update_available_dialog">CJK pistikprogrammi jaoks on saadaval värskendus!\nKohalik versioon:%1$s\nViimane versioon:%2$s\n\nKas soovite alla laadida ja värskendada?</string>
     <string name="cjk_plugin_active_warning">CJK kaasplugin on aktiivne (versioon%s).\n\nHoiatus: välise koodi laadimine võib olla turvarisk. Kasutage ainult usaldusväärse allika pistikprogrammi.</string>
-    <string name="cjk_plugin_download_dialog_msg">Laadige alla või laadige alla ametlik LeanType\'i CJK kaaspistikprogramm (APK), et lubada Hiina pinyini ja jaapani Romaji-Kana-Kanji sisendit.\n\nHoiatus: välise koodi laadimine võib olla turvarisk. Kasutage ainult usaldusväärse allika pistikprogrammi.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Laadige alla või laadige LeanType CJK pistikprogramm (%s), et lubada Hiina pinyini ja jaapani Romaji-Kana-Kanji sisendit.\n\nHoiatus: välise koodi laadimine võib olla turvarisk. Kasutage ainult usaldusväärse allika pistikprogrammi.</string>
+    <string name="cjk_plugin_download_dialog_msg">Laadige alla või laadige alla ametlik TypeMova\'i CJK kaaspistikprogramm (APK), et lubada Hiina pinyini ja jaapani Romaji-Kana-Kanji sisendit.\n\nHoiatus: välise koodi laadimine võib olla turvarisk. Kasutage ainult usaldusväärse allika pistikprogrammi.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Laadige alla või laadige TypeMova CJK pistikprogramm (%s), et lubada Hiina pinyini ja jaapani Romaji-Kana-Kanji sisendit.\n\nHoiatus: välise koodi laadimine võib olla turvarisk. Kasutage ainult usaldusväärse allika pistikprogrammi.</string>
     <string name="cjk_plugin_button_download_version">Laadi alla ja installi (%s)</string>
     <string name="cjk_plugin_button_update_version">Värskenda versioonile%s</string>
     <string name="cjk_plugin_loaded_restarting">CJK pistikprogramm on laaditud. Taaskäivitamine...</string>
