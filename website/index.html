@@ -14,13 +14,15 @@
 <meta property="og:url" content="https://typemova.web.app/">
 <meta property="og:image" content="https://typemova.web.app/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap nav">
-<a class="logo" href="/"><span class="key" aria-hidden="true">T</span>TypeMova</a>
+<a class="logo" href="/"><img class="logo-img" src="/assets/logo.png" alt="TypeMova Keycap-T logo" width="38" height="38">TypeMova</a>
 <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/download">Download</a><a href="/privacy">Privacy</a><a href="/faq">FAQ</a><a href="/donate">Donate</a></nav>
 </div></header>
 <main id="main">
@@ -119,7 +121,7 @@ contributing one starts in the <a href="https://github.com/iadeshchandra/TypeMov
 <h2>The everyday tools, done properly</h2>
 <p class="sub">Designed for real phones — including 2&nbsp;GB RAM devices and weak networks.
 Keys never wait on the engine or the AI.</p>
-<div class="grid"><article class="card"><div class="icon" aria-hidden="true">⌨</div><h3>Phonetic typing, 13 languages</h3><p>Type chat spelling on an English layout — <code>kmon</code> becomes কেমন, conjuncts and mixed Bangla–English sentences included. Space commits exactly what the preview shows. English words like <code>please</code> stay English.</p></article><article class="card"><div class="icon" aria-hidden="true">✦</div><h3>It learns your words</h3><p>TypeMova learns the words you actually use and suggests them back — all on your phone. Incognito mode pauses learning, and one tap erases everything learned.</p></article><article class="card"><div class="icon" aria-hidden="true">▣</div><h3>Smart clipboard &amp; Snippets</h3><p>Pins that never expire, folders, search, and one unified Snippets system for clips, expanders and saved replies. One-time codes appear as a masked chip and auto-delete.</p></article><article class="card"><div class="icon" aria-hidden="true">▦</div><h3>GIFs, without the tracking core</h3><p>Search, trending, recents and favourites live in a separate plugin app with your own KLIPY/GIPHY key — so the core keyboard needs no internet permission for GIFs.</p></article><article class="card"><div class="icon" aria-hidden="true">✎</div><h3>Writing help, preview-first</h3><p>Proofread, rewrite and tone with your own AI key (Gemini, Groq or OpenAI-compatible), an on-device model, or rule-based fixes. Nothing changes without your tap; keys never wait on the AI.</p></article><article class="card"><div class="icon" aria-hidden="true">⛨</div><h3>Offline means offline</h3><p>The Offline flavour has <strong>no internet permission at all</strong> — Android itself stops it going online. No account, no ads, no telemetry, in either flavour.</p></article></div>
+<div class="grid"><article class="card"><div class="icon" aria-hidden="true">⌨</div><h3>Phonetic typing, 13 languages</h3><p>Type chat spelling on an English layout — <code>kmon</code> becomes কেমন, conjuncts and mixed Bangla–English sentences included. Space commits exactly what the preview shows. English words like <code>please</code> stay English.</p></article><article class="card"><div class="icon" aria-hidden="true">✦</div><h3>It learns your words</h3><p>TypeMova learns the words you actually use and suggests them back — all on your phone. Incognito mode pauses learning, and one tap erases everything learned.</p></article><article class="card"><div class="icon" aria-hidden="true">▣</div><h3>Smart clipboard &amp; Snippets</h3><p>Pins that never expire, folders, search, and one unified Snippets system for clips, expanders and saved replies. One-time codes appear as a masked chip and auto-delete.</p></article><article class="card"><div class="icon" aria-hidden="true">▦</div><h3>GIFs, without the tracking core</h3><p>Search, trending, recents and favourites live in a separate plugin app with your own KLIPY/GIPHY key — so the core keyboard needs no internet permission for GIFs.</p></article><article class="card"><div class="icon" aria-hidden="true">✎</div><h3>Writing help, preview-first</h3><p>Proofread, rewrite and tone with your own AI key (Gemini, Groq or OpenAI-compatible), an on-device model, or rule-based fixes. Nothing changes without your tap; keys never wait on the AI.</p></article><article class="card"><div class="icon" aria-hidden="true">⛨</div><h3>Offline means offline</h3><p>The Offline flavour has <strong>no internet permission at all</strong> — Android itself stops it going online. No account, no ads, no telemetry, in either flavour.</p></article><article class="card"><div class="icon" aria-hidden="true">⚿</div><h3>Encrypted backup</h3><p>Your clips, Snippets and learned words export to one passphrase-encrypted backup file (AES-256). No cloud account, nothing to leak from a server — restore only with your passphrase.</p></article><article class="card"><div class="icon" aria-hidden="true">✓</div><h3>Security you can inspect</h3><p>API keys in encrypted storage, sensitive clips skipped by default, one-time codes auto-delete, and a CI gate that fails the build if the Offline flavour ever gains an internet permission. All of it is in the open source.</p></article></div>
 </div></section>
 
 <section><div class="wrap"><div class="callout">
@@ -132,9 +134,19 @@ Read the <a href="/privacy">privacy policy in plain words</a>, check the
 <span class="pill">no ads</span> <span class="pill">offline flavour: no internet permission</span></p>
 </div></div></section>
 
+
+<section><div class="wrap"><div class="callout studio-strip">
+<p class="eyebrow">A SyncOps Studio flagship</p>
+<h2>Built by <a href="https://syncopsstudio.web.app">SyncOps Studio</a></h2>
+<p>TypeMova is the flagship free product of SyncOps Studio — <em>Work that proves itself.</em>
+The studio builds tracking that proves itself for clients, and gives TypeMova away free,
+open source, forever. See the studio and its TypeMova download centre at
+<a href="https://syncopsstudio.web.app">syncopsstudio.web.app</a>.</p>
+</div></div></section>
+
 </main>
 <footer class="site"><div class="wrap cols">
-<div><strong style="color:var(--ink)">TypeMova</strong><br>Type in your language.<br>Built by SyncOps Studio — <em>Work that proves itself.</em></div>
+<div><strong style="color:var(--ink)">TypeMova</strong><br>Type in your language.<br>Built by <a href="https://syncopsstudio.web.app">SyncOps Studio</a> — <em>Work that proves itself.</em></div>
 <div><strong style="color:var(--ink)">Site</strong><ul>
 <li><a href="/download">Download</a></li><li><a href="/privacy">Privacy</a></li>
 <li><a href="/faq">FAQ</a></li><li><a href="/donate">Donate</a></li></ul></div>
@@ -142,7 +154,8 @@ Read the <a href="/privacy">privacy policy in plain words</a>, check the
 <li><a href="https://github.com/iadeshchandra/TypeMova">GitHub repository</a></li>
 <li><a href="https://github.com/iadeshchandra/TypeMova/releases">Releases</a></li>
 <li><a href="https://github.com/iadeshchandra/TypeMova/issues">Report a bug</a></li>
-<li><a href="https://github.com/iadeshchandra/TypeMova/blob/main/LICENSE">GPL-3.0 licence</a></li></ul></div>
+<li><a href="https://github.com/iadeshchandra/TypeMova/blob/main/LICENSE">GPL-3.0 licence</a></li>
+<li><a href="https://syncopsstudio.web.app">SyncOps Studio</a></li></ul></div>
 <div>100% free &amp; open source, forever.<br>No ads. No account. No tracking —<br>this website included.</div>
 </div></footer>
 </body>

@@ -14,13 +14,15 @@
 <meta property="og:url" content="https://typemova.web.app/privacy">
 <meta property="og:image" content="https://typemova.web.app/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap nav">
-<a class="logo" href="/"><span class="key" aria-hidden="true">T</span>TypeMova</a>
+<a class="logo" href="/"><img class="logo-img" src="/assets/logo.png" alt="TypeMova Keycap-T logo" width="38" height="38">TypeMova</a>
 <nav aria-label="Main"><a href="/">Home</a><a href="/download">Download</a><a href="/privacy" aria-current="page">Privacy</a><a href="/faq">FAQ</a><a href="/donate">Donate</a></nav>
 </div></header>
 <main id="main">
@@ -42,7 +44,7 @@ This website follows the same rule: no analytics, no trackers, no cookies.</p>
 <li>Your typing, suggestions and personal dictionary (words you add or the keyboard learns from your typing, where learning is enabled).</li>
 <li>Clipboard history, folders and Snippets you save.</li>
 <li>Your settings, themes and layouts.</li>
-<li>API keys you paste for optional AI/GIF features. Keys are stored on the device in encrypted storage (cloud-AI keys in the Standard flavour, GIF keys inside the GIF plugin) and are sent only to the provider they belong to, as part of your own request. If encrypted storage ever becomes unavailable, keys are treated as not saved and you are told — never quietly stored without encryption.</li>
+<li>API keys you paste for optional AI/GIF features. Keys are stored on the device (in encrypted storage in the Standard flavour) and are sent only to the provider they belong to, as part of your own request.</li>
 </ul>
 <p>We cannot see any of this. There is no account to log into and no sync to our servers — we do not run servers for TypeMova.</p>
 
@@ -59,8 +61,6 @@ This website follows the same rule: no analytics, no trackers, no cookies.</p>
 <li><strong>GIF search (separate plugin app, your own key).</strong> GIFs live in a separate app, <em>TypeMova GIF Plugin</em> (<code>app.typemova.keyboard.gif</code>), which holds its own internet permission so the core keyboard does not need one for GIFs. When you search, your search words go to KLIPY or GIPHY (whichever key you provided) under their policies. The plugin is optional; without it, there is no GIF feature and no GIF network traffic.</li>
 </ol>
 <p><strong>Hard blocks, in every flavour:</strong> password fields, one-time codes (OTPs), and incognito/private typing are never sent to any AI or GIF service, and are not learned from.</p>
-
-<p><strong>Downloads</strong> (dictionaries, plugins, packs, models) are HTTPS-only with size limits; a publisher checksum is verified whenever the manifest provides one, and redirects to insecure or local-network addresses are refused. <strong>Custom AI endpoints:</strong> "Allow insecure connections" applies only to the one server host you approved, never to built-in providers. <strong>Automation broadcasts</strong> from other apps are off by default, and the clipboard panel can never be opened that way. Logs you save or share from About are scrubbed of keys and tokens first.</p>
 
 <h2>Clipboard and OTP handling</h2>
 <ul>
@@ -122,7 +122,7 @@ or open an issue at <a href="https://github.com/iadeshchandra/TypeMova/issues">g
 
 </main>
 <footer class="site"><div class="wrap cols">
-<div><strong style="color:var(--ink)">TypeMova</strong><br>Type in your language.<br>Built by SyncOps Studio — <em>Work that proves itself.</em></div>
+<div><strong style="color:var(--ink)">TypeMova</strong><br>Type in your language.<br>Built by <a href="https://syncopsstudio.web.app">SyncOps Studio</a> — <em>Work that proves itself.</em></div>
 <div><strong style="color:var(--ink)">Site</strong><ul>
 <li><a href="/download">Download</a></li><li><a href="/privacy">Privacy</a></li>
 <li><a href="/faq">FAQ</a></li><li><a href="/donate">Donate</a></li></ul></div>
@@ -130,7 +130,8 @@ or open an issue at <a href="https://github.com/iadeshchandra/TypeMova/issues">g
 <li><a href="https://github.com/iadeshchandra/TypeMova">GitHub repository</a></li>
 <li><a href="https://github.com/iadeshchandra/TypeMova/releases">Releases</a></li>
 <li><a href="https://github.com/iadeshchandra/TypeMova/issues">Report a bug</a></li>
-<li><a href="https://github.com/iadeshchandra/TypeMova/blob/main/LICENSE">GPL-3.0 licence</a></li></ul></div>
+<li><a href="https://github.com/iadeshchandra/TypeMova/blob/main/LICENSE">GPL-3.0 licence</a></li>
+<li><a href="https://syncopsstudio.web.app">SyncOps Studio</a></li></ul></div>
 <div>100% free &amp; open source, forever.<br>No ads. No account. No tracking —<br>this website included.</div>
 </div></footer>
 </body>
