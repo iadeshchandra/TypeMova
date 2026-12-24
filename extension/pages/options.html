@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>TypeMova Writing — Settings</title>
+<link rel="stylesheet" href="style.css"></head>
+<body class="options">
+<h1><img src="../icons/icon-48.png" alt="">Type<span class="mova">Mova</span> Writing</h1>
+<p class="sub">Free and open source, by SyncOps Studio. E1 runs 100% on-device rules — no AI,
+no account, no tracking, nothing you type leaves this browser. Cloud AI with your own key
+arrives in E2, always preview-before-apply with a disclosure first.</p>
+
+<div class="card">
+  <div class="tag">Writing help</div>
+  <label><span>Enabled everywhere (unless denied below)</span><input type="checkbox" id="enabled"></label>
+  <label><span>Phonetic suggestions (roman → native script)</span><input type="checkbox" id="phonetic"></label>
+  <label for="language"><span>Phonetic language</span></label>
+  <select id="language">
+    <option value="bangla">Bangla (Kothon) — kemon acho → কেমন আছো</option>
+    <option value="hindi">Hindi — kaise ho → कैसे हो</option>
+    <option value="off">Off</option>
+  </select>
+  <p class="sub">More of the keyboard's 13 phonetic languages arrive in later phases.
+  English words in the guard list (please, online…) always stay English.</p>
+</div>
+
+<div class="card">
+  <div class="tag">Sites</div>
+  <label for="allow"><span>Allow list — if filled, only these sites work (one domain per line)</span></label>
+  <textarea id="allow" placeholder="example.com"></textarea>
+  <label for="deny"><span>Deny list — never run on these sites (one domain per line)</span></label>
+  <textarea id="deny" placeholder="yourbank.example"></textarea>
+  <p class="sub">Password, one-time-code and payment fields are never read, on any site.</p>
+  <button id="save">Save settings</button>
+  <div id="status" role="status" aria-live="polite"></div>
+</div>
+
+<div class="card">
+  <div class="tag">Work everywhere</div>
+  <p class="sub">By default TypeMova Writing activates only when you tap its toolbar button
+  on a tab (activeTab — the private way). Granting all-sites access lets it start
+  automatically on every page, like other writing assistants. You can revoke this
+  any time in the browser's extension settings.</p>
+  <button class="ghost" id="grant">Grant all-sites access</button>
+  <div id="grantStatus" role="status" aria-live="polite"></div>
+</div>
+
+<div class="card">
+  <div class="tag">About &amp; privacy</div>
+  <p class="sub">TypeMova Writing is the browser surface of the free, open-source
+  <a href="https://typemova.web.app" target="_blank" rel="noopener">TypeMova keyboard</a>
+  by <a href="https://syncopsstudio.web.app" target="_blank" rel="noopener">SyncOps Studio</a>.
+  Settings and site lists are stored only in this browser (chrome.storage.local).
+  No telemetry, no analytics, no ads — ever.
+  <a href="https://typemova.web.app/privacy" target="_blank" rel="noopener">Privacy policy</a> ·
+  <a href="https://github.com/iadeshchandra/TypeMova" target="_blank" rel="noopener">Source code (GPL-3.0)</a></p>
+</div>
+<script src="options.js"></script>
+</body>
+</html>
