@@ -724,8 +724,8 @@
     <string name="key_preview_height_scale">Výška vyskakovacího okna klávesy</string>
     <string name="key_preview_radius">Poloměr rohů vyskakovacího okna klávesy</string>
     <string name="theme_name_mint_and_pink">Mátová a růžová</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Light</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Dark</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Light</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Dark</string>
     <string name="sponsor_dialog_title">Sponzorovat tento projekt</string>
     <string name="sponsor_dialog_message">Tento projekt je zcela řízen komunitou a spoléhá na dary, aby udržel vývoj při životě. Pokud vám tato klávesnice přijde užitečná, zvažte prosím sponzorování!</string>
     <string name="sponsor_dialog_never_show_again">Už nikdy nezobrazovat</string>
@@ -1074,7 +1074,7 @@ Chcete stáhnout a aktualizovat?</string>
     <string name="translation_plugin_active_warning">Překladový modul je aktivní (verze %s).
 
 Varování: načítání externího kódu může představovat bezpečnostní riziko. Používejte pouze moduly z důvěryhodného zdroje.</string>
-    <string name="translation_plugin_download_dialog_msg">Stáhněte nebo načtěte oficiální překladový modul LeanType (APK), který umožňuje offline neurální strojový překlad pomocí ML Kit.
+    <string name="translation_plugin_download_dialog_msg">Stáhněte nebo načtěte oficiální překladový modul TypeMova (APK), který umožňuje offline neurální strojový překlad pomocí ML Kit.
 
 Varování: načítání externího kódu může představovat bezpečnostní riziko. Používejte pouze moduly z důvěryhodného zdroje.</string>
     <string name="translation_plugin_loaded_restarting">Překladový modul načten. Restartování...</string>
@@ -1340,10 +1340,10 @@ Umožňuje lokální inferenci GGUF / llama.cpp na zařízení pro korektury a p
     <string name="voice_plugin_connect">Připojit</string>
     <string name="voice_plugin_uninstall">Odinstalovat</string>
     <string name="voice_plugin_update_available_msg">Je k dispozici aktualizace pro hlasový plugin!\nInstalovaná verze:%1$s\nNejnovější verze:%2$s\n\nNavštivte stránku vydání GitHubu, kde si můžete stáhnout a aktualizovat.</string>
-    <string name="voice_plugin_active_msg">Zásuvný modul Voice je aktivní (verze%1$s).\n\nPlugin LeanType Voice zvládá na zařízení vysoce výkonné odvozování převodu řeči na text Whisperem.</string>
+    <string name="voice_plugin_active_msg">Zásuvný modul Voice je aktivní (verze%1$s).\n\nPlugin TypeMova Voice zvládá na zařízení vysoce výkonné odvozování převodu řeči na text Whisperem.</string>
     <string name="voice_plugin_disconnected_msg">Zásuvný modul Voice je na tomto zařízení nainstalován, ale momentálně je odpojen.\n\nKlepnutím na Připojit navážete připojení.</string>
     <string name="voice_plugin_download_latest_msg">Stáhněte si nejnovější hlasový plugin (verze%1$s) z GitHubu a povolte soukromé, rychlé offline hlasové psaní.</string>
-    <string name="voice_plugin_download_required_msg">Offline hlasový vstup vyžaduje LeanType Voice Plugin (com.leanbitlab.leantype.voice.offline).\n\nStáhněte si hlasový plugin z GitHubu a povolte soukromé, rychlé offline hlasové psaní.</string>
+    <string name="voice_plugin_download_required_msg">Offline hlasový vstup vyžaduje TypeMova Voice Plugin (com.leanbitlab.leantype.voice.offline).\n\nStáhněte si hlasový plugin z GitHubu a povolte soukromé, rychlé offline hlasové psaní.</string>
     <string name="voice_plugin_status_update_available">K dispozici je aktualizace (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Aktivní (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Instalováno (odpojeno)</string>
@@ -1489,8 +1489,8 @@ Umožňuje lokální inferenci GGUF / llama.cpp na zařízení pro korektury a p
     <string name="cjk_plugin_downloading">Stahování pluginu CJK…</string>
     <string name="cjk_plugin_update_available_dialog">Pro plugin CJK je k dispozici aktualizace!\nMístní verze:%1$s\nNejnovější verze:%2$s\n\nChcete stáhnout a aktualizovat?</string>
     <string name="cjk_plugin_active_warning">Doprovodný plugin CJK je aktivní (verze%s).\n\nUpozornění: načítání externího kódu může představovat bezpečnostní riziko. Používejte pouze plugin ze zdroje, kterému důvěřujete.</string>
-    <string name="cjk_plugin_download_dialog_msg">Stáhněte si nebo načtěte oficiální doplněk LeanType CJK (APK), abyste povolili čínský pchin-jin a japonský vstup Romaji-Kana-Kanji.\n\nUpozornění: načítání externího kódu může představovat bezpečnostní riziko. Používejte pouze plugin ze zdroje, kterému důvěřujete.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Stáhněte nebo načtěte LeanType CJK plugin (%s), abyste povolili čínský pchin-jin a japonský vstup Romaji-Kana-Kanji.\n\nUpozornění: načítání externího kódu může představovat bezpečnostní riziko. Používejte pouze plugin ze zdroje, kterému důvěřujete.</string>
+    <string name="cjk_plugin_download_dialog_msg">Stáhněte si nebo načtěte oficiální doplněk TypeMova CJK (APK), abyste povolili čínský pchin-jin a japonský vstup Romaji-Kana-Kanji.\n\nUpozornění: načítání externího kódu může představovat bezpečnostní riziko. Používejte pouze plugin ze zdroje, kterému důvěřujete.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Stáhněte nebo načtěte TypeMova CJK plugin (%s), abyste povolili čínský pchin-jin a japonský vstup Romaji-Kana-Kanji.\n\nUpozornění: načítání externího kódu může představovat bezpečnostní riziko. Používejte pouze plugin ze zdroje, kterému důvěřujete.</string>
     <string name="cjk_plugin_button_download_version">Stáhnout a nainstalovat (%s)</string>
     <string name="cjk_plugin_button_update_version">Aktualizovat na%s</string>
     <string name="cjk_plugin_loaded_restarting">Plugin CJK načten. Restartování...</string>

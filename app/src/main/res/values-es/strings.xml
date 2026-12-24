@@ -800,8 +800,8 @@
     <string name="prefs_keypress_vibration_amplitude_settings">Intensidad de vibración al presionar tecla</string>
     <string name="user_dict_clear_all_confirmation">¿Estás seguro de que quieres borrar todas las palabras de este diccionario?</string>
     <string name="theme_name_mint_and_pink">Menta y rosa</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Claro</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Oscuro</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Claro</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Oscuro</string>
     <string name="sponsor_dialog_title">Patrocinar este proyecto</string>
     <string name="sponsor_dialog_message">Este proyecto es completamente impulsado por la comunidad y depende de donaciones para mantener el desarrollo. Si encuentras útil este teclado, ¡por favor considera patrocinar!</string>
     <string name="sponsor_dialog_never_show_again">No mostrar de nuevo</string>
@@ -1072,7 +1072,7 @@ Versión local: %1$s
     <string name="translation_plugin_active_warning">El complemento de traducción está activo (versión %s).
 
 Advertencia: cargar código externo puede suponer un riesgo de seguridad. Utiliza únicamente un complemento de una fuente en la que confíes.</string>
-    <string name="translation_plugin_download_dialog_msg">Descarga o carga el complemento oficial de traducción de LeanType (APK) para habilitar la traducción automática neuronal sin conexión impulsada por ML Kit.
+    <string name="translation_plugin_download_dialog_msg">Descarga o carga el complemento oficial de traducción de TypeMova (APK) para habilitar la traducción automática neuronal sin conexión impulsada por ML Kit.
 
 Advertencia: cargar código externo puede suponer un riesgo de seguridad. Utiliza únicamente un complemento de una fuente en la que confíes.</string>
     <string name="translation_plugin_loaded_restarting">Complemento de traducción cargado. Reiniciando...</string>
@@ -1338,10 +1338,10 @@ Permite la inferencia GGUF / llama.cpp en el dispositivo para corrección y rees
     <string name="voice_plugin_connect">Conectar</string>
     <string name="voice_plugin_uninstall">Desinstalar</string>
     <string name="voice_plugin_update_available_msg">¡Hay una actualización disponible para el complemento de voz!\nVersión instalada:%1$s\nÚltima versión:%2$s\n\nVisite la página de lanzamiento de GitHub para descargar y actualizar.</string>
-    <string name="voice_plugin_active_msg">El complemento de voz está activo (versión%1$s).\n\nEl complemento de voz LeanType maneja la inferencia de voz a texto Whisper de alto rendimiento en el dispositivo.</string>
+    <string name="voice_plugin_active_msg">El complemento de voz está activo (versión%1$s).\n\nEl complemento de voz TypeMova maneja la inferencia de voz a texto Whisper de alto rendimiento en el dispositivo.</string>
     <string name="voice_plugin_disconnected_msg">El complemento de voz está instalado en este dispositivo, pero actualmente está desconectado.\n\nToque Conectar para establecer la conexión.</string>
     <string name="voice_plugin_download_latest_msg">Descargue el complemento de voz más reciente (versión%1$s) de GitHub para habilitar la escritura por voz privada y rápida sin conexión.</string>
-    <string name="voice_plugin_download_required_msg">La entrada de voz sin conexión requiere el complemento de voz LeanType (com.leanbitlab.leantype.voice.offline).\n\nDescargue el complemento de voz de GitHub para habilitar la escritura por voz privada y rápida sin conexión.</string>
+    <string name="voice_plugin_download_required_msg">La entrada de voz sin conexión requiere el complemento de voz TypeMova (com.leanbitlab.leantype.voice.offline).\n\nDescargue el complemento de voz de GitHub para habilitar la escritura por voz privada y rápida sin conexión.</string>
     <string name="voice_plugin_status_update_available">Actualización disponible (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Activo (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Instalado (Desconectado)</string>
@@ -1487,8 +1487,8 @@ Permite la inferencia GGUF / llama.cpp en el dispositivo para corrección y rees
     <string name="cjk_plugin_downloading">Descargando el complemento CJK…</string>
     <string name="cjk_plugin_update_available_dialog">¡Hay una actualización disponible para el complemento CJK!\nVersión local:%1$s\nÚltima versión:%2$s\n\n¿Quieres descargar y actualizar?</string>
     <string name="cjk_plugin_active_warning">El complemento complementario CJK está activo (versión%s).\n\nAdvertencia: cargar código externo puede representar un riesgo para la seguridad. Utilice únicamente un complemento de una fuente de confianza.</string>
-    <string name="cjk_plugin_download_dialog_msg">Descargue o cargue el complemento complementario oficial LeanType CJK (APK) para habilitar la entrada en chino Pinyin y japonés Romaji-Kana-Kanji.\n\nAdvertencia: cargar código externo puede representar un riesgo para la seguridad. Utilice únicamente un complemento de una fuente de confianza.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Descargue o cargue el complemento LeanType CJK (%s) para habilitar la entrada en chino Pinyin y japonés Romaji-Kana-Kanji.\n\nAdvertencia: cargar código externo puede representar un riesgo para la seguridad. Utilice únicamente un complemento de una fuente de confianza.</string>
+    <string name="cjk_plugin_download_dialog_msg">Descargue o cargue el complemento complementario oficial TypeMova CJK (APK) para habilitar la entrada en chino Pinyin y japonés Romaji-Kana-Kanji.\n\nAdvertencia: cargar código externo puede representar un riesgo para la seguridad. Utilice únicamente un complemento de una fuente de confianza.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Descargue o cargue el complemento TypeMova CJK (%s) para habilitar la entrada en chino Pinyin y japonés Romaji-Kana-Kanji.\n\nAdvertencia: cargar código externo puede representar un riesgo para la seguridad. Utilice únicamente un complemento de una fuente de confianza.</string>
     <string name="cjk_plugin_button_download_version">Descargar e instalar (%s)</string>
     <string name="cjk_plugin_button_update_version">Actualizar a%s</string>
     <string name="cjk_plugin_loaded_restarting">Complemento CJK cargado. Reiniciando...</string>

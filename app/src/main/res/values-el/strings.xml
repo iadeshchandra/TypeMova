@@ -545,8 +545,8 @@
     <string name="theme_name_sand">Άμμος</string>
     <string name="theme_name_violette">Βιολετί</string>
     <string name="theme_name_user">Καθορισμένο από τον χρήστη</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Ανοιχτό</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Σκούρο</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Ανοιχτό</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Σκούρο</string>
     <string name="auto_user_color">Αυτόματη επιλογή χρώματος</string>
     <string name="main_colors">Εμφάνιση μόνο κύριων χρωμάτων</string>
     <string name="more_colors">Εμφάνιση περισσότερων χρωμάτων</string>
@@ -1180,7 +1180,7 @@
     <string name="translation_plugin_active_warning">Το πρόσθετο μετάφρασης είναι ενεργό (έκδοση %s).
 
 Προειδοποίηση: η φόρτωση εξωτερικού κώδικα μπορεί να αποτελεί κίνδυνο ασφάλειας. Χρησιμοποιείτε μόνο πρόσθετα από αξιόπιστη πηγή.</string>
-    <string name="translation_plugin_download_dialog_msg">Κάντε λήψη ή φόρτωση του επίσημου πρόσθετου μετάφρασης LeanType (APK) για ενεργοποίηση νευρωνικής μηχανικής μετάφρασης εκτός σύνδεσης μέσω ML Kit.
+    <string name="translation_plugin_download_dialog_msg">Κάντε λήψη ή φόρτωση του επίσημου πρόσθετου μετάφρασης TypeMova (APK) για ενεργοποίηση νευρωνικής μηχανικής μετάφρασης εκτός σύνδεσης μέσω ML Kit.
 
 Προειδοποίηση: η φόρτωση εξωτερικού κώδικα μπορεί να αποτελεί κίνδυνο ασφάλειας. Χρησιμοποιείτε μόνο πρόσθετα από αξιόπιστη πηγή.</string>
     <string name="translation_plugin_loaded_restarting">Το πρόσθετο μετάφρασης φορτώθηκε. Επανεκκίνηση...</string>
@@ -1439,10 +1439,10 @@
     <string name="voice_plugin_connect">Συνδέω</string>
     <string name="voice_plugin_uninstall">Απεγκατάσταση</string>
     <string name="voice_plugin_update_available_msg">Υπάρχει διαθέσιμη ενημέρωση για την προσθήκη φωνής!\nΕγκατεστημένη έκδοση:%1$s\nΤελευταία έκδοση:%2$s\n\nΕπισκεφτείτε τη σελίδα έκδοσης του GitHub για λήψη και ενημέρωση.</string>
-    <string name="voice_plugin_active_msg">Η προσθήκη φωνής είναι ενεργή (έκδοση%1$s).\n\nΗ προσθήκη LeanType Voice χειρίζεται υψηλής απόδοσης συμπέρασμα από ομιλία σε κείμενο Whisper στη συσκευή.</string>
+    <string name="voice_plugin_active_msg">Η προσθήκη φωνής είναι ενεργή (έκδοση%1$s).\n\nΗ προσθήκη TypeMova Voice χειρίζεται υψηλής απόδοσης συμπέρασμα από ομιλία σε κείμενο Whisper στη συσκευή.</string>
     <string name="voice_plugin_disconnected_msg">Η προσθήκη φωνής είναι εγκατεστημένη σε αυτήν τη συσκευή, αλλά αυτή τη στιγμή είναι αποσυνδεδεμένη.\n\nΠατήστε Σύνδεση για να πραγματοποιήσετε σύνδεση.</string>
     <string name="voice_plugin_download_latest_msg">Κατεβάστε την πιο πρόσφατη προσθήκη φωνής (έκδοση%1$s) από το GitHub για να ενεργοποιήσετε την ιδιωτική, γρήγορη φωνητική πληκτρολόγηση εκτός σύνδεσης.</string>
-    <string name="voice_plugin_download_required_msg">Η φωνητική εισαγωγή εκτός σύνδεσης απαιτεί την προσθήκη LeanType Voice (com.leanbitlab.leantype.voice.offline).\n\nΚατεβάστε την προσθήκη φωνής από το GitHub για να ενεργοποιήσετε την ιδιωτική, γρήγορη φωνητική πληκτρολόγηση εκτός σύνδεσης.</string>
+    <string name="voice_plugin_download_required_msg">Η φωνητική εισαγωγή εκτός σύνδεσης απαιτεί την προσθήκη TypeMova Voice (com.leanbitlab.leantype.voice.offline).\n\nΚατεβάστε την προσθήκη φωνής από το GitHub για να ενεργοποιήσετε την ιδιωτική, γρήγορη φωνητική πληκτρολόγηση εκτός σύνδεσης.</string>
     <string name="voice_plugin_status_update_available">Διαθέσιμη ενημέρωση (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">Ενεργό (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Εγκατεστημένο (Αποσυνδεδεμένο)</string>
@@ -1588,8 +1588,8 @@
     <string name="cjk_plugin_downloading">Λήψη προσθήκης CJK…</string>
     <string name="cjk_plugin_update_available_dialog">Υπάρχει διαθέσιμη ενημέρωση για την προσθήκη CJK!\nΤοπική έκδοση:%1$s\nΤελευταία έκδοση:%2$s\n\nΘέλετε να κάνετε λήψη και ενημέρωση;</string>
     <string name="cjk_plugin_active_warning">Η συνοδευτική προσθήκη CJK είναι ενεργή (έκδοση%s).\n\nΠροειδοποίηση: η φόρτωση εξωτερικού κώδικα μπορεί να αποτελεί κίνδυνο για την ασφάλεια. Χρησιμοποιήστε μια προσθήκη μόνο από μια πηγή που εμπιστεύεστε.</string>
-    <string name="cjk_plugin_download_dialog_msg">Πραγματοποιήστε λήψη ή φόρτωση της επίσημης συνοδευτικής προσθήκης LeanType CJK (APK) για να ενεργοποιήσετε την εισαγωγή κινέζικου Pinyin και Ιαπωνικών Romaji-Kana-Kanji.\n\nΠροειδοποίηση: η φόρτωση εξωτερικού κώδικα μπορεί να αποτελεί κίνδυνο για την ασφάλεια. Χρησιμοποιήστε μια προσθήκη μόνο από μια πηγή που εμπιστεύεστε.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Πραγματοποιήστε λήψη ή φόρτωση της προσθήκης LeanType CJK (%s) για να ενεργοποιήσετε την εισαγωγή κινέζικου Pinyin και Ιαπωνικών Romaji-Kana-Kanji.\n\nΠροειδοποίηση: η φόρτωση εξωτερικού κωδικού μπορεί να αποτελεί κίνδυνο για την ασφάλεια. Χρησιμοποιήστε μια προσθήκη μόνο από μια πηγή που εμπιστεύεστε.</string>
+    <string name="cjk_plugin_download_dialog_msg">Πραγματοποιήστε λήψη ή φόρτωση της επίσημης συνοδευτικής προσθήκης TypeMova CJK (APK) για να ενεργοποιήσετε την εισαγωγή κινέζικου Pinyin και Ιαπωνικών Romaji-Kana-Kanji.\n\nΠροειδοποίηση: η φόρτωση εξωτερικού κώδικα μπορεί να αποτελεί κίνδυνο για την ασφάλεια. Χρησιμοποιήστε μια προσθήκη μόνο από μια πηγή που εμπιστεύεστε.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Πραγματοποιήστε λήψη ή φόρτωση της προσθήκης TypeMova CJK (%s) για να ενεργοποιήσετε την εισαγωγή κινέζικου Pinyin και Ιαπωνικών Romaji-Kana-Kanji.\n\nΠροειδοποίηση: η φόρτωση εξωτερικού κωδικού μπορεί να αποτελεί κίνδυνο για την ασφάλεια. Χρησιμοποιήστε μια προσθήκη μόνο από μια πηγή που εμπιστεύεστε.</string>
     <string name="cjk_plugin_button_download_version">Λήψη και εγκατάσταση (%s)</string>
     <string name="cjk_plugin_button_update_version">Ενημέρωση σε%s</string>
     <string name="cjk_plugin_loaded_restarting">Η προσθήκη CJK φορτώθηκε. Επανεκκίνηση…</string>
