@@ -50,3 +50,12 @@ summary{cursor:pointer;color:var(--emerald)}
 .history .text{white-space:pre-wrap;word-break:break-word;font-size:13px;margin-top:4px}
 .history button{width:auto;min-height:32px;padding:4px 10px;font-size:12px;margin-top:6px}
 [hidden]{display:none!important}
+.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tabs button{flex:1;background:transparent;color:var(--emerald);border:1px solid var(--emerald);min-height:40px}
+.tabs button[aria-selected=true]{background:var(--emerald);color:var(--navy)}
+.gauge{height:14px;background:var(--navy);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.gauge-fill{height:100%;width:0;background:linear-gradient(90deg,var(--emerald),var(--amber),#f87171);transition:width .4s ease}
+.gauge-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:6px}
+.signals{list-style:none;margin:8px 0;padding:0}
+.signals li{border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin:0 0 6px;font-size:13px;word-break:break-word}
+.signals li.warn{color:var(--amber);border-color:var(--amber)}

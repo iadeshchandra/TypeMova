@@ -346,3 +346,220 @@ chrome.storage.onChanged.addListener(function (changes) {
   }
   if (changes.tmwHistory) renderHistory();
 });
+
+// --- Detect tab: AI-text estimate (on-device + optional BYOK opinion) ---
+var detectResult = null, detectModelVerdict = null;
+var detectPendingAI = null; // {text, token} awaiting disclosure consent
+var detectContext = { incognito: false, siteDenied: false };
+
+function showTab(which) {
+  var detect = which === "detect";
+  $("writeTab").hidden = detect;
+  $("detectTab").hidden = !detect;
+  $("tabWrite").setAttribute("aria-selected", detect ? "false" : "true");
+  $("tabDetect").setAttribute("aria-selected", detect ? "true" : "false");
+  if (detect) $("detectText").focus();
+}
+$("tabWrite").addEventListener("click", function () { showTab("write"); });
+$("tabDetect").addEventListener("click", function () { showTab("detect"); });
+
+function detectWordCount() {
+  var n = TMWDetect.words($("detectText").value).length;
+  $("detectCount").textContent = n + " words" +
+    (n < TMWDetect.MIN_WORDS ? " — under the " + TMWDetect.MIN_WORDS +
+      "-word minimum for a meaningful estimate" : "");
+  return n;
+}
+$("detectText").addEventListener("input", detectWordCount);
+
+function renderDetectResult(r) {
+  detectResult = r;
+  $("detectResultCard").hidden = false;
+  $("detectGaugeFill").style.width = (r.ok ? r.score : 0) + "%";
+  $("detectBand").textContent = r.ok
+    ? r.score + "/100 AI-leaning — " + r.band + " (confidence: " + r.confidence +
+      ", " + r.words + " words, " + r.sentences + " sentences, " + r.language + ")"
+    : r.band + " — " + r.words + " words";
+  var ul = $("detectSignals");
+  ul.textContent = "";
+  r.signals.forEach(function (sig) {
+    var li = document.createElement("li");
+    li.textContent = sig.label + ": " + Math.round(sig.score * 100) + "/100 — " + sig.detail;
+    ul.appendChild(li);
+  });
+  r.warnings.forEach(function (w) {
+    var li = document.createElement("li");
+    li.className = "warn";
+    li.textContent = w;
+    ul.appendChild(li);
+  });
+  $("detectDisclaimer").textContent = r.disclaimer;
+}
+function runDetect() {
+  var text = $("detectText").value;
+  if (!text.trim()) {
+    $("detectStatus").textContent = "Paste some text first (100+ words works best).";
+    return null;
+  }
+  var r = TMWDetect.analyze(text);
+  renderDetectResult(r);
+  $("detectStatus").textContent = "Checked on-device. Nothing was sent.";
+  return r;
+}
+$("detectRun").addEventListener("click", runDetect);
+$("detectClear").addEventListener("click", function () {
+  $("detectText").value = "";
+  detectResult = null; detectModelVerdict = null;
+  $("detectResultCard").hidden = true;
+  $("detectModelResult").hidden = true;
+  detectWordCount();
+  $("detectText").focus();
+});
+$("detectCopy").addEventListener("click", function () {
+  if (!detectResult) return;
+  var report = TMWDetect.buildReport(detectResult, detectModelVerdict);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(report).then(
+      function () { $("detectStatus").textContent = "Report copied (disclaimer included)."; },
+      function () { $("detectStatus").textContent = "Copy was blocked by the browser."; });
+  } else {
+    $("detectStatus").textContent = "Copy is unavailable here.";
+  }
+});
+$("detectFromPage").addEventListener("click", function () {
+  activeTab(function (tabId) {
+    if (tabId == null) { $("detectStatus").textContent = "No active tab."; return; }
+    chrome.tabs.sendMessage(tabId, { type: "tmw-get-any-selection" }, function (res) {
+      if (chrome.runtime.lastError || !res || !res.ok) {
+        $("detectStatus").textContent = (res && res.error) ||
+          "Could not read the page — activate TypeMova on the tab and select text first. " +
+          "Or right-click a selection and choose “Check with TypeMova”.";
+        return;
+      }
+      $("detectText").value = res.text;
+      detectContext = { incognito: false, siteDenied: false };
+      detectWordCount();
+      runDetect();
+    });
+  });
+});
+
+// AI second opinion: same guard + disclosure + one-shot token as Write.
+function setDetectAIStatus(msg, warn) {
+  $("detectAIStatus").textContent = msg;
+  $("detectAIStatus").className = warn ? "status warn" : "status";
+}
+$("detectAI").addEventListener("click", function () {
+  var text = $("detectText").value;
+  if (detectContext.incognito) {
+    setDetectAIStatus("AI is off in incognito windows. The on-device estimate still works.", true);
+    return;
+  }
+  if (detectContext.siteDenied) {
+    setDetectAIStatus("You turned TypeMova Writing off for that site, so nothing is sent.", true);
+    return;
+  }
+  var blocked = privacyBlock(text);
+  if (blocked) { setDetectAIStatus(blocked, true); return; }
+  if (settings.provider === "none") {
+    setDetectAIStatus("AI is set to “none” in Settings — the on-device estimate above is what we have.", true);
+    return;
+  }
+  if (!detectResult) runDetect();
+  if (settings.disclosure === false) { sendDetectAI(text, ""); return; }
+  chrome.runtime.sendMessage(
+    { type: "tmw-disclosure", action: "detect", text: text, scope: "selection" },
+    function (res) {
+      if (chrome.runtime.lastError || !res || !res.ok || !res.disclosure) {
+        setDetectAIStatus((res && (res.message || res.error)) ||
+          "The privacy check could not run, so nothing was sent.", true);
+        return;
+      }
+      detectPendingAI = { text: text, token: res.disclosure.token };
+      $("detectDisclosureText").textContent = (res.disclosure.summary || "") +
+        " Action: AI-text second opinion (model opinion, not proof). " +
+        "TypeMova has no server and keeps no copy.";
+      $("detectDisclosureExact").textContent = text;
+      $("detectDisclosure").hidden = false;
+      $("detectSendOnce").focus();
+    });
+});
+$("detectCancelDisclosure").addEventListener("click", function () {
+  detectPendingAI = null;
+  $("detectDisclosure").hidden = true;
+  setDetectAIStatus("Not sent.");
+});
+$("detectSendOnce").addEventListener("click", function () {
+  if (!detectPendingAI) return;
+  var p = detectPendingAI; detectPendingAI = null;
+  sendDetectAI(p.text, p.token);
+});
+function sendDetectAI(text, disclosureToken) {
+  $("detectDisclosure").hidden = true;
+  setDetectAIStatus("Asking " + providerName() + " for a second opinion…");
+  chrome.runtime.sendMessage(
+    { type: "tmw-ai", action: "detect", text: text, disclosureToken: disclosureToken },
+    function (res) {
+      if (chrome.runtime.lastError || !res) {
+        setDetectAIStatus("AI did not answer. The on-device estimate still stands.", true);
+        return;
+      }
+      if (res.fallback) {
+        setDetectAIStatus((res.message || "No AI key is set up yet.") +
+          " The on-device estimate above is what we have.", true);
+        return;
+      }
+      if (!res.ok || typeof res.text !== "string") {
+        setDetectAIStatus("AI did not answer: " + (res.message || res.error || "empty result") +
+          ". The on-device estimate still stands.", true);
+        return;
+      }
+      var verdict = TMWDetect.parseModelVerdict(res.text);
+      if (!verdict.ok) { setDetectAIStatus(verdict.message, true); return; }
+      detectModelVerdict = verdict;
+      $("detectModelResult").hidden = false;
+      $("detectModelGaugeFill").style.width = verdict.score + "%";
+      $("detectModelBand").textContent = verdict.score + "/100 AI-leaning — " +
+        verdict.band + " · " + verdict.label + " (" + providerName() + ", your key)";
+      var ul = $("detectModelReasons");
+      ul.textContent = "";
+      verdict.reasons.forEach(function (reason) {
+        var li = document.createElement("li");
+        li.textContent = reason;
+        ul.appendChild(li);
+      });
+      $("detectModelDisclaimer").textContent = verdict.disclaimer;
+      setDetectAIStatus("");
+    });
+}
+
+// Right-click / popup hand-off: pending text in session storage only,
+// read once, cleared immediately, auto-checked on-device.
+function consumeDetectPending(pending) {
+  if (!pending || !pending.text) return;
+  detectContext = {
+    incognito: !!pending.incognito, siteDenied: !!pending.siteDenied
+  };
+  $("detectText").value = pending.text;
+  detectWordCount();
+  showTab("detect");
+  runDetect();
+}
+function readDetectPending() {
+  var store = chrome.storage.session || chrome.storage.local;
+  store.get(["tmwDetectPending"], function (d) {
+    if (d && d.tmwDetectPending) {
+      store.remove(["tmwDetectPending"]);
+      consumeDetectPending(d.tmwDetectPending);
+    }
+  });
+}
+readDetectPending();
+chrome.storage.onChanged.addListener(function (changes, area) {
+  if (changes.tmwDetectPending && changes.tmwDetectPending.newValue) {
+    var store = chrome.storage.session || chrome.storage.local;
+    store.remove(["tmwDetectPending"]);
+    consumeDetectPending(changes.tmwDetectPending.newValue);
+  }
+});
+detectWordCount();

@@ -627,6 +627,25 @@
       sendResponse({ ok: true });
       return false;
     }
+    if (msg.type === "tmw-get-any-selection") {
+      // For the AI-text check: page selection first, else focused field.
+      // Sensitive fields are never read (isField already excludes them).
+      var picked = "";
+      try { picked = String(window.getSelection() || ""); } catch (e) { picked = ""; }
+      if (picked.trim()) {
+        sendResponse({ ok: true, text: picked.slice(0, 20000), scope: "selected text" });
+        return false;
+      }
+      if (!activeEl || !isField(activeEl)) {
+        if (isField(document.activeElement)) activeEl = document.activeElement;
+        else { sendResponse({ ok: false, error: "Select text on the page, or click into a text field first." }); return false; }
+      }
+      var sc = currentScope();
+      sendResponse(sc && sc.text.trim()
+        ? { ok: true, text: sc.text.slice(0, 20000), scope: sc.kind }
+        : { ok: false, error: "That field is empty — select or type some text first." });
+      return false;
+    }
     if (msg.type === "tmw-get-selection") {
       var s = currentScope();
       sendResponse(s ? { ok: true, text: s.text, scope: s.kind }

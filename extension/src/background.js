@@ -24,6 +24,12 @@
 //   {type:"tmw-ai-status", provider?}   -> {ok, provider, keyMode,
 //       hasKey, locked, aiAvailable}    (booleans only, never the key)
 //   {type:"tmw-open-sidepanel"}
+//   {type:"tmw-detect-pending", text}  — stash text for the Detect tab
+//       (session storage only, cleared by the panel after reading) and
+//       open the side panel. Right-click "Check with TypeMova" on a
+//       selection does the same. Detection itself is on-device; the
+//       optional AI second opinion reuses tmw-disclosure/tmw-ai with
+//       action "detect" and the same privacy guard.
 //
 // Key resolution per request: memory cache (unlocked wrapped key) first,
 // then chrome.storage.session via keystore.js ("tmw:session-key:<p>").
@@ -67,11 +73,63 @@ chrome.runtime.onInstalled.addListener(function () {
   });
   syncAutoInject();
   initSidePanel();
+  initContextMenu();
 });
 chrome.runtime.onStartup.addListener(function () {
   syncAutoInject();
   initSidePanel();
+  initContextMenu();
 });
+
+// --- AI-text check: right-click a selection -> Detect tab ---------------
+// The selected text is stashed in session storage only (dies with the
+// browser, cleared by the panel once read), never local/sync, never
+// logged. On-device analysis happens in the panel; nothing is sent
+// anywhere unless the user separately confirms an AI second opinion.
+function initContextMenu() {
+  if (!chrome.contextMenus) return;
+  chrome.contextMenus.removeAll(function () {
+    void chrome.runtime.lastError;
+    chrome.contextMenus.create({
+      id: "tmw-check-selection",
+      title: "Check with TypeMova (AI-text estimate)",
+      contexts: ["selection"]
+    }, function () { void chrome.runtime.lastError; });
+  });
+}
+function stashDetectText(text, tab) {
+  var clean = String(text == null ? "" : text).slice(0, 20000);
+  if (!clean.trim()) return Promise.resolve({ ok: false, code: "empty-text",
+    message: "Select some text first." });
+  return getSettings().then(function (settings) {
+    var denied = false;
+    try {
+      var host = new URL(tab && tab.url || "").hostname;
+      denied = (settings.deny || []).some(function (d) {
+        var entry = String(d).trim().toLowerCase().replace(/^\*\./, "");
+        return entry && (host === entry || host.endsWith("." + entry));
+      });
+    } catch (e) { /* no parseable URL */ }
+    var pending = {
+      text: clean, ts: Date.now(), source: "selection",
+      incognito: !!(tab && tab.incognito), siteDenied: denied
+    };
+    var store = chrome.storage.session || chrome.storage.local;
+    return store.set({ tmwDetectPending: pending }).then(function () {
+      return openSidePanel({ tab: tab }).then(function (res) {
+        return { ok: true, opened: !!(res && res.ok),
+          message: res && res.ok ? "" :
+            "Text saved for the Detect tab — open the side panel to see the estimate." };
+      });
+    });
+  });
+}
+if (chrome.contextMenus && chrome.contextMenus.onClicked) {
+  chrome.contextMenus.onClicked.addListener(function (info, tab) {
+    if (info.menuItemId !== "tmw-check-selection") return;
+    stashDetectText(info.selectionText || "", tab);
+  });
+}
 chrome.permissions.onAdded.addListener(syncAutoInject);
 chrome.permissions.onRemoved.addListener(syncAutoInject);
 
@@ -381,6 +439,8 @@ chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
       return reply(handleStatus(msg));
     case "tmw-open-sidepanel":
       return reply(openSidePanel(sender));
+    case "tmw-detect-pending":
+      return reply(stashDetectText(msg.text, sender && sender.tab));
     default:
       return false;
   }

@@ -7,6 +7,13 @@
 <p class="sub">Long-text workspace. Your key, disclosure before send, preview before apply.
 History stays in this browser only.</p>
 
+<div class="tabs" role="tablist" aria-label="Side panel tabs">
+  <button id="tabWrite" type="button" role="tab" aria-selected="true">Write</button>
+  <button id="tabDetect" type="button" role="tab" aria-selected="false">Detect (AI-text estimate)</button>
+</div>
+
+<section id="writeTab">
+
 <div class="card">
   <div class="tag">Editor</div>
   <label class="stack" for="editor"><span>Text to improve</span></label>
@@ -65,10 +72,74 @@ History stays in this browser only.</p>
   <button class="danger" id="eraseHistory" type="button">Erase history</button>
 </div>
 
+</section>
+
+<section id="detectTab" hidden>
+<div class="card">
+  <div class="tag">AI-text check — estimate, not proof</div>
+  <p class="sub">Paste text, get it from the page selection, or right-click a
+  selection anywhere and choose “Check with TypeMova”. On-device signals run
+  offline. No detector can prove who wrote a text — never use this alone to
+  accuse anyone. Signals are tuned on English and weaker for Bangla/Hindi.</p>
+  <label class="stack" for="detectText"><span>Text to check (100+ words works best)</span></label>
+  <textarea class="editor" id="detectText" placeholder="Paste the text here…"></textarea>
+  <div class="status" id="detectCount" aria-live="polite">0 words</div>
+  <div class="row">
+    <button id="detectRun" type="button">Check on-device</button>
+    <button class="ghost" id="detectFromPage" type="button">Get selection from page</button>
+  </div>
+  <div class="status" id="detectStatus" role="status" aria-live="polite"></div>
+</div>
+
+<div class="card" id="detectResultCard" hidden>
+  <div class="tag">On-device estimate</div>
+  <div class="gauge" role="img" aria-label="AI-leaning estimate gauge">
+    <div class="gauge-fill" id="detectGaugeFill"></div>
+  </div>
+  <div class="gauge-scale"><span>Likely human</span><span>Mixed</span><span>Likely AI</span></div>
+  <p id="detectBand"></p>
+  <ul class="signals" id="detectSignals"></ul>
+  <p class="sub" id="detectDisclaimer"></p>
+  <div class="row">
+    <button class="ghost" id="detectCopy" type="button">Copy report</button>
+    <button class="ghost" id="detectClear" type="button">Clear</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag">AI second opinion (optional, your key)</div>
+  <p class="sub">Ask your own AI provider for a structured opinion. Same law as
+  every AI action: privacy guard first, disclosure before send, one-shot
+  approval for the exact text. The answer is a model opinion — not proof.</p>
+  <button id="detectAI" type="button">Get AI second opinion</button>
+  <div id="detectDisclosure" hidden>
+    <p id="detectDisclosureText"></p>
+    <details>
+      <summary>Show the exact text that will be sent</summary>
+      <div class="exact" id="detectDisclosureExact"></div>
+    </details>
+    <div class="row">
+      <button id="detectSendOnce" type="button">Send once</button>
+      <button class="ghost" id="detectCancelDisclosure" type="button">Cancel</button>
+    </div>
+  </div>
+  <div id="detectModelResult" hidden>
+    <div class="gauge" role="img" aria-label="Model opinion gauge">
+      <div class="gauge-fill" id="detectModelGaugeFill"></div>
+    </div>
+    <p id="detectModelBand"></p>
+    <ul class="signals" id="detectModelReasons"></ul>
+    <p class="sub" id="detectModelDisclaimer"></p>
+  </div>
+  <div class="status" id="detectAIStatus" role="status" aria-live="polite"></div>
+</div>
+</section>
+
 <script src="../src/ai.js"></script>
 <script src="../src/keystore.js"></script>
 <script src="../src/privacy.js"></script>
 <script src="../src/rules.js"></script>
+<script src="../src/detect.js"></script>
 <script src="sidepanel.js"></script>
 </body>
 </html>

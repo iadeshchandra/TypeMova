@@ -16,7 +16,7 @@ https://typemova.web.app/privacy · Support: via homepage contact.
 
 **Name** (≤75 chars): `TypeMova Writing — Grammar, Tone & Phonetic Typing`
 
-**Summary** (≤132 chars): `Free, open-source writing help: on-device grammar, phonetic typing in 13 languages, optional AI with your own key. No tracking.`
+**Summary** (≤132 chars): `Free, open-source writing help: on-device grammar, AI-text estimate, phonetic typing in 13 languages, optional AI, your key.`
 
 **Detailed description:**
 
@@ -52,6 +52,17 @@ https://typemova.web.app/privacy · Support: via homepage contact.
 > provider may charge your account with them; TypeMova itself is free.)
 > No key? The on-device rules keep working, honestly labelled
 > "On-device rules (no AI)".
+>
+> AI-TEXT CHECK — AN ESTIMATE, NEVER AN ACCUSATION
+> Select any text, right-click, and choose "Check with TypeMova" — or
+> paste text in the side-panel Detect tab. On-device signals (sentence
+> rhythm, vocabulary, formulaic phrases, predictability, personal voice)
+> show a 0-100 AI-leaning estimate with every signal explained: Likely
+> human, Mixed signals, or Likely AI. It works offline and sends nothing.
+> Honest limit, stated in the product: no detector can prove who wrote a
+> text, short text is unreliable, and signals are weaker for Bangla/Hindi.
+> An optional AI second opinion uses your own key, after the same
+> disclosure, and is labelled a model opinion.
 >
 > PRIVATE BY DESIGN
 > Activates per tab when you tap the toolbar button; all-sites access is
@@ -114,6 +125,17 @@ Banglish.
 > কী না থাকলে ডিভাইসের নিয়মই চলতে থাকে, সৎভাবে লেবেলসহ:
 > "On-device rules (no AI)"।
 >
+> AI-লেখা যাচাই — অনুমান, কখনো অভিযোগ নয়
+> যেকোনো লেখা সিলেক্ট করে রাইট-ক্লিক করুন, "Check with TypeMova" বেছে
+> নিন — অথবা সাইড প্যানেলের Detect ট্যাবে লেখা পেস্ট করুন। ডিভাইসের
+> সংকেত (বাক্যের ছন্দ, শব্দভান্ডার, প্রচলিত বাক্যাংশ, পূর্বানুমেয়তা,
+> ব্যক্তিগত কণ্ঠ) ০–১০০ AI-ঝোঁকের অনুমান দেয়, প্রতিটি সংকেতের ব্যাখ্যাসহ:
+> সম্ভবত মানুষ, মিশ্র সংকেত, বা সম্ভবত AI। অফলাইনে চলে, কিছুই পাঠায় না।
+> সৎ সীমা, পণ্যেই লেখা আছে: কোনো ডিটেক্টরই প্রমাণ করতে পারে না কে
+> লিখেছে, ছোট লেখা অনির্ভরযোগ্য, আর বাংলা/হিন্দির ক্ষেত্রে সংকেত দুর্বল।
+> ঐচ্ছিক AI দ্বিতীয় মতামত আপনার নিজের কী দিয়ে, একই ডিসক্লোজারের পর,
+> মডেলের মতামত হিসেবে লেবেলসহ।
+>
 > নকশাতেই ব্যক্তিগত
 > টুলবার বোতামে ট্যাপ করলেই ট্যাবে সক্রিয় হয়; সব সাইটের অ্যাক্সেস ঐচ্ছিক
 > অনুমতি, আর কাস্টম AI এন্ডপয়েন্ট শুধু ওই একটি অরিজিনের অনুমতি চায়।
@@ -170,6 +192,17 @@ Banglish.
 > नहीं है। (प्रदाता आपके अकाउंट से शुल्क ले सकता है; TypeMova स्वयं
 > मुफ़्त है।) कुंजी न हो तो डिवाइस के नियम चलते रहते हैं, ईमानदार लेबल के
 > साथ: "On-device rules (no AI)"।
+>
+> AI-पाठ जाँच — अनुमान, कभी आरोप नहीं
+> कोई भी पाठ चुनकर राइट-क्लिक कीजिए, "Check with TypeMova" चुनिए — या
+> साइड पैनल के Detect टैब में पाठ पेस्ट कीजिए। डिवाइस के संकेत (वाक्य
+> लय, शब्दावली, प्रचलित वाक्यांश, पूर्वानुमेयता, व्यक्तिगत आवाज़)
+> 0–100 AI-झुकाव का अनुमान देते हैं, हर संकेत की व्याख्या के साथ: संभवतः
+> मानव, मिश्रित संकेत, या संभवतः AI। ऑफ़लाइन चलता है, कुछ नहीं भेजता।
+> ईमानदार सीमा, उत्पाद में ही लिखी है: कोई डिटेक्टर साबित नहीं कर सकता
+> कि किसने लिखा, छोटा पाठ अविश्वसनीय है, और बांग्ला/हिन्दी के लिए संकेत
+> कमज़ोर हैं। वैकल्पिक AI दूसरी राय आपकी अपनी कुंजी से, उसी प्रकटीकरण
+> के बाद, मॉडल की राय के लेबल के साथ।
 >
 > डिज़ाइन से ही निजी
 > टूलबार बटन पर टैप करते ही टैब में सक्रिय होता है; सभी साइटों की पहुँच
@@ -236,7 +269,14 @@ Banglish.
   and (in session storage only) the user's own AI API key, locally in
   the browser. Nothing is synced to us; we run no server."
 - **sidePanel** — "Provides the side-panel workspace where long-text
-  rewrite/tone/synonym results are previewed before applying."
+  rewrite/tone/synonym results are previewed before applying, and the
+  Detect tab where pasted/selected text gets an on-device AI-text
+  estimate with its signals shown."
+- **contextMenus** — "Adds one right-click menu item, 'Check with
+  TypeMova', on text the user has selected, so they can run the
+  on-device AI-text estimate on that selection. The selected text is
+  held in session storage only until the side panel reads it, then
+  cleared. Nothing is sent anywhere by this permission."
 - **Host permission `https://generativelanguage.googleapis.com/*`** —
   "Only so the background worker can call Google Gemini with the user's
   own API key when the user taps an AI action and confirms the pre-send
@@ -266,8 +306,9 @@ Banglish.
 ## Single-purpose statement
 
 "TypeMova Writing has one purpose: writing assistance in web text fields
-— on-device grammar/phonetic typing, plus optional AI rewrite with the
-user's own key. Every permission serves that purpose."
+— on-device grammar/phonetic typing, an on-device AI-text estimate for
+selected text, plus optional AI rewrite with the user's own key. Every
+permission serves that purpose."
 
 ## Data safety / Privacy practices answers
 
@@ -277,7 +318,7 @@ Declare honestly; do not under-declare BYOK traffic.
 |---|---|
 | Collects user data? | **Yes — only the two rows below, only on explicit user action** |
 | Authentication information (API key) | Collected: **yes**. Stored on device (session or passphrase-wrapped); transmitted only to the user's chosen provider as the request credential. Purpose: app functionality. Not sold/shared for ads. |
-| Website content / personal communications (selected text) | Collected: **yes, only when the user taps an AI action and confirms disclosure** — the exact disclosed text goes to the user's chosen provider (Gemini/Groq/their endpoint). Purpose: app functionality. |
+| Website content / personal communications (selected text) | Collected: **yes, only when the user taps an AI action (including the optional AI second opinion) and confirms disclosure** — the exact disclosed text goes to the user's chosen provider (Gemini/Groq/their endpoint). The on-device AI-text check itself sends nothing. Purpose: app functionality. |
 | Personally identifiable info, health, financial/payment, location, web history, user activity | **No** — never collected. Payment/OTP/password fields are hard-blocked. |
 | Sold to third parties? | **No** |
 | Used/transferred for purposes unrelated to core functionality? | **No** |
@@ -286,7 +327,7 @@ Declare honestly; do not under-declare BYOK traffic.
 | Data encrypted in transit? | Yes — HTTPS only (custom endpoints must be HTTPS) |
 | User can request deletion? | Data lives on-device / with their provider; erase controls in Options; no server copy exists to delete |
 
-## Screenshot plan (6 shots, 1280×800, real build, no mock text)
+## Screenshot plan (7 shots, 1280×800, real build, no mock text)
 
 1. **Phonetic first (the wedge):** email compose, `kemon acho` typed,
    chip showing `কেমন আছো`, cursor on chip. Caption: "Type Banglish.
@@ -307,8 +348,12 @@ Declare honestly; do not under-declare BYOK traffic.
    key storage choice, masked key. Caption: "Your key, your provider.
    No account, no tracking."
 
+7. **Detect estimate:** side-panel Detect tab, gauge + signal list +
+   disclaimer visible on a sample paragraph. Caption: "AI-text check:
+   an estimate with its workings shown — never proof."
+
 Also prepare: 128×128 store icon (have `icons/icon-128.png`), small promo
 tile 440×280 (Keycap-T on navy, name + one line), optional marquee
 1400×560 reusing shot 1 composition. Screenshots must come from the real
-0.2.0 build in a clean profile — no fabricated UI, no competitor logos,
+0.3.0 build in a clean profile — no fabricated UI, no competitor logos,
 no real personal text/keys visible (use a dummy masked key).

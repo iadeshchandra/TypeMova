@@ -111,3 +111,67 @@ $("sidePanel").addEventListener("click", function () {
     $("aiStatus").textContent = "This browser has no side panel for extensions.";
   }
 });
+
+// --- AI-text check (on-device estimate; never an accusation) ---
+var lastDetectText = "";
+function renderDetect(text) {
+  lastDetectText = text;
+  var r = TMWDetect.analyze(text);
+  $("detectResult").hidden = false;
+  $("detectGaugeFill").style.width = (r.ok ? r.score : 0) + "%";
+  $("detectBand").textContent = r.ok
+    ? r.score + "/100 AI-leaning — " + r.band + " (confidence: " + r.confidence +
+      ", " + r.words + " words, " + r.language + ")"
+    : r.band + " (" + r.words + " words)";
+  var ul = $("detectSignals");
+  ul.textContent = "";
+  r.signals.forEach(function (sig) {
+    var li = document.createElement("li");
+    li.textContent = sig.label + ": " + Math.round(sig.score * 100) + "/100 — " + sig.detail;
+    ul.appendChild(li);
+  });
+  r.warnings.forEach(function (w) {
+    var li = document.createElement("li");
+    li.className = "warn";
+    li.textContent = w;
+    ul.appendChild(li);
+  });
+  $("detectDisclaimer").textContent = r.disclaimer;
+  $("detectStatus").textContent = "";
+}
+function fetchPageText(cb) {
+  sendToTab({ type: "tmw-get-any-selection" }, function (res, err) {
+    if (res && res.ok) { cb(res.text, res.scope); return; }
+    if (res && res.error) { cb(null, res.error); return; }
+    chrome.runtime.sendMessage({ type: "activate" }, function (act) {
+      if (!act || !act.ok) {
+        cb(null, "Could not activate here: " + ((act && act.error) || err || "unknown error"));
+        return;
+      }
+      setTimeout(function () {
+        sendToTab({ type: "tmw-get-any-selection" }, function (res2) {
+          if (res2 && res2.ok) cb(res2.text, res2.scope);
+          else cb(null, (res2 && res2.error) ||
+            "Activated — select text or click into a field, then check again.");
+        });
+      }, 250);
+    });
+  });
+}
+$("detectCheck").addEventListener("click", function () {
+  $("detectStatus").textContent = "Reading the selection…";
+  fetchPageText(function (text, scopeOrError) {
+    if (!text) { $("detectStatus").textContent = scopeOrError; return; }
+    renderDetect(text);
+    $("detectStatus").textContent = "Checked the " + scopeOrError + " on-device. Nothing was sent.";
+  });
+});
+$("detectOpenPanel").addEventListener("click", function () {
+  chrome.runtime.sendMessage(
+    { type: "tmw-detect-pending", text: lastDetectText },
+    function (res) {
+      if (res && res.ok && res.opened) window.close();
+      else $("detectStatus").textContent =
+        (res && res.message) || "Open the side panel and use the Detect tab.";
+    });
+});

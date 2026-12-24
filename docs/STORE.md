@@ -27,7 +27,7 @@ the process: gates, money, checklist, review risks.
 
 ## Pre-submit gates (all must be true)
 
-1. **Real-browser test of 0.2.0**: load unpacked in Chrome, walk popup →
+1. **Real-browser test of 0.3.0**: load unpacked in Chrome, walk popup →
    activate → grammar preview → phonetic chip (Bangla + one more pack +
    Urdu RTL) → disclosure → AI fix with a real key (Gemini and Groq) →
    side panel tone → options key save (session + wrapped + unlock) →
@@ -43,7 +43,7 @@ the process: gates, money, checklist, review risks.
 4. **Assets from the real build**: 6 screenshots 1280×800 per the plan in
    `STORE-LISTING.md`, 128 icon, 440×280 promo tile. Clean profile, dummy
    masked key, no personal text.
-5. **Version discipline**: manifest version (0.2.0) is higher than any
+5. **Version discipline**: manifest version (0.3.0) is higher than any
    previously uploaded package; zip built from the exact tree tested.
 
 ## Submit checklist (dashboard, in order)
@@ -51,7 +51,7 @@ the process: gates, money, checklist, review risks.
 - [ ] Owner: publisher account chosen; $5 paid **only if** account not
       already registered; 2-Step Verification on.
 - [ ] Developer dashboard → New item → upload
-      `extension/dist/typemova-writing-0.2.0.zip` (from `build-zip.sh`).
+      `extension/dist/typemova-writing-0.3.0.zip` (from `build-zip.sh`).
 - [ ] Store listing tab: name/summary/description from `STORE-LISTING.md`
       (English), category Productivity, homepage + support URLs, icon,
       screenshots, promo tile.

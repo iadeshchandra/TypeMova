@@ -1,1 +1,58 @@
-{"action":{"default_icon":{"128":"icons/icon-128.png","16":"icons/icon-16.png","32":"icons/icon-32.png","48":"icons/icon-48.png"},"default_popup":"pages/popup.html","default_title":"TypeMova Writing"},"background":{"service_worker":"src/background.js"},"content_security_policy":{"extension_pages":"script-src 'self'; object-src 'self'"},"description":"Free, open-source writing help: on-device grammar, phonetic typing in 13 languages, optional AI with your own key. No tracking.","homepage_url":"https://typemova.web.app","host_permissions":["https://generativelanguage.googleapis.com/*","https://api.groq.com/*"],"icons":{"128":"icons/icon-128.png","16":"icons/icon-16.png","32":"icons/icon-32.png","48":"icons/icon-48.png"},"manifest_version":3,"name":"TypeMova Writing — Grammar, Tone & Phonetic Typing","optional_host_permissions":["<all_urls>"],"options_page":"pages/options.html","permissions":["activeTab","storage","scripting","sidePanel"],"short_name":"TypeMova Writing","side_panel":{"default_path":"pages/sidepanel.html"},"version":"0.2.0","web_accessible_resources":[{"matches":["<all_urls>"],"resources":["packs/*.json"]}]}
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon-128.png",
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    },
+    "default_popup": "pages/popup.html",
+    "default_title": "TypeMova Writing"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "description": "Free, open-source writing help: on-device grammar, AI-text estimate, phonetic typing in 13 languages, optional AI, your key.",
+  "homepage_url": "https://typemova.web.app",
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.groq.com/*"
+  ],
+  "icons": {
+    "128": "icons/icon-128.png",
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png"
+  },
+  "manifest_version": 3,
+  "name": "TypeMova Writing — Grammar, Tone & Phonetic Typing",
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "options_page": "pages/options.html",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "sidePanel",
+    "contextMenus"
+  ],
+  "short_name": "TypeMova Writing",
+  "side_panel": {
+    "default_path": "pages/sidepanel.html"
+  },
+  "version": "0.3.0",
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "resources": [
+        "packs/*.json"
+      ]
+    }
+  ]
+}

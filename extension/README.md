@@ -1,4 +1,4 @@
-# TypeMova Writing — browser extension (E2: BYOK AI + 13 packs)
+# TypeMova Writing — browser extension (0.3.0: BYOK AI + 13 packs + AI-text check)
 
 Free, open-source writing help in any web text field, by SyncOps Studio.
 The browser surface of the [TypeMova keyboard](https://typemova.web.app).
@@ -36,6 +36,18 @@ disclosure you confirm, and every result is preview-before-apply.
   browser) or passphrase-wrapped (AES-GCM, PBKDF2 600k, unlocked per
   session, held in worker memory only). Keys never enter sync storage,
   are never logged, and are sent only to their own provider.
+- **AI-text check (estimate, not proof)**: right-click any selected text →
+  "Check with TypeMova", use the popup check button, or paste text in the
+  side-panel **Detect** tab. On-device signals (sentence rhythm/burstiness,
+  vocabulary diversity, formulaic transitions, word predictability,
+  personal voice, punctuation, repeated starters) give a 0–100 AI-leaning
+  estimate with every signal shown: Likely human / Mixed signals / Likely
+  AI. Works offline, nothing is sent. Under 50 words is flagged unreliable;
+  signals are tuned on English and weaker for Bangla/Hindi. **No detector
+  can prove authorship** — the result is never an accusation, and the copy
+  report always carries that disclaimer. Optional AI second opinion uses
+  your own key through the same privacy guard + pre-send disclosure, and is
+  labelled a model opinion.
 - **Private by design**: activates per tab when you tap the toolbar button
   (activeTab); all-sites access is an optional grant in Settings, and a
   custom AI endpoint asks permission for that one origin only. Password,
@@ -56,6 +68,7 @@ unlock/confirm again.
 3. **Load unpacked** → select this `extension/` folder.
 4. Pin **TypeMova Writing**, open any page with a text field, tap the icon,
    then **Activate on this tab**. Type `teh kemon acho` to see both systems.
+   To check text: select a paragraph, right-click → **Check with TypeMova**.
 5. Optional AI: open **Options**, pick a provider, paste your own key,
    choose session-only or passphrase-wrapped storage.
 
@@ -67,6 +80,9 @@ unlock/confirm again.
   fencing, honest key-free errors; `TMWAI.run/start`.
 - `src/keystore.js` — session keys + passphrase wrap/unwrap; never sync.
 - `src/privacy.js` — field/text guard + one-shot disclosure tokens.
+- `src/detect.js` — pure on-device AI-text estimate (signals, bands,
+  model-verdict parsing, copy report); calibration fixtures in
+  `tests/detect.test.js` print the honest hit rate on authored samples.
 - `src/background.js` — MV3 service worker: injection, side panel, and the
   `tmw-disclosure` / `tmw-ai` / `tmw-unlock` / `tmw-lock` /
   `tmw-ai-status` / `tmw-open-sidepanel` message protocol (documented at
