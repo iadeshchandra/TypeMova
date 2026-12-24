@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build a Telegram release post (HTML) and send it. Used by the release workflows of the LeanBitLab apps.
+"""Build a Telegram release post (HTML) and send it. Used by the release workflows of the iadeshchandra apps.
 
-LeanType defaults (no arguments): name, version and changelog come from this repo's build.gradle.kts and fastlane changelog.
+TypeMova defaults (no arguments): name, version and changelog come from this repo's build.gradle.kts and fastlane changelog.
 Other apps: --app NAME --version X.Y.Z --repo OWNER/REPO and either --notes FILE (the release notes markdown: "### Added/Changed/Fixed" headings with "- **Title**: text" bullets)
 or --changelog FILE (one "Added: ..." style line per line). Taglines and banners of the known apps are in APPS below.
 --dry-run prints the post instead of sending it. Sending needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID; if either is unset it does nothing.
@@ -9,20 +9,20 @@ or --changelog FILE (one "Added: ..." style line per line). Taglines and banners
 import argparse, html, json, os, re, sys, urllib.request
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--app", default="LeanType")
+ap.add_argument("--app", default="TypeMova")
 ap.add_argument("--version")
 ap.add_argument("--url")
 ap.add_argument("--changelog")
 ap.add_argument("--notes", help="release notes markdown to take the changes from")
-ap.add_argument("--repo", help="OWNER/REPO, default LeanBitLab/<app>")
+ap.add_argument("--repo", help="OWNER/REPO, default iadeshchandra/<app>")
 ap.add_argument("--tagline", help="one line under the title")
 ap.add_argument("--image", help="URL of a banner sent as the photo above the post")
 ap.add_argument("--dry-run", action="store_true")
 a = ap.parse_args()
 
-BANNERS = "https://raw.githubusercontent.com/LeanBitLab/LeanType/main/docs/images/"
-APPS = {  # app: (tagline, banner file in LeanType docs/images)
-    "LeanType": ("Fast, private, open-source keyboard", "telegram_banner.png"),
+BANNERS = "https://raw.githubusercontent.com/iadeshchandra/TypeMova/main/docs/images/"
+APPS = {  # app: (tagline, banner file in TypeMova docs/images)
+    "TypeMova": ("Fast, private, open-source keyboard", "telegram_banner.png"),
     "LtvLauncher": ("Minimal open-source Android TV launcher", "telegram_banner_ltvlauncher.png"),
     "Lwidget": ("Modern, minimal Android dashboard", "telegram_banner_lwidget.png"),
     "RdTube": ("Reddit videos with a YouTube-like UI", "telegram_banner_rdtube.png"),
@@ -57,7 +57,7 @@ else:
 known = APPS.get(a.app)
 tagline = a.tagline if a.tagline is not None else (known[0] if known else "")
 image = a.image or (BANNERS + known[1] if known else None)
-repo = f"https://github.com/{a.repo or 'LeanBitLab/' + a.app}"
+repo = f"https://github.com/{a.repo or 'iadeshchandra/' + a.app}"
 url = a.url or f"{repo}/releases/tag/v{name}"
 
 sections = {}
@@ -75,7 +75,7 @@ text += f"\n\n<blockquote expandable>\U0001F195 <b>What's new</b>\n{bullets}</bl
 text += (f'\n\U0001F517 <a href="{html.escape(url)}">Release page</a> \u00b7 <a href="{repo}">GitHub</a>'
          f' \u00b7 <a href="{repo}/issues">Report an issue</a>')
 buttons = [[{"text": "Download", "url": url}],
-           [{"text": "GitHub Sponsors", "url": "https://github.com/sponsors/LeanBitLab"},
+           [{"text": "GitHub Sponsors", "url": "https://github.com/sponsors/iadeshchandra"},
             {"text": "Open Collective", "url": "https://opencollective.com/leanbitlab-org"}]]
 CAPTION_LIMIT = 1024  # Telegram limit for a photo caption
 assert len(text) < 4000, "post too long for one Telegram message"

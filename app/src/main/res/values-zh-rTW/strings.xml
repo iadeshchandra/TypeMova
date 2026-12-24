@@ -738,8 +738,8 @@
     <string name="theme_name_dynamic">動態色彩</string>
     <string name="theme_name_blue_gray">藍灰色</string>
     <string name="theme_name_mint_and_pink">薄荷與粉紅</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab 淺色</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab 深色</string>
+    <string name="theme_name_leanbitlab_light">TypeMova 淺色</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova 深色</string>
     <string name="auto_user_color">自動選擇顏色</string>
     <string name="main_colors">僅顯示主要顏色</string>
     <string name="more_colors">顯示更多顏色</string>
@@ -1219,8 +1219,8 @@
     <string name="cjk_plugin_downloading">正在下載中日韓外掛程式…</string>
     <string name="cjk_plugin_update_available_dialog">中日韓外掛程式有可用更新！\n本機版本：%1$s\n最新版本：%2$s\n\n要下載並更新嗎？</string>
     <string name="cjk_plugin_active_warning">中日韓協同外掛程式運作中 (版本 %s)。\n\n警告：載入外部程式碼可能存在安全性風險。請僅使用來自受信任來源的外掛程式。</string>
-    <string name="cjk_plugin_download_dialog_msg">下載或載入官方 LeanType 中日韓協同外掛程式 (APK) 以啟用中文拼音與日文羅馬字轉假名/漢字輸入。\n\n警告：載入外部程式碼可能存在安全性風險。請僅使用來自受信任來源的外掛程式。</string>
-    <string name="cjk_plugin_download_dialog_version_msg">下載或載入 LeanType 中日韓外掛程式 (%s) 以啟用中文拼音與日文羅馬字轉假名/漢字輸入。\n\n警告：載入外部程式碼可能存在安全性風險。請僅使用來自受信任來源的外掛程式。</string>
+    <string name="cjk_plugin_download_dialog_msg">下載或載入官方 TypeMova 中日韓協同外掛程式 (APK) 以啟用中文拼音與日文羅馬字轉假名/漢字輸入。\n\n警告：載入外部程式碼可能存在安全性風險。請僅使用來自受信任來源的外掛程式。</string>
+    <string name="cjk_plugin_download_dialog_version_msg">下載或載入 TypeMova 中日韓外掛程式 (%s) 以啟用中文拼音與日文羅馬字轉假名/漢字輸入。\n\n警告：載入外部程式碼可能存在安全性風險。請僅使用來自受信任來源的外掛程式。</string>
     <string name="cjk_plugin_button_download_version">下載並安裝 (%s)</string>
     <string name="cjk_plugin_button_update_version">更新至 %s</string>
     <string name="cjk_plugin_loaded_restarting">已載入中日韓外掛程式。正在重新啟動...</string>
@@ -1250,7 +1250,7 @@
     <string name="translation_custom_lang_code_hint">語言代碼 (例如：sa)</string>
     <string name="translation_plugin_update_available_dialog">翻譯外掛程式有可用更新！\n本機版本：%1$s\n最新版本：%2$s\n\n是否要下載並更新？</string>
     <string name="translation_plugin_active_warning">翻譯外掛程式已啟用 (版本 %s)。\n\n警告：載入外部程式碼可能存在安全性風險。請僅使用來自受信任來源的外掛程式。</string>
-    <string name="translation_plugin_download_dialog_msg">下載或載入官方 LeanType 翻譯外掛程式 (APK)，以啟用由 ML Kit 支援的離線神經機器翻譯。\n\n警告：載入外部程式碼可能存在安全性風險。請僅使用來自受信任來源的外掛程式。</string>
+    <string name="translation_plugin_download_dialog_msg">下載或載入官方 TypeMova 翻譯外掛程式 (APK)，以啟用由 ML Kit 支援的離線神經機器翻譯。\n\n警告：載入外部程式碼可能存在安全性風險。請僅使用來自受信任來源的外掛程式。</string>
     <string name="translation_plugin_loaded_restarting">已載入翻譯外掛程式。正在重新啟動…</string>
     <string name="translation_plugin_removed_restarting">已移除翻譯外掛程式。正在重新啟動…</string>
     <string name="translation_plugin_open_browser_toast">正在瀏覽器中開啟 GitHub 版本發布頁面…請下載 APK 並使用「從檔案載入」</string>
@@ -1486,10 +1486,10 @@
     <string name="voice_plugin_connect">連線</string>
     <string name="voice_plugin_uninstall">解除安裝</string>
     <string name="voice_plugin_update_available_msg">語音外掛程式有可用更新！\n已安裝版本：%1$s\n最新版本：%2$s\n\n請造訪 GitHub 發布頁面下載並更新。</string>
-    <string name="voice_plugin_active_msg">語音外掛程式已啟用（版本 %1$s）。\n\nLeanType Voice Plugin 負責裝置端高效率的 Whisper 語音轉文字推論。</string>
+    <string name="voice_plugin_active_msg">語音外掛程式已啟用（版本 %1$s）。\n\nTypeMova Voice Plugin 負責裝置端高效率的 Whisper 語音轉文字推論。</string>
     <string name="voice_plugin_disconnected_msg">裝置上已安裝語音外掛程式，但目前已斷線。\n\n輕觸「連線」以建立連線。</string>
     <string name="voice_plugin_download_latest_msg">從 GitHub 下載最新的語音外掛程式（版本 %1$s），即可使用隱私安全且快速的離線語音輸入。</string>
-    <string name="voice_plugin_download_required_msg">離線語音輸入需要 LeanType Voice Plugin (com.leanbitlab.leantype.voice.offline)。\n\n從 GitHub 下載語音外掛程式，即可使用隱私安全且快速的離線語音輸入。</string>
+    <string name="voice_plugin_download_required_msg">離線語音輸入需要 TypeMova Voice Plugin (com.leanbitlab.leantype.voice.offline)。\n\n從 GitHub 下載語音外掛程式，即可使用隱私安全且快速的離線語音輸入。</string>
     <string name="voice_plugin_status_update_available">有可用更新 (%1$s → %2$s)</string>
     <string name="voice_plugin_status_active">已啟用 (%1$s)</string>
     <string name="voice_plugin_status_disconnected">已安裝 (已中斷連線)</string>

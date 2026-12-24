@@ -796,8 +796,8 @@ Từ điển mới:
     <string name="theme_name_mint_and_pink">Bạc hà và hồng</string>
     <string name="theme_name_violette">Tím Violette</string>
     <string name="theme_name_user">Người dùng tự xác định</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab Sáng</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab Tối</string>
+    <string name="theme_name_leanbitlab_light">TypeMova Sáng</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova Tối</string>
     <string name="all_colors_warning">Cài đặt này hiển thị tất cả các màu được sử dụng nội bộ. Danh sách màu có thể thay đổi bất kỳ lúc nào. Giá trị mặc định được lấy từ các màu thông thường và tên sẽ không được dịch.</string>
     <string name="select_color_key">Văn bản phím</string>
     <string name="select_color_key_hint">Văn bản gợi ý phím</string>
@@ -1269,8 +1269,8 @@ Từ điển mới:
     <string name="cjk_plugin_downloading">Đang tải xuống tiện ích CJK…</string>
     <string name="cjk_plugin_update_available_dialog">Đã có bản cập nhật cho tiện ích CJK!\nPhiên bản cục bộ: %1$s\nPhiên bản mới nhất: %2$s\n\nBạn có muốn tải xuống và cập nhật không?</string>
     <string name="cjk_plugin_active_warning">Tiện ích CJK đồng hành đang hoạt động (phiên bản %s).\n\nCảnh báo: Tải mã từ bên ngoài có thể gây rủi ro bảo mật. Chỉ sử dụng tiện ích mở rộng từ nguồn bạn tin cậy.</string>
-    <string name="cjk_plugin_download_dialog_msg">Tải xuống hoặc tải tiện ích CJK đồng hành chính thức của LeanType (APK) để bật tính năng nhập bính âm tiếng Trung và Romaji-Kana-Kanji tiếng Nhật.\n\nCảnh báo: Tải mã từ bên ngoài có thể gây rủi ro bảo mật. Chỉ sử dụng tiện ích mở rộng từ nguồn bạn tin cậy.</string>
-    <string name="cjk_plugin_download_dialog_version_msg">Tải xuống hoặc nạp tiện ích CJK LeanType (%s) để bật tính năng nhập bính âm tiếng Trung và Romaji-Kana-Kanji tiếng Nhật.\n\nCảnh báo: Tải mã từ bên ngoài có thể gây rủi ro bảo mật. Chỉ sử dụng tiện ích mở rộng từ nguồn bạn tin cậy.</string>
+    <string name="cjk_plugin_download_dialog_msg">Tải xuống hoặc tải tiện ích CJK đồng hành chính thức của TypeMova (APK) để bật tính năng nhập bính âm tiếng Trung và Romaji-Kana-Kanji tiếng Nhật.\n\nCảnh báo: Tải mã từ bên ngoài có thể gây rủi ro bảo mật. Chỉ sử dụng tiện ích mở rộng từ nguồn bạn tin cậy.</string>
+    <string name="cjk_plugin_download_dialog_version_msg">Tải xuống hoặc nạp tiện ích CJK TypeMova (%s) để bật tính năng nhập bính âm tiếng Trung và Romaji-Kana-Kanji tiếng Nhật.\n\nCảnh báo: Tải mã từ bên ngoài có thể gây rủi ro bảo mật. Chỉ sử dụng tiện ích mở rộng từ nguồn bạn tin cậy.</string>
     <string name="cjk_plugin_button_download_version">Tải xuống &amp; cài đặt (%s)</string>
     <string name="cjk_plugin_button_update_version">Cập nhật lên %s</string>
     <string name="cjk_plugin_loaded_restarting">Đã tải tiện ích CJK. Đang khởi động lại...</string>
@@ -1300,7 +1300,7 @@ Từ điển mới:
     <string name="translation_custom_lang_code_hint">Mã ngôn ngữ (ví dụ: sa)</string>
     <string name="translation_plugin_update_available_dialog">Đã có bản cập nhật cho tiện ích mở rộng dịch thuật!\nPhiên bản hiện tại: %1$s\nPhiên bản mới nhất: %2$s\n\nBạn có muốn tải xuống và cập nhật không?</string>
     <string name="translation_plugin_active_warning">Tiện ích mở rộng dịch thuật đang hoạt động (phiên bản %s).\n\nCảnh báo: việc tải mã bên ngoài có thể gây rủi ro bảo mật. Chỉ sử dụng tiện ích mở rộng từ nguồn bạn tin cậy.</string>
-    <string name="translation_plugin_download_dialog_msg">Tải xuống hoặc tải tệp tiện ích mở rộng dịch thuật LeanType chính thức (APK) để bật tính năng dịch máy nơ-ron ngoại tuyến do ML Kit cung cấp.\n\nCảnh báo: việc tải mã bên ngoài có thể gây rủi ro bảo mật. Chỉ sử dụng tiện ích mở rộng từ nguồn bạn tin cậy.</string>
+    <string name="translation_plugin_download_dialog_msg">Tải xuống hoặc tải tệp tiện ích mở rộng dịch thuật TypeMova chính thức (APK) để bật tính năng dịch máy nơ-ron ngoại tuyến do ML Kit cung cấp.\n\nCảnh báo: việc tải mã bên ngoài có thể gây rủi ro bảo mật. Chỉ sử dụng tiện ích mở rộng từ nguồn bạn tin cậy.</string>
     <string name="translation_plugin_loaded_restarting">Đã tải tiện ích mở rộng dịch thuật. Đang khởi động lại...</string>
     <string name="translation_plugin_removed_restarting">Đã xóa tiện ích mở rộng dịch thuật. Đang khởi động lại...</string>
     <string name="translation_plugin_open_browser_toast">Đang mở bản phát hành GitHub trong trình duyệt… hãy tải xuống APK và dùng \'Tải từ tệp\'</string>
@@ -1510,10 +1510,10 @@ Từ điển mới:
     <string name="voice_plugin_connect">Kết nối</string>
     <string name="voice_plugin_uninstall">Gỡ cài đặt</string>
     <string name="voice_plugin_update_available_msg">Đã có bản cập nhật cho tiện ích giọng nói!\nPhiên bản đã cài đặt: %1$s\nPhiên bản mới nhất: %2$s\n\nTruy cập trang phát hành GitHub để tải xuống và cập nhật.</string>
-    <string name="voice_plugin_active_msg">Tiện ích giọng nói đang hoạt động (phiên bản %1$s).\n\nTiện ích giọng nói LeanType xử lý suy luận chuyển giọng nói thành văn bản Whisper hiệu năng cao trên thiết bị.</string>
+    <string name="voice_plugin_active_msg">Tiện ích giọng nói đang hoạt động (phiên bản %1$s).\n\nTiện ích giọng nói TypeMova xử lý suy luận chuyển giọng nói thành văn bản Whisper hiệu năng cao trên thiết bị.</string>
     <string name="voice_plugin_disconnected_msg">Tiện ích giọng nói đã được cài đặt trên thiết bị này nhưng hiện đang ngắt kết nối.\n\nNhấn Kết nối để thiết lập kết nối.</string>
     <string name="voice_plugin_download_latest_msg">Tải xuống tiện ích giọng nói mới nhất (phiên bản %1$s) từ GitHub để bật tính năng nhập bằng giọng nói ngoại tuyến nhanh chóng, riêng tư.</string>
-    <string name="voice_plugin_download_required_msg">Nhập liệu bằng giọng nói ngoại tuyến yêu cầu Tiện ích giọng nói LeanType (com.leanbitlab.leantype.voice.offline).\n\nTải xuống tiện ích giọng nói từ GitHub để bật tính năng nhập bằng giọng nói ngoại tuyến nhanh chóng, riêng tư.</string>
+    <string name="voice_plugin_download_required_msg">Nhập liệu bằng giọng nói ngoại tuyến yêu cầu Tiện ích giọng nói TypeMova (com.leanbitlab.leantype.voice.offline).\n\nTải xuống tiện ích giọng nói từ GitHub để bật tính năng nhập bằng giọng nói ngoại tuyến nhanh chóng, riêng tư.</string>
     <string name="voice_plugin_status_update_available">Có bản cập nhật (%1$s → %2$s)</string>
     <string name="voice_plugin_status_active">Đang hoạt động (%1$s)</string>
     <string name="voice_plugin_status_disconnected">Đã cài đặt (Đã ngắt kết nối)</string>

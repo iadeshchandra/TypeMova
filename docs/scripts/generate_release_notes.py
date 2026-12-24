@@ -207,8 +207,8 @@ def main():
     if is_beta:
         header_build = build_num if 'build_num' in locals() and build_num else "2"
         content = re.sub(
-            r'## 🧪 LeanType [^\n]+ Beta.*',
-            f'## 🧪 LeanType {clean_version} Beta (Build {header_build})',
+            r'## 🧪 TypeMova [^\n]+ Beta.*',
+            f'## 🧪 TypeMova {clean_version} Beta (Build {header_build})',
             content
         )
 

@@ -727,8 +727,8 @@
     <string name="key_preview_height_scale">按键气泡高度</string>
     <string name="key_preview_radius">按键气泡圆角半径</string>
     <string name="theme_name_mint_and_pink">薄荷绿与粉色</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab 浅色</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab 深色</string>
+    <string name="theme_name_leanbitlab_light">TypeMova 浅色</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova 深色</string>
     <string name="sponsor_dialog_title">赞助此项目</string>
     <string name="sponsor_dialog_message">此项目完全由社区驱动，并依靠捐赠来维持开发。如果您觉得此键盘有用，请考虑赞助！</string>
     <string name="sponsor_dialog_never_show_again">不再显示</string>
@@ -1078,7 +1078,7 @@
     <string name="translation_plugin_active_warning">翻译插件已激活（版本 %s）。
 
 警告：加载外部代码可能存在安全风险。请仅使用来自可信来源的插件。</string>
-    <string name="translation_plugin_download_dialog_msg">下载或加载官方 LeanType 翻译插件 (APK)，以启用基于 ML Kit 的离线神经机器翻译。
+    <string name="translation_plugin_download_dialog_msg">下载或加载官方 TypeMova 翻译插件 (APK)，以启用基于 ML Kit 的离线神经机器翻译。
 
 警告：加载外部代码可能存在安全风险。请仅使用来自可信来源的插件。</string>
     <string name="translation_plugin_loaded_restarting">翻译插件已加载。正在重启…</string>
@@ -1344,10 +1344,10 @@
     <string name="voice_plugin_connect">连接</string>
     <string name="voice_plugin_uninstall">卸载</string>
     <string name="voice_plugin_update_available_msg">语音插件有更新！\n已安装版本：%1$s\n最新版本：%2$s\n\n访问 GitHub 发布页面下载和更新。</string>
-    <string name="voice_plugin_active_msg">语音插件处于活动状态（版本%1$s）。\n\nLeanType 语音插件可处理高性能设备上 Whisper 语音到文本推理。</string>
+    <string name="voice_plugin_active_msg">语音插件处于活动状态（版本%1$s）。\n\nTypeMova 语音插件可处理高性能设备上 Whisper 语音到文本推理。</string>
     <string name="voice_plugin_disconnected_msg">语音插件已安装在此设备上，但当前已断开连接。\n\n点击“连接”以建立连接。</string>
     <string name="voice_plugin_download_latest_msg">从 GitHub 下载最新的语音插件（版本%1$s），以实现私密、快速的离线语音输入。</string>
-    <string name="voice_plugin_download_required_msg">离线语音输入需要 LeanType 语音插件 (com.leanbitlab.leantype.voice.offline)。\n\n从 GitHub 下载语音插件以启用私密、快速的离线语音输入。</string>
+    <string name="voice_plugin_download_required_msg">离线语音输入需要 TypeMova 语音插件 (com.leanbitlab.leantype.voice.offline)。\n\n从 GitHub 下载语音插件以启用私密、快速的离线语音输入。</string>
     <string name="voice_plugin_status_update_available">可用更新 (%1$s→%2$s)</string>
     <string name="voice_plugin_status_active">活跃 (%1$s)</string>
     <string name="voice_plugin_status_disconnected">已安装（已断开连接）</string>
@@ -1493,8 +1493,8 @@
     <string name="cjk_plugin_downloading">正在下载 CJK 插件...</string>
     <string name="cjk_plugin_update_available_dialog">CJK 插件有更新！\n本地版本：%1$s\n最新版本：%2$s\n\n您要下载并更新吗？</string>
     <string name="cjk_plugin_active_warning">CJK 配套插件处于活动状态（版本%s）。\n\n警告：加载外部代码可能存在安全风险。仅使用您信任来源的插件。</string>
-    <string name="cjk_plugin_download_dialog_msg">下载或加载官方 LeanType CJK 配套插件 (APK) 以启用中文拼音和日文罗马字假名汉字输入。\n\n警告：加载外部代码可能存在安全风险。仅使用您信任来源的插件。</string>
-    <string name="cjk_plugin_download_dialog_version_msg">下载或加载 LeanType CJK 插件 (%s) 以启用中文拼音和日文罗马字假名汉字输入。\n\n警告：加载外部代码可能存在安全风险。仅使用您信任来源的插件。</string>
+    <string name="cjk_plugin_download_dialog_msg">下载或加载官方 TypeMova CJK 配套插件 (APK) 以启用中文拼音和日文罗马字假名汉字输入。\n\n警告：加载外部代码可能存在安全风险。仅使用您信任来源的插件。</string>
+    <string name="cjk_plugin_download_dialog_version_msg">下载或加载 TypeMova CJK 插件 (%s) 以启用中文拼音和日文罗马字假名汉字输入。\n\n警告：加载外部代码可能存在安全风险。仅使用您信任来源的插件。</string>
     <string name="cjk_plugin_button_download_version">下载并安装 (%s)</string>
     <string name="cjk_plugin_button_update_version">更新至%s</string>
     <string name="cjk_plugin_loaded_restarting">CJK 插件已加载。正在重新启动...</string>

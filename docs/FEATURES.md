@@ -1,4 +1,4 @@
-# LeanType Features & Setup Guide
+# TypeMova Features & Setup Guide
 
 LeanType combines a lightweight, privacy-focused keyboard foundation with cutting-edge productivity tools: **Multi-Provider Cloud & Offline AI**, **On-Device Whisper Voice Typing**, **Handwriting Recognition**, **Dual-Engine In-Keyboard Translation**, **Rich Text Utilities**, and **Deep UI Customization**.
 
@@ -143,7 +143,7 @@ LeanType connects directly with top AI providers for ultra-fast proofreading, gr
    - **Google Gemini**: [Google AI Studio](https://aistudio.google.com/apikey) (key starts with `AIzaSy...`).
    - **Groq**: [Groq Console](https://console.groq.com/keys) (key starts with `gsk_...`).
    - **OpenAI-compatible**: [OpenRouter](https://openrouter.ai/keys), [DeepSeek Platform](https://platform.deepseek.com), or your local LLM server.
-2. In LeanType, open **Settings → AI Integration → AI Provider**.
+2. In TypeMova, open **Settings → AI Integration → AI Provider**.
 3. Select your provider, paste your API token, and pick your preferred model. The translation target language is set in **Settings → Plugins → Translation**.
 
 ---
@@ -180,7 +180,7 @@ Include these hashtags in your custom prompts to enforce strict system roles:
 
 ### Setup Instructions
 1. Download `ai_plugin-arm64-v8a.apk` (or `ai_plugin-x86_64.apk`) from the [LeanType Offline AI Plugin Releases](https://github.com/LeanBitLab/LeanType-Offline-AI-Plugin/releases/latest).
-2. In LeanType, open **Settings → Plugins → Offline AI Plugin** to load the `.apk`.
+2. In TypeMova, open **Settings → Plugins → Offline AI Plugin** to load the `.apk`.
 3. Download a compact GGUF model:
    - **Qwen 2.5 0.5B Instruct (Q4_K_M)**: Extremely lightweight & fast (~350 MB).
    - **Llama 3.2 1B Instruct (Q4_K_M)**: High-quality compact reasoning (~900 MB).
@@ -225,7 +225,7 @@ The multilingual models support 99 languages. English-only models are a little m
 ### Setup Instructions
 1. Download and install the [LeanType Voice Plugin APK](https://github.com/LeanBitLab/LeanType-Voice-Plugin/releases/latest) on your Android device (installed as a background IPC service).
 2. Grant **Microphone permission** to LeanType when asked (or from **Settings → Plugins → Voice Input**).
-3. In LeanType, open **Settings → Plugins → Voice Input** and tap **Manage & Download Models**.
+3. In TypeMova, open **Settings → Plugins → Voice Input** and tap **Manage & Download Models**.
 4. Download a model (**Standard** flavor) or, in the **Offline** flavor, download the `.bin` file in your browser and tap **Import** on **Custom GGML Model**.
 5. Configure voice options in **Settings → Plugins → Voice Input**:
    - **Voice Recognition Language**: Choose **Follow keyboard language (Default)**, **Auto-detect spoken language (`auto`)**, or pick from the supported Whisper languages.
@@ -872,7 +872,7 @@ and correction rules are unchanged.
 | **`-245`** | `TOGGLE_AUTOCORRECT` | Instantly toggles auto-correction on or off. |
 | **`-10079`** | `TOGGLE_AUTO_CAP` | Toggles the saved Auto-capitalization setting. |
 | **`-10080`** | `TOGGLE_FORCE_AUTO_CAPS` | Toggles the saved Force auto-capitalization setting. |
-| **`-301`** | `SETTINGS` | Opens LeanType Settings. |
+| **`-301`** | `SETTINGS` | Opens TypeMova Settings. |
 | **`-10043`** | `TIMESTAMP` | Inserts the current localized date and time stamp at cursor. |
 | **`-10051`** | `INLINE_EMOJI_SEARCH_DONE` | Confirms and closes inline emoji search. |
 
