@@ -793,8 +793,8 @@
     <string name="key_preview_height_scale">কি পপআপের উচ্চতা</string>
     <string name="key_preview_radius">কি পপআপের কোণার ব্যাসার্ধ</string>
     <string name="theme_name_mint_and_pink">মিন্ট ও পিঙ্ক</string>
-    <string name="theme_name_leanbitlab_light">LeanBitLab লাইট</string>
-    <string name="theme_name_leanbitlab_dark">LeanBitLab ডার্ক</string>
+    <string name="theme_name_leanbitlab_light">TypeMova লাইট</string>
+    <string name="theme_name_leanbitlab_dark">TypeMova ডার্ক</string>
     <string name="select_color_strip_background">টুলবার ব্যাকগ্রাউন্ড</string>
     <string name="select_color_toolbar_key">টুলবার আইকন</string>
     <string name="sponsor_dialog_title">এই প্রজেক্ট স্পনসর করুন</string>
@@ -1181,8 +1181,8 @@
     <string name="cjk_plugin_downloading">CJK প্লাগইন ডাউনলোড হচ্ছে…</string>
     <string name="cjk_plugin_update_available_dialog">CJK প্লাগইনের একটি আপডেট উপলব্ধ!\nস্থানীয় সংস্করণ: %1$s\nসর্বশেষ সংস্করণ: %2$s\n\nআপনি কি ডাউনলোড এবং আপডেট করতে চান?</string>
     <string name="cjk_plugin_active_warning">CJK সহযোগী প্লাগইন সক্রিয় রয়েছে (সংস্করণ %s)।\n\nসতর্কতা: বাহ্যিক কোড লোড করা নিরাপত্তা ঝুঁকি হতে পারে। শুধুমাত্র বিশ্বস্ত উৎসের প্লাগইন ব্যবহার করুন।</string>
-    <string name="cjk_plugin_download_dialog_msg">চীনা পিনয়িন এবং জাপানি রোমাজি-কানা-কাঞ্জি ইনপুট সক্রিয় করতে অফিসিয়াল LeanType CJK সহযোগী প্লাগইন (APK) ডাউনলোড বা লোড করুন।\n\nসতর্কতা: বাহ্যিক কোড লোড করা নিরাপত্তা ঝুঁকি হতে পারে। শুধুমাত্র বিশ্বস্ত উৎসের প্লাগইন ব্যবহার করুন।</string>
-    <string name="cjk_plugin_download_dialog_version_msg">চীনা পিনয়িন এবং জাপানি রোমাজি-কানা-কাঞ্জি ইনপুট সক্রিয় করতে LeanType CJK প্লাগইন (%s) ডাউনলোড বা লোড করুন।\n\nসতর্কতা: বাহ্যিক কোড লোড করা নিরাপত্তা ঝুঁকি হতে পারে। শুধুমাত্র বিশ্বস্ত উৎসের প্লাগইন ব্যবহার করুন।</string>
+    <string name="cjk_plugin_download_dialog_msg">চীনা পিনয়িন এবং জাপানি রোমাজি-কানা-কাঞ্জি ইনপুট সক্রিয় করতে অফিসিয়াল TypeMova CJK সহযোগী প্লাগইন (APK) ডাউনলোড বা লোড করুন।\n\nসতর্কতা: বাহ্যিক কোড লোড করা নিরাপত্তা ঝুঁকি হতে পারে। শুধুমাত্র বিশ্বস্ত উৎসের প্লাগইন ব্যবহার করুন।</string>
+    <string name="cjk_plugin_download_dialog_version_msg">চীনা পিনয়িন এবং জাপানি রোমাজি-কানা-কাঞ্জি ইনপুট সক্রিয় করতে TypeMova CJK প্লাগইন (%s) ডাউনলোড বা লোড করুন।\n\nসতর্কতা: বাহ্যিক কোড লোড করা নিরাপত্তা ঝুঁকি হতে পারে। শুধুমাত্র বিশ্বস্ত উৎসের প্লাগইন ব্যবহার করুন।</string>
     <string name="cjk_plugin_button_download_version">ডাউনলোড ও ইনস্টল (%s)</string>
     <string name="cjk_plugin_button_update_version">%s-এ আপডেট করুন</string>
     <string name="cjk_plugin_loaded_restarting">CJK প্লাগইন লোড হয়েছে। রিস্টার্ট হচ্ছে...</string>
@@ -1212,7 +1212,7 @@
     <string name="translation_custom_lang_code_hint">ভাষা কোড (যেমন: sa)</string>
     <string name="translation_plugin_update_available_dialog">অনুবাদ প্লাগইনের একটি আপডেট উপলব্ধ!\nস্থানীয় সংস্করণ: %1$s\nসর্বশেষ সংস্করণ: %2$s\n\nআপনি কি ডাউনলোড এবং আপডেট করতে চান?</string>
     <string name="translation_plugin_active_warning">অনুবাদ প্লাগইন সক্রিয় রয়েছে (সংস্করণ %s)।\n\nসতর্কতা: বাহ্যিক কোড লোড করা নিরাপত্তা ঝুঁকি হতে পারে। শুধুমাত্র বিশ্বস্ত উৎসের প্লাগইন ব্যবহার করুন।</string>
-    <string name="translation_plugin_download_dialog_msg">ML Kit চালিত অফলাইন নিউরাল মেশিন অনুবাদ সক্ষম করতে অফিসিয়াল LeanType Translation Plugin (APK) ডাউনলোড বা লোড করুন।\n\nসতর্কতা: বাহ্যিক কোড লোড করা নিরাপত্তা ঝুঁকি হতে পারে। শুধুমাত্র বিশ্বস্ত উৎসের প্লাগইন ব্যবহার করুন।</string>
+    <string name="translation_plugin_download_dialog_msg">ML Kit চালিত অফলাইন নিউরাল মেশিন অনুবাদ সক্ষম করতে অফিসিয়াল TypeMova Translation Plugin (APK) ডাউনলোড বা লোড করুন।\n\nসতর্কতা: বাহ্যিক কোড লোড করা নিরাপত্তা ঝুঁকি হতে পারে। শুধুমাত্র বিশ্বস্ত উৎসের প্লাগইন ব্যবহার করুন।</string>
     <string name="translation_plugin_loaded_restarting">অনুবাদ প্লাগইন লোড হয়েছে। রিস্টার্ট হচ্ছে...</string>
     <string name="translation_plugin_removed_restarting">অনুবাদ প্লাগইন সরানো হয়েছে। রিস্টার্ট হচ্ছে...</string>
     <string name="translation_plugin_open_browser_toast">ব্রাউজারে GitHub রিলিজ খোলা হচ্ছে… APK ডাউনলোড করুন এবং \'ফাইল থেকে লোড করুন\' ব্যবহার করুন</string>
@@ -1422,10 +1422,10 @@
     <string name="voice_plugin_connect">সংযুক্ত করুন</string>
     <string name="voice_plugin_uninstall">আনইনস্টল</string>
     <string name="voice_plugin_update_available_msg">ভয়েস প্লাগইনের জন্য একটি আপডেট উপলব্ধ!\nইনস্টল করা সংস্করণ: %1$s\nসর্বশেষ সংস্করণ: %2$s\n\nডাউনলোড ও আপডেট করতে GitHub রিলিজ পেজে যান।</string>
-    <string name="voice_plugin_active_msg">ভয়েস প্লাগইন সক্রিয় (সংস্করণ %1$s)।\n\nLeanType Voice Plugin উচ্চ-ক্ষমতাসম্পন্ন অন-ডিভাইস Whisper স্পিচ-টু-টেক্সট অনুমান পরিচালনা করে।</string>
+    <string name="voice_plugin_active_msg">ভয়েস প্লাগইন সক্রিয় (সংস্করণ %1$s)।\n\nTypeMova Voice Plugin উচ্চ-ক্ষমতাসম্পন্ন অন-ডিভাইস Whisper স্পিচ-টু-টেক্সট অনুমান পরিচালনা করে।</string>
     <string name="voice_plugin_disconnected_msg">এই ডিভাইসে ভয়েস প্লাগইন ইনস্টল করা আছে, তবে বর্তমানে সংযোগ বিচ্ছিন্ন।\n\nসংযোগ স্থাপন করতে \'সংযুক্ত করুন\'-এ ট্যাপ করুন।</string>
     <string name="voice_plugin_download_latest_msg">ব্যক্তিগত, দ্রুত অফলাইন ভয়েস টাইপিং সক্ষম করতে GitHub থেকে সর্বশেষ ভয়েস প্লাগইন (সংস্করণ %1$s) ডাউনলোড করুন।</string>
-    <string name="voice_plugin_download_required_msg">অফলাইন ভয়েস ইনপুটের জন্য LeanType Voice Plugin (com.leanbitlab.leantype.voice.offline) প্রয়োজন।\n\nব্যক্তিগত, দ্রুত অফলাইন ভয়েস টাইপিং সক্ষম করতে GitHub থেকে ভয়েস প্লাগইন ডাউনলোড করুন।</string>
+    <string name="voice_plugin_download_required_msg">অফলাইন ভয়েস ইনপুটের জন্য TypeMova Voice Plugin (com.leanbitlab.leantype.voice.offline) প্রয়োজন।\n\nব্যক্তিগত, দ্রুত অফলাইন ভয়েস টাইপিং সক্ষম করতে GitHub থেকে ভয়েস প্লাগইন ডাউনলোড করুন।</string>
     <string name="voice_plugin_status_update_available">আপডেট উপলব্ধ (%1$s → %2$s)</string>
     <string name="voice_plugin_status_active">সক্রিয় (%1$s)</string>
     <string name="voice_plugin_status_disconnected">ইনস্টল করা (সংযোগ বিচ্ছিন্ন)</string>
