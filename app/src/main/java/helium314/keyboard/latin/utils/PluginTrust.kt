@@ -22,7 +22,7 @@ object PluginTrust {
     private const val REJECTED_UNSIGNED = "not signed, and not a known release"
 
     // SHA-256 of the certificates of the plugin releases
-    private val CERTIFICATES = setOf(
+    val CERTIFICATES = setOf(
         "01cfc72120c539ec4cc846cd70d25f83e3fc694d8bdcd2211454a8c993c4f5a3", // CJK, GIF, translation
         "963156a08ca5dd16325f8f49fbd906f5ae16a51b2d0d08c6d68913c392105b4d", // handwriting, OCR, offline AI
         "6479a4c67f065eca12026910f7d48b6b1faf9d6f9ce3351852b97b3570bf51ab", // swipe
