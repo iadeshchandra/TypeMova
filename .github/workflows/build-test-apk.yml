@@ -29,26 +29,22 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      APPETIZE_API_TOKEN: ${{ secrets.APPETIZE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-
       - name: Set up JDK
         uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
-
       - uses: gradle/actions/setup-gradle@v4
-
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
-
       - name: Build Standard + Offline test APKs
         run: ./gradlew assembleStandardDebug assembleOfflineDebug
-
       - name: Build GIF plugin test APK
         run: ./gradlew -p plugin assembleDebug
-
       - name: Stage stable filenames + checksums
         run: |
           mkdir -p dist
@@ -56,13 +52,36 @@ jobs:
           cp "$(find app/build/outputs/apk/offline/debug -name '*.apk' | head -1)" dist/TypeMova-offline-test.apk
           cp "$(find plugin/app/build/outputs/apk/debug -name '*.apk' | head -1)" dist/TypeMova-GIF-plugin-test.apk
           cd dist && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt
-
+      - name: Upload Standard test APK to Appetize
+        id: appetize
+        if: env.APPETIZE_API_TOKEN != ''
+        run: |
+          set -euo pipefail
+          response=$(curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer ${APPETIZE_API_TOKEN}" \
+            -F "file=@dist/TypeMova-test.apk" \
+            -F "platform=android" \
+            -F "note=TypeMova test-latest ${GITHUB_SHA}" \
+            https://api.appetize.io/v1/apps)
+          echo "$response" > appetize-response.json
+          public_key=$(python3 -c "import json; print(json.load(open('appetize-response.json'))['publicKey'])")
+          echo "public_key=$public_key" >> "$GITHUB_OUTPUT"
+          echo "### Appetize" >> "$GITHUB_STEP_SUMMARY"
+          echo "Public link: https://appetize.io/app/$public_key" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish Appetize link
+        if: steps.appetize.outputs.public_key != ''
+        run: echo "Appetize public link https://appetize.io/app/${{ steps.appetize.outputs.public_key }}"
       - name: Replace test-latest prerelease
         env:
           GH_TOKEN: ${{ github.token }}
+          APPETIZE_PUBLIC_KEY: ${{ steps.appetize.outputs.public_key }}
         run: |
+          notes="Automated test build from ${GITHUB_SHA}. Standard (full), Offline (no INTERNET permission) and GIF plugin debug APKs — signed with the public debug keystore; not for Play. Checksums in SHA256SUMS.txt."
+          if [ -n "${APPETIZE_PUBLIC_KEY:-}" ]; then
+            notes="$notes Appetize: https://appetize.io/app/$APPETIZE_PUBLIC_KEY"
+          fi
           gh release delete test-latest --yes --cleanup-tag || true
           gh release create test-latest dist/* \
             --prerelease \
-            --title "TypeMova test build (latest main)" \
-            --notes "TEST BUILD from commit ${{ github.sha }} — not a release. Signed with the public debug key so it updates in place (docs/TESTING.md). Standard: TypeMova-test.apk · Offline: TypeMova-offline-test.apk · GIF plugin: TypeMova-GIF-plugin-test.apk. Verify SHA256SUMS.txt."
+            --title "Test build (latest)" \
+            --notes "$notes"
