@@ -58,7 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           response=$(curl --fail-with-body --silent --show-error \
-            -H "Authorization: Bearer ${APPETIZE_API_TOKEN}" \
+            -H "X-API-KEY: ${APPETIZE_API_TOKEN}" \
             -F "file=@dist/TypeMova-test.apk" \
             -F "platform=android" \
             -F "note=TypeMova test-latest ${GITHUB_SHA}" \
