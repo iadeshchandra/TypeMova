@@ -1,25 +1,27 @@
-# QUOTA FIX (2026-12-24): artifact storage quota full. Every upload-artifact
-# step now has retention-days: 7 + continue-on-error: true so a full quota
-# can never fail the build. BROWSER-APPLY: replace .github/workflows/offline-permission-gate.yml
-# with this file via GitHub web UI (connector cannot push workflows).
-# TypeMova Offline permission gate — PROPOSED new workflow
+# BROWSER-APPLY: replace .github/workflows/offline-permission-gate.yml
+# with this file via GitHub web UI (connector cannot push workflows),
+# then refresh this staged copy to match. No artifact upload step: the
+# permission dump goes to the job summary, so artifact quota can never
+# fail this gate (quota fix 2026-12-24).
+# TypeMova Offline permission gate
 # .github/workflows/offline-permission-gate.yml
-#
-# Staged under docs/release/ because the GitHub connector cannot push
-# workflow files (App token lacks the Workflows permission). The owner
-# applies this via the GitHub web UI: create
-# .github/workflows/offline-permission-gate.yml with this file's contents,
-# commit. Then delete this staged copy.
 #
 # Why (security audit 2026-12-21, M1 / queue 7): the Offline flavour
 # strips INTERNET + ACCESS_NETWORK_STATE in
-# app/src/offline/AndroidManifest.xml (tools:node="remove"), but nothing
-# checked the BUILT APK's merged manifest — a dependency update could
-# re-add INTERNET and void the "Android itself prevents it going online"
-# claim silently. This gate builds the Offline debug APK on every
-# relevant push/PR and fails if aapt2 finds a forbidden permission.
-# The release workflow (build-release-apk.yml.proposed) runs the same
-# check on the signed Offline release APK. No secrets are needed here.
+# app/src/offline/AndroidManifest.xml (tools:node="remove", both the
+# plain and the sdk-23 element forms), but only the BUILT APK's merged
+# manifest proves it — a dependency update could re-add INTERNET and
+# void the "Android itself prevents it going online" claim silently.
+# This gate builds the Offline debug APK on every relevant push/PR and
+# fails if aapt2 finds a forbidden permission. The release workflow
+# runs the same check on the signed Offline release APK.
+# No credentials are needed here.
+#
+# Run #14 (2026-12-24, 9fd4ec2) failed in the mirror step, before any
+# APK was built: the mirror's hard-coded-password check matched the
+# pinned PUBLIC debug key ("android") in all three Gradle files.
+# The mirror now allows exactly that public pair and still forbids
+# any release credential literal (offline-gate fix 2026-12-30).
 
 name: Offline permission gate
 
@@ -28,20 +30,40 @@ on:
     branches: [ main ]
     paths:
       - "app/**"
+      - "plugin/app/build.gradle.kts"
+      - "ai-plugin/app/build.gradle.kts"
       - "tools/check_offline_permissions.py"
       - "docs/security/tests/mirror_test_queue7.py"
+      - "docs/security/TRUST-LIST-CLEANUP.md"
+      - "docs/security/SECURITY-AUDIT-2026-12-21.md"
+      - "docs/release/build-release-apk.yml.proposed"
+      - "docs/release/offline-permission-gate.yml.proposed"
       - ".github/workflows/offline-permission-gate.yml"
   pull_request:
     paths:
       - "app/**"
+      - "plugin/app/build.gradle.kts"
+      - "ai-plugin/app/build.gradle.kts"
       - "tools/check_offline_permissions.py"
       - "docs/security/tests/mirror_test_queue7.py"
+      - "docs/security/TRUST-LIST-CLEANUP.md"
+      - "docs/security/SECURITY-AUDIT-2026-12-21.md"
+      - "docs/release/build-release-apk.yml.proposed"
+      - "docs/release/offline-permission-gate.yml.proposed"
       - ".github/workflows/offline-permission-gate.yml"
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-permission-gate-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   gate:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -58,17 +80,35 @@ jobs:
 
       - name: Build Offline debug APK
         run: |
+          set -euo pipefail
           chmod +x gradlew
           ./gradlew assembleOfflineDebug
 
       - name: Gate merged manifest (no INTERNET / ACCESS_NETWORK_STATE)
         run: |
-          set -x
+          set -euo pipefail
+          if [ -z "${ANDROID_HOME:-}" ] || [ ! -d "$ANDROID_HOME/build-tools" ]; then
+            echo "::error::ANDROID_HOME/build-tools not found; refusing to pass unchecked"
+            exit 1
+          fi
           build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          if [ ! -x "$build_tools/aapt2" ]; then
+            echo "::error::aapt2 not found in $build_tools; refusing to pass unchecked"
+            exit 1
+          fi
           find app/build/outputs/apk -name '*.apk' | sort
           apk=$(find app/build/outputs/apk/offline/debug -name '*.apk' | sort)
           count=$(printf '%s\n' "$apk" | grep -c . || true)
-          [ "$count" -eq 1 ] || { echo "::error::expected exactly one offline debug APK, got $count: $apk"; exit 1; }
+          if [ "$count" -ne 1 ]; then
+            echo "::error::expected exactly one offline debug APK, got $count: $apk"
+            exit 1
+          fi
           "$build_tools/aapt2" dump permissions "$apk" | tee /tmp/offline-permissions.txt
-          cat /tmp/offline-permissions.txt >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "### Offline permission gate"
+            echo ""
+            echo '```'
+            cat /tmp/offline-permissions.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
           python3 tools/check_offline_permissions.py --aapt2 "$build_tools/aapt2" "$apk"

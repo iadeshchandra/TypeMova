@@ -60,6 +60,16 @@ check("INTERNET fails", not ok and any("INTERNET" in p for p in probs), str(prob
 ok, probs = gate.check_dump(DIRTY_NETSTATE)
 check("ACCESS_NETWORK_STATE fails", not ok
       and any("ACCESS_NETWORK_STATE" in p for p in probs), str(probs))
+ok, probs = gate.check_dump(
+    CLEAN + "uses-permission-sdk-23: "
+            "name='android.permission.INTERNET'\n")
+check("sdk-23 INTERNET fails", not ok
+      and any("INTERNET" in p for p in probs), str(probs))
+ok, probs = gate.check_dump(
+    CLEAN + "uses-permission-sdk-23: "
+            "name='android.permission.ACCESS_NETWORK_STATE'\n")
+check("sdk-23 ACCESS_NETWORK_STATE fails", not ok
+      and any("ACCESS_NETWORK_STATE" in p for p in probs), str(probs))
 ok, probs = gate.check_dump(STANDARD)
 check("standard APK refused (wrong package + INTERNET)", not ok
       and len(probs) == 2, str(probs))
@@ -95,8 +105,17 @@ if offline_manifest:
     stripped = re.findall(
         r'uses-permission android:name="([^"]+)" tools:node="remove"',
         offline_manifest)
+    stripped_sdk23 = re.findall(
+        r'uses-permission-sdk-23 android:name="([^"]+)" '
+        r'tools:node="remove"',
+        offline_manifest)
     check("gate defaults == offline manifest removals",
           tuple(stripped) == gate.DEFAULT_FORBIDDEN, str(stripped))
+    # Merger matches removals by element name: the sdk-23 form needs its
+    # own removal lines or a library using that form survives the strip.
+    check("gate defaults == offline manifest sdk-23 removals",
+          tuple(stripped_sdk23) == gate.DEFAULT_FORBIDDEN,
+          str(stripped_sdk23))
 else:
     print("SKIP offline manifest check (not reachable from staged tree)")
 
@@ -113,9 +132,27 @@ for rel, text in gradles.items():
                    "enableV3Signing = true", "enableV4Signing = false",
                    'signingConfig = signingConfigs.getByName("release")'):
         check(f"{rel} has {needle[:38]}", needle in text)
-    # no credential literal: passwords/alias only ever come from vars
-    check(f"{rel} no hard-coded password",
-          not re.search(r'(storePassword|keyPassword)\s*=\s*"', text))
+    # No RELEASE credential literal: release passwords/alias only ever
+    # come from vars (asserted below). The one allowed literal pair is
+    # the pinned PUBLIC debug key (committed debug.keystore, password
+    # "android", alias androiddebugkey) that signs test APKs only; it
+    # is not a secret and must never sign a release. Run #14 of the
+    # offline gate failed here when the easy-test debug signing landed
+    # without narrowing this check (offline-gate fix 2026-12-30).
+    literals = re.findall(
+        r'(storePassword|keyPassword)\s*=\s*"([^"]*)"', text)
+    check(f"{rel} no hard-coded release password",
+          len(literals) == 2
+          and all(value == "android" for _name, value in literals),
+          str(literals))
+    check(f"{rel} pinned public debug key only",
+          ('storeFile = rootProject.file("debug.keystore")' in text
+           or 'storeFile = rootProject.file("../debug.keystore")' in text)
+          and 'keyAlias = "androiddebugkey"' in text)
+    check(f"{rel} release passwords from vars",
+          "storePassword = releaseStorePassword" in text
+          and "keyPassword = releaseKeyPassword" in text
+          and "keyAlias = releaseKeyAlias" in text)
     m = re.search(r"minSdk = (\d+)", text)
     check(f"{rel} minSdk 23 (V1 justification holds)",
           m is not None and m.group(1) == "23", m.group(0) if m else "none")
