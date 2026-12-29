@@ -84,6 +84,11 @@ android {
     }
     buildTypes {
         release {
+            // Anti-clone/size: R8 minify + resource shrink like the main app.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            isDebuggable = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
             }

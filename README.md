@@ -68,6 +68,22 @@ Honest limits today: writing layer is English-first; GIF search needs the
 plugin app plus your own KLIPY/GIPHY key; real-device testing is still
 narrow (early release).
 
+## Official downloads — verify before you install
+
+TypeMova is open source, so anyone can fork the code — but only these
+channels are official:
+
+- **Website:** https://typemova.web.app
+- **Source & releases:** https://github.com/iadeshchandra/TypeMova
+- **Studio:** https://syncopsstudio.web.app
+
+Anything claiming to be TypeMova on a store or download site that is
+not linked from the website is not us. Verify release APKs against
+`SHA256SUMS.txt`; test/debug APKs use a public debug key and are not
+official releases. The TypeMova name and logo are **not** covered by
+the GPL licence of the code — forks must use their own name and icon.
+See [TRADEMARK.md](TRADEMARK.md) and [SECURITY.md](SECURITY.md).
+
 ## Install
 
 1. **GitHub Releases (first, official):**

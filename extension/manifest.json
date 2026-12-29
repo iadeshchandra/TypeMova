@@ -28,7 +28,7 @@
     "48": "icons/icon-48.png"
   },
   "manifest_version": 3,
-  "name": "TypeMova Writing \u2014 Grammar, Tone & Phonetic Typing",
+  "name": "TypeMova Writing — Grammar, Tone & Phonetic Typing",
   "optional_host_permissions": [
     "<all_urls>"
   ],
@@ -68,5 +68,6 @@
       },
       "description": "Open TypeMova Writing side panel"
     }
-  }
+  },
+  "author": "SyncOps Studio"
 }

@@ -16,3 +16,8 @@ TypeMova is a product of SyncOps Studio. The TypeMova name, logo family
 (Keycap-T icon, Globe-of-Keys art, Script-T mark) and brand assets are
 trademarks/brand assets of SyncOps Studio and are not covered by the GPL
 licence of the code.
+
+Forks are welcome under GPL-3.0, but must use their own name, icon and
+package ID: the TypeMova name and logo family are brand assets, not
+part of the code licence. See TRADEMARK.md for the full policy and the
+list of official channels.
