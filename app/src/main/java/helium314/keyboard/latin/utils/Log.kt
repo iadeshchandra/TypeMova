@@ -74,10 +74,14 @@ object Log {
     }
 
     private fun log(line: LogLine) {
+        // fixes16: 12k lines with stack traces is real RAM on a 2GB IME;
+        // 2k lines + per-line truncation keeps crash reports useful.
+        val capped = if (line.message.length > 2000)
+            line.copy(message = line.message.take(2000) + "…[truncated]") else line
         synchronized(logLines) {
-            if (logLines.size > 12000) // clear oldest entries if list gets too long
-                logLines.subList(0, 2000).clear()
-            logLines.add(line)
+            if (logLines.size > 2000)
+                logLines.subList(0, 500).clear()
+            logLines.add(capped)
         }
     }
 

@@ -39,7 +39,9 @@ class LearnedWordsFileStore private constructor(context: Context) : LearnedStore
         words?.let { return it }
         val loaded = try {
             val f = file()
-            if (f.isFile) LearnedWords.deserialize(f.readText(Charsets.UTF_8))
+            // fixes16: cap before read -- corrupt/restored giant file must
+            // not OOM or stall first phonetic keystroke (2000/pack x13 serialises well under this)
+            if (f.isFile && f.length() <= MAX_FILE_BYTES) LearnedWords.deserialize(f.readText(Charsets.UTF_8))
             else LearnedWords()
         } catch (t: Throwable) {
             Log.w(TAG, "could not load learned phonetic words, starting empty", t)
@@ -118,6 +120,7 @@ class LearnedWordsFileStore private constructor(context: Context) : LearnedStore
         const val FILE_NAME = "phonetic_learned_words.json"
         private const val TAG = "LearnedWordsFileStore"
         private const val SAVE_DELAY_MS = 2_000L
+        private const val MAX_FILE_BYTES = 4_000_000L
 
         @Volatile
         private var instance: LearnedWordsFileStore? = null

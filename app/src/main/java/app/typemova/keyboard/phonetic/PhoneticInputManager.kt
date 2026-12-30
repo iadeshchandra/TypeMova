@@ -118,24 +118,27 @@ class PhoneticInputManager(
     companion object {
         const val MAX_ROMAN_CHARS = 96
 
-        /** Registry: subtype extra PhoneticPack=<id> -> manager, null = not phonetic. */
+        /** Registry: subtype extra PhoneticPack=<id> -> manager, null = not phonetic.
+         * String literals on purpose: comparing Pack.id would initialise every
+         * preceding pack's dictionary maps (top-level vals) on subtype switch;
+         * only the chosen pack must load (2GB floor / typing latency). */
         fun forPackId(
             packId: String?,
             learnedStore: LearnedStore? = null,
         ): PhoneticInputManager? = when (packId) {
-            KothonPack.id -> PhoneticInputManager(PhoneticEngine(KothonPack), learnedStore)
-            HindiPack.id -> PhoneticInputManager(PhoneticEngine(HindiPack), learnedStore)
-            AssamesePack.id -> PhoneticInputManager(PhoneticEngine(AssamesePack), learnedStore)
-            NepaliPack.id -> PhoneticInputManager(PhoneticEngine(NepaliPack), learnedStore)
-            MarathiPack.id -> PhoneticInputManager(PhoneticEngine(MarathiPack), learnedStore)
-            UrduPack.id -> PhoneticInputManager(PhoneticEngine(UrduPack), learnedStore)
-            PunjabiPack.id -> PhoneticInputManager(PhoneticEngine(PunjabiPack), learnedStore)
-            GujaratiPack.id -> PhoneticInputManager(PhoneticEngine(GujaratiPack), learnedStore)
-            TamilPack.id -> PhoneticInputManager(PhoneticEngine(TamilPack), learnedStore)
-            TeluguPack.id -> PhoneticInputManager(PhoneticEngine(TeluguPack), learnedStore)
-            MalayalamPack.id -> PhoneticInputManager(PhoneticEngine(MalayalamPack), learnedStore)
-            KannadaPack.id -> PhoneticInputManager(PhoneticEngine(KannadaPack), learnedStore)
-            OdiaPack.id -> PhoneticInputManager(PhoneticEngine(OdiaPack), learnedStore)
+            "kothon" -> PhoneticInputManager(PhoneticEngine(KothonPack), learnedStore)
+            "hindi" -> PhoneticInputManager(PhoneticEngine(HindiPack), learnedStore)
+            "assamese" -> PhoneticInputManager(PhoneticEngine(AssamesePack), learnedStore)
+            "nepali" -> PhoneticInputManager(PhoneticEngine(NepaliPack), learnedStore)
+            "marathi" -> PhoneticInputManager(PhoneticEngine(MarathiPack), learnedStore)
+            "urdu" -> PhoneticInputManager(PhoneticEngine(UrduPack), learnedStore)
+            "punjabi" -> PhoneticInputManager(PhoneticEngine(PunjabiPack), learnedStore)
+            "gujarati" -> PhoneticInputManager(PhoneticEngine(GujaratiPack), learnedStore)
+            "tamil" -> PhoneticInputManager(PhoneticEngine(TamilPack), learnedStore)
+            "telugu" -> PhoneticInputManager(PhoneticEngine(TeluguPack), learnedStore)
+            "malayalam" -> PhoneticInputManager(PhoneticEngine(MalayalamPack), learnedStore)
+            "kannada" -> PhoneticInputManager(PhoneticEngine(KannadaPack), learnedStore)
+            "odia" -> PhoneticInputManager(PhoneticEngine(OdiaPack), learnedStore)
             else -> null
         }
     }

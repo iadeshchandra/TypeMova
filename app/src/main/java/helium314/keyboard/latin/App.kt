@@ -52,8 +52,15 @@ class App : Application(), Configuration.Provider {
         app = this
         Defaults.initDynamicDefaults(this)
         LayoutUtilsCustom.removeMissingLayouts(this) // only after version upgrade
-        SupportedEmojis.load(this)
-        helium314.keyboard.latin.gif.GifPluginManager.get(this).start()
+        // fixes16 startup: emoji asset scan + GIF plugin package query are
+        // not needed for first keystroke; keep them off the IME cold path.
+        // isUnsupported() safely returns false until load lands.
+        helium314.keyboard.latin.utils.ExecutorUtils
+            .getBackgroundExecutor(helium314.keyboard.latin.utils.ExecutorUtils.KEYBOARD)
+            .execute {
+                SupportedEmojis.load(this)
+                helium314.keyboard.latin.gif.GifPluginManager.get(this).start()
+            }
 
         val packageInfo = packageManager.getPackageInfo(packageName, 0)
         @Suppress("DEPRECATION")

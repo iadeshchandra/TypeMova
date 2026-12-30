@@ -251,7 +251,7 @@ object Defaults {
     const val PREF_WRITING_PRESEND_DISCLOSURE = true
     const val PREF_ENABLE_CLIPBOARD_HISTORY = true
     const val PREF_CLIPBOARD_HISTORY_RETENTION_TIME = 15 // minutes
-    const val PREF_CLIPBOARD_HISTORY_MAX_ENTRIES = 510 // above 500 means no limit
+    const val PREF_CLIPBOARD_HISTORY_MAX_ENTRIES = 200 // fixes16: was 510=no-limit; cache is all-RAM. Users who set a value keep it; pinned exempt
     const val PREF_CLIPBOARD_HISTORY_PINNED_FIRST = true
     const val PREF_CLIPBOARD_FOLD_PINNED = false
     const val PREF_CLEAR_CLIPBOARD_ICON = "bin"

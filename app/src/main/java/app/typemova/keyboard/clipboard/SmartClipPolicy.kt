@@ -39,6 +39,11 @@ object SmartClipPolicy {
     const val OTP_EXPIRY_MILLIS: Long = 5 * 60 * 1000L
     const val SENSITIVE_EXPIRY_MILLIS: Long = 5 * 60 * 1000L
 
+    /** fixes16: history is cached in RAM + DB + backup; a multi-MB copy
+     *  must not bloat all three. System clipboard still holds it; only
+     *  history storage is skipped (never truncated -- a cut clip lies). */
+    const val MAX_HISTORY_TEXT_CHARS: Int = 100_000
+
     /**
      * Validates a stored OTP-expiry preference. Exact match against
      * [OTP_EXPIRY_CHOICES_MINUTES] only; anything else (corrupted, hand-edited,
@@ -77,6 +82,7 @@ object SmartClipPolicy {
     ): Boolean {
         if (incognito || fromPasswordField) return false
         if (text.isBlank() && !hasImage) return false
+        if (!hasImage && text.length > MAX_HISTORY_TEXT_CHARS) return false
         if (skipSensitive && isSensitiveFlag) return false
         // classify() is embedded-OTP aware: "Your OTP is 483920" is OTP,
         // not just a bare "483920" (audit M7).
