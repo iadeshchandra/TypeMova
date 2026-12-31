@@ -54,7 +54,7 @@ class KeyPreviewChoreographer(private val mParams: KeyPreviewDrawParams) {
 
     fun dismissKeyPreview(key: Key?) {
         if (key == null) return
-        val duration = Settings.getAnimationDuration(35)
+        val duration = Settings.getAnimationDuration(app.typemova.keyboard.motion.MotionPolicy.KEY_PREVIEW_EXIT_MS)
         if (duration == 0L) {
             dismissKeyPreviewWithoutDelay(key)
             return

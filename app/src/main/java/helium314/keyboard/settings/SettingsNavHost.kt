@@ -5,6 +5,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
@@ -77,8 +79,9 @@ fun SettingsNavHost(
     }
 
     // duration does not change when system setting changes, but that's rare enough to not care
-    val duration = (250 * getTransitionAnimationScale(LocalContext.current)).toInt()
+    val duration = (app.typemova.keyboard.motion.MotionPolicy.SETTINGS_MS * getTransitionAnimationScale(LocalContext.current)).toInt()
     val animation = tween<IntOffset>(durationMillis = duration)
+    val fade = tween<Float>(durationMillis = duration)
 
     fun goBack() {
         if (!navController.popBackStack()) onClickBack()
@@ -89,10 +92,10 @@ fun SettingsNavHost(
     NavHost(
         navController = navController,
         startDestination = startDestination ?: SettingsDestination.Settings,
-        enterTransition = { slideInHorizontally(initialOffsetX = { +it * dir }, animationSpec = animation) },
-        exitTransition = { slideOutHorizontally(targetOffsetX = { -it * dir }, animationSpec = animation) },
-        popEnterTransition = { slideInHorizontally(initialOffsetX = { -it * dir }, animationSpec = animation) },
-        popExitTransition = { slideOutHorizontally(targetOffsetX = { +it * dir }, animationSpec = animation) }
+        enterTransition = { slideInHorizontally(initialOffsetX = { +it / 4 * dir }, animationSpec = animation) + fadeIn(animationSpec = fade) },
+        exitTransition = { slideOutHorizontally(targetOffsetX = { -it / 4 * dir }, animationSpec = animation) + fadeOut(animationSpec = fade) },
+        popEnterTransition = { slideInHorizontally(initialOffsetX = { -it / 4 * dir }, animationSpec = animation) + fadeIn(animationSpec = fade) },
+        popExitTransition = { slideOutHorizontally(targetOffsetX = { +it / 4 * dir }, animationSpec = animation) + fadeOut(animationSpec = fade) }
     ) {
         composable(SettingsDestination.Settings) {
             MainSettingsScreen(

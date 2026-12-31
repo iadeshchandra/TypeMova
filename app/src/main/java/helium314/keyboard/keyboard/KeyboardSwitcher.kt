@@ -493,7 +493,7 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
                     mKeyboardView?.animate()?.cancel()
                     mKeyboardView?.alpha = 0.5f
                 } else {
-                    val duration = Settings.getAnimationDuration(60)
+                    val duration = Settings.getAnimationDuration(app.typemova.keyboard.motion.MotionPolicy.PANEL_MS)
                     if (duration > 0L && wasSecondaryShowing) {
                         mKeyboardView?.alpha = 0.5f
                         mKeyboardView?.animate()?.cancel()
@@ -599,10 +599,10 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
         mEmojiPalettesView?.let {
             it.startEmojiPalettes(mKeyboardView?.keyVisualAttribute, mLatinIME?.currentInputEditorInfo, mLatinIME?.mKeyboardActionListener)
             it.visibility = View.VISIBLE
-            val duration = Settings.getAnimationDuration(60)
+            val duration = Settings.getAnimationDuration(app.typemova.keyboard.motion.MotionPolicy.PANEL_MS)
             if (duration > 0L) {
-                it.alpha = 0.5f
-                it.translationY = 0f
+                it.alpha = 0.35f
+                it.translationY = 6f * it.resources.displayMetrics.density
                 it.animate()?.cancel()
                 it.animate()
                     ?.alpha(1f)
@@ -665,10 +665,10 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
                 latinIme.mKeyboardActionListener
             )
             it.visibility = View.VISIBLE
-            val duration = Settings.getAnimationDuration(60)
+            val duration = Settings.getAnimationDuration(app.typemova.keyboard.motion.MotionPolicy.PANEL_MS)
             if (duration > 0L) {
-                it.alpha = 0.5f
-                it.translationY = 0f
+                it.alpha = 0.35f
+                it.translationY = 6f * it.resources.displayMetrics.density
                 it.animate()?.cancel()
                 it.animate()
                     ?.alpha(1f)
@@ -1128,7 +1128,7 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
         )
         touchpad.applyColors(Settings.getValues().mColors)
         touchpad.visibility = View.VISIBLE
-        val duration = Settings.getAnimationDuration(50)
+        val duration = Settings.getAnimationDuration(app.typemova.keyboard.motion.MotionPolicy.STRIP_MS)
         if (duration > 0L) {
             touchpad.alpha = 0.5f
             touchpad.animate()?.cancel()

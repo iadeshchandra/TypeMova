@@ -148,7 +148,7 @@ interface PopupKeysPanel {
             removeFromParent()
             parentView.addView(containerView)
         }
-        val enterDuration = Settings.getAnimationDuration(65)
+        val enterDuration = Settings.getAnimationDuration(app.typemova.keyboard.motion.MotionPolicy.POPUP_ENTER_MS)
         if (enterDuration == 0L) {
             containerView.alpha = 1f
             containerView.scaleX = 1f
@@ -177,7 +177,7 @@ interface PopupKeysPanel {
             onEnd()
             return
         }
-        val exitDuration = Settings.getAnimationDuration(45)
+        val exitDuration = Settings.getAnimationDuration(app.typemova.keyboard.motion.MotionPolicy.POPUP_EXIT_MS)
         containerView.animate().cancel()
         if (exitDuration == 0L) {
             removeFromParent()

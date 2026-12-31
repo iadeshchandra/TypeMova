@@ -439,7 +439,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             val forceToolbar = mode == ToolbarMode.TOOLBAR_KEYS && !suppressToolbarForAutofill
             val effectiveToolbarVisible = !suppressToolbarForAutofill && (forceToolbar || toolbarVisible)
             val showPinned = !locked && !effectiveToolbarVisible && mode != ToolbarMode.SUGGESTION_STRIP && !isVoiceActive
-            val duration = Settings.getAnimationDuration(60)
+            val duration = Settings.getAnimationDuration(app.typemova.keyboard.motion.MotionPolicy.STRIP_MS)
             val prevToolbarVisible = toolbarContainer.isVisible
             val nextToolbarVisible = !locked && effectiveToolbarVisible
             val prevSuggestionsVisible = suggestionsStrip.isVisible
@@ -471,16 +471,19 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             if (nextSuggestionsVisible) {
                 suggestionsStrip.isVisible = true
                 if (duration > 0L && isAttachedToWindow && !prevSuggestionsVisible) {
-                    suggestionsStrip.alpha = 0.5f
+                    suggestionsStrip.alpha = 0.35f
+                    suggestionsStrip.translationY = 4f * resources.displayMetrics.density
                     suggestionsStrip.animate()?.cancel()
                     suggestionsStrip.animate()
                         ?.alpha(1f)
+                        ?.translationY(0f)
                         ?.setDuration(duration)
                         ?.setInterpolator(TOOLBAR_INTERPOLATOR)
                         ?.start()
                 } else {
                     suggestionsStrip.animate()?.cancel()
                     suggestionsStrip.alpha = 1f
+                    suggestionsStrip.translationY = 0f
                 }
             } else {
                 suggestionsStrip.animate()?.cancel()
@@ -490,16 +493,19 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             if (showPinned) {
                 pinnedKeys.isVisible = true
                 if (duration > 0L && isAttachedToWindow && !prevPinnedVisible) {
-                    pinnedKeys.alpha = 0.5f
+                    pinnedKeys.alpha = 0.35f
+                    pinnedKeys.translationY = 4f * resources.displayMetrics.density
                     pinnedKeys.animate()?.cancel()
                     pinnedKeys.animate()
                         ?.alpha(1f)
+                        ?.translationY(0f)
                         ?.setDuration(duration)
                         ?.setInterpolator(TOOLBAR_INTERPOLATOR)
                         ?.start()
                 } else {
                     pinnedKeys.animate()?.cancel()
                     pinnedKeys.alpha = 1f
+                    pinnedKeys.translationY = 0f
                 }
             } else {
                 pinnedKeys.animate()?.cancel()
@@ -666,16 +672,14 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         }
         setToolbarVisibility(false)
 
-        val duration = Settings.getAnimationDuration(100)
+        val duration = Settings.getAnimationDuration(app.typemova.keyboard.motion.MotionPolicy.STRIP_MS)
         if (duration > 0L && suggestionsStrip.isAttachedToWindow) {
-            targetView.alpha = 0.3f
-            targetView.scaleX = 0.94f
-            targetView.scaleY = 0.94f
+            targetView.alpha = 0.35f
+            targetView.translationY = 4f * resources.displayMetrics.density
             targetView.animate()?.cancel()
             targetView.animate()
                 ?.alpha(1f)
-                ?.scaleX(1f)
-                ?.scaleY(1f)
+                ?.translationY(0f)
                 ?.setDuration(duration)
                 ?.setInterpolator(TOOLBAR_INTERPOLATOR)
                 ?.start()

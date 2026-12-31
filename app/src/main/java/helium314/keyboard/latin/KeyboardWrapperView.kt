@@ -260,7 +260,7 @@ class KeyboardWrapperView @JvmOverloads constructor(
         )
         slideFromLeft?.let { fromLeft ->
             slideFromLeft = null
-            val duration = Settings.getAnimationDuration(200)
+            val duration = Settings.getAnimationDuration(app.typemova.keyboard.motion.MotionPolicy.PANEL_MS)
             if (duration > 0L && fromLeft != keyboardLeft) {
                 keyboardView.translationX = (fromLeft - keyboardLeft).toFloat()
                 keyboardView.animate().translationX(0f).setDuration(duration)

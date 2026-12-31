@@ -11,6 +11,7 @@ import kotlinx.serialization.json.Json
 import helium314.keyboard.latin.settings.SettingsSubtype.Companion.toSettingsSubtype
 
 import android.annotation.SuppressLint
+import android.app.ActivityManager
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.res.Configuration
@@ -632,10 +633,60 @@ class Settings private constructor() : SharedPreferences.OnSharedPreferenceChang
 
         fun getAnimationScale(): Float = getValues().mAnimationSpeedScale
 
+        // Cached once: RAM class never changes during a process lifetime.
+        private var lowRamDevice: Boolean? = null
+
+        private fun isLowRamDevice(): Boolean {
+            lowRamDevice?.let { return it }
+            val result = runCatching {
+                val context = sInstance.mContext ?: return@runCatching false
+                val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+                    ?: return@runCatching false
+                if (am.isLowRamDevice) return@runCatching true
+                val info = ActivityManager.MemoryInfo()
+                am.getMemoryInfo(info)
+                // 2 GB floor devices report ~1.8-2.2 GB usable total; treat <= 2.5 GB as low.
+                info.totalMem in 1..(2560L * 1024L * 1024L)
+            }.getOrDefault(false)
+            lowRamDevice = result
+            return result
+        }
+
+        /** Motion tier honouring app pref, system reduced-motion scales, and low-RAM floor. */
+        fun getMotionTier(): app.typemova.keyboard.motion.MotionPolicy.Tier {
+            val context = sInstance.mContext
+            val transition = if (context == null) 1f else getTransitionAnimationScale(context)
+            val animator = if (context == null) 1f else Global.getFloat(
+                context.contentResolver, Global.ANIMATOR_DURATION_SCALE, 1f
+            )
+            return app.typemova.keyboard.motion.MotionPolicy.tier(
+                appScale = getValues().mAnimationSpeedScale,
+                systemTransitionScale = transition,
+                systemAnimatorScale = animator,
+                lowRamDevice = isLowRamDevice()
+            )
+        }
+
+        fun isReducedMotion(): Boolean =
+            getMotionTier() == app.typemova.keyboard.motion.MotionPolicy.Tier.OFF
+
+        /**
+         * Premium micro-transition duration. Never called on the per-keystroke
+         * typing path: key press feedback stays instant (see MotionPolicy).
+         */
         fun getAnimationDuration(baseMillis: Long): Long {
-            val scale = getValues().mAnimationSpeedScale
-            if (scale <= 0.05f) return 0L
-            return (baseMillis * scale).toLong()
+            val context = sInstance.mContext
+            val transition = if (context == null) 1f else getTransitionAnimationScale(context)
+            val animator = if (context == null) 1f else Global.getFloat(
+                context.contentResolver, Global.ANIMATOR_DURATION_SCALE, 1f
+            )
+            return app.typemova.keyboard.motion.MotionPolicy.duration(
+                baseMillis = baseMillis,
+                appScale = getValues().mAnimationSpeedScale,
+                systemTransitionScale = transition,
+                systemAnimatorScale = animator,
+                lowRamDevice = isLowRamDevice()
+            )
         }
 
         fun getCurrentContext(): Context = requireNotNull(sInstance.mContext) { "Context not initialized" }

@@ -7,6 +7,10 @@ import helium314.keyboard.settings.dialogs.LeanTypeDictionarySection
 import helium314.keyboard.settings.dialogs.DictionarySourceName
 import helium314.keyboard.latin.utils.getActivity
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.graphicsLayer
 import helium314.keyboard.latin.common.LocaleUtils.localizedDisplayName
 import java.io.File
 import android.view.inputmethod.InputMethodSubtype
@@ -199,22 +203,37 @@ fun WelcomeWizard(
             // Progress indicator
             Row(Modifier.fillMaxWidth().padding(bottom = 16.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
                 for (i in 1..setupState.progressSegments) {
+                    val segmentColor by animateColorAsState(
+                        targetValue = if (i <= currentStep) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.surfaceVariant,
+                        animationSpec = tween(
+                            durationMillis = (app.typemova.keyboard.motion.MotionPolicy.WIZARD_MS *
+                                helium314.keyboard.latin.settings.getTransitionAnimationScale(ctx)).toInt()
+                        ),
+                        label = "setupProgress"
+                    )
                     Box(
                         modifier = Modifier
                             .height(6.dp)
                             .weight(1f)
                             .padding(horizontal = 4.dp)
-                            .background(
-                                if (i <= currentStep) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.surfaceVariant,
-                                androidx.compose.foundation.shape.CircleShape
-                            )
+                            .background(segmentColor, androidx.compose.foundation.shape.CircleShape)
                     )
                 }
             }
 
+            val stepMotion = remember(currentStep) { Animatable(0f) }
+            LaunchedEffect(currentStep) {
+                val duration = (app.typemova.keyboard.motion.MotionPolicy.WIZARD_MS *
+                    helium314.keyboard.latin.settings.getTransitionAnimationScale(ctx)).toInt()
+                if (duration <= 0) stepMotion.snapTo(1f)
+                else stepMotion.animateTo(1f, tween(durationMillis = duration))
+            }
             androidx.compose.material3.ElevatedCard(
-                modifier = Modifier.fillMaxWidth().weight(1f),
+                modifier = Modifier.fillMaxWidth().weight(1f).graphicsLayer {
+                    alpha = 0.35f + 0.65f * stepMotion.value
+                    translationY = (1f - stepMotion.value) * 12f
+                },
             ) {
                 Column(Modifier.padding(16.dp)) {
                     // keyed so that each page starts at its top
